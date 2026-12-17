@@ -1,0 +1,93 @@
+{
+  "gpt-image": {
+    "gist": "OpenAI's image generation and editing models, working in ChatGPT and through the API. As of December 2026, the current one is GPT Image 2.",
+    "deeper": "GPT Image is OpenAI's image line. The model understands detailed instructions in plain language and can edit uploaded images. People use it right in ChatGPT, and developers use it through the OpenAI API, partner nodes in ComfyUI and aggregator services.\n\nThe models are closed: the weights are not published, and generation is paid. Versions change: GPT Image 1 and 1.5 are already retired, and the current one is GPT Image 2. So everything you do in GPT Image depends on OpenAI's terms and prices.",
+    "core": "**Strengths of such models.**\n- Understanding long instructions and dialogue: you can refine the picture with follow-up remarks.\n- Editing: replace the background, add an object, change the style.\n\n**Limits.**\n- OpenAI's content rules restrict some topics.\n- No LoRA and no fine control, as in open models.\n- You pay for every generation.\n\n**As of December 2026.** The API model is gpt-image-2, which OpenAI calls its state-of-the-art model for fast, high-quality image generation and editing. GPT Image 1 and 1.5 are switched off. For stability in production, people use model snapshots with a date in the name, but old snapshots are marked deprecated over time.\n\n**For you.** GPT Image is handy for quick edits from a description and for mockups with text. For serial work in your own style, open models with a LoRA in ComfyUI more often win.\n\n**Where else you will meet it.** The model is offered by aggregators like Krea, where it is easy to compare with others.",
+    "example": "A client sends a product photo and asks for \"the same bottle on a marble table in morning light\". You make a draft in GPT Image and refine the final in ComfyUI.",
+    "analogy": "GPT Image is like a designer you explain the task to in words: it understands quickly, but works only in its own studio and by its own rules.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "nano-banana": {
+    "gist": "The name of Google's image models built on Gemini. Known for text-based editing and for keeping characters consistent. The latest is Nano Banana 3.",
+    "deeper": "Nano Banana is the brand of Google's image generation and editing models. The name is playful but official: Google uses it on the DeepMind website and in the API documentation. The models work in the Gemini app, through the Gemini API and at many partners.\n\nThe family's main strength is edits in plain speech: \"change the jacket to red\", \"make a view from above\", \"insert this logo\". The models keep the face and details well between edits.",
+    "core": "**Generations in the Gemini API.**\n- **Nano Banana** is the first version, gemini-2.5-flash-image.\n- **Nano Banana Pro** is gemini-3-pro-image.\n- **Nano Banana 2 and 2 Lite** are based on Gemini 3.1 Flash.\n- **Nano Banana 2.1**.\n- **Nano Banana 3** is the newest as of December 2026. Google calls it its best and most precise image model.\n\n**What it is good for.**\n- Editing photos with text commands.\n- Series of pictures with one character or product.\n- Building an image from several references.\n\n**Limits.** A closed model, Google's content rules, and invisible SynthID watermarks on the results.\n\n**For you.** Nano Banana is available in Krea, Higgsfield and through partner API nodes in ComfyUI. It is handy to make edits in it and then finish the result locally.\n\n**How to compare.** Run the same set of edits through Nano Banana, GPT Image and Seedream. The models differ noticeably in edit accuracy from task to task.",
+    "example": "You upload a photo of a model in the client's clothes and write \"the same girl, but in a park in the evening\". Nano Banana keeps the face and clothes and changes only the scene.",
+    "analogy": "Nano Banana is a retoucher who gets it from half a word: say what to change, and it carefully fixes only that.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "gemini": "Gemini is a family of language models and an assistant. Nano Banana is the image models inside the Gemini ecosystem."
+    }
+  },
+  "flux": {
+    "gist": "A family of image models from the German company Black Forest Labs, founded by the creators of Stable Diffusion. FLUX.1 became the standard of open generation in ComfyUI.",
+    "deeper": "Black Forest Labs was founded in 2024 in Freiburg by Robin Rombach, Andreas Blattmann and Patrick Esser, all former Stability AI staff. Their first line, FLUX.1, came out in summer 2024 and quickly became the main open model for ComfyUI: thousands of LoRAs, ControlNets and workflows grew around it.\n\nBFL releases both closed Pro models through an API and open versions of various levels. It is important to look at the license: it differs between FLUX models.",
+    "core": "**FLUX generations.**\n- **FLUX.1** (2024): [schnell] is fast, Apache 2.0; [dev] has a non-commercial license; Kontext does text-based editing; Fill does inpainting. All have 12 billion parameters.\n- **FLUX.2** includes the compact [klein] with 9 billion parameters (2026).\n- **FLUX 3** (2026): the open FLUX 3 Image Klein for images (October 2026) and FLUX 3 Action, a \"world and action model\" for robotics with 7 billion parameters.\n\n**Licenses.** schnell is Apache 2.0. dev and many others have BFL's own licenses, often with limits on commercial use. New models on Hugging Face may require you to accept the terms before downloading.\n\n**For you.** FLUX.1 [dev] with a LoRA is a classic of local generation, but for commercial orders check the license or use the BFL API. The new FLUX 3 Image Klein models are already packaged for ComfyUI.",
+    "example": "For a commercial order, you skip FLUX.1 [dev] because of its non-commercial license, and either generate with a Pro model through the API or pick a model with a permissive license.",
+    "analogy": "FLUX is like a successor to Stable Diffusion from the same team of engineers: new ideas, but a familiar ecosystem.",
+    "etymology": "Flux means a flow, a continuous stream.",
+    "confusedWithNotes": {
+      "stable-diffusion": "Stable Diffusion is the models of Stability AI. FLUX is the models of Black Forest Labs, founded by some of the authors of Stable Diffusion."
+    }
+  },
+  "qwen-image": {
+    "gist": "Alibaba's open image model under Apache 2.0, strong at text in images and at editing. There are Edit and Layered versions and the cloud Qwen-Image 3.0.",
+    "deeper": "Qwen-Image came out in August 2025 with open weights under the Apache 2.0 license, which is rare for strong image models. It was quickly added to ComfyUI and became a popular alternative to FLUX, especially where you need readable text in the picture or commercial use without complicated terms.\n\nThe family is growing: Qwen-Image-Edit for text-based edits, Qwen-Image-Layered for splitting a picture into layers, and updated versions with a date in the name.",
+    "core": "**Variants.**\n- **Qwen-Image** is generation, the original version and the 2512 update.\n- **Qwen-Image-Edit** edits with text commands, versions 2509 and 2511.\n- **Qwen-Image-Layered** gives the image as separate layers.\n- **Qwen-Image-2.1** is a newer version with a ready workflow on Hugging Face.\n- **qwen-image-3.0-pro** is a closed model in Alibaba's cloud.\n\n**Why it is popular.**\n- Apache 2.0 on the open versions: you can use it in paid jobs.\n- It handles text well, including Chinese and English.\n- It is compatible with LoRA and ComfyUI.\n\n**Limits.** The model is large and demands a lot of memory, so on a Mac with 16 GB it runs only in a heavily compressed form or in the cloud.\n\n**For you.** If you need an open model for commercial banners with text, Qwen-Image is one of the first candidates.\n\n**Where to get it.** The weights are on Hugging Face in the Qwen organization. Comfy-Org posts versions of Qwen-Image, Edit, Layered and 2.1 packaged for ComfyUI.",
+    "example": "You make a banner with the text \"30% off\" and pick Qwen-Image. The text comes out readable, and the Apache 2.0 license allows commercial use.",
+    "analogy": "Qwen-Image is an open tool with the instruction \"use it as you like\" that also writes letters neatly.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "qwen": "Qwen is first of all Alibaba's language models. Qwen-Image is a separate image generation model."
+    }
+  },
+  "seedream": {
+    "gist": "A closed image model from ByteDance Seed for generation and editing. The latest version as of December 2026 is Seedream 5.5 (November 9, 2026).",
+    "deeper": "Seedream is an image model from the Seed team at ByteDance. It is available through the ByteDance API and many aggregators, where it is often placed next to Nano Banana and GPT Image. The model can both generate from scratch and edit from text, and work with several references.\n\nThe weights are not published, so you cannot run it locally. People use it through services, paying for each generation. This means the price, content rules and availability of the model depend entirely on ByteDance and on the service you work through.",
+    "core": "**Where you will meet Seedream.**\n- Aggregators like Krea, fal and Higgsfield.\n- Partner API nodes in ComfyUI, if the model is available there.\n- The ByteDance API.\n\n**What tasks to try it on.**\n- Ad and product images.\n- Editing with text commands.\n- Series of pictures with a common style.\n\n**As of December 2026.** The current version is Seedream 5.5, released on November 9, 2026. The Seed website announces it with an emphasis on more realistic images.\n\n**How to choose among closed models.** Seedream, Nano Banana and GPT Image are close in class. It is best to run the same set of your own prompts through all three and compare the result and the price.\n\n**For you.** Seedream is a good option for quick commercial pictures without a graphics card of your own. For serial work in your own style, use open models with a LoRA.",
+    "example": "You run five coffee ad prompts through Seedream, Nano Banana and GPT Image in one aggregator and pick the model that holds the brand colors best.",
+    "analogy": "Seedream is like a photo studio at a big media company: it shoots well, but only at its own place and for a fee.",
+    "etymology": "Seed plus dream: a seed and a dream.",
+    "confusedWithNotes": {
+      "seedance": "Seedance is ByteDance's video model. Seedream is an image model."
+    }
+  },
+  "midjourney": {
+    "gist": "An independent lab from San Francisco and its image generation service, known for a distinctive look. It works through the website and Discord by subscription. As of December 2026 the newest version is V9.",
+    "deeper": "Midjourney was founded by David Holz, a co-founder of Leap Motion. The company calls itself an independent research lab and does not publish weights. The service works through the official website and a bot in Discord, and access is by subscription.\n\nPeople value Midjourney for its artistic quality out of the box: even a short prompt gives an expressive picture. There is a separate Niji line for the anime style. Versions come out regularly, and parameters like stylization and references let you steer the result without technical settings.",
+    "core": "**Versions.**\n- V8 was an alpha in March 2026, V8.1 came in April, and V8.2 became the standard on July 24, 2026.\n- V9 came on December 9, 2026.\n- Niji 7 came in January 2026, Niji 8 on November 24, 2026.\n\n**Strengths.**\n- A good look and a \"cinematic\" feel without long prompt tuning.\n- Tools for variations, editing and style references.\n- A large community and prompt galleries.\n\n**Limits.**\n- No open weights and no local running.\n- Less precise control than in ComfyUI with ControlNet.\n- Work only through the service and by subscription.\n\n**For you.** Midjourney is good for finding a style and for moodboards. You can then reproduce the image you found in ComfyUI, by training a LoRA or picking references.\n\n**Parameters.** You set the version and style with parameters at the end of the prompt. For example, --v chooses the model version and --niji turns on the anime line.",
+    "example": "For a new project you make 40 variants of a visual style in Midjourney, pick three with the client and then build production in ComfyUI.",
+    "analogy": "Midjourney is a photographer with a recognizable signature: always beautiful, but in his own manner, and he shoots only in his own studio.",
+    "etymology": "\"Mid-journey\" means the middle of a trip, somewhere between the start and the finish.",
+    "confusedWithNotes": {}
+  },
+  "ideogram": {
+    "gist": "A service and image models known for good text in pictures. Since version 4.6 Dev, some models are available with open weights.",
+    "deeper": "From its first versions, Ideogram stood out for being able to write readable text in images: logos, posters, covers. The models work through the website and an API.\n\nAs of December 2026, the Ideogram website lists: Ideogram 4.6 is the newest model, Ideogram 4.6 Dev has open weights you can run yourself, Ideogram 4.5 is a fast model with accurate text, and Ideogram 3.0 gives realistic images and styles.",
+    "core": null,
+    "example": "You need a poster with a large headline and small text. Ideogram is one of the first services where you should try to do it without manual layout.",
+    "analogy": "Ideogram is an illustrator who is also a good letterer.",
+    "etymology": "An ideogram is a symbol that stands for an idea, not a sound.",
+    "confusedWithNotes": {}
+  },
+  "recraft": {
+    "gist": "A service and image models for designers, strong in vector graphics: they generate editable vector images for icons, illustrations and branding.",
+    "deeper": "Recraft is aimed at designers, marketers and teams. Its main difference from most generators is vector generation: you can get the result as editable vector graphics, not only as a raster picture. This is handy for logos, icons and illustrations that are then edited in graphics editors.\n\nAs of December 2026, the Recraft website announces the Recraft V4.1 model and an updated fast version. You can work in Recraft Studio and through an API.",
+    "core": null,
+    "example": "You need a set of 20 icons in one style for a client's app. You generate them in Recraft straight as vectors and refine them in an editor.",
+    "analogy": "Recraft is a generator that draws not with paint but with lines and curves that you can move afterwards.",
+    "etymology": "Re- means \"again\" and craft means to make something skillfully: to craft again.",
+    "confusedWithNotes": {}
+  },
+  "stable-diffusion": {
+    "gist": "A family of open image models from Stability AI that started mass local generation in 2022: SD 1.5, SDXL, SD 3.5.",
+    "deeper": "Stable Diffusion came out in 2022 and became the first strong image model with open weights that you could run on a home graphics card. A whole ecosystem grew around it: Automatic1111, ComfyUI, Civitai, thousands of LoRAs and checkpoints, ControlNet.\n\nLater, some of the model's authors left and founded Black Forest Labs, which created FLUX. Stability AI continued the line with SD 3.5 under its own license. Many familiar generation tricks, from the negative prompt to LoRA, became mass-market with this model.",
+    "core": "**Key versions.**\n- **SD 1.5** is the classic: light, a huge number of fine-tunes, still in use.\n- **SDXL** has higher resolution and quality, and a huge ecosystem of LoRAs and checkpoints.\n- **SD 3.5** comes as Large and Large Turbo, with the MMDiT architecture.\n- **Stable Video Diffusion** and 3D models like Stable Fast 3D are side lines.\n\n**Why SD still matters.**\n- It runs on modest hardware, including a Mac.\n- Thousands of ready models and LoRAs on Civitai.\n- Most tutorials and ComfyUI nodes were historically written for SD and SDXL.\n\n**Licenses.** SD 1.5 and SDXL were distributed under open licenses of the CreativeML/OpenRAIL family, and SD 3.5 under a Stability AI license with terms for large business. Check the specific model before commercial use.\n\n**As of December 2026.** The latest main model is SD 3.5 (2024). New strong open image models more often come from other companies.\n\n**For you.** SDXL is a sensible choice for local generation on a Mac: faster and lighter than FLUX, and it has the most LoRAs.",
+    "example": "On a Mac with 16 GB of memory, you run an SDXL-based checkpoint with a style LoRA in ComfyUI. Generation takes under a minute, while FLUX would take noticeably longer.",
+    "analogy": "Stable Diffusion is like the first mass-market digital camera: there are better models now, but it is with this one that everyone started taking pictures themselves.",
+    "etymology": "The name points to diffusion models, the technology the model is built on.",
+    "confusedWithNotes": {
+      "flux": "FLUX is the models of Black Forest Labs, founded by some of the authors of SD. Stable Diffusion is the models of Stability AI."
+    }
+  }
+}

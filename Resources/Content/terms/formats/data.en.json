@@ -1,0 +1,137 @@
+{
+  "file-extension": {
+    "gist": "The letters after the last dot in a file name: .png, .json, .mp4. They tell the system and your apps what is inside and what should open it.",
+    "deeper": "An extension is part of the name, not of the content. If you rename photo.png to photo.jpg, the picture does not become a JPEG: it is still a PNG inside, and some apps will refuse to open it. The real file type is written in its first bytes, known as the signature or magic bytes.\n\nmacOS hides many extensions by default. It is worth turning them on: Finder → Settings → Advanced → \"Show all filename extensions\". Then you can instantly tell model.safetensors from model.ckpt, and a real PDF from an app with a similar name.",
+    "core": "**One extension, different contents.**\n- .mp4 is only a container: inside there may be video in H.264, H.265 or AV1.\n- .bin in the neural-network world can be anything, from PyTorch weights to pieces of a model.\n- .json in ComfyUI can be a workflow, a model settings file, or an API response.\n\n**Double extensions.** In tar.gz both parts matter: first the files are bundled into a tar archive, then compressed with gzip. But in the name model.Q4_K_M.gguf the extension is only .gguf; the rest is just part of the name.\n\n**When the extension lies.** Attackers name files like invoice.pdf.app, counting on the tail being hidden. Showing all extensions protects you from that trick.\n\n**How to find the real type.** In Terminal, the command `file filename` reads the signature and tells you what is actually inside, whatever the extension says.\n\n**Case does not matter.** To macOS, photo.JPG and photo.jpg have the same extension, but on a Linux cloud server file names are case-sensitive.",
+    "example": "You download model.bin from the internet and have no idea what it is. Running `file model.bin` in Terminal tells you whether it is an archive, text, or binary data.",
+    "analogy": "An extension is a sticker on a jar. Usually it is honest, but you can pour jam into a jar labeled \"pickles\": the sticker does not change what is inside.",
+    "etymology": "Extension: the part added to the end of the main file name, after the dot.",
+    "confusedWithNotes": {}
+  },
+  "utf-8": {
+    "gist": "A way to write any text, whether Russian, Chinese or emoji, as bytes. It is the de facto standard: 99% of websites use it, and so do JSON, Python and most apps.",
+    "deeper": "A computer stores only numbers, and an encoding decides which number means which letter. It used to be that every language had its own: for Russian, Windows-1251 and KOI8-R. Open a file in the wrong encoding and you get garbled text (\"mojibake\").\n\nUTF-8 solved this problem: one encoding for all Unicode characters. Latin letters take 1 byte, Cyrillic takes 2, most Chinese characters take 3, and emoji take 4. According to W3Techs, in December 2026 UTF-8 is used by 99.1% of websites with a known encoding.",
+    "core": "**Where you will run into it.**\n- CSV from Excel. When saving to CSV the usual way, Excel may write the file not in UTF-8 but in a regional encoding like Windows-1251, and Russian text turns to garbage in Python. It helps to open the file with `encoding='cp1251'` or re-save it as UTF-8.\n- BOM: the invisible bytes EF BB BF at the start of a file. Excel writes them when you save as \"CSV UTF-8\". Excel adds them to mark UTF-8, and some parsers stumble on the first line.\n- Tokens. Language models often split Cyrillic into more tokens than English. That is not about the file encoding; it is about the tokenizer's vocabulary.\n\n**How to check.** In Terminal, `file -I text.txt` shows the charset. In VS Code the encoding is shown in the status bar at the bottom, and you can change it there too.\n\n**Rule.** Save all your own text files (prompts, datasets, configs) as UTF-8 without BOM. JSON, per the RFC 8259 standard, must be exchanged between systems in UTF-8.",
+    "example": "You open a captions dataset and, instead of \"котёнок на окне\", you see \"РєРѕС‚С‘РЅРѕРє\". The UTF-8 file was read as Windows-1251; you need to open it with the right encoding.",
+    "analogy": "An encoding is a cipher table \"number → letter\". If the sender and the receiver used different tables, the letter turns into gibberish.",
+    "etymology": "8 because the text is encoded in blocks of 8 bits, that is, bytes; one character takes from one to four such blocks.",
+    "confusedWithNotes": {
+      "bpe": "UTF-8 turns characters into bytes; BPE and other tokenizers cut text into tokens for the model. These are different levels."
+    }
+  },
+  "csv": {
+    "gist": "A table as plain text: one line is one record, values are separated by commas (by tabs in TSV). It opens in Excel, Numbers, Google Sheets and any programming language.",
+    "deeper": "CSV is the simplest way to pass a table between programs. The first line usually holds the column names, and the data follows. The format is described in RFC 4180, but there is no strict standard, and programs understand it a little differently.\n\nIn the AI world, CSV is used for prompt lists for batch generation, evaluation results, exports from services and small datasets. TSV is handier when your text has a lot of commas: tabs almost never appear in ordinary phrases.",
+    "core": "**Pitfalls.**\n- A comma inside a value. Text with commas must be wrapped in double quotes, otherwise one cell falls apart into several.\n- Russian-locale Excel. With a Russian locale, Excel expects a semicolon instead of a comma and may open the file as a single column. Use the data import with an explicit choice of delimiter.\n- Encoding. Cyrillic breaks if the file is not UTF-8.\n- Numbers and dates. Excel turns 1-2 into a date by itself, and long numbers into 1.2E+15. Save it back and the data is ruined.\n- Line breaks inside a cell are allowed in quotes, but simple scripts that split a file by lines break on them.\n\n**When CSV does not fit.** For nested data, such as dialogues with several turns, JSONL is better. For millions of rows, use Parquet: it is smaller and reads faster.\n\n**How to open it properly.** Numbers and Google Sheets usually guess the encoding and delimiter themselves; in Excel, importing through the \"Data\" tab is more reliable.",
+    "example": "For batch generation in ComfyUI you prepare prompts.csv with the columns prompt and seed, and a node or a script runs all the rows one by one.",
+    "analogy": "CSV is a table written in a notebook as lines separated by commas. Anyone can understand it, but as soon as an entry itself contains a comma, without quotes the confusion begins.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "jsonl": "CSV is a flat table with the same columns throughout; in JSONL every line is a separate JSON object, and it can be nested."
+    }
+  },
+  "json": {
+    "gist": "A text data format made of \"key: value\" pairs, lists and nested objects. The main language of exchange between programs and APIs; ComfyUI workflows and model settings are also stored in JSON.",
+    "deeper": "JSON can be read by both a human and a program. An object is written in curly braces, a list in square brackets, and strings in double quotes. There are only six types: string, number, true/false, null, object and list.\n\nThe format grew out of JavaScript but long ago stopped depending on it: it has its own standard, RFC 8259, and is supported by every programming language. Almost all neural-network APIs talk through JSON, and it holds models' config.json, ComfyUI workflows, structured-output replies and the settings of many programs.",
+    "core": "**Strict rules that trip people up.**\n- Double quotes only. 'like this' is an error.\n- No comments. A line with // or # makes the file invalid.\n- No comma after the last element. [1, 2, 3,] is an error.\n- Keys are always strings in quotes.\n\n**JSON in AI work.**\n- A ComfyUI workflow comes in two kinds: the regular one, with node positions on the canvas, and the API format, with only the nodes and links, for running through the API.\n- Structured output: the model answers strictly by a JSON schema, and a program can parse the reply right away.\n- config.json next to the weights describes the model's architecture.\n\n**How to read a big JSON.** Online formatters and VS Code show it with indentation and collapsible blocks. In Terminal the jq utility helps. If a file will not open, check it with a validator first: the culprit is usually an extra comma or quote.\n\n**What JSON is not.** It is not a database and not a format for gigabyte-sized datasets: the file has to be read whole. For streams of records, JSONL is used.",
+    "example": "You drag workflow.json onto the ComfyUI canvas, and it restores all the nodes, links and settings, because the whole graph is written in that file.",
+    "analogy": "JSON is a form where every field has a label. People and programs understand it the same way, but you have to fill it in strictly by the rules.",
+    "etymology": "JavaScript Object Notation: the syntax is borrowed from that language.",
+    "confusedWithNotes": {
+      "yaml": "The same data, but YAML relies on indentation and allows comments; JSON relies on brackets and quotes and is stricter."
+    }
+  },
+  "jsonl": {
+    "gist": "A file where every line is a separate JSON object. The standard format for fine-tuning datasets, batch API requests and logs.",
+    "deeper": "Regular JSON has to be read in full before you can use it. JSONL is simpler: one line is one record. You can read the file line by line, append to the end, cut it into parts, and process a million records without loading everything into memory.\n\nThat is why JSONL holds datasets for fine-tuning LLMs (one example dialogue per line), batch jobs for APIs, evaluation results and agent logs. The format requires UTF-8, one object per line, and lines separated by a newline character.",
+    "core": "**What a fine-tuning example looks like.** Each line is a complete dialogue in the messages format: a system role, a user question and a reference assistant answer. As many lines, as many training examples.\n\n**Common mistakes.**\n- The file is formatted with indentation. A pretty multi-line JSON inside JSONL breaks the format: every record must take exactly one line.\n- Square brackets around the whole file. That is already an ordinary JSON array, not JSONL.\n- An empty line at the end or in the middle. Some parsers skip it, others crash.\n- A line break inside the text. In JSON it is written as \\n inside the string, not as a real line break.\n\n**Why not CSV.** A dialogue of several turns with roles fits poorly into table columns, while JSONL stores nested structures with no tricks.\n\n**Extensions.** You will see both .jsonl and .ndjson; they are the same thing.",
+    "example": "You prepare 500 examples of answers in the right style for fine-tuning a model: train.jsonl with 500 lines, each holding one dialogue.",
+    "analogy": "Regular JSON is a book you have to open whole. JSONL is a stack of cards: take them one by one, add new ones on top, and don't flip through anything.",
+    "etymology": "Lines: JSON laid out line by line. NDJSON stands for Newline-Delimited JSON.",
+    "confusedWithNotes": {
+      "json": "JSON is one object or array for the whole file; JSONL is a separate object on every line."
+    }
+  },
+  "yaml": {
+    "gist": "A settings format that relies on indentation instead of brackets. It is used for configs: ComfyUI's extra_model_paths.yaml, docker-compose, GitHub Actions, article front matter.",
+    "deeper": "YAML stores the same data as JSON (keys, values, lists, nesting), but is easier to read: no quotes and brackets, structure is set by indentation, and you can write comments with #.\n\nThat is why people like YAML for files that a human edits. In ComfyUI, extra_model_paths.yaml connects model folders from another location. docker-compose.yml and GitHub's CI rules are written in YAML, and so are the configs of many LoRA-training programs. The header of Markdown articles is also often written as YAML.",
+    "core": "**The main trap is indentation.**\n- Spaces only, never tabs.\n- The number of spaces per level must be the same. One extra space and the key \"moves\" into another block, or the file becomes unreadable.\n- Lists start with a dash and a space.\n\n**Unexpected conversions.** YAML guesses types on its own. Parsers that follow the YAML 1.1 rules, such as PyYAML, turn the values yes, no, on, off into true and false. Version 1.10 becomes the number 1.1. A colon followed by a space inside an unquoted value breaks parsing. If in doubt, put the value in quotes.\n\n**YAML and JSON.** Almost any JSON is valid YAML. The reverse is not true: comments and indentation cannot be carried over into JSON.\n\n**How to edit safely.** Open it in a code editor: VS Code highlights indentation errors. Make a copy of the file before editing, and if the program will not start after the edit, first check the indentation around the line you changed.",
+    "example": "Your models sit on an external drive, but ComfyUI looks for them in its own folder. You put the drive path in extra_model_paths.yaml, and the models appear in the loader nodes.",
+    "analogy": "JSON is a document in a strict form with frames. YAML is the same document laid out with indentation, like a book's table of contents: nicer to read, but move a line and you change the meaning.",
+    "etymology": "A recursive joke: YAML Ain't Markup Language. It originally stood for Yet Another Markup Language.",
+    "confusedWithNotes": {
+      "toml": "Both are config formats. TOML splits the file into sections in square brackets and does not depend on indentation."
+    }
+  },
+  "toml": {
+    "gist": "A config format with sections in square brackets and \"key = value\" lines. The main example is pyproject.toml in Python projects; Rust and many programs use it too.",
+    "deeper": "TOML was designed as a config that cannot be understood in two ways. The file is divided into sections like [project] or [tool.uv], with \"key = value\" lines inside. Indentation changes nothing, comments are written with #, and strings, numbers, dates and lists have clear types.\n\nYou will meet TOML in pyproject.toml, which describes a Python project and its dependencies, in Cargo.toml of Rust projects, and in the settings of some AI tools. The current version of the specification is 1.1.0.",
+    "core": null,
+    "example": "In a project's pyproject.toml you see a [project] section with the line dependencies = [\"torch\", \"transformers\"]. That is the list of libraries that uv or pip will install.",
+    "analogy": "TOML is like the good old INI settings file, only with clear rules: every section is a labeled box, and inside are tags saying \"what = how much\".",
+    "etymology": "Named after its author, Tom Preston-Werner, one of the founders of GitHub: Tom's Obvious, Minimal Language.",
+    "confusedWithNotes": {
+      "yaml": "YAML sets structure with indentation, TOML with sections in square brackets; in TOML a shifted line does not change the meaning."
+    }
+  },
+  "xml": {
+    "gist": "A data format built on tags in angle brackets, like HTML. Today you meet it in SVG, plist, Office documents, RSS and old APIs.",
+    "deeper": "In XML every value is wrapped in an opening and a closing tag, tags nest inside each other, and they can have attributes. The format was standardized by the W3C in 1998 and for a long time was the main one for data exchange, until the lighter JSON pushed it out of APIs.\n\nBut XML has not gone anywhere. SVG images are XML. .plist files in macOS are most often XML too. .docx and .xlsx documents are, inside, a ZIP archive of XML files. And in prompts, tags like <instructions> help the model tell the parts of a request apart; that is a technique, not a file format.",
+    "core": null,
+    "example": "You open an .svg icon in a text editor and see not pixels but the tags <svg>, <path> and <circle>: XML describing the shapes.",
+    "analogy": "XML is a parcel where every item is wrapped in labeled paper and then packed into bigger labeled boxes. Reliable, but there are more wrappers than items.",
+    "etymology": "eXtensible: unlike HTML, in XML you invent the tags yourself for your own task.",
+    "confusedWithNotes": {
+      "xml-tags": "XML tags in a prompt are a way to mark up a request for the model; the text itself does not have to be valid XML."
+    }
+  },
+  "markdown": {
+    "gist": "Simple text markup with symbols: # for a heading, ** for bold, a dash for a list item. It is how READMEs, docs, CLAUDE.md and notes are written, and how language models often answer.",
+    "deeper": "Markdown was invented in 2004 as text that is pleasant to read even without formatting, while a program turns it into a nice page. The hashes, asterisks and dashes hardly bother the eye.\n\nIn the AI world Markdown is everywhere. README.md on GitHub and Hugging Face explains what a project or model is. CLAUDE.md and AGENTS.md set rules for AI agents. Models like Claude and ChatGPT format their answers with Markdown, and the chat interface renders it. Even the articles in this app are written in Markdown.",
+    "core": "**Basic syntax.**\n- # Heading, ## subheading.\n- **bold**, *italic*, `inline code`.\n- A list: lines starting with a dash or with a number and a period.\n- A link: [text](address). An image is the same with an exclamation mark in front.\n- A code block goes between lines of three backticks.\n- A table is made of lines with vertical bars |.\n\n**Dialects.** The original Markdown is described loosely, so refinements appeared. CommonMark is a strict specification. GitHub Flavored Markdown adds tables, checkboxes and strikethrough. The same markup can look slightly different on GitHub, in Obsidian and in a chat.\n\n**Markdown and prompts.** Models understand structure made of headings and lists well, so long instructions and system prompts are handy to write in Markdown. If you need to paste an answer somewhere that does not render markup, ask the model to write in plain text, or you will get stray asterisks and hashes.",
+    "example": "You open a model page on Hugging Face: the description, the results table and the code example are README.md, written in Markdown.",
+    "analogy": "Markdown is notes in the margin made with an ordinary pencil: an asterisk means \"highlight\", a hash means \"this is a heading\". A person gets it as is, and a program neatly rewrites it clean.",
+    "etymology": "A pun on markup: mark down is set against bulky markup like HTML.",
+    "confusedWithNotes": {}
+  },
+  "env-file": {
+    "gist": "A hidden text file with a project's secrets and settings as NAME=value lines: API keys, tokens, paths. The program reads it at startup; it must not end up in git or in anyone else's hands.",
+    "deeper": "You must not write API keys right in your code: code gets shown, pushed to GitHub, sent in chats. So secrets are moved into a .env file next to the project, and at startup the program loads the lines from it as environment variables. A library called dotenv, or something similar, does this.\n\nThe name starts with a dot, so Finder and the ls command do not show such files by default. In Finder you can toggle hidden files with Cmd+Shift+Period.",
+    "core": "**Security rules.**\n- .env always goes in .gitignore, otherwise your keys end up in the repository. Leaked keys are searched for automatically, and found very fast.\n- The repository holds .env.example: the same list of variables with empty values, so it is clear what to fill in.\n- Do not paste the contents of .env into an AI chat or into screenshots. If a key leaks, revoke it right away on the service's website and create a new one.\n\n**Format.** One variable per line, with no spaces around the equals sign. Values with spaces go in quotes. Comments start with #.\n\n**How it works.** .env is not operating-system magic but a convention. The program itself, or a library, reads the file at startup. If the program does not support dotenv, the values have to be set another way, for example with export in Terminal or in the settings of a cloud pod template.\n\n**Where it lives.** Usually in the project root, next to the README. You can copy the template with the command `cp .env.example .env`.",
+    "example": "You downloaded a script for generating through an API. The README says: copy .env.example to .env and fill in OPENROUTER_API_KEY. The script takes the key from there, and it is not in the code.",
+    "analogy": ".env is an envelope with the apartment keys that lies next to the instructions, not glued into them. You can show the instructions to anyone, but the envelope to no one.",
+    "etymology": "env is short for environment. A dot at the start of a name makes a file hidden on Unix systems.",
+    "confusedWithNotes": {
+      "environment-variable": "An environment variable is an operating system mechanism; .env is just a file a program loads them from."
+    }
+  },
+  "parquet": {
+    "gist": "A compressed binary table format that stores data by columns. Hugging Face uses it for datasets: the files are smaller than CSV and read much faster.",
+    "deeper": "CSV stores a table row by row. Parquet lays it out by columns and compresses each one separately. Similar data in a column compresses well, and a program can read only the columns it needs without touching the rest.\n\nYou care about it because of Hugging Face: datasets there are stored in Parquet or automatically converted to it, with copies in the refs/convert/parquet branch. You cannot open Parquet in a text editor, but pandas, Polars and DuckDB read it with one command.",
+    "core": null,
+    "example": "You download an image-captions dataset from Hugging Face and get a file train-00000-of-00004.parquet. pd.read_parquet() opens it in seconds, while in CSV the same dataset would weigh many times more.",
+    "analogy": "CSV is an archive where each form lies in its own folder. Parquet is the same archive sorted by questions: all the ages in one pile, all the cities in another. You only need ages, so you take one pile.",
+    "etymology": "Parquet: the data is laid out in neat rows of columns, like parquet floor planks.",
+    "confusedWithNotes": {
+      "csv": "CSV is text that a human can read; Parquet is a compressed binary format for programs."
+    }
+  },
+  "sqlite": {
+    "gist": "A full database in a single file, with no separate server. It is built into programs: browsers, iPhone and Mac apps, and many AI tools keep their history and settings in it.",
+    "deeper": "An ordinary database needs a server that runs all the time. SQLite is a library: the program itself opens a .sqlite or .db file and works with it through the SQL language. Tables, indexes and relations live in one file that you can copy to another computer.\n\nIts authors call it the most widely used database in the world. It is in every iPhone and Mac, in browsers and in countless programs. Local AI interfaces use it too: for example, Open WebUI keeps chat history by default in a file called webui.db.",
+    "core": null,
+    "example": "You want to move the chat history of a local program to a new Mac. Inside its data folder there is a file like webui.db; it is a SQLite database, and copying that file is often enough.",
+    "analogy": "An ordinary database is a library with a staff of librarians. SQLite is a card file in a single drawer: it stands on your desk, and you find the right card yourself.",
+    "etymology": "SQL is the language for querying databases; Lite means \"light\": the database needs no separate server.",
+    "confusedWithNotes": {}
+  },
+  "plist": {
+    "gist": "The settings format of macOS and iOS. Programs keep their parameters in .plist files, and the Info.plist inside an app describes its name, version and permissions.",
+    "deeper": "Property list is Apple's way to store settings: dictionaries, lists, strings, numbers, dates. The file is either text XML or compact binary, and macOS utilities convert one kind into the other.\n\nApp settings live in the ~/Library/Preferences folder, in files like com.company.app.plist. Inside every .app there is an Info.plist with the name, the version and a description of why the app needs access to the camera or files. You usually don't need to edit a .plist by hand: there is the defaults command for that.",
+    "core": null,
+    "example": "A program behaves strangely after an update. The advice from support is to delete its settings file in ~/Library/Preferences, and on the next launch the program creates a clean .plist.",
+    "analogy": "A plist is a form of a program's habits: what window size it likes, which folder it opened last. Erase the form, and the program behaves like the first time.",
+    "etymology": "Property list: the file stores a list of properties and their values.",
+    "confusedWithNotes": {}
+  }
+}

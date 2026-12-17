@@ -1,0 +1,223 @@
+{
+  "id": "latent-pipeline",
+  "category": "ai-basics",
+  "type": "flow",
+  "title": {
+    "ru": "Латентная диффузия: путь от промпта к картинке",
+    "en": "Latent diffusion: from prompt to image"
+  },
+  "caption": {
+    "ru": "Пример FLUX и картинки 1024×1024: вся генерация идёт в латенте 128×128 с 16 каналами.",
+    "en": "Example: FLUX and a 1024×1024 image. All the generation happens in a 128×128 latent with 16 channels."
+  },
+  "nodes": [
+    {
+      "id": "prompt",
+      "label": {
+        "ru": "Промпт",
+        "en": "Prompt"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "te",
+      "label": {
+        "ru": "Текстовый энкодер",
+        "en": "Text encoder"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "CLIP, T5",
+        "en": "CLIP, T5"
+      },
+      "termId": "text-encoder"
+    },
+    {
+      "id": "noise",
+      "label": {
+        "ru": "Шум в латенте",
+        "en": "Noise in the latent"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 1,
+      "sublabel": {
+        "ru": "128×128×16",
+        "en": "128×128×16"
+      },
+      "termId": "noise"
+    },
+    {
+      "id": "dm",
+      "label": {
+        "ru": "Диффузионная модель",
+        "en": "Diffusion model"
+      },
+      "role": "model",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "20–30 шагов в латенте",
+        "en": "20–30 steps in the latent"
+      },
+      "termId": "diffusion-model"
+    },
+    {
+      "id": "vae",
+      "label": {
+        "ru": "VAE-декодер",
+        "en": "VAE decoder"
+      },
+      "role": "process",
+      "x": 3,
+      "y": 1,
+      "sublabel": {
+        "ru": "×8 по каждой стороне",
+        "en": "×8 on each side"
+      },
+      "termId": "vae-decode"
+    },
+    {
+      "id": "img",
+      "label": {
+        "ru": "Картинка",
+        "en": "Image"
+      },
+      "role": "output",
+      "x": 4,
+      "y": 1,
+      "sublabel": {
+        "ru": "1024×1024",
+        "en": "1024×1024"
+      }
+    },
+    {
+      "id": "src",
+      "label": {
+        "ru": "Своя картинка",
+        "en": "Your image"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 2,
+      "sublabel": {
+        "ru": "для img2img",
+        "en": "for img2img"
+      }
+    },
+    {
+      "id": "venc",
+      "label": {
+        "ru": "VAE-энкодер",
+        "en": "VAE encoder"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 2,
+      "sublabel": {
+        "ru": "пиксели → латент",
+        "en": "pixels → latent"
+      },
+      "termId": "vae-encode"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prompt",
+      "to": "te",
+      "animated": true
+    },
+    {
+      "from": "te",
+      "to": "dm",
+      "animated": true,
+      "label": {
+        "ru": "условие",
+        "en": "condition"
+      }
+    },
+    {
+      "from": "noise",
+      "to": "dm",
+      "animated": true
+    },
+    {
+      "from": "dm",
+      "to": "vae",
+      "animated": true
+    },
+    {
+      "from": "vae",
+      "to": "img",
+      "animated": true
+    },
+    {
+      "from": "src",
+      "to": "venc",
+      "animated": false
+    },
+    {
+      "from": "venc",
+      "to": "dm",
+      "animated": false,
+      "label": {
+        "ru": "вместо шума",
+        "en": "instead of noise"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "noise"
+      ],
+      "text": {
+        "ru": "Генерация начинается со случайного шума в латентном пространстве. Для FLUX и картинки 1024×1024 это 128×128 клеток по 16 каналов.",
+        "en": "Generation starts from random noise in latent space. For FLUX and a 1024×1024 image that is 128×128 cells with 16 channels each."
+      }
+    },
+    {
+      "highlight": [
+        "prompt",
+        "te"
+      ],
+      "text": {
+        "ru": "Текстовый энкодер превращает промпт в векторы — условие для модели.",
+        "en": "The text encoder turns the prompt into vectors: the condition for the model."
+      }
+    },
+    {
+      "highlight": [
+        "dm"
+      ],
+      "text": {
+        "ru": "Диффузионная модель за 20–30 шагов убирает шум, сверяясь с условием. Вся тяжёлая работа идёт в маленьком латенте.",
+        "en": "The diffusion model removes the noise over 20–30 steps, checking against the condition. All the heavy work happens in the small latent."
+      }
+    },
+    {
+      "highlight": [
+        "vae",
+        "img"
+      ],
+      "text": {
+        "ru": "VAE-декодер разворачивает латент в картинку — в 8 раз больше по каждой стороне.",
+        "en": "The VAE decoder unfolds the latent into an image, 8 times larger on each side."
+      }
+    },
+    {
+      "highlight": [
+        "src",
+        "venc"
+      ],
+      "text": {
+        "ru": "В img2img стартуют не с чистого шума: твою картинку кодируют VAE в латент и частично зашумляют.",
+        "en": "In img2img you don't start from pure noise: your image is encoded into a latent by the VAE and partly noised."
+      }
+    }
+  ]
+}

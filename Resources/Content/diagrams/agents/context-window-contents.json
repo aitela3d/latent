@@ -1,0 +1,133 @@
+{
+  "id": "context-window-contents",
+  "category": "agents",
+  "type": "stack",
+  "title": {
+    "ru": "Что лежит в контекстном окне",
+    "en": "What fills the context window"
+  },
+  "caption": {
+    "ru": "Всё, что модель учитывает в одном запросе. Больше всего места у агентов обычно занимают результаты инструментов.",
+    "en": "Everything the model takes into account in one request. In agents, tool results usually take the most room."
+  },
+  "layers": [
+    {
+      "id": "answer",
+      "label": {
+        "ru": "Ответ модели",
+        "en": "The model's answer"
+      },
+      "role": "output",
+      "sublabel": {
+        "ru": "и блоки размышлений",
+        "en": "and thinking blocks"
+      },
+      "termId": "max-tokens"
+    },
+    {
+      "id": "results",
+      "label": {
+        "ru": "Результаты инструментов",
+        "en": "Tool results"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "файлы, логи, страницы, поиск",
+        "en": "files, logs, pages, search"
+      },
+      "termId": "tool-use"
+    },
+    {
+      "id": "history",
+      "label": {
+        "ru": "История диалога",
+        "en": "Conversation history"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "сообщения и вызовы инструментов",
+        "en": "messages and tool calls"
+      },
+      "termId": "messages-roles"
+    },
+    {
+      "id": "project",
+      "label": {
+        "ru": "Инструкции проекта",
+        "en": "Project instructions"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "CLAUDE.md, правила, навыки",
+        "en": "CLAUDE.md, rules, skills"
+      },
+      "termId": "claude-md"
+    },
+    {
+      "id": "tools",
+      "label": {
+        "ru": "Описания инструментов",
+        "en": "Tool descriptions"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "включая MCP-серверы",
+        "en": "including MCP servers"
+      },
+      "termId": "mcp"
+    },
+    {
+      "id": "system",
+      "label": {
+        "ru": "Системный промпт",
+        "en": "System prompt"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "роль и правила",
+        "en": "role and rules"
+      },
+      "termId": "system-prompt"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "system",
+        "tools"
+      ],
+      "text": {
+        "ru": "Начало запроса стабильно: системный промпт и описания инструментов. Его выгодно кэшировать.",
+        "en": "The start of the request is stable: the system prompt and tool descriptions. It pays to cache it."
+      }
+    },
+    {
+      "highlight": [
+        "project"
+      ],
+      "text": {
+        "ru": "Дальше — инструкции проекта: CLAUDE.md и правила грузятся всегда, навыки — по необходимости.",
+        "en": "Next come project instructions: CLAUDE.md and rules always load, skills load when needed."
+      }
+    },
+    {
+      "highlight": [
+        "history",
+        "results"
+      ],
+      "text": {
+        "ru": "История и результаты инструментов растут с каждым шагом агента и быстрее всего съедают окно.",
+        "en": "History and tool results grow with every agent step and eat the window fastest."
+      }
+    },
+    {
+      "highlight": [
+        "answer"
+      ],
+      "text": {
+        "ru": "Ответ и размышления тоже занимают место в окне. Когда окно заполняется, историю сжимают или начинают новую сессию.",
+        "en": "The answer and thinking take room in the window too. When it fills up, the history is compacted or a new session starts."
+      }
+    }
+  ]
+}

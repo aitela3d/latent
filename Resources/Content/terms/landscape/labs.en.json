@@ -1,0 +1,80 @@
+{
+  "anthropic": {
+    "gist": "An American AI company, maker of the Claude models and Claude Code. Founded in 2021 by former OpenAI staff with a focus on AI safety.",
+    "deeper": "Anthropic was founded in January 2021 by former OpenAI employees, including Dario and Daniela Amodei, over disagreements about AI safety. The company is registered as a public benefit corporation and is based in San Francisco. Its main product is the closed Claude models, available in apps and through an API.\n\nAnthropic is known for its interpretability research, its responsible scaling policy and the MCP protocol, which became the common standard for connecting tools to AI. For developers, Claude Code matters: a coding agent that runs in the terminal.",
+    "core": "**What Anthropic does.**\n- **Claude** is a family of language models of different sizes, from fast and cheap to the most capable.\n- **Claude apps** on the web, Mac, Windows and mobile.\n- **Claude Code** is a coding agent.\n- **API** access for developers, including through partner clouds and aggregators like OpenRouter.\n\n**What stands out.**\n- A responsible scaling framework with AI Safety Levels: the more capable the model, the stricter the protection.\n- Interpretability publications, for example the 2024 work on finding concepts inside Claude Sonnet.\n- MCP is an open protocol for connecting tools and data to AI.\n\n**Open weights.** Anthropic does not publish the weights of its models. Claude is available only through services.\n\n**As of December 2026.** The current lineup is Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5, while Claude Mythos 5.2 is available only to verified organizations. In November 2026 the company held its IPO.\n\n**For you.** If you use Claude Code or Claude for code and text work, those are Anthropic's models. Through OpenRouter you can call them with the same API as other companies' models.",
+    "example": "You write a script to batch-rename generations and run Claude Code in the project folder. The agent and the model inside it are both Anthropic products.",
+    "analogy": "Anthropic in the AI world is like a car maker that advertises not only speed but also crash tests.",
+    "etymology": "From the Greek anthropos, meaning \"human being\".",
+    "confusedWithNotes": {
+      "openai": "OpenAI makes GPT and ChatGPT. Anthropic is a separate company, founded by former OpenAI staff, and makes Claude."
+    }
+  },
+  "openai": {
+    "gist": "An American company, maker of ChatGPT and the GPT, GPT Image and Codex models. Founded in December 2015. ChatGPT started today's AI boom in 2022.",
+    "deeper": "OpenAI was founded in December 2015 as a non-profit organization. It became world-famous with ChatGPT, launched in late 2022: after that, generative AI became a mass-market product. Today OpenAI releases the GPT language models, the GPT Image image generation model, the Codex coding agent and voice models.\n\nMostly the models are closed and available through ChatGPT and the API. The exceptions are the open weights of gpt-oss, released in August 2025 under Apache 2.0, and the Whisper speech recognition model.",
+    "core": "**Main products.**\n- **ChatGPT** is an assistant in the browser and in apps.\n- **GPT** are language models for the API.\n- **GPT Image** generates and edits images.\n- **Codex** is a coding agent.\n- **gpt-oss** are open models with 20 and 120 billion parameters.\n\n**What changed in 2026.** The Sora video service was shut down: the app and website on April 26, 2026, the API on September 24, 2026. GPT Image 1 and 1.5 were also retired.\n\n**As of December 2026.** The API flagship is GPT-6.3 Astra for the hardest tasks. GPT-6.2 Sol is the workhorse for code and agents, GPT-6.1 Terra is a fast model for visual analysis and computer control, and GPT-6 Luna is the most economical. For images there is GPT Image 2.\n\n**For you.** OpenAI models are available directly and through OpenRouter. The format of their API became a template: many services call their interface OpenAI-compatible.",
+    "example": "A local llama.cpp server answers in the OpenAI API format, so a script written for GPT works with a local model after you change the address.",
+    "analogy": "OpenAI for generative AI is like Apple for smartphones: not the first, but its product made the technology mass-market.",
+    "etymology": "Open means \"open\". At the start the company promised open research, but today most of its models are closed.",
+    "confusedWithNotes": {
+      "anthropic": "Anthropic is a separate company and the maker of Claude. OpenAI makes GPT and ChatGPT."
+    }
+  },
+  "google-deepmind": {
+    "gist": "Google's AI division. It makes Gemini, Gemma, Nano Banana, Veo, Lyria and scientific models like AlphaFold. Formed in 2023 by merging DeepMind and Google Brain.",
+    "deeper": "In April 2023 the DeepMind lab merged with Google Brain to form Google DeepMind. The division makes almost all of Google's generative models: Gemini for text and reasoning, Nano Banana and Imagen for images, Veo and Gemini Omni for video, Lyria for music. The open Gemma line lets you run Google's models locally.\n\nDeepMind is also known for its scientific work: for AlphaFold, which predicts protein structure, its leaders received the 2024 Nobel Prize in Chemistry.",
+    "core": "**Where you will meet Google's models.**\n- **The Gemini app** and Google services such as search, mail and documents.\n- **Gemini API and Google AI Studio** for developers.\n- **Vertex AI** is a cloud platform for companies.\n- **Hugging Face** hosts the open Gemma models.\n\n**A special feature.** Google makes its own TPU accelerators, so it depends less on other companies' graphics cards.\n\n**As of December 2026.**\n- Text and reasoning: the Gemini 4 family, Carbon, Neon, Hydrogen, plus the voice Gemini 4 Live.\n- Images: Nano Banana 3.\n- Video: Veo 3.1 and Gemini Omni Flash for generating and editing video up to 15 seconds in the API.\n- Music: Lyria 4.\n- Open models: Gemma 4.\n\n**For you.** Nano Banana and Veo are available in the Gemini app, through the API, in partner ComfyUI nodes and in services like Krea.",
+    "example": "You edit a product photo with Nano Banana in the Gemini app, and then bring the frame to life in Veo. Both tools are from Google DeepMind.",
+    "analogy": "Google DeepMind is a big research institute inside a corporation: both fundamental science and products for billions of users.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "meta-ai": {
+    "gist": "Meta's AI division: the open Llama models of 2023 to 2025, and since 2026 the closed Muse models from Meta Superintelligence Labs.",
+    "deeper": "For a long time Meta was the main supplier of open weights: the Llama models became the base for thousands of fine-tunes and for running models on home computers. The latest open Llama 4 came out in April 2025.\n\nThen the company restructured its AI division and created Meta Superintelligence Labs. Its first model, Muse Spark, came out on April 8, 2026 with closed weights and works in the Meta AI app and in smart glasses. Meta writes that it is preparing larger models, and promises open versions in the Muse family in the future, with no specific dates.",
+    "core": "**Why Meta matters for the ecosystem.**\n- Llama showed that strong models can be given away openly, and set the fashion for open weights at other companies.\n- Many tools grew around Llama: formats, launchers, fine-tuning recipes.\n- The Llama license is not open source in the strict sense: it has a condition for companies with more than 700 million monthly active users.\n\n**What changed.**\n- Muse Spark is a closed multimodal model. It accepts and produces text and images, and has a deep reasoning mode.\n- There are no new open Llama models after Llama 4 on Hugging Face.\n\n**As of December 2026.** Meta's flagship is Muse Spark. The open weights are still Llama 4 Scout and Maverick.\n\n**For you.** You can run Llama 4 with llama.cpp, Ollama or LM Studio, but they are too big for 16 GB of memory: Scout and Maverick are large MoE models. For a Mac, smaller models like Gemma or Qwen are more convenient.",
+    "example": "You look for an open model from Meta to run locally and see that nothing is newer than Llama 4, while the new Muse models are available only in Meta's apps.",
+    "analogy": "Meta first handed out recipes to everyone, and then opened a restaurant where the recipe is kept secret.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "xai": {
+    "gist": "Elon Musk's AI company, maker of Grok. Since February 2026 a subsidiary of SpaceX, renamed, and also running X and Cursor.",
+    "deeper": "xAI was founded by Elon Musk, and the company's main product is the Grok family of models for text, images and video, built into the social network X and into separate apps. In February 2026 the company became a subsidiary of SpaceX and changed its name: sources use SpaceXAI and SpaceXSI. Through its subsidiaries it runs X and the code editor Cursor.\n\nThe company put the weights of the old Grok-1 and Grok-2 models on Hugging Face, while the current models are closed and available through the API.",
+    "core": "**What the company does.**\n- **Grok** is an assistant in X and in separate apps.\n- **API** with the Grok language models and the Grok Imagine image and video generation.\n- **Cursor** is an AI code editor, now under the same roof.\n\n**Features.**\n- Huge computing clusters of its own.\n- A close link with the social network X: access to fresh posts and an audience.\n\n**As of December 2026.** The flagship is Grok 4.7, \"the company's most capable model\". For media, the API has grok-imagine-image-2.0 and grok-imagine-video-1.5.\n\n**For you.** Grok is available through the API and OpenRouter. The company's name changed recently, so articles and documentation use both xAI and the new variants.\n\n**Open weights.** On Hugging Face the company published Grok-1 (2024) and Grok-2 (2025). These are already outdated models: they interest researchers more than they help in practical work. For work, take the current models through the API.",
+    "example": "In the API documentation you see the model grok-4.7, and in the news the name SpaceXSI. It is the same company, just after the rename.",
+    "analogy": "xAI is like a studio inside a big holding company: its own products, but shared resources and a shared owner.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "mistral-ai": {
+    "gist": "A French AI company from Paris, founded in 2023. It makes the Mistral language models, some with open weights, and bets on \"sovereign\" European AI.",
+    "deeper": "Mistral AI is the main European lab for language models. Its models are both closed and open: some of the weights are published on Hugging Face. The company promotes the idea of sovereign AI: models and cloud that European companies and governments can control themselves.\n\nThe lineup includes large and small general-purpose models, the reasoning Magistral, the compact Ministral, the voice Voxtral and models for document recognition. Mistral also offers other companies' models on its platform.",
+    "core": "**Model lineup.**\n- **Mistral Large** is the most capable model.\n- **Mistral Small** is the general-purpose mid-size one.\n- **Ministral** are compact models with 3, 8 and 14 billion parameters.\n- **Magistral** are reasoning models.\n- **Voxtral** does speech recognition and synthesis.\n- **OCR** parses documents.\n\n**Openness.** Many Mistral models come with open weights. Licenses differ from model to model, so check the card on Hugging Face.\n\n**As of December 2026.** The flagship is Mistral Large 4. It came out in autumn 2026, its weights are published on Hugging Face, and it is a MoE model with a trillion parameters, of which 52 billion are active. The Mistral platform also offers GLM-5.4 from Z.ai.\n\n**For you.** Ministral and other small Mistral models are easy to run on a Mac. If it matters where the client's data is processed, a European provider is an argument in a conversation with customers from the EU.",
+    "example": "A European client asks for the texts to be processed at a European provider. You connect a Mistral model through its API instead of an American service.",
+    "analogy": "Mistral is Europe's answer to the American giants, like Airbus in aviation.",
+    "etymology": "The mistral is a strong, cold wind in southern France.",
+    "confusedWithNotes": {}
+  },
+  "bytedance-seed": {
+    "gist": "The research team of ByteDance, the owner of TikTok. It makes the Seedream image models, the Seedance video models, the Seed language models and the Seed3D 3D models.",
+    "deeper": "Seed is ByteDance's AI division. Its models are usually closed and available through the ByteDance API and many aggregator services: fal, Krea, Higgsfield and others. The best known are the media models: Seedream for images and Seedance for video, which are in many generation services, for example Krea and Higgsfield.\n\nThe team publishes part of its work openly, for example the language model Seed-OSS-36B and research models on Hugging Face. But the flagship media models are closed.",
+    "core": "**Seed families.**\n- **Seedream** generates and edits images.\n- **Seedance** generates video, including with sound.\n- **Seed** are language models.\n- **Seed3D** generates 3D objects.\n- **Seed Audio** is for sound.\n\n**Where to use them.** Through the API and aggregators. In ComfyUI, through partner API nodes, if the model is available there. You cannot run the flagship Seed models locally.\n\n**As of December 2026.** The Seed website lists Seed2.1, Seedance 2.5, Seedream 5.5 (released on November 9, 2026) and Seed3D 3.0 (December 14, 2026). \"Seedance 3.0\", which some sites write about, has not been officially released. Be careful with services that sell it.\n\n**For you.** If you look for a strong closed model for ad pictures or clips, Seedream and Seedance are among the first candidates to compare.\n\n**Beware of fakes.** Dubious sites often use popular model names. Use official APIs or well-known aggregators.",
+    "example": "A service offers \"exclusive access to Seedance 3.0\". You check the Seed website and see that the latest official version is Seedance 2.5, so the offer is dubious.",
+    "analogy": "Seed is a workshop at a huge media company: it makes tools that the company itself uses in its video platforms.",
+    "etymology": "A seed is the small thing a plant grows from.",
+    "confusedWithNotes": {
+      "seed": "A seed in generation is the number that sets the starting noise; it is unrelated to the ByteDance team."
+    }
+  },
+  "tencent-hunyuan": {
+    "gist": "A family of Tencent models: HunyuanVideo, HunyuanImage, Hunyuan3D and the Hunyuan language models. Many came with open weights and are popular in ComfyUI.",
+    "deeper": "Hunyuan is the brand of AI models from the Chinese company Tencent. For media generation, HunyuanVideo for video, HunyuanImage for images and Hunyuan3D for 3D objects from an image matter most. Many of them came out with open weights under Tencent's own license, and Comfy-Org prepares packaged versions of them for ComfyUI.\n\nAs of December 2026, Tencent's newest open media models on Hugging Face are HunyuanImage 3.0 (2025, with a distilled version in January 2026), HunyuanVideo 1.5 (November 2025) and Hunyuan3D 2.1 with the Omni and Part variants. Check the license before commercial use.",
+    "core": null,
+    "example": "You need a 3D model of a mug from a photo. You run a workflow with Hunyuan3D 2.1 in ComfyUI and get a textured mesh.",
+    "analogy": "Hunyuan is a set of tools from one workshop: video, images and 3D under a common brand.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  }
+}

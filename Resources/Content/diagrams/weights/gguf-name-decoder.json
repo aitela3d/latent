@@ -1,0 +1,184 @@
+{
+  "id": "gguf-name-decoder",
+  "category": "weights",
+  "type": "stack",
+  "title": {
+    "ru": "Как читать имя GGUF-файла",
+    "en": "How to read a GGUF file name"
+  },
+  "caption": {
+    "ru": "Разбираем по частям реальный файл: Qwen3-30B-A3B-Instruct-2507-UD-Q4_K_XL.gguf.",
+    "en": "Taking a real file apart: Qwen3-30B-A3B-Instruct-2507-UD-Q4_K_XL.gguf."
+  },
+  "layers": [
+    {
+      "id": "fam",
+      "label": {
+        "ru": "Qwen3",
+        "en": "Qwen3"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "семейство и поколение",
+        "en": "family and generation"
+      },
+      "termId": "model-name"
+    },
+    {
+      "id": "size",
+      "label": {
+        "ru": "30B-A3B",
+        "en": "30B-A3B"
+      },
+      "role": "model",
+      "sublabel": {
+        "ru": "30 млрд всего, около 3 млрд активных",
+        "en": "30B in total, about 3B active"
+      },
+      "termId": "active-parameters"
+    },
+    {
+      "id": "variant",
+      "label": {
+        "ru": "Instruct-2507",
+        "en": "Instruct-2507"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "для диалога, ревизия июля 2025",
+        "en": "tuned for chat, July 2025 revision"
+      },
+      "termId": "instruct-model"
+    },
+    {
+      "id": "quant",
+      "label": {
+        "ru": "UD-Q4_K_XL",
+        "en": "UD-Q4_K_XL"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "квант",
+        "en": "the quant"
+      },
+      "termId": "unsloth-dynamic",
+      "children": [
+        {
+          "id": "q-ud",
+          "label": {
+            "ru": "UD",
+            "en": "UD"
+          },
+          "role": "process",
+          "sublabel": {
+            "ru": "Unsloth Dynamic",
+            "en": "Unsloth Dynamic"
+          },
+          "termId": "unsloth-dynamic"
+        },
+        {
+          "id": "q-4",
+          "label": {
+            "ru": "Q4",
+            "en": "Q4"
+          },
+          "role": "process",
+          "sublabel": {
+            "ru": "около 4 бит",
+            "en": "about 4 bits"
+          },
+          "termId": "bits-per-weight"
+        },
+        {
+          "id": "q-k",
+          "label": {
+            "ru": "K",
+            "en": "K"
+          },
+          "role": "process",
+          "sublabel": {
+            "ru": "K-квант",
+            "en": "K-quant"
+          },
+          "termId": "k-quants"
+        },
+        {
+          "id": "q-xl",
+          "label": {
+            "ru": "XL",
+            "en": "XL"
+          },
+          "role": "process",
+          "sublabel": {
+            "ru": "метка Unsloth",
+            "en": "Unsloth's tag"
+          },
+          "termId": "unsloth-dynamic"
+        }
+      ]
+    },
+    {
+      "id": "ext",
+      "label": {
+        "ru": ".gguf",
+        "en": ".gguf"
+      },
+      "role": "output",
+      "sublabel": {
+        "ru": "формат файла",
+        "en": "file format"
+      },
+      "termId": "gguf"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "fam"
+      ],
+      "text": {
+        "ru": "Сначала семейство: Qwen3 — поколение моделей Qwen от Alibaba.",
+        "en": "First the family: Qwen3 is a generation of Alibaba's Qwen models."
+      }
+    },
+    {
+      "highlight": [
+        "size"
+      ],
+      "text": {
+        "ru": "30B-A3B — это MoE: около 30 млрд параметров лежат в памяти, а на каждый токен работают около 3 млрд. У плотной модели здесь было бы одно число, например 8B.",
+        "en": "30B-A3B means MoE: about 30B parameters sit in memory, while about 3B work on each token. A dense model would have a single number here, such as 8B."
+      }
+    },
+    {
+      "highlight": [
+        "variant"
+      ],
+      "text": {
+        "ru": "Instruct — модель дообучена для диалога. 2507 — дата ревизии: 2025 год, июль.",
+        "en": "Instruct means the model is tuned for chat. 2507 is the revision date: July 2025."
+      }
+    },
+    {
+      "highlight": [
+        "q-ud",
+        "q-4",
+        "q-k",
+        "q-xl"
+      ],
+      "text": {
+        "ru": "Квант: UD — Unsloth Dynamic, Q4 — основа около 4 бит на вес, K — семейство K-квантов, XL — собственная метка Unsloth, в llama.cpp такого рецепта нет.",
+        "en": "The quant: UD is Unsloth Dynamic, Q4 is a base of about 4 bits per weight, K is the K-quant family, XL is Unsloth's own tag; llama.cpp has no such recipe."
+      }
+    },
+    {
+      "highlight": [
+        "ext"
+      ],
+      "text": {
+        "ru": ".gguf — один файл с весами, архитектурой и токенизатором. Его открывают llama.cpp, Ollama и LM Studio.",
+        "en": ".gguf is one file with the weights, architecture and tokenizer. llama.cpp, Ollama and LM Studio open it."
+      }
+    }
+  ]
+}

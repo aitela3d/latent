@@ -1,0 +1,100 @@
+{
+  "product-viz": {
+    "gist": "Creating images and animations of a product from a 3D model instead of a photo shoot: for websites, marketplaces, advertising and presentations.",
+    "deeper": "Product visualization is when a product is not photographed but modeled and rendered. It is convenient when the product does not physically exist yet, when you need many colors and variants, or when shooting is difficult: glass, metal, small details, impossible angles. The model is built once, and then dozens of frames, animations and interactive viewers come out of it.\n\nIn the broad sense the term also covers engineering 3D viewers, but in advertising and e-commerce it means specifically photorealistic images of a product.",
+    "core": "**Typical tasks.**\n- **Packshots**: the product on a clean background for a catalog or marketplace.\n- **Hero shot**: a striking advertising image of the product.\n- **Lifestyle scenes**: the product in an interior or setting.\n- **Animations**: turntable rotation, exploded views, camera fly-throughs.\n- **Variants**: all colors, materials and configurations from one model.\n- **Interactive**: 3D viewers and configurators on a website.\n\n**Stages of work.**\n1. Brief and references, CAD files or product photos.\n2. Modeling and checking the shape with the client.\n3. Materials from samples and brand colors.\n4. Lighting, camera, composition.\n5. Render, compositing, retouching.\n6. Revisions and delivery in the required formats.\n\n**Where AI fits.** AI helps with backgrounds and environments, rough concepts, textures and upscaling, but shape, logo and brand colors usually demand the precision of 3D. A common hybrid is a 3D render of the product on an AI-generated background.\n\n**For you.** The value of product visualization is accuracy and control: the client gets exactly their product, in the right color, from any angle, and can request changes without a reshoot.",
+    "example": "A cosmetics brand is launching a new line, and the bottles don't exist yet. From the CAD models you make packshots of every shade for the marketplace, plus a hero shot for the launch.",
+    "analogy": "Product visualization is like a photo studio where the product never gets dusty or scratched and changes color at the click of a button.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "packshot": {
+    "gist": "An image of a product, usually with its packaging and label, on a clean background: for a catalog, a marketplace or the final frame of an ad.",
+    "deeper": "Originally, a packshot was the shot of the product in its packaging at the end of a TV ad, so shoppers would recognize it on the shelf. Now the word is used for any clean, well-lit picture of a product: on a white or solid background, with no distracting details.\n\nPackshots are increasingly made in 3D: computer visualization lets you show a product that has no physical sample or packaging yet. Marketplace requirements for packshots are usually strict: background, margins, size and angles.",
+    "core": "**What makes a good packshot.**\n- Accurate shape and proportions of the product.\n- Legible logo and label.\n- Brand colors match the sample.\n- Clean background, a neat shadow or reflection.\n- Lighting that emphasizes shape and material.\n\n**Standard angles.** Front, three-quarter, side, top, close-up details, and a set shot: the product together with its packaging.\n\n**3D packshot vs. photo.**\n- 3D: any angle and color without a reshoot, perfectly clean surfaces, possible before the product is released.\n- Photo: easier for unique or soft items, such as clothing, where modeling is expensive.\n\n**Technical details.** A transparent background is often needed: render with an alpha channel or a separate mask. The shadow on the background is made with a shadow catcher or in compositing.\n\n**For you.** The packshot is the most frequent and steady job in product visualization. A dialed-in scene with lighting and a cyclorama lets you produce packshots in series, quickly.",
+    "example": "A marketplace requires product photos on a white background from five angles. You render packshots of all twelve colors of a kettle from one scene in an evening.",
+    "analogy": "A packshot is like a product's passport photo: clear, even, nothing extra, so it is recognized at once.",
+    "etymology": "Pack shot means a “shot with the packaging”.",
+    "confusedWithNotes": {
+      "hero-shot": "A packshot is a clean, informative shot; a hero shot is a striking advertising image."
+    }
+  },
+  "hero-shot": {
+    "gist": "The main, most striking advertising image of a product: dramatic light, an unusual angle, atmosphere. Unlike a packshot, it sells emotion.",
+    "deeper": "A hero shot, or beauty shot, is the image that becomes the face of an ad campaign: a banner, a cover, the main picture on a website. Here the product is shown at its best, with splashes, smoke, reflections, rim light, against a background that conveys the brand's mood.\n\nIn 3D such shots are especially worthwhile: you can do what is hard to shoot, such as frozen splashes, levitation, a cutaway of the product, macro with unattainable sharpness. This is the shot a client most often shows in a portfolio and at presentations.",
+    "core": "**How a hero shot differs from a packshot.**\n- **Purpose**: to evoke emotion and desire, not simply show the product.\n- **Light**: dramatic, high-contrast, with accents and highlights.\n- **Surroundings**: background, props, effects, atmosphere.\n- **Angle**: unconventional, often from below, so the product looks more significant.\n\n**Typical techniques.**\n- Splashes, drops, smoke, particles.\n- Rim light along the silhouette.\n- Depth of field and a bokeh background.\n- Reflection on a glossy surface.\n\n**How AI changes the work.** Atmosphere and backgrounds can be quickly iterated through generation, while the product itself is rendered in 3D for accuracy. A finished render is sometimes refined with AI relighting and retouching.\n\n**For you.** A hero shot usually takes the most time and revisions, but its budget is higher too. Agree on the mood from references before you start: it is the main way to avoid endless redos.",
+    "example": "For an energy drink launch you need a shot: a can in a cloud of icy splashes on a dark background with rim light. You make it in 3D because shooting such frozen splashes for real is hard and expensive.",
+    "analogy": "A hero shot is like a movie poster, while a packshot is like an actor's ID photo.",
+    "etymology": "Hero: the product is the main hero of the frame.",
+    "confusedWithNotes": {
+      "packshot": "A packshot is an informative shot on a clean background; a hero shot is an emotional advertising image."
+    }
+  },
+  "cyclorama": {
+    "gist": "A backdrop with no corners that curves smoothly from floor to wall. It creates the impression of endless space behind the subject: the standard for studio shooting and 3D packshots.",
+    "deeper": "In photo studios, a cyclorama is a curved white wall: everything behind the subject is rounded, so no seam or corner is visible. The object seems to hang in infinite space, while its shadow falls softly on a floor that blends into the background.\n\nIn 3D, a cyclorama is made as a simple model: a plane with a smooth curve, placed under the product. It is the first thing that appears in any packshot scene. The color and material of the backdrop change in a second, instead of repainting a wall.",
+    "core": "**How to make a cyclorama in 3D.**\n1. A floor plane whose back edge is extruded upward.\n2. A bevel or subdivision at the bend for a smooth transition.\n3. A matte material in the desired color.\n4. The object in the center, with the camera aimed so the edges stay out of frame.\n\n**Background color.**\n- **White**: the marketplace classic; make sure the background is really white after rendering, not light gray.\n- **Colored**: the brand's color or one that contrasts with the product.\n- **Gradient**: made with light, not a texture, which looks more natural.\n\n**Common problems.**\n- A seam or corner is visible: the curve is not smooth enough.\n- A colored background tints the product with bounced light: sometimes you want that, sometimes it gets in the way.\n- A white background looks gray: not enough exposure or light on the background.\n\n**Alternative.** You can render the object on a transparent background with a shadow catcher and add the backdrop later in compositing.\n\n**For you.** Keep a ready-made scene with a cyclorama and lighting as a template: most packshots start from it.",
+    "example": "You place a sneaker on a light gray 3D cyclorama, and it looks like a studio photo: no horizon, with a soft shadow under the sole.",
+    "analogy": "A cyclorama is like a giant curved sheet of paper behind the subject: no corner, no horizon line.",
+    "etymology": "From the Greek kyklos (“circle”) and horama (“view”): originally the name for circular panoramas.",
+    "confusedWithNotes": {}
+  },
+  "shadow-catcher": {
+    "gist": "An invisible object that receives only shadows and bounced light. It lets you drop a render into a photo or onto any background with a believable shadow.",
+    "deeper": "In Cycles you can enable the Shadow Catcher property on an object: it is then invisible itself, but shadows and light interactions from other objects remain on it. Usually this is a plane under the product. A render with a transparent background contains the product and its shadow, which are then overlaid onto a photo, video or an AI-generated background.\n\nIf you enable the separate Shadow Catcher pass, it also keeps indirect lighting, for a more accurate insertion during compositing.",
+    "core": null,
+    "example": "You render a watch on an invisible shadow-catcher plane with a transparent background, then place it on a photo of a wooden table, and the shadow looks natural.",
+    "analogy": "A shadow catcher is like a pane of clear glass on the floor that sees only shadows.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "cmf": {
+    "gist": "The field of industrial design concerned with a product's color, materials and finish. In visualization, CMF defines which coating and color variants need to be shown.",
+    "deeper": "CMF governs how a product looks and feels to the touch: what color it is, what it is made of and how the surface is treated: gloss, matte, soft-touch, anodizing, brushing. Companies sometimes have dedicated CMF designers who gather samples and specifications.\n\nFor a visualizer, the CMF specification is the main source of materials: base color, roughness, metalness and fine relief are set up from it. Often you need to render the whole set of variants so the client can pick the best.",
+    "core": "**What a CMF specification includes.**\n- **Color**: codes from standard color catalogs and physical samples.\n- **Material**: plastic, metal, glass, fabric, leather, wood.\n- **Finish**: gloss, matte, texture, coating, engraving, printing.\n\n**How to carry CMF into 3D.**\n- Color goes into base color, checked under neutral light and with a suitable view transform.\n- Gloss and matte go into roughness.\n- Texture goes into a normal map or bump.\n- Metallic coating goes into metallic and tinted reflection.\n\n**Pitfalls.**\n- A screen cannot show every print color exactly; agree with the client on what counts as the reference.\n- The same color looks different on glossy and matte plastic.\n- Without physical samples it is easy to get the texture wrong.\n\n**For you.** Ask the client for the CMF specification or physical samples before starting: it saves rounds of “wrong color” revisions.",
+    "example": "A client sends a CMF sheet for headphones: the body is matte soft-touch in three colors, the buttons are glossy chrome. You make six renders so they can choose a combination.",
+    "analogy": "CMF is like a restaurant's wine list, but for a product's surfaces: what to choose in color, material and treatment.",
+    "etymology": "CMF stands for Color, Material, Finish.",
+    "confusedWithNotes": {}
+  },
+  "art-direction": {
+    "gist": "Managing a project's visual style: mood, color, composition, lighting. The art director decides how the work should look and aligns it with the brand.",
+    "deeper": "An art director is responsible for the overall visual language, whether in advertising, film, games or publishing. They don't necessarily do the work by hand, but they set its direction: gather references, brief the executors, approve the result and make sure everything matches the brand's style.\n\nIn product visualization, the visualizer often works alongside an art director from the agency or brand. As a freelancer, a visualizer sometimes has to play the art director's role, proposing a style to the client.",
+    "core": "**What art direction includes.**\n- **Concept**: the idea and mood of the shot.\n- **References**: a moodboard with examples of light, color, composition.\n- **Brand style**: brand colors, fonts, logo usage rules.\n- **Control**: feedback at every stage and final approval.\n\n**How to work with an art director.**\n- Clarify the goals of the shot and where it will be used.\n- Send rough versions early: lighting and composition are cheaper to change before detailing.\n- Record agreed decisions in writing.\n\n**AI and art direction.** Image generation has sped up the search for a style: variants of mood and composition can be shown in minutes. Deciding which of them fits the brand remains a human's job.\n\n**For you.** A strong visualizer understands the language of art direction: they can explain their lighting and composition decisions, not just execute technically.\n\n**Moodboard.** A collection of images that conveys the mood of the upcoming work. It is agreed on before starting, so you and the client speak the same language.",
+    "example": "An art director sends a moodboard in warm tones with hard sunlight, and you set up the product scene to match that mood before detailed work.",
+    "analogy": "An art director is like a conductor: they may not play, but they decide how the whole music should sound.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "mockup": {
+    "gist": "A layout showing how a design or product will look: a physical model, a 3D render or a template where you insert a label, logo or screen.",
+    "deeper": "In industrial design, a mockup is a full-size or scale model of a product, for demonstration and testing. In graphic design, the word means a ready-made image or template file: packaging, a T-shirt, a phone screen, where you drop in your design to show it to the client.\n\nIn 3D, mockups are built on models: a label is applied to a bottle, a website layout to a laptop. A visualizer can sell ready-made mockups or make them to order for brands.",
+    "core": "**Types of mockups.**\n- **Physical**: models made of plastic, foam, 3D printing.\n- **Graphic templates**: layered files where a design is inserted.\n- **3D mockups**: a scene with a model in which the label or screen textures are swapped.\n\n**Mockup vs. packshot.** A mockup shows how a design will sit on the product during development. A packshot is the final image of a real or release-ready product.\n\n**AI and mockups.** Image generators and reference-based editing let you quickly get a mockup of packaging or signage. But for exact label rendition (font, dimensions, distortion on a curve), 3D is more reliable: there the design lies on the shape through the UV unwrap.\n\n**For you.** Template 3D mockups are a source of repeat orders: set up a bottle scene once, then change only the label for each client.\n\n**Where to get them.** Ready-made mockups are sold on stock sites and asset marketplaces, but for their own brand clients often order unique ones.",
+    "example": "A packaging designer sends a sauce label. You apply it to a 3D bottle model and hand over the mockup for approval by the manufacturer.",
+    "analogy": "A mockup is like a fitting room for a design: you see how it “sits” on the product before release.",
+    "etymology": "Mock-up means a “model, imitation”.",
+    "confusedWithNotes": {
+      "packshot": "A mockup shows a design at the development stage; a packshot is the final image of the product."
+    }
+  },
+  "retouch": {
+    "gist": "Refining an image after shooting or rendering: cleaning up defects, color correction, boosting highlights and details.",
+    "deeper": "Retouching is the final stage of working on an image. In photography it removes dust, scratches and stray reflections, and evens out color and light. In 3D visualization retouching is needed too: to clean up render artifacts, boost highlights, match a brand color and add small details that take long to set up in the scene.\n\nRetouching is usually done in Photoshop or equivalents, increasingly with AI tools: generative fill, object removal, upscaling. Good retouching is invisible: the viewer sees a perfect product, not traces of processing.",
+    "core": "**What is done when retouching a render.**\n- Remove artifacts: noise, denoiser blotches, texture seams.\n- Match color to the brand book or a sample.\n- Boost highlights and contrast through masks.\n- Add details: drops, dust, particles, small lettering.\n- Carefully smooth transitions and edges.\n\n**Retouching and compositing.** Compositing assembles an image from layers and passes, often procedurally and repeatably. Retouching is manual, pinpoint refinement of one specific frame. In practice the two are often combined.\n\n**AI tools.**\n- Generative fill and object removal.\n- Upscaling with detail added.\n- Relighting and background replacement.\nThey speed up the work but can distort a logo or text, so their output is always checked.\n\n**Ethics.** Advertising has rules about how much you may beautify a product. Retouching must not mislead the buyer.\n\n**For you.** Save the render in 16-bit or EXR format with masks: then retouching will be fast and lossless.",
+    "example": "After rendering, small speckling from the denoiser is visible on a bottle cap. You remove it with retouching and slightly boost the highlight on the glass.",
+    "analogy": "Retouching is like makeup for a photo: bringing out the best and hiding accidental flaws without changing the essence.",
+    "etymology": "From the French retoucher, “to touch up”.",
+    "confusedWithNotes": {
+      "compositing": "Compositing assembles a frame from layers; retouching is manual, pinpoint refinement."
+    }
+  },
+  "product-configurator": {
+    "gist": "An interactive tool on a website where a buyer picks a product's color, materials and options and instantly sees the result, often in 3D.",
+    "deeper": "Configurators manage combinations of a product's options: which colors, options and components are compatible with each other. A buyer of a car, furniture, sneakers or a watch builds their own version and sees its image, either pre-rendered or in real time.\n\nFor a visualizer this is a major type of job: you need to prepare models and materials for all variants and optimize them for the web or an engine such as Unreal Engine, or else render a huge matrix of images.",
+    "core": null,
+    "example": "A furniture factory orders a sofa configurator: 4 shapes, 20 fabrics and 3 leg colors. You prepare models and materials for real-time web viewing.",
+    "analogy": "A configurator is like a building set in a shop window: you assemble your own version and instantly see how it looks.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  }
+}

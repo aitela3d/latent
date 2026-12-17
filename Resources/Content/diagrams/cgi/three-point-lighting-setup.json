@@ -1,0 +1,200 @@
+{
+  "id": "three-point-lighting-setup",
+  "category": "cgi",
+  "type": "flow",
+  "title": {
+    "ru": "Трёхточечный свет для продукта",
+    "en": "Three-point lighting for a product"
+  },
+  "caption": {
+    "ru": "Ключевой свет задаёт форму, заполняющий смягчает тени, контровой отделяет объект от фона. HDRI добавляет отражения.",
+    "en": "The key light shapes the form, the fill softens shadows, the rim separates the object from the background. An HDRI adds reflections."
+  },
+  "nodes": [
+    {
+      "id": "key",
+      "label": {
+        "ru": "Ключевой",
+        "en": "Key light"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 0,
+      "sublabel": {
+        "ru": "самый яркий, сбоку-сверху",
+        "en": "brightest, side and above"
+      },
+      "termId": "three-point-lighting"
+    },
+    {
+      "id": "rim",
+      "label": {
+        "ru": "Контровой",
+        "en": "Rim light"
+      },
+      "role": "input",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "сзади, рисует контур",
+        "en": "behind, draws the outline"
+      },
+      "termId": "three-point-lighting"
+    },
+    {
+      "id": "fill",
+      "label": {
+        "ru": "Заполняющий",
+        "en": "Fill light"
+      },
+      "role": "input",
+      "x": 2,
+      "y": 0,
+      "sublabel": {
+        "ru": "слабее, с другой стороны",
+        "en": "weaker, from the other side"
+      },
+      "termId": "area-light"
+    },
+    {
+      "id": "product",
+      "label": {
+        "ru": "Продукт",
+        "en": "Product"
+      },
+      "role": "model",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "форма, блики, тени",
+        "en": "form, highlights, shadows"
+      },
+      "termId": "product-viz"
+    },
+    {
+      "id": "hdri",
+      "label": {
+        "ru": "HDRI",
+        "en": "HDRI"
+      },
+      "role": "note",
+      "x": 0,
+      "y": 2,
+      "sublabel": {
+        "ru": "отражения и мягкое заполнение",
+        "en": "reflections and soft fill"
+      },
+      "termId": "hdri"
+    },
+    {
+      "id": "camera",
+      "label": {
+        "ru": "Камера",
+        "en": "Camera"
+      },
+      "role": "output",
+      "x": 2,
+      "y": 2,
+      "sublabel": {
+        "ru": "кадр",
+        "en": "the shot"
+      },
+      "termId": "depth-of-field"
+    }
+  ],
+  "edges": [
+    {
+      "from": "key",
+      "to": "product",
+      "animated": true,
+      "label": {
+        "ru": "форма",
+        "en": "form"
+      }
+    },
+    {
+      "from": "rim",
+      "to": "product",
+      "animated": true,
+      "label": {
+        "ru": "контур",
+        "en": "outline"
+      }
+    },
+    {
+      "from": "fill",
+      "to": "product",
+      "animated": true,
+      "label": {
+        "ru": "мягче тени",
+        "en": "softer shadows"
+      }
+    },
+    {
+      "from": "hdri",
+      "to": "product",
+      "animated": false,
+      "label": {
+        "ru": "отражения",
+        "en": "reflections"
+      }
+    },
+    {
+      "from": "product",
+      "to": "camera",
+      "animated": true,
+      "label": {
+        "ru": "кадр",
+        "en": "shot"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "key",
+        "product"
+      ],
+      "text": {
+        "ru": "Сначала ставь ключевой свет: большой площадной источник сбоку и чуть сверху. Он задаёт объём и направление теней.",
+        "en": "Start with the key light: a large area light to the side and slightly above. It sets the volume and the direction of shadows."
+      }
+    },
+    {
+      "highlight": [
+        "fill"
+      ],
+      "text": {
+        "ru": "Заполняющий свет с другой стороны слабее ключевого. Он не даёт теням провалиться в черноту; слишком сильный сделает картинку плоской.",
+        "en": "The fill light on the other side is weaker than the key. It keeps shadows from going black; too strong, and the image goes flat."
+      }
+    },
+    {
+      "highlight": [
+        "rim"
+      ],
+      "text": {
+        "ru": "Контровой свет сзади рисует светлую кромку по силуэту и отделяет продукт от фона.",
+        "en": "The rim light from behind draws a bright edge along the silhouette and separates the product from the background."
+      }
+    },
+    {
+      "highlight": [
+        "hdri"
+      ],
+      "text": {
+        "ru": "HDRI добавляет отражения на глянце и металле и мягко заполняет тени. Его часто используют вместо заполняющего.",
+        "en": "An HDRI adds reflections on gloss and metal and gently fills the shadows. It is often used instead of a fill light."
+      }
+    },
+    {
+      "highlight": [
+        "camera"
+      ],
+      "text": {
+        "ru": "Проверяй результат через камеру: в продуктовом кадре блики на глянце важнее, чем освещённость плоскостей.",
+        "en": "Check the result through the camera: in a product shot, highlights on glossy surfaces matter more than how evenly flat areas are lit."
+      }
+    }
+  ]
+}

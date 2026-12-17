@@ -1,0 +1,247 @@
+{
+  "id": "saas-paas-iaas",
+  "category": "business",
+  "type": "matrix",
+  "title": {
+    "ru": "Свой сервер, IaaS, PaaS, SaaS: кто чем управляет",
+    "en": "Your own server, IaaS, PaaS, SaaS: who manages what"
+  },
+  "caption": {
+    "ru": "Галочка — этим управляешь ты, прочерк — провайдер, половинка — ответственность общая. Чем правее столбец, тем меньше забот и тем меньше контроля.",
+    "en": "A check mark means you manage it, a dash means the provider does, a half mark means shared responsibility. The further right the column, the less work and the less control."
+  },
+  "rows": [
+    {
+      "id": "app",
+      "label": {
+        "ru": "Приложение",
+        "en": "Application"
+      }
+    },
+    {
+      "id": "data",
+      "label": {
+        "ru": "Данные",
+        "en": "Data"
+      }
+    },
+    {
+      "id": "runtime",
+      "label": {
+        "ru": "Среда выполнения",
+        "en": "Runtime"
+      }
+    },
+    {
+      "id": "os",
+      "label": {
+        "ru": "Операционная система",
+        "en": "Operating system"
+      }
+    },
+    {
+      "id": "virt",
+      "label": {
+        "ru": "Виртуализация",
+        "en": "Virtualization"
+      }
+    },
+    {
+      "id": "hw",
+      "label": {
+        "ru": "Серверы, диски, сеть",
+        "en": "Servers, disks, network"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "id": "onprem",
+      "label": {
+        "ru": "Свой сервер",
+        "en": "Your own server"
+      }
+    },
+    {
+      "id": "iaas",
+      "label": {
+        "ru": "IaaS",
+        "en": "IaaS"
+      }
+    },
+    {
+      "id": "paas",
+      "label": {
+        "ru": "PaaS",
+        "en": "PaaS"
+      }
+    },
+    {
+      "id": "saas",
+      "label": {
+        "ru": "SaaS",
+        "en": "SaaS"
+      }
+    }
+  ],
+  "cells": [
+    {
+      "row": "app",
+      "column": "onprem",
+      "mark": "yes"
+    },
+    {
+      "row": "app",
+      "column": "iaas",
+      "mark": "yes"
+    },
+    {
+      "row": "app",
+      "column": "paas",
+      "mark": "yes"
+    },
+    {
+      "row": "app",
+      "column": "saas",
+      "mark": "no"
+    },
+    {
+      "row": "data",
+      "column": "onprem",
+      "mark": "yes"
+    },
+    {
+      "row": "data",
+      "column": "iaas",
+      "mark": "yes"
+    },
+    {
+      "row": "data",
+      "column": "paas",
+      "mark": "yes"
+    },
+    {
+      "row": "data",
+      "column": "saas",
+      "mark": "partial"
+    },
+    {
+      "row": "runtime",
+      "column": "onprem",
+      "mark": "yes"
+    },
+    {
+      "row": "runtime",
+      "column": "iaas",
+      "mark": "yes"
+    },
+    {
+      "row": "runtime",
+      "column": "paas",
+      "mark": "no"
+    },
+    {
+      "row": "runtime",
+      "column": "saas",
+      "mark": "no"
+    },
+    {
+      "row": "os",
+      "column": "onprem",
+      "mark": "yes"
+    },
+    {
+      "row": "os",
+      "column": "iaas",
+      "mark": "yes"
+    },
+    {
+      "row": "os",
+      "column": "paas",
+      "mark": "no"
+    },
+    {
+      "row": "os",
+      "column": "saas",
+      "mark": "no"
+    },
+    {
+      "row": "virt",
+      "column": "onprem",
+      "mark": "yes"
+    },
+    {
+      "row": "virt",
+      "column": "iaas",
+      "mark": "no"
+    },
+    {
+      "row": "virt",
+      "column": "paas",
+      "mark": "no"
+    },
+    {
+      "row": "virt",
+      "column": "saas",
+      "mark": "no"
+    },
+    {
+      "row": "hw",
+      "column": "onprem",
+      "mark": "yes"
+    },
+    {
+      "row": "hw",
+      "column": "iaas",
+      "mark": "no"
+    },
+    {
+      "row": "hw",
+      "column": "paas",
+      "mark": "no"
+    },
+    {
+      "row": "hw",
+      "column": "saas",
+      "mark": "no"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "onprem"
+      ],
+      "text": {
+        "ru": "Свой сервер: всё на тебе — от железа и сети до обновлений системы и самого приложения.",
+        "en": "Your own server: everything is on you, from hardware and network to system updates and the application itself."
+      }
+    },
+    {
+      "highlight": [
+        "iaas"
+      ],
+      "text": {
+        "ru": "IaaS (Infrastructure as a Service) — аренда виртуальной машины или GPU-сервера. Железо и виртуализация на провайдере, операционная система и всё выше — на тебе.",
+        "en": "IaaS (Infrastructure as a Service) is renting a virtual machine or a GPU server. Hardware and virtualization are the provider's job; the operating system and everything above it are yours."
+      }
+    },
+    {
+      "highlight": [
+        "paas"
+      ],
+      "text": {
+        "ru": "PaaS (Platform as a Service) — ты приносишь код и данные, а запуск, масштабирование и операционную систему берёт на себя платформа.",
+        "en": "PaaS (Platform as a Service): you bring code and data, and the platform handles running, scaling and the operating system."
+      }
+    },
+    {
+      "highlight": [
+        "saas"
+      ],
+      "text": {
+        "ru": "SaaS (Software as a Service) — готовое приложение по подписке. Им просто пользуются. Хранит данные провайдер, но за доступы и за то, что ты туда загружаешь, отвечаешь ты.",
+        "en": "SaaS (Software as a Service) is a ready-made app on subscription. You just use it. The provider stores the data, but you are responsible for access and for what you upload."
+      }
+    }
+  ]
+}

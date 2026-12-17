@@ -1,0 +1,193 @@
+{
+  "id": "attention-weights",
+  "category": "ai-basics",
+  "type": "flow",
+  "title": {
+    "ru": "Attention: к кому относится «него»",
+    "en": "Attention: what \"it\" refers to"
+  },
+  "caption": {
+    "ru": "Условный пример весов внимания во фразе «Стол был слишком высоким, поэтому кошка не запрыгнула на него».",
+    "en": "An illustrative example of attention weights in \"The table was too high, so the cat didn't jump onto it\"."
+  },
+  "nodes": [
+    {
+      "id": "k1",
+      "label": {
+        "ru": "Стол",
+        "en": "table"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 0,
+      "sublabel": {
+        "ru": "вес 0,70",
+        "en": "weight 0.70"
+      }
+    },
+    {
+      "id": "k2",
+      "label": {
+        "ru": "высоким",
+        "en": "high"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 1,
+      "sublabel": {
+        "ru": "вес 0,15",
+        "en": "weight 0.15"
+      }
+    },
+    {
+      "id": "k3",
+      "label": {
+        "ru": "кошка",
+        "en": "cat"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 2,
+      "sublabel": {
+        "ru": "вес 0,10",
+        "en": "weight 0.10"
+      }
+    },
+    {
+      "id": "k4",
+      "label": {
+        "ru": "запрыгнула",
+        "en": "jump"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 3,
+      "sublabel": {
+        "ru": "вес 0,05",
+        "en": "weight 0.05"
+      }
+    },
+    {
+      "id": "q",
+      "label": {
+        "ru": "«него»",
+        "en": "\"it\""
+      },
+      "role": "model",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "запрос: к кому я отношусь?",
+        "en": "query: what do I refer to?"
+      },
+      "termId": "attention"
+    },
+    {
+      "id": "mix",
+      "label": {
+        "ru": "Новый вектор «него»",
+        "en": "New vector for \"it\""
+      },
+      "role": "process",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "смесь значений с весами",
+        "en": "a weighted mix of values"
+      },
+      "termId": "self-attention"
+    },
+    {
+      "id": "next",
+      "label": {
+        "ru": "Следующий слой",
+        "en": "Next layer"
+      },
+      "role": "output",
+      "x": 3,
+      "y": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "k1",
+      "to": "q",
+      "animated": true
+    },
+    {
+      "from": "k2",
+      "to": "q",
+      "animated": true
+    },
+    {
+      "from": "k3",
+      "to": "q",
+      "animated": true
+    },
+    {
+      "from": "k4",
+      "to": "q",
+      "animated": true
+    },
+    {
+      "from": "q",
+      "to": "mix",
+      "animated": true
+    },
+    {
+      "from": "mix",
+      "to": "next",
+      "animated": true
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "q"
+      ],
+      "text": {
+        "ru": "Токен «него» формирует запрос (query): какие сведения нужны, чтобы понять меня?",
+        "en": "The token \"it\" forms a query: what information do I need to be understood?"
+      }
+    },
+    {
+      "highlight": [
+        "k1",
+        "k2",
+        "k3",
+        "k4"
+      ],
+      "text": {
+        "ru": "Каждый предыдущий токен предлагает ключ (key). Сходство запроса с ключом даёт оценку.",
+        "en": "Every previous token offers a key. The similarity between the query and a key gives a score."
+      }
+    },
+    {
+      "highlight": [
+        "k1"
+      ],
+      "text": {
+        "ru": "Softmax превращает оценки в веса с суммой 1. Больше всего достаётся «столу».",
+        "en": "Softmax turns the scores into weights that add up to 1. \"Table\" gets the most."
+      }
+    },
+    {
+      "highlight": [
+        "mix"
+      ],
+      "text": {
+        "ru": "Значения (value) токенов смешиваются с этими весами. Теперь вектор «него» несёт смысл «стол».",
+        "en": "The tokens' values are mixed with those weights. Now the vector for \"it\" carries the meaning \"table\"."
+      }
+    },
+    {
+      "highlight": [
+        "next"
+      ],
+      "text": {
+        "ru": "Так работает каждая голова в каждом слое. У Qwen3-8B 32 головы в каждом из 36 слоёв, и каждая учится своим связям.",
+        "en": "Every head in every layer works like this. Qwen3-8B has 32 heads in each of its 36 layers, and each learns its own kind of link."
+      }
+    }
+  ]
+}

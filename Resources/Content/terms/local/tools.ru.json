@@ -1,0 +1,883 @@
+[
+  {
+    "id": "local-inference",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 10,
+    "level": 1,
+    "names": [
+      "Local inference",
+      "Локальный запуск",
+      "On-device AI"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": "Локальный инференс",
+    "gist": "Запуск нейросети на своём компьютере, а не через облачный сервис. Данные никуда не уходят, интернет не нужен, платить за каждый запрос не надо.",
+    "deeper": "Обычно ты общаешься с моделью через сайт или API: запрос улетает на сервер компании, там его обрабатывает мощная видеокарта, и ответ возвращается обратно. При локальном запуске модель целиком лежит на твоём диске и работает на твоём железе.\n\nПлюсы — приватность, работа без интернета, никаких лимитов и оплаты за токены, полный контроль над моделью и настройками. Минусы — локальные модели меньше и слабее облачных флагманов, а скорость упирается в память и мощность компьютера.\n\nНа Mac для текста есть Ollama, LM Studio, llama.cpp и MLX, для картинок — ComfyUI и Draw Things.",
+    "core": "**Что реально работает на Mac с 16 ГБ.**\n- Языковые модели на 7–14B параметров в 4-битном кванте: чат, перевод, работа с текстом, простые агенты.\n- Распознавание и синтез речи, эмбеддинги для поиска по своим документам.\n- Генерация картинок в квантованных версиях моделей — медленнее, чем на видеокарте NVIDIA, но работает.\n\n**Где локальный запуск проигрывает.**\n- Флагманские модели вроде Claude или GPT в открытый доступ не выкладывают, а открытые модели на сотни миллиардов параметров требуют сотни гигабайт памяти.\n- Длинный контекст съедает память: на 16 ГБ рабочий предел — десятки тысяч токенов, а не миллион.\n- Ответы приходят медленнее, чем от облачного API на серверных видеокартах.\n\n**Когда локальный запуск — правильный выбор.**\n- Данные нельзя отправлять наружу: личные документы, код под NDA, медицинские записи.\n- Нужно много дешёвых запросов: разметка, классификация, перевод тысяч строк.\n- Хочется экспериментировать: менять кванты, сэмплеры и системные промпты, запускать модели без цензуры.\n- Нет интернета: самолёт, поезд, дача.",
+    "example": "Скачал в LM Studio модель на 8B в 4 битах — около 5 ГБ — и переводишь рабочие письма прямо в самолёте, без интернета и без отправки текста в чужое облако.",
+    "code": null,
+    "analogy": "Облачная модель — ресторан: вкусно и быстро, но рецепт чужой и счёт приходит каждый раз. Локальная — своя кухня: попроще, зато продукты не покидают дом.",
+    "etymology": "On-device — «на устройстве»; local — «местный, свой».",
+    "confusedWith": [
+      {
+        "id": "inference-api",
+        "note": "Inference API — чужая модель на чужом сервере с оплатой за запрос; локальный запуск — модель на твоём компьютере."
+      }
+    ],
+    "related": [
+      "inference",
+      "llm",
+      "ollama",
+      "lm-studio",
+      "unified-memory",
+      "choosing-a-quant",
+      "uncensored-model",
+      "inference-api"
+    ],
+    "diagramIds": [
+      "local-stack"
+    ],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/ggml-org/llama.cpp",
+      "https://lmstudio.ai/docs/app/system-requirements"
+    ]
+  },
+  {
+    "id": "inference-engine",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 20,
+    "level": 1,
+    "names": [
+      "Inference engine",
+      "Движок инференса",
+      "Runtime / Backend"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": "Движок инференса",
+    "gist": "Программа, которая загружает веса модели и выполняет вычисления на твоём железе. llama.cpp, MLX и vLLM — движки; Ollama и LM Studio — удобные оболочки над ними.",
+    "deeper": "Сам файл модели — это просто числа. Чтобы получить ответ, нужна программа, которая прочитает файл, разложит веса в памяти, прогонит через них токены и применит сэмплер. Это и есть движок.\n\nДвижки различаются тем, какие форматы файлов понимают, на каком железе работают и насколько быстро. llama.cpp читает GGUF и работает почти везде. MLX — фреймворк Apple для Mac. vLLM и SGLang — серверные движки для видеокарт, рассчитанные на много пользователей сразу.\n\nПриложения вроде Ollama и LM Studio сами не считают: они используют встроенные движки и добавляют интерфейс, каталог моделей и API.",
+    "core": "**Как выбрать движок.**\n- Файл модели определяет движок: GGUF — llama.cpp и всё, что на нём построено; MLX-формат — MLX; safetensors в полной точности — vLLM, SGLang, Transformers.\n- Железо определяет выбор: на Mac — llama.cpp или MLX; на игровой видеокарте — llama.cpp или ExLlamaV3; на сервере для многих пользователей — vLLM или SGLang.\n- Задача определяет режим: одному человеку в чате важна скорость одного ответа, сервису на сотни запросов — суммарная пропускная способность.\n\n**Как это выглядит в приложениях.**\n- LM Studio на Mac предлагает два движка: llama.cpp для GGUF и MLX для MLX-моделей. Одну и ту же модель можно скачать в обоих форматах и сравнить скорость.\n- Ollama на Mac запускает MLX-версии моделей, с пометкой mlx в названии, на собственном движке MLX, а файлы GGUF с лета 2026 года — через llama.cpp.\n\n**Почему это важно знать.** Когда модель не загружается или работает подозрительно медленно, причина часто в движке: он ещё не поддерживает архитектуру модели, формат файла или твою видеокарту. Обновление программы нередко решает проблему.",
+    "example": "LM Studio показывает у каждой модели формат: GGUF запускается на движке llama.cpp, MLX — на движке MLX. Если MLX-версия той же модели отвечает на твоём Mac быстрее, оставляешь её.",
+    "code": null,
+    "analogy": "Модель — ноты, движок — музыкант. Одни и те же ноты разные музыканты сыграют с разной скоростью, а некоторые ноты конкретный музыкант прочитать не сможет.",
+    "etymology": "Engine — «двигатель». Runtime — «среда выполнения»; backend — «внутренняя часть», то, что работает под интерфейсом.",
+    "confusedWith": [
+      {
+        "id": "ollama",
+        "note": "Ollama — приложение с каталогом моделей и API; считает не оно само, а встроенные движки MLX и llama.cpp."
+      }
+    ],
+    "related": [
+      "llama-cpp",
+      "mlx",
+      "vllm",
+      "ollama",
+      "lm-studio",
+      "gguf",
+      "inference",
+      "runtime"
+    ],
+    "diagramIds": [
+      "local-stack"
+    ],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/ggml-org/llama.cpp",
+      "https://github.com/ml-explore/mlx",
+      "https://lmstudio.ai/docs/app",
+      "https://ollama.com/blog/improved-performance-and-model-support-with-gguf"
+    ]
+  },
+  {
+    "id": "llama-cpp",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 30,
+    "level": 1,
+    "names": [
+      "llama.cpp",
+      "ggml"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Открытый движок на C/C++ для запуска языковых моделей в формате GGUF почти на любом железе — от Mac до видеокарт NVIDIA. Основа многих приложений для локальных LLM.",
+    "deeper": "llama.cpp появился в 2023 году как способ запустить модель LLaMA на обычном ноутбуке. Сейчас его развивает команда ggml-org вместе с Hugging Face. Проект поддерживает больше 150 вариантов архитектур, а в ноябре 2026 года вышла версия 1.0.\n\nЕго сильные стороны — квантование, работа на CPU, Metal, CUDA, ROCm и Vulkan и возможность разделить модель между видеокартой и оперативной памятью.\n\nВ комплекте — чат в терминале, сервер с OpenAI-совместимым API и встроенным веб-чатом, утилиты для квантования и замера скорости.",
+    "core": "**Как поставить на Mac.**\n- `brew install llama.cpp` или установщик с сайта llama.app.\n- `llama cli -hf <репозиторий>` скачивает модель с Hugging Face и открывает чат в терминале, `llama serve` запускает сервер. Классические программы llama-cli и llama-server тоже есть.\n- Если квант не указан, берётся Q4_K_M, а если его нет — первый файл в репозитории.\n\n**Главные настройки.**\n- `-c` — размер контекста.\n- `-ngl` — сколько слоёв держать на видеокарте; по умолчанию подбирается автоматически.\n- `-fa` — FlashAttention, по умолчанию auto.\n- `-ctk` и `-ctv` — квантование KV-кэша.\n- `-t` — число потоков процессора.\nОпция `--fit`, включённая по умолчанию, сама подгоняет незаданные настройки под свободную память.\n\n**Где ещё он работает.** LM Studio использует llama.cpp как один из движков, Ollama с лета 2026 года запускает через него GGUF-модели, на нём построены Jan, KoboldCpp и TextGen. Команда проекта вместе с Hugging Face выпустила и своё приложение Llama для Mac и Windows: значок в строке меню, чат и локальный API.\n\n**Когда брать именно его.** Когда нужен полный контроль: свежая модель, которую оболочки ещё не поддерживают, тонкая настройка памяти, точные замеры скорости.",
+    "example": "Команда `llama cli -hf bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0` сама скачивает модель с Hugging Face и через минуту открывает чат прямо в терминале.",
+    "code": "brew install llama.cpp\nllama cli -hf bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0",
+    "analogy": "llama.cpp — универсальный мотор, который ставят в разные машины: LM Studio, Jan, KoboldCpp. Салоны у машин разные, а двигатель у многих один.",
+    "etymology": "LLaMA — модель Meta, ради которой проект создавался; .cpp — расширение файлов на C++. ggml — тензорная библиотека, на которой построен движок.",
+    "confusedWith": [
+      {
+        "id": "ollama",
+        "note": "Ollama — удобная оболочка с каталогом моделей; llama.cpp — движок и набор программ для тех, кто хочет настроить всё сам."
+      },
+      {
+        "id": "gguf",
+        "note": "GGUF — формат файла модели; llama.cpp — программа, которая этот файл запускает."
+      }
+    ],
+    "related": [
+      "gguf",
+      "llama-server",
+      "ollama",
+      "lm-studio",
+      "gpu-layers",
+      "context-size",
+      "k-quants",
+      "hf-download"
+    ],
+    "diagramIds": [
+      "local-stack"
+    ],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/ggml-org/llama.cpp",
+      "https://huggingface.co/blog/ggml-org/llama-cpp-v1",
+      "https://huggingface.co/docs/hub/gguf-llamacpp",
+      "https://llama.app"
+    ]
+  },
+  {
+    "id": "llama-server",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 40,
+    "level": 2,
+    "names": [
+      "llama-server",
+      "llama serve"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Сервер из llama.cpp: держит модель в памяти и отвечает на запросы по OpenAI-совместимому API. Заодно открывает в браузере встроенный веб-чат.",
+    "deeper": "Чат в терминале подходит, чтобы поговорить с моделью самому. llama-server нужен, когда к модели обращаются другие программы: редактор кода, агент, скрипт, Open WebUI.\n\nСервер слушает адрес на твоём компьютере и принимает запросы в формате OpenAI, поэтому код, написанный для OpenAI, переключается на локальную модель заменой адреса. Встроенный веб-чат называется Llama Chat.\n\nВ режиме роутера сервер запускают без модели, и он сам загружает и выгружает нужные модели по запросам.",
+    "core": "**Как запустить.**\n- `llama-server -m model.gguf` — модель из файла.\n- `llama-server -hf <репозиторий>` — модель с Hugging Face; файл mmproj для картинок скачивается сам, если он есть в репозитории.\n- По умолчанию сервер слушает только 127.0.0.1, то есть доступен лишь с твоего компьютера.\n- Порт по умолчанию в декабре 2026 года — 9931; в старых версиях и многих инструкциях — 8080. Свой задаётся флагом `--port`.\n\n**Что умеет.**\n- Эндпоинты в формате OpenAI: chat completions, completions, embeddings.\n- Шаблоны чата на Jinja — включены по умолчанию.\n- Спекулятивное декодирование с моделью-черновиком.\n- Несколько запросов параллельно, флаг `-np`.\n- Инструменты из MCP-серверов; в декабре 2026 года — только через stdio.\n\n**Безопасность.** С флагом `--host 0.0.0.0` сервер становится доступен всем устройствам в сети. Тогда задай ключ через `--api-key`, иначе к модели подключится любой, кто знает адрес.",
+    "example": "Запускаешь llama-server с моделью для кода, а в настройках редактора указываешь адрес http://127.0.0.1:9931/v1 — автодополнение работает на локальной модели, без облака.",
+    "code": "llama-server -hf bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0 -c 16384 --port 8080",
+    "analogy": "Чат в терминале — разговор с моделью лично. llama-server — та же модель, посаженная на телефон: позвонить ей может любая из твоих программ.",
+    "etymology": "Server — «тот, кто обслуживает»: программа, отвечающая на запросы других программ.",
+    "confusedWith": [
+      {
+        "id": "ollama",
+        "note": "Ollama тоже поднимает локальный сервер, но сама управляет моделями и настройками; llama-server запускаешь с нужными флагами вручную."
+      }
+    ],
+    "related": [
+      "llama-cpp",
+      "openai-compatible-api",
+      "localhost",
+      "chat-template",
+      "mmproj",
+      "speculative-decoding",
+      "open-webui",
+      "endpoint"
+    ],
+    "diagramIds": [
+      "local-stack"
+    ],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+      "https://huggingface.co/docs/hub/gguf-llamacpp"
+    ]
+  },
+  {
+    "id": "ollama",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 50,
+    "level": 1,
+    "names": [
+      "Ollama"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Популярная программа для запуска языковых моделей одной командой, например `ollama run gemma4`. Сама скачивает модель, держит её в памяти и даёт локальный API.",
+    "deeper": "Ollama прячет почти все настройки: не нужно выбирать файл кванта, задавать слои и шаблоны — у моделей из каталога ollama.com всё уже прописано. Работает как фоновый сервис: есть приложение для Mac и Windows, команда ollama в терминале и API на порту 11434.\n\nНа Mac у Ollama с 2026 года есть движок MLX для MLX-версий моделей, например gemma4:12b-mlx, а файлы GGUF она запускает через llama.cpp. Модели можно брать из своего каталога или прямо с Hugging Face. Есть и облачные модели, которые работают не у тебя, а на серверах Ollama.",
+    "core": "**Главные команды.**\n- `ollama run gemma4` — скачать модель и открыть чат.\n- `ollama pull`, `ollama ls`, `ollama rm` — скачать, показать, удалить модели.\n- `ollama ps` — какие модели в памяти, сколько занимают, какая доля на GPU и какой выделен контекст.\n- `ollama stop` — выгрузить модель из памяти.\n- `ollama run hf.co/<автор>/<репозиторий>:Q4_K_M` — GGUF с Hugging Face с нужным квантом.\n\n**Подводные камни.**\n- Контекст по умолчанию зависит от видеопамяти: меньше 24 ГБ — 4096 токенов. Для агентов и кода документация советует от 64 000. Меняется ползунком в приложении или переменной OLLAMA_CONTEXT_LENGTH.\n- Через 5 минут без запросов модель выгружается, и следующий ответ ждёт загрузки. Меняется параметром keep_alive.\n- Сервер слушает только 127.0.0.1. Чтобы пустить устройства из сети, задают OLLAMA_HOST.\n- Названия в каталоге короткие, и не всегда понятно, какой квант скачан. Это видно на странице модели.\n\n**Когда Ollama, а когда другое.** Ollama удобна как фоновый API для агентов и других программ. Чтобы выбирать и сравнивать модели глазами, удобнее LM Studio, для полного контроля — llama.cpp.",
+    "example": "`ollama run gemma4` — после скачивания у тебя чат с моделью Google прямо в терминале, а Open WebUI или редактор кода подключаются к http://localhost:11434.",
+    "code": "ollama run gemma4\nollama ps",
+    "analogy": "Ollama — кофемашина с капсулами: вставил капсулу, нажал кнопку, получил кофе. Тонко настроить помол нельзя, зато быстро и без ошибок.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "llama-cpp",
+        "note": "llama.cpp — движок с ручными настройками; Ollama — оболочка, которая выбирает настройки за тебя и использует llama.cpp или MLX внутри."
+      },
+      {
+        "id": "lm-studio",
+        "note": "LM Studio — приложение с окном, где видно кванты и настройки; Ollama чаще работает фоном как API."
+      }
+    ],
+    "related": [
+      "llama-cpp",
+      "lm-studio",
+      "keep-alive",
+      "context-size",
+      "ollama-modelfile",
+      "open-webui",
+      "openai-compatible-api",
+      "localhost"
+    ],
+    "diagramIds": [
+      "local-stack"
+    ],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/ollama/ollama",
+      "https://docs.ollama.com/faq",
+      "https://docs.ollama.com/context-length",
+      "https://ollama.com/blog/mlx",
+      "https://ollama.com/blog/improved-performance-and-model-support-with-gguf",
+      "https://huggingface.co/docs/hub/ollama"
+    ]
+  },
+  {
+    "id": "ollama-modelfile",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 60,
+    "level": 3,
+    "names": [
+      "Modelfile",
+      "Ollama Modelfile"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Текстовый рецепт модели для Ollama: из какого файла её собрать, с какими параметрами, системным промптом и шаблоном чата.",
+    "deeper": "Modelfile похож на Dockerfile. Строка FROM указывает основу: модель из каталога, файл GGUF или папку с safetensors. Дальше PARAMETER задаёт настройки вроде temperature и num_ctx, SYSTEM — системный промпт, TEMPLATE — шаблон чата.\n\nКоманда `ollama create имя -f Modelfile` собирает новую модель под твоим именем. Так делают, например, переводчика с фиксированным промптом или модель с увеличенным контекстом, чтобы не задавать его каждый раз. Через Modelfile же подключают скачанный вручную GGUF.",
+    "core": null,
+    "example": "Modelfile из трёх строк: FROM gemma4, PARAMETER num_ctx 32768 и SYSTEM с инструкцией отвечать по-русски. После `ollama create` модель с этими настройками доступна под новым именем.",
+    "code": "FROM gemma4\nPARAMETER num_ctx 32768\nSYSTEM Отвечай по-русски и кратко.",
+    "analogy": "Modelfile — карточка рецепта: основа, специи и подача записаны один раз, дальше блюдо готовится по ней без вопросов.",
+    "etymology": "По аналогии с Dockerfile — файлом-рецептом контейнера в Docker.",
+    "confusedWith": [],
+    "related": [
+      "ollama",
+      "system-prompt",
+      "chat-template",
+      "context-size",
+      "temperature",
+      "dockerfile"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://docs.ollama.com/modelfile",
+      "https://ollama.com/blog/improved-performance-and-model-support-with-gguf"
+    ]
+  },
+  {
+    "id": "lm-studio",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 70,
+    "level": 1,
+    "names": [
+      "LM Studio"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Приложение для Mac, Windows и Linux: каталог моделей, чат и локальный сервер в одном окне. На Mac запускает модели и в GGUF, и в формате MLX.",
+    "deeper": "LM Studio — самый наглядный способ начать. Ищешь модель прямо в приложении, видишь все кванты с размерами, скачиваешь и сразу общаешься.\n\nВнутри два движка: llama.cpp для файлов GGUF и, на Mac с Apple Silicon, MLX. Настройки — контекст, слои на GPU, квантование KV-кэша, сэмплеры — меняются мышкой.\n\nВключив сервер, получаешь OpenAI-совместимый API на порту 1234. Есть и консольная утилита lms, чтобы управлять всем без окна.",
+    "core": "**С чего начать на Mac.**\n- Нужны Apple Silicon и macOS 14 или новее. Рекомендуется от 16 ГБ памяти; на 8 ГБ — только небольшие модели с коротким контекстом.\n- У популярных моделей часто есть версии GGUF и MLX. Попробуй обе: какая быстрее на твоём Mac, ту и оставь.\n\n**Полезные возможности.**\n- Спекулятивное декодирование с моделью-черновиком.\n- Эндпоинты, совместимые с API OpenAI и Anthropic: к модели подключаются редакторы, агенты и свои скрипты.\n- `lms get`, `lms load`, `lms ls`, `lms server start` — то же самое из терминала.\n\n**Подводные камни.**\n- Размер контекста задаётся при загрузке модели. От него зависит и длина документа, который модель удержит, и расход памяти.\n- Чем больше контекст, тем больше памяти уходит на KV-кэш. Если Mac начал тормозить, уменьши контекст или включи квантование кэша.\n- Модели занимают много места. Папка моделей видна в настройках — удаляй ненужное.\n\n**Когда LM Studio, а когда Ollama.** LM Studio — чтобы выбирать, сравнивать и настраивать модели глазами. Ollama — чтобы держать модель фоном для других программ.",
+    "example": "В поиске LM Studio вводишь qwen, выбираешь версию MLX в 4 битах и через минуту общаешься. Включив сервер, подключаешь к модели свой скрипт по адресу http://localhost:1234/v1.",
+    "code": "lms ls\nlms server start",
+    "analogy": "Ollama — кофемашина с капсулами, LM Studio — кофемашина с экраном и настройками: те же зёрна, но видно, что выбираешь.",
+    "etymology": "LM — language model, «языковая модель»; studio — «студия», рабочее место.",
+    "confusedWith": [
+      {
+        "id": "ollama",
+        "note": "Ollama почти всё решает за тебя и работает фоном; в LM Studio видны кванты и настройки каждой модели."
+      }
+    ],
+    "related": [
+      "llama-cpp",
+      "mlx",
+      "ollama",
+      "speculative-decoding",
+      "openai-compatible-api",
+      "context-size",
+      "kv-cache-quantization",
+      "gemma"
+    ],
+    "diagramIds": [
+      "local-stack"
+    ],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://lmstudio.ai/docs/app",
+      "https://lmstudio.ai/docs/app/system-requirements",
+      "https://lmstudio.ai/docs/developer/openai-compat",
+      "https://lmstudio.ai/docs/cli",
+      "https://lmstudio.ai/docs/app/advanced/speculative-decoding"
+    ]
+  },
+  {
+    "id": "mlx",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 80,
+    "level": 1,
+    "names": [
+      "MLX",
+      "Apple MLX"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Фреймворк машинного обучения от Apple для Mac с Apple Silicon. Устроен под общую память: процессор и видеоядра работают с одними данными без копирования.",
+    "deeper": "MLX сделали исследователи Apple. По удобству он похож на NumPy и PyTorch, есть API для Python, Swift, C и C++. Главная особенность — работа с общей памятью Mac: массивы не нужно перекладывать из оперативной памяти в видеопамять.\n\nДля обычного пользователя MLX — это прежде всего движок и формат моделей. Ollama запускает на нём MLX-версии моделей, LM Studio предлагает его вторым движком рядом с llama.cpp, а в организации mlx-community на Hugging Face лежат готовые MLX-версии популярных моделей.",
+    "core": "**Что запускают через MLX.**\n- Языковые модели — пакет mlx-lm.\n- Картинки — mflux: FLUX.2, Z-Image, Qwen Image и другие модели, переписанные на MLX.\n- Речь, эмбеддинги и модели, понимающие картинки, — отдельные пакеты сообщества.\n\n**MLX или GGUF на Mac.**\n- Одна и та же модель часто есть в обоих форматах. MLX-версии обычно квантованы в 3–8 бит, GGUF — в квантах вроде Q4_K_M.\n- Скорость зависит от модели и версий движков. Сравни обе на своей машине — в LM Studio это пара кликов.\n- GGUF работает на любом железе, MLX — только на Mac с Apple Silicon.\n\n**Новые чипы.** В видеоядрах M5 появились Neural Accelerators — блоки для матричных вычислений. Движок MLX в Ollama использует их, чтобы быстрее обрабатывать промпт и генерировать ответ.\n\n**Пределы.** MLX считает только на процессоре и видеоядрах, Neural Engine он не использует. Модели, которые почти не помещаются в доступную видеоядрам память, сильно замедляются; mlx-lm предупреждает об этом и предлагает поднять лимит через `iogpu.wired_limit_mb`.",
+    "example": "В LM Studio у модели две версии: GGUF Q4_K_M и MLX 4bit. Загружаешь по очереди, задаёшь одинаковый вопрос и смотришь, где выше скорость в токенах в секунду.",
+    "code": null,
+    "analogy": "CUDA — родной язык видеокарт NVIDIA, MLX — родной язык чипов Apple: программа на нём использует Mac без переводчика.",
+    "etymology": "ML в названии — machine learning, «машинное обучение».",
+    "confusedWith": [
+      {
+        "id": "metal",
+        "note": "Metal — низкоуровневый интерфейс Apple к видеоядрам; MLX — фреймворк машинного обучения, который работает поверх Metal."
+      },
+      {
+        "id": "gguf",
+        "note": "GGUF — формат для llama.cpp на любом железе; MLX-модели хранятся в safetensors со своей разметкой и работают только на Mac."
+      }
+    ],
+    "related": [
+      "mlx-lm",
+      "apple-silicon",
+      "unified-memory",
+      "metal",
+      "lm-studio",
+      "ollama",
+      "mflux",
+      "gguf"
+    ],
+    "diagramIds": [
+      "local-stack"
+    ],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/ml-explore/mlx",
+      "https://ml-explore.github.io/mlx/build/html/index.html",
+      "https://huggingface.co/mlx-community",
+      "https://ollama.com/blog/mlx",
+      "https://github.com/mflux-community/mflux"
+    ]
+  },
+  {
+    "id": "mlx-lm",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 90,
+    "level": 2,
+    "names": [
+      "mlx-lm",
+      "mlx-community"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Пакет на MLX для запуска и квантования языковых моделей на Mac. Скачивает модели с Hugging Face, открывает чат в терминале и поднимает локальный сервер.",
+    "deeper": "Ставится командой `pip install mlx-lm`. Дальше `mlx_lm.chat` открывает чат в терминале, `mlx_lm.generate` выдаёт ответ на один промпт, `mlx_lm.server` поднимает сервер.\n\nГотовые модели лежат в организации mlx-community на Hugging Face. В названии обычно указана разрядность, например Llama-3.2-3B-Instruct-4bit. Если нужной версии нет, `mlx_lm.convert -q` сама сделает 4-битную из исходной модели и при желании выложит её на Hugging Face. Пакет развивают в Apple вместе с самим MLX.",
+    "core": "**Типичные команды.**\n- `mlx_lm.chat --model mlx-community/<модель>` — чат в терминале.\n- `mlx_lm.convert --model <исходная модель> -q` — квантовать в 4 бита; с `--upload-repo` — сразу выложить на Hugging Face.\n- `mlx_lm.server --model <модель>` — локальный API.\n\n**Большие модели.** Если модель занимает почти всю память, mlx-lm предупреждает, что генерация будет медленной. Если модель всё же помещается в физическую память, помогает поднять системный лимит закреплённой памяти: `sudo sysctl iogpu.wired_limit_mb=N`, где N больше размера модели в мегабайтах, но меньше всей памяти Mac. Закрепление памяти в mlx-lm работает на macOS 15 и новее.\n\n**Кэш промпта.** `mlx_lm.cache_prompt` сохраняет уже обработанный длинный промпт, например большой документ, чтобы следующие вопросы к нему начинались без повторной обработки.\n\n**Когда mlx-lm, а когда LM Studio.** LM Studio использует тот же MLX и удобнее для повседневной работы. mlx-lm нужен для скриптов, квантования своих моделей и экспериментов.",
+    "example": "Нужной модели нет в MLX-формате? `mlx_lm.convert --model mistralai/Mistral-7B-Instruct-v0.3 -q` — и через несколько минут у тебя своя 4-битная версия в папке mlx_model.",
+    "code": "pip install mlx-lm\nmlx_lm.chat --model mlx-community/Llama-3.2-3B-Instruct-4bit",
+    "analogy": "MLX — мотор, mlx-lm — готовый автомобиль на этом моторе, собранный специально для языковых моделей.",
+    "etymology": "LM — language model, «языковая модель».",
+    "confusedWith": [
+      {
+        "id": "mlx",
+        "note": "MLX — общий фреймворк для любых вычислений; mlx-lm — пакет на нём именно для языковых моделей."
+      }
+    ],
+    "related": [
+      "mlx",
+      "lm-studio",
+      "gpu-wired-limit",
+      "quantization",
+      "hugging-face",
+      "apple-silicon",
+      "quant-uploaders",
+      "pip"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/ml-explore/mlx-lm",
+      "https://huggingface.co/mlx-community"
+    ]
+  },
+  {
+    "id": "vllm",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 100,
+    "level": 2,
+    "names": [
+      "vLLM"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Открытый серверный движок, чтобы быстро обслуживать языковой моделью много пользователей сразу. Стандартный выбор для своего API на арендованной видеокарте.",
+    "deeper": "vLLM вырос из исследования PagedAttention: KV-кэш хранится небольшими страницами, как память в операционной системе, и почти не тратится впустую. Вместе с непрерывным батчингом это позволяет обслуживать много параллельных запросов на одной видеокарте.\n\nМодель запускается командой `vllm serve`, после чего доступен OpenAI-совместимый API. Поддерживаются видеокарты NVIDIA, AMD и Intel, процессоры, а через плагины — TPU, Apple Silicon и другое железо.\n\nДля одного человека в чате vLLM избыточен: его сила — в нагрузке.",
+    "core": "**Где vLLM уместен.**\n- Свой API на арендованной видеокарте: модель на RunPod, к которой обращается твоё приложение.\n- Пакетная обработка: прогнать через модель десятки тысяч текстов.\n- Serverless: у RunPod есть готовые воркеры на vLLM.\n\n**Что нужно знать.**\n- Основной формат — safetensors: полная точность, FP8 и квантованные форматы для серверов. Поддержку GGUF документация называет сильно экспериментальной.\n- vLLM заранее резервирует большую часть видеопамяти под KV-кэш. Так задумано, это не утечка.\n- По умолчанию сервер работает на http://localhost:8000.\n- Параметры генерации по умолчанию берутся из generation_config.json модели, если он есть.\n\n**vLLM, SGLang или llama.cpp.**\n- vLLM и SGLang — для многих пользователей и максимальной суммарной скорости на серверных видеокартах.\n- llama.cpp — для одного пользователя, ограниченной памяти и любого железа, включая Mac.",
+    "example": "`vllm serve Qwen/Qwen3-8B` на арендованной RTX 4090 — и твой бот обращается к модели по адресу пода на порту 8000, как к OpenAI.",
+    "code": "pip install vllm\nvllm serve Qwen/Qwen3-8B",
+    "analogy": "llama.cpp — домашняя кухня на одного, vLLM — ресторанная кухня: всё устроено так, чтобы одновременно выдавать сотни блюд.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "llama-cpp",
+        "note": "llama.cpp рассчитан на одного пользователя и любое железо; vLLM — на сервер с видеокартой и много одновременных запросов."
+      }
+    ],
+    "related": [
+      "sglang",
+      "continuous-batching",
+      "kv-cache",
+      "openai-compatible-api",
+      "serverless",
+      "tensorrt-llm",
+      "cloud-gpu"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/vllm-project/vllm",
+      "https://docs.vllm.ai/en/latest/getting_started/quickstart.html",
+      "https://docs.vllm.ai/en/latest/features/quantization/gguf.html",
+      "https://docs.vllm.ai/en/latest/cli/serve.html",
+      "https://docs.runpod.io/serverless/vllm/overview"
+    ]
+  },
+  {
+    "id": "sglang",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 110,
+    "level": 3,
+    "names": [
+      "SGLang"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Открытый серверный движок для LLM, главный конкурент vLLM. Особенно силён в агентных сценариях и запросах с общим началом; умеет генерировать и картинки с видео.",
+    "deeper": "SGLang, как и vLLM, нужен, когда модель обслуживает много запросов: свой API, агенты, пакетная обработка. Его фирменная идея — RadixAttention: общий префикс разных запросов, например длинный системный промпт, хранится в кэше один раз и переиспользуется.\n\nРаботает на видеокартах NVIDIA и AMD, на TPU и, в декабре 2026 года, на Mac через Metal и MLX. В пакет входит и SGLang Diffusion — движок для картинок, видео и аудио.",
+    "core": null,
+    "example": "Агент делает сотни запросов с одинаковым системным промптом на 10 тысяч токенов. SGLang обработает этот промпт один раз и дальше будет брать его из кэша.",
+    "code": null,
+    "analogy": "Если vLLM — ресторанная кухня, то SGLang — кухня, где общие заготовки делают один раз на все заказы.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "vllm",
+        "note": "Оба — серверные движки для многих пользователей; SGLang особенно хорош, когда у запросов длинное общее начало."
+      }
+    ],
+    "related": [
+      "vllm",
+      "kv-cache",
+      "prompt-caching",
+      "continuous-batching",
+      "openai-compatible-api"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/sgl-project/sglang",
+      "https://docs.sglang.io/"
+    ]
+  },
+  {
+    "id": "tensorrt-llm",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 120,
+    "level": 3,
+    "names": [
+      "TensorRT-LLM",
+      "TensorRT LLM"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Библиотека NVIDIA для запуска LLM на её видеокартах с максимальной производительностью. Сложнее vLLM в настройке и работает только на NVIDIA.",
+    "deeper": "TensorRT-LLM использует специальные ядра NVIDIA для типичных операций, включая форматы FP8 и FP4 на новых поколениях видеокарт, и собственную среду выполнения. NVIDIA продвигает её как способ выжать максимум из Hopper и Blackwell.\n\nПлата за скорость — сложность: больше шагов при установке, меньше гибкости, только видеокарты NVIDIA. Поэтому её чаще используют компании, обслуживающие модели в больших масштабах, а для собственных экспериментов берут vLLM или SGLang. Кроме языковых моделей, библиотека поддерживает и генерацию изображений и видео.",
+    "core": null,
+    "example": "Большой сервис на картах Blackwell пробует TensorRT-LLM, чтобы обслуживать тот же поток запросов меньшим числом видеокарт.",
+    "code": null,
+    "analogy": "vLLM — хороший универсальный автомобиль, TensorRT-LLM — гоночный болид от производителя трассы: быстрее, но ездит только по ней.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "vllm",
+        "note": "vLLM — открытый и универсальный движок; TensorRT-LLM — решение NVIDIA, заточенное под её видеокарты."
+      }
+    ],
+    "related": [
+      "vllm",
+      "sglang",
+      "nvidia",
+      "cuda",
+      "blackwell",
+      "fp8",
+      "hopper"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/NVIDIA/TensorRT-LLM"
+    ]
+  },
+  {
+    "id": "exllama",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 130,
+    "level": 3,
+    "names": [
+      "ExLlamaV3",
+      "ExLlamaV2",
+      "TabbyAPI"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Движок для быстрого запуска квантованных LLM на игровых видеокартах NVIDIA и AMD. Использует собственные форматы EXL2 и EXL3 с гибкой разрядностью.",
+    "deeper": "ExLlama рассчитан на тех, у кого есть игровая видеокарта и хочется уместить в неё модель побольше. Формат EXL3, основанный на методе QTIP, позволяет выбрать разрядность точно под объём видеопамяти и хорошо держит качество на низких битах; KV-кэш тоже можно сжать до 2–8 бит.\n\nExLlamaV2 больше не развивается, работа продолжается в ExLlamaV3. Сервером с OpenAI-совместимым API для него служит TabbyAPI. Работает на NVIDIA с CUDA начиная с поколения Turing и на AMD RDNA с ROCm; на Mac не работает.",
+    "core": null,
+    "example": "На RTX 4090 с 24 ГБ модель на 32B в EXL3 с 4 битами на вес помещается вместе с приличным контекстом.",
+    "code": null,
+    "analogy": "GGUF — готовая одежда стандартных размеров, EXL3 — пошив по мерке: разрядность подбирают точно под твою видеокарту.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "exl3",
+        "note": "EXL3 и EXL2 — форматы квантованных файлов; ExLlamaV3 — движок, который их запускает."
+      },
+      {
+        "id": "gguf",
+        "note": "GGUF работает почти везде, включая Mac и CPU; EXL3 — только на видеокартах NVIDIA и AMD, зато разрядность подбирается гибче."
+      }
+    ],
+    "related": [
+      "gguf",
+      "exl3",
+      "llama-cpp",
+      "nvidia",
+      "rtx-4090",
+      "textgen"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/turboderp-org/exllamav3",
+      "https://github.com/turboderp-org/exllamav2",
+      "https://github.com/theroyallab/tabbyAPI"
+    ]
+  },
+  {
+    "id": "textgen",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 140,
+    "level": 3,
+    "names": [
+      "TextGen",
+      "text-generation-webui",
+      "oobabooga"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Открытое приложение для локальных LLM от разработчика oobabooga, раньше называлось text-generation-webui. Поддерживает несколько движков и умеет обучать LoRA.",
+    "deeper": "Долгое время text-generation-webui был главным веб-интерфейсом для локальных языковых моделей. Теперь проект называется TextGen и выпускается как настольное приложение для Linux, Windows и macOS.\n\nВнутри можно переключать движки без перезапуска: llama.cpp, ik_llama.cpp, Transformers, ExLlamaV3 и TensorRT-LLM. Есть API, совместимый с OpenAI и Anthropic, вызов инструментов с поддержкой MCP и вкладка для обучения LoRA. Портативные сборки работают с GGUF, остальные форматы требуют полной установки.",
+    "core": null,
+    "example": "Хочешь сравнить одну модель в GGUF и EXL3 на своей видеокарте — в TextGen это делается переключением движка в одном интерфейсе.",
+    "code": null,
+    "analogy": "TextGen — мастерская с полным набором инструментов: сложнее, чем LM Studio, зато можно поменять почти всё.",
+    "etymology": "oobabooga — ник автора проекта на GitHub.",
+    "confusedWith": [
+      {
+        "id": "lm-studio",
+        "note": "LM Studio проще и закрыт по коду; TextGen открыт, поддерживает больше движков и умеет обучать LoRA."
+      }
+    ],
+    "related": [
+      "llama-cpp",
+      "exllama",
+      "lm-studio",
+      "lora",
+      "openai-compatible-api",
+      "open-webui"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/oobabooga/textgen"
+    ]
+  },
+  {
+    "id": "open-webui",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 150,
+    "level": 2,
+    "names": [
+      "Open WebUI"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Открытый веб-интерфейс в стиле ChatGPT для своих моделей. Сам модели не запускает, а подключается к Ollama или любому OpenAI-совместимому серверу.",
+    "deeper": "Open WebUI превращает локальную модель в привычный чат: история диалогов, работа с документами, несколько пользователей, выбор модели из списка. Разворачивается на твоём компьютере или сервере и может работать полностью без интернета.\n\nПодключить можно Ollama, llama-server, LM Studio, vLLM и облачные API — всё, что говорит на языке OpenAI. Так в одном окне оказываются и локальные модели, и, например, модели через OpenRouter.",
+    "core": "**Как поставить.**\n- `pip install open-webui`, затем `open-webui serve` — интерфейс откроется на http://localhost:8080.\n- Через Docker: в типичной команде контейнер публикуется на порту 3000, и интерфейс доступен на http://localhost:3000.\n- Есть образ со встроенной Ollama — всё в одном контейнере.\n\n**Что умеет.**\n- Чат с локальными и облачными моделями в одном окне.\n- Работа с файлами: загрузил документ — модель отвечает по нему.\n- Учётные записи для нескольких людей: удобно, когда модель крутится на одном мощном компьютере, а пользуется вся семья или команда.\n- Агенты и инструменты.\n\n**Подводные камни.**\n- Если Open WebUI в Docker, а Ollama на самом Mac, localhost внутри контейнера указывает на сам контейнер. Нужен адрес host.docker.internal — в официальной команде запуска он уже прописан.\n- Длина контекста задаётся на стороне сервера модели. Если ответы по длинному документу странные, проверь контекст в Ollama или LM Studio.\n- Интерфейс доступен всем, кто достучится до порта. Если открываешь его в сеть, следи за учётными записями и паролями.",
+    "example": "Ollama работает на Mac, Open WebUI — в Docker, и у тебя дома свой ChatGPT: с историей, документами и без отправки данных наружу.",
+    "code": "pip install open-webui\nopen-webui serve",
+    "analogy": "Ollama — двигатель, Open WebUI — салон с рулём и приборной панелью.",
+    "etymology": "WebUI — web user interface, «интерфейс в браузере».",
+    "confusedWith": [
+      {
+        "id": "ollama",
+        "note": "Ollama запускает модель и отвечает на запросы; Open WebUI только показывает чат и пересылает сообщения серверу модели."
+      }
+    ],
+    "related": [
+      "ollama",
+      "llama-server",
+      "openai-compatible-api",
+      "localhost",
+      "rag",
+      "lm-studio",
+      "docker",
+      "docker-compose"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/open-webui/open-webui",
+      "https://docs.openwebui.com/"
+    ]
+  },
+  {
+    "id": "jan",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 160,
+    "level": 3,
+    "names": [
+      "Jan"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Открытое настольное приложение для чата с локальными моделями. Работает на llama.cpp, подключается и к облачным API, даёт локальный сервер на порту 1337.",
+    "deeper": "Jan — open-source альтернатива LM Studio: чат, загрузка моделей, настройки и OpenAI-совместимый сервер по адресу localhost:1337. Внутри — встроенный движок llama.cpp.\n\nКроме локальных моделей можно подключить облачные: OpenAI, Anthropic, Mistral, Groq и другие, чтобы переключаться между ними в одном окне. Для Mac разработчики называют ориентиры по памяти: 8 ГБ — для моделей на 3B, 16 ГБ — на 7B, 32 ГБ — на 13B.",
+    "core": null,
+    "example": "Хочешь приложение как LM Studio, но с открытым кодом — ставишь Jan, скачиваешь модель и общаешься офлайн, а при необходимости переключаешься на Claude в том же окне.",
+    "code": null,
+    "analogy": "Jan — как LM Studio с открытыми чертежами: можно посмотреть и изменить, как всё устроено.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "lm-studio",
+        "note": "Оба — настольные приложения для локальных моделей; у Jan открытый код и встроенное подключение к облачным API."
+      }
+    ],
+    "related": [
+      "lm-studio",
+      "llama-cpp",
+      "ollama",
+      "openai-compatible-api",
+      "localhost"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/janhq/jan",
+      "https://jan.ai/docs/desktop/mac"
+    ]
+  },
+  {
+    "id": "koboldcpp",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 170,
+    "level": 3,
+    "names": [
+      "KoboldCpp"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Программа одним файлом для запуска GGUF-моделей без установки. Построена на llama.cpp и особенно любима теми, кто пишет с моделью истории и играет в ролевые игры.",
+    "deeper": "KoboldCpp скачиваешь как один исполняемый файл для Windows, Linux или macOS, выбираешь в окне запуска GGUF-модель и открываешь интерфейс KoboldAI Lite в браузере на localhost:5001.\n\nИнтерфейс заточен под истории и ролевые игры: память, сведения о мире, заметки автора, карточки персонажей. При этом программа умеет больше, чем текст: генерацию картинок, распознавание речи через Whisper и синтез речи. Есть API, совместимые с OpenAI, Ollama, A1111 и ComfyUI, поэтому её подключают к другим приложениям.",
+    "core": null,
+    "example": "Для интерактивной истории с постоянными персонажами берёшь KoboldCpp: мир и герои описаны в отдельных полях, и программа сама подставляет их в запрос.",
+    "code": null,
+    "analogy": "KoboldCpp — швейцарский нож в одном файле: открыл и работаешь, а внутри неожиданно много инструментов.",
+    "etymology": "Kobold — кобольд, существо из немецкого фольклора, по имени проекта KoboldAI; Cpp — указание на C++ и родство с llama.cpp.",
+    "confusedWith": [],
+    "related": [
+      "llama-cpp",
+      "gguf",
+      "lm-studio",
+      "stt",
+      "tts"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/LostRuins/koboldcpp"
+    ]
+  },
+  {
+    "id": "draw-things",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 180,
+    "level": 2,
+    "names": [
+      "Draw Things"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Приложение для генерации картинок и видео на Mac, iPhone и iPad. Работает офлайн и поддерживает SDXL, FLUX, Qwen Image, Wan и обучение LoRA прямо на устройстве.",
+    "deeper": "Draw Things — самый простой способ генерировать локально на Mac без ComfyUI и Python. Приложение бесплатное, ставится из App Store, а модели скачиваются из встроенного списка или импортируются из файлов.\n\nПриложение использует встроенные фреймворки Apple, чтобы работать быстрее на Apple Silicon. Есть ControlNet, инпейнтинг и аутпейнтинг, редактор позы и обучение LoRA на устройстве. Поддерживаются картиночные и видеомодели: SDXL, FLUX.1 и FLUX.2, Qwen Image, Z Image, Wan 2.2, LTX-2.3 и другие.",
+    "core": "**Когда Draw Things, а когда ComfyUI.**\n- Draw Things ставится из App Store, без Python, зависимостей и кастомных нод. Подходит, чтобы быстро генерировать и пробовать модели на Mac.\n- ComfyUI нужен, когда требуется сложный граф: свои цепочки обработки, редкие кастомные ноды, точное повторение чужого воркфлоу.\n\n**Что умеет.**\n- Текст в картинку, картинка в картинку, инпейнтинг и аутпейнтинг.\n- ControlNet и редактор позы.\n- LoRA: подключение готовых и обучение своих прямо на устройстве.\n- Видеомодели вроде Wan 2.2 и LTX-2.3.\n- Всё офлайн: промпты и картинки остаются на устройстве.\n\n**Что учесть на Mac с 16 ГБ.**\n- Тяжёлые модели вроде Qwen Image и FLUX.2 весят десятки гигабайт в полной точности. Выбирай квантованные версии, если приложение их предлагает.\n- Видео генерируется заметно дольше, чем на видеокартах NVIDIA. Для серьёзной работы с Wan выгоднее арендовать облачную видеокарту.\n- Модели занимают много места на диске — следи за свободным местом.",
+    "example": "Скачал Draw Things из App Store, выбрал в списке SDXL — и через пару минут генерируешь картинки на MacBook прямо в самолёте.",
+    "code": null,
+    "analogy": "ComfyUI — конструктор, из которого собираешь свою камеру. Draw Things — готовый фотоаппарат с хорошими настройками.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "comfyui-mac",
+        "note": "ComfyUI на Mac — гибкий граф нод на PyTorch и MPS; Draw Things — готовое приложение из App Store со своим движком."
+      }
+    ],
+    "related": [
+      "comfyui-mac",
+      "sdxl",
+      "lora",
+      "controlnet",
+      "apple-silicon",
+      "local-inference",
+      "mflux"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://drawthings.ai",
+      "https://apps.apple.com/us/app/draw-things-offline-ai-art/id6444050820"
+    ]
+  },
+  {
+    "id": "mflux",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 190,
+    "level": 3,
+    "names": [
+      "mflux",
+      "MFLUX"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Открытый проект, который переписывает модели генерации картинок на MLX: FLUX.2, Z-Image, Qwen Image и другие. Запуск на Mac из командной строки.",
+    "deeper": "MFLUX начинался как построчный перенос FLUX на MLX, а теперь поддерживает много семейств моделей. Модели реализованы с нуля на MLX, без PyTorch, и работают на видеоядрах Mac напрямую.\n\nСтавится через uv: `uv tool install --upgrade mflux`. Для каждой модели своя команда, например mflux-generate-z-image-turbo. Есть квантование для экономии памяти и Python API, но графического интерфейса нет — только терминал и код. Зато его удобно встраивать в свои скрипты.",
+    "core": null,
+    "example": "Нужно сгенерировать сотню картинок скриптом прямо на Mac — mflux запускается из терминала, и его легко вызвать в цикле.",
+    "code": "uv tool install --upgrade mflux",
+    "analogy": "Draw Things — фотоаппарат с экраном, mflux — тот же объектив, но управляемый из командной строки.",
+    "etymology": "MFLUX — MLX плюс FLUX: проект начинался с переноса FLUX на MLX.",
+    "confusedWith": [],
+    "related": [
+      "mlx",
+      "draw-things",
+      "apple-silicon",
+      "comfyui-mac",
+      "quantization"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://github.com/mflux-community/mflux"
+    ]
+  },
+  {
+    "id": "quant-uploaders",
+    "category": "local",
+    "subcategory": "tools",
+    "order": 200,
+    "level": 3,
+    "names": [
+      "Quant uploaders",
+      "bartowski / unsloth",
+      "Авторы квантов"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": "Авторы квантованных версий",
+    "gist": "Люди и организации на Hugging Face, которые выкладывают готовые квантованные версии чужих моделей: bartowski, unsloth, lmstudio-community, ggml-org, mlx-community.",
+    "deeper": "Авторы моделей обычно публикуют веса в полной точности. GGUF- и MLX-версии для локального запуска чаще делают другие: берут модель, квантуют её в десяток вариантов и выкладывают с таблицей размеров.\n\nУ bartowski — широкий набор GGUF-квантов, сделанных с imatrix. У unsloth — собственные динамические кванты с пометкой UD в названии; команда также известна исправлениями шаблонов чата и ошибок в моделях. ggml-org — организация разработчиков llama.cpp, mlx-community — версии для MLX.",
+    "core": null,
+    "example": "Ищешь Qwen в GGUF и видишь репозитории bartowski и unsloth. Сравниваешь размеры квантов и берёшь тот, что помещается в память с запасом под контекст.",
+    "code": null,
+    "analogy": "Студия выпускает фильм в исходнике, а раздатчики квантов — в разных размерах: для телефона, ноутбука и телевизора.",
+    "etymology": null,
+    "confusedWith": [],
+    "related": [
+      "gguf",
+      "hugging-face",
+      "imatrix",
+      "choosing-a-quant",
+      "mlx-lm",
+      "chat-template"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://huggingface.co/bartowski",
+      "https://huggingface.co/unsloth",
+      "https://docs.unsloth.ai/basics/unsloth-dynamic-2.0-ggufs",
+      "https://huggingface.co/ggml-org",
+      "https://huggingface.co/mlx-community"
+    ]
+  }
+]

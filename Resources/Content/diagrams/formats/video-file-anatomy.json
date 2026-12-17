@@ -1,0 +1,166 @@
+{
+  "id": "video-file-anatomy",
+  "category": "formats",
+  "type": "stack",
+  "title": {
+    "ru": "Контейнер и кодек: что внутри видеофайла",
+    "en": "Container vs codec: what is inside a video file"
+  },
+  "caption": {
+    "ru": "Расширение называет только коробку. Внутри — дорожки, и у каждой свой кодек; после декодирования они снова становятся кадрами и звуком.",
+    "en": "The extension names only the box. Inside are tracks, each with its own codec; decoding turns them back into frames and sound."
+  },
+  "layers": [
+    {
+      "id": "file",
+      "label": {
+        "ru": "Файл clip.mp4",
+        "en": "File clip.mp4"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "расширение говорит только о контейнере",
+        "en": "the extension only tells you the container"
+      },
+      "termId": "file-extension"
+    },
+    {
+      "id": "box",
+      "label": {
+        "ru": "Контейнер MP4",
+        "en": "MP4 container"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "коробка с дорожками; бывает MOV, MKV, WebM",
+        "en": "a box of tracks; could also be MOV, MKV, WebM"
+      },
+      "termId": "container-vs-codec",
+      "children": [
+        {
+          "id": "vtrack",
+          "label": {
+            "ru": "Видео: H.264",
+            "en": "Video: H.264"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "или H.265, AV1, ProRes",
+            "en": "or H.265, AV1, ProRes"
+          },
+          "termId": "h264"
+        },
+        {
+          "id": "atrack",
+          "label": {
+            "ru": "Звук: AAC",
+            "en": "Audio: AAC"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "или Opus, MP3",
+            "en": "or Opus, MP3"
+          },
+          "termId": "aac"
+        },
+        {
+          "id": "meta",
+          "label": {
+            "ru": "Метаданные",
+            "en": "Metadata"
+          },
+          "role": "note",
+          "sublabel": {
+            "ru": "дата, обложка, workflow ComfyUI",
+            "en": "date, cover, ComfyUI workflow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "decoded",
+      "label": {
+        "ru": "Кадры и звуковая волна",
+        "en": "Frames and sound wave"
+      },
+      "role": "output",
+      "sublabel": {
+        "ru": "то, что получает плеер после декодирования",
+        "en": "what the player gets after decoding"
+      },
+      "termId": "encode-decode",
+      "children": [
+        {
+          "id": "frames",
+          "label": {
+            "ru": "Кадры",
+            "en": "Frames"
+          },
+          "role": "output",
+          "sublabel": {
+            "ru": "например, 24 в секунду",
+            "en": "for example, 24 per second"
+          },
+          "termId": "fps"
+        },
+        {
+          "id": "wave",
+          "label": {
+            "ru": "Звук",
+            "en": "Sound"
+          },
+          "role": "output",
+          "sublabel": {
+            "ru": "48 000 отсчётов в секунду",
+            "en": "48,000 samples per second"
+          },
+          "termId": "sample-rate"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "file"
+      ],
+      "text": {
+        "ru": "Сверху — то, что ты видишь в Finder: имя и расширение. По .mp4 можно понять только, какая это коробка, но не что лежит внутри.",
+        "en": "At the top is what you see in Finder: a name and an extension. From .mp4 you can only tell what kind of box it is, not what is inside."
+      }
+    },
+    {
+      "highlight": [
+        "box",
+        "vtrack",
+        "atrack",
+        "meta"
+      ],
+      "text": {
+        "ru": "Контейнер хранит дорожки: видео, звук и служебные данные. Их можно переложить в другой контейнер за секунды и без потерь — это remux.",
+        "en": "The container holds tracks: video, audio and service data. You can move them into another container in seconds with no loss — that is a remux."
+      }
+    },
+    {
+      "highlight": [
+        "vtrack",
+        "atrack"
+      ],
+      "text": {
+        "ru": "У каждой дорожки свой кодек. Именно он решает, откроется ли файл: MP4 с H.264 играет везде, а MP4 с AV1 — не на каждом устройстве.",
+        "en": "Each track has its own codec. That is what decides whether the file plays: MP4 with H.264 plays everywhere, MP4 with AV1 does not play on every device."
+      }
+    },
+    {
+      "highlight": [
+        "decoded",
+        "frames",
+        "wave"
+      ],
+      "text": {
+        "ru": "При просмотре кодек декодирует дорожки обратно в кадры и звук. Смена кодека — это перекодирование: долго и с потерями.",
+        "en": "On playback the codec decodes the tracks back into frames and sound. Changing the codec means transcoding: slow and lossy."
+      }
+    }
+  ]
+}

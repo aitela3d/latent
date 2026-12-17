@@ -1,0 +1,160 @@
+{
+  "id": "comfy-sampling-steps",
+  "category": "comfyui",
+  "type": "sequence",
+  "title": {
+    "ru": "Как шум превращается в картинку",
+    "en": "How noise becomes an image"
+  },
+  "caption": {
+    "ru": "Сэмплер идёт от высокого уровня шума к нулю: сначала композиция, в конце детали. Границы этапов условные.",
+    "en": "The sampler goes from high noise to zero: composition first, details last. The stage borders are approximate."
+  },
+  "frames": [
+    {
+      "id": "s0",
+      "label": {
+        "ru": "Шаг 0",
+        "en": "Step 0"
+      },
+      "text": {
+        "ru": "Чистый шум из seed. Картинки ещё нет, но шум уже задаёт, где будут светлые и тёмные пятна.",
+        "en": "Pure noise from the seed. There is no image yet, but the noise already decides where light and dark areas will be."
+      },
+      "progress": 0.0,
+      "items": [
+        {
+          "label": {
+            "ru": "Шум",
+            "en": "Noise"
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "label": {
+        "ru": "Первая четверть",
+        "en": "First quarter"
+      },
+      "text": {
+        "ru": "Высокий шум: модель решает композицию — где объекты, где горизонт, откуда свет.",
+        "en": "High noise: the model decides the composition — where objects go, where the horizon is, where light comes from."
+      },
+      "progress": 0.25,
+      "items": [
+        {
+          "label": {
+            "ru": "Композиция",
+            "en": "Composition"
+          },
+          "highlight": true
+        },
+        {
+          "label": {
+            "ru": "Свет",
+            "en": "Light"
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": {
+        "ru": "Середина",
+        "en": "Middle"
+      },
+      "text": {
+        "ru": "Средний шум: появляются формы объектов, позы, основные цвета.",
+        "en": "Medium noise: object shapes, poses and main colours appear."
+      },
+      "progress": 0.5,
+      "items": [
+        {
+          "label": {
+            "ru": "Композиция",
+            "en": "Composition"
+          }
+        },
+        {
+          "label": {
+            "ru": "Формы",
+            "en": "Shapes"
+          },
+          "highlight": true
+        },
+        {
+          "label": {
+            "ru": "Цвета",
+            "en": "Colours"
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": {
+        "ru": "Третья четверть",
+        "en": "Third quarter"
+      },
+      "text": {
+        "ru": "Низкий шум: материалы, черты лица, складки ткани.",
+        "en": "Low noise: materials, facial features, folds of cloth."
+      },
+      "progress": 0.75,
+      "items": [
+        {
+          "label": {
+            "ru": "Формы",
+            "en": "Shapes"
+          }
+        },
+        {
+          "label": {
+            "ru": "Материалы",
+            "en": "Materials"
+          },
+          "highlight": true
+        },
+        {
+          "label": {
+            "ru": "Лица",
+            "en": "Faces"
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": {
+        "ru": "Последний шаг",
+        "en": "Last step"
+      },
+      "text": {
+        "ru": "Шум почти нулевой: мелкая текстура и резкость. Латент готов для VAE Decode.",
+        "en": "Noise is almost zero: fine texture and sharpness. The latent is ready for VAE Decode."
+      },
+      "progress": 1.0,
+      "items": [
+        {
+          "label": {
+            "ru": "Текстура",
+            "en": "Texture"
+          },
+          "highlight": true
+        },
+        {
+          "label": {
+            "ru": "Резкость",
+            "en": "Sharpness"
+          },
+          "highlight": true
+        }
+      ]
+    }
+  ]
+}

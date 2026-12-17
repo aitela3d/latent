@@ -1,0 +1,69 @@
+{
+  "gaussian-splatting": {
+    "gist": "A way to represent a real scene as millions of semi-transparent colored “blobs” instead of polygons. It is reconstructed from photos or video and rendered in real time.",
+    "deeper": "The 3D Gaussian Splatting method was proposed in 2023 by Bernhard Kerbl, Georgios Kopanas and colleagues at Inria. A scene is described by a large number of 3D Gaussians: ellipsoids, each with its own position, size, color and opacity. They are fitted by optimization against a set of photographs and then quickly “splatted” onto the screen.\n\nThe result looks photorealistic and, according to the authors, renders in real time at 100 frames per second and up at 1080p. The technique quickly spread into editors, engines and web viewers.",
+    "core": "**How a splat is made.**\n1. You shoot an object or place from many angles, as photos or video.\n2. Software recovers the camera positions.\n3. Optimization fits millions of Gaussians that together reproduce the shots.\n4. The result can be viewed from any point in real time.\n\n**Splats vs. mesh.**\n- A splat is a cloud of semi-transparent blobs, not a surface made of polygons.\n- It handles complex things very well: foliage, hair, reflections, fine detail.\n- It is harder to edit, relight and use in a classic pipeline.\n- For animation, physics and printing you usually need a mesh.\n\n**Splats vs. NeRF.** Both methods reconstruct a scene from images. NeRF stores the scene in a neural network and renders more slowly; Gaussian splats store explicit primitives and render much faster.\n\n**Where it is used.** Digital copies of interiors and objects, real estate, backdrops for virtual production, web display of real products.\n\n**For you.** Splats are a quick way to bring a real place or object into 3D from a phone video. For product visualization with exact branding, classic modeling is still more reliable.",
+    "example": "You walk around an antique armchair with your phone, shooting video, and after a while you get a splat you can spin in the browser like a photorealistic 3D model.",
+    "analogy": "Gaussian splats are like a pointillist painting in 3D: millions of colored dabs add up to a volumetric scene.",
+    "etymology": "Splat means a “smack” or “blob”: each Gaussian gets “splatted” onto the screen.",
+    "confusedWithNotes": {
+      "nerf": "NeRF stores the scene in a neural network; Gaussian splats are a set of explicit primitives that render much faster."
+    }
+  },
+  "nerf": {
+    "gist": "A method that reconstructs a 3D scene from a set of photos and stores it inside a neural network. It lets you produce new views of the scene from any angle.",
+    "deeper": "NeRF was introduced in 2020. A neural network learns to output a color and a density for every point in space and viewing direction. That is a continuous volumetric function of the scene, reconstructed from a small set of input images. You can then render a view from any new point.\n\nNeRF was a breakthrough in novel view synthesis and kicked off a whole field of research. Later, Gaussian splats displaced it for many practical tasks because they render much faster.",
+    "core": "**How NeRF works.**\n1. Photos of the scene with known camera positions.\n2. The network is trained: for a point and a direction, it predicts color and density.\n3. To get a pixel, many points are sampled along a ray from the camera and their values are combined: volume rendering.\n4. The trained network shows the scene from any new angle.\n\n**Strengths.** Realistic reflections, translucency, fine detail, smooth transitions.\n\n**Weaknesses.**\n- Slow training and slow rendering in the original version.\n- The scene is “hidden” in the network weights, so it is hard to edit.\n- A classic 3D pipeline requires extracting a mesh.\n\n**NeRF and splats.** Gaussian splats solve the same problem but store the scene explicitly and render in real time, so for most practical uses they are chosen more often.\n\n**Don't confuse it with slang.** “They nerfed the model” is gaming jargon for getting worse after an update; it has nothing to do with NeRF.\n\n**For you.** It is worth knowing NeRF as an idea: reconstructing a scene from photos via a neural network. In practice you will meet splats more often for such tasks.",
+    "example": "Researchers shoot a room from several dozen angles, train a NeRF and get a smooth camera fly-through from points where nobody took a photo.",
+    "analogy": "NeRF is like an artist who has memorized a room from photographs so well that they can draw it from any point.",
+    "etymology": "Neural Radiance Field.",
+    "confusedWithNotes": {
+      "gaussian-splatting": "Gaussian splats store the scene as explicit primitives and render faster; NeRF stores it inside a neural network.",
+      "model-nerf": "“Nerfed the model” is gaming slang for a model getting worse; it is unrelated to NeRF."
+    }
+  },
+  "photogrammetry": {
+    "gist": "Reconstructing a textured 3D model from many photographs of an object. The classic way to digitize real objects, long before AI.",
+    "deeper": "Photogrammetry extracts reliable information about real objects from photographs. In 3D this means: you photograph an object from all sides, the software finds common points across the images, recovers the camera positions and builds a point cloud, then a textured mesh. The Structure from Motion method underlies many such programs.\n\nThe result is a genuine polygonal model you can use in Blender, games and visualization. But it usually needs cleanup and retopology.",
+    "core": "**How to shoot for photogrammetry.**\n- Many photos with overlap, from all sides and at different angles.\n- Even, diffused light without harsh shadows.\n- Sharpness across the whole object.\n- Matte, textured surfaces shoot better.\n\n**What you get.**\n1. Camera positions and a point cloud.\n2. A dense mesh with millions of polygons.\n3. A texture projected from the photos.\n\n**What to do next.** Clean up junk, retopologize, bake detail into a normal map, fix the texture with delighting, meaning removal of baked-in lighting.\n\n**Limitations.** Shiny, transparent and uniform surfaces work poorly: the software finds no common points on them.\n\n**Photogrammetry, splats and AI.** Gaussian splats give a more realistic look from the same photos, but not a mesh. AI 3D generators make a model from a single image, but imprecisely. Photogrammetry remains the most accurate way to get real geometry from photos.\n\n**For you.** Scans of real materials and objects are a source of PBR textures and props for scenes. For a shiny product, it is better to model from CAD or measurements.",
+    "example": "You shoot an old stone with two hundred photos and get a detailed model in photogrammetry software, which you retopologize and use as a prop in a product scene.",
+    "analogy": "Photogrammetry is like reconstructing the shape of a sculpture from tourists' photos taken from every side.",
+    "etymology": "From the Greek photos (“light”), gramma (“record”) and metron (“measure”).",
+    "confusedWithNotes": {
+      "gaussian-splatting": "Photogrammetry builds a textured mesh; splats are a cloud of semi-transparent primitives with no surface."
+    }
+  },
+  "text-to-3d": {
+    "gist": "Generating a 3D model from a text description. It often works in two steps: first an image from the prompt, then 3D from the image.",
+    "deeper": "Text-to-3D is when you write “wooden Scandinavian-style chair” and get a textured 3D model. Services such as Meshy and Hyper3D Rodin offer this. Many pipelines, including in ComfyUI, first generate an image from text and then turn it into 3D with an image-to-3D model such as Hunyuan3D or TRELLIS.\n\nThe result is handy for concepts, prototypes, background objects and games. For product visualization with exact shape and branding, it almost always has to be reworked or replaced with manual modeling.",
+    "core": "**How the process works.**\n1. A prompt, or a prompt plus a reference.\n2. Generation of an image or several views of the object.\n3. Reconstruction of the 3D shape.\n4. Texturing, sometimes with PBR maps.\n5. Export to glTF, FBX, OBJ or other formats.\n\n**Typical problems with the result.**\n- A dense triangle mesh without well-thought-out topology.\n- Inaccurate proportions and small details.\n- Lighting “baked” into the texture.\n- Overlapping, chaotic UVs.\n\n**What to do after generation.** Retopology, mesh cleanup, a new UV unwrap, baking and replacing materials, or using the model only as a shape reference.\n\n**Where it is useful today.** Background props, quick concepts for approval, blockouts for further modeling, game and AR prototypes.\n\n**For you.** Treat text-to-3D as a quick draft: it saves time on secondary objects, but the main product in the frame is better modeled precisely.",
+    "example": "For a kitchen scene you need ten background items. You generate them from text, clean them up in Blender and spend modeling time only on the main product.",
+    "analogy": "Text-to-3D is like an apprentice sculptor who quickly shapes a rough draft from a description, which the master then finishes.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "image-to-3d": "Image-to-3D builds a model from an image; text-to-3D starts from text and often uses image-to-3D internally."
+    }
+  },
+  "ai-texturing": {
+    "gist": "Generating textures for a finished 3D model from a prompt or an image. A neural network “paints” the object from several angles and assembles the texture.",
+    "deeper": "You have a model with no material, and you describe in words or with a reference how it should look. The generator creates images of the object from several sides and projects them onto the model, assembling a texture map. This is how Tencent's Hunyuan3D-Paint works, for example: in Hunyuan3D 2.0 an untextured shape is generated first, and then high-resolution texture maps are synthesized separately.\n\nA separate direction is generating seamless PBR materials: from a prompt or photo you get a set of base color, roughness, normal and height maps.",
+    "core": "**Two kinds of task.**\n- **Object texturing**: a texture “for a specific model”, based on its UV unwrap.\n- **Material generation**: seamless PBR sets for reuse.\n\n**What to check in the result.**\n- **Lighting in the texture**: AI often paints shadows and highlights right into the color, which is a mistake for PBR.\n- **Seams**: breaks and blur are visible where views meet.\n- **Hidden areas**: undercuts and places not visible from the main angles.\n- **PBR maps**: whether there are separate roughness and metallic maps or only color.\n\n**How to fit it into a pipeline.**\n1. Make a proper UV unwrap before generating.\n2. Generate the texture and check it under different lighting.\n3. Fix seams and delight manually or with inpainting.\n4. Add the missing PBR maps.\n\n**For you.** AI texturing saves time on props and concepts. For a product with brand colors and a label, the texture is usually built by hand from CMF specs and layouts.",
+    "example": "You upload a model of an old chest and write “worn wood with rusty metal corners”. The generator returns a texture, which you refine and supplement with a roughness map.",
+    "analogy": "AI texturing is like a coloring book filled in by an assistant from your description, but you still have to check the edges.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "procedural-texture": "A procedural texture is computed by a formula; an AI texture is generated by a neural network and saved as an image."
+    }
+  },
+  "depth-map": {
+    "gist": "A grayscale image where a pixel's brightness shows its distance from the camera. Used in 3D, compositing and to steer AI generation.",
+    "deeper": "A depth map stores, for every pixel, the distance to the surface. In 3D, the renderer outputs it as the Z or Depth pass. In AI, it is obtained from an ordinary photo by depth estimation models such as Depth Anything V2.\n\nA depth map is a bridge between 3D and generative imaging. With it, ControlNet generates an image that follows the volumes and composition of a 3D scene. In compositing, depth is used to add fog and background blur. In the opposite direction, a photo with a depth map can give you a rough relief for 3D.",
+    "core": "**Where it is used.**\n- **Compositing**: fog, atmosphere, depth of field after rendering.\n- **Depth ControlNet**: AI draws a new picture while preserving the placement and volumes of objects.\n- **3D from a photo**: a rough plane displacement or a point cloud.\n- **Relighting and effects**: knowing what is nearer and what is farther.\n\n**The 3D plus AI combo.** A common trick: build a simple blockout scene in Blender, render a depth map and generate an image from it in ComfyUI. You control composition through 3D, while style and detail come from the prompt.\n\n**Fine points.**\n- In different programs, near objects can be light or dark: check what the tool expects.\n- A depth render pass stores real distances; for ControlNet it is normalized to the 0–1 range.\n- Depth estimated from a photo is approximate: edges and transparent objects are often wrong.\n\n**For you.** A depth map is the simplest way to connect your 3D skills with generation: exact composition from Blender plus fast styles from AI.",
+    "example": "You build a rough scene in Blender with boxes standing in for furniture, render a depth map and generate a photorealistic interior from it in ComfyUI, with the same arrangement of objects.",
+    "analogy": "A depth map is like a relief map of terrain, but for the frame: light is near and dark is far, or the other way around.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "bump-height-map": "A height map describes surface relief; a depth map describes distance from the camera."
+    }
+  }
+}

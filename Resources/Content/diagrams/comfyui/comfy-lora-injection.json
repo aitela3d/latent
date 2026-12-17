@@ -1,0 +1,188 @@
+{
+  "id": "comfy-lora-injection",
+  "category": "comfyui",
+  "type": "flow",
+  "title": {
+    "ru": "Как LoRA встраивается в граф",
+    "en": "How a LoRA plugs into the graph"
+  },
+  "caption": {
+    "ru": "LoraLoader не копирует модель — он добавляет к её весам поправки нужной силы.",
+    "en": "LoraLoader does not copy the model; it adds scaled corrections to its weights."
+  },
+  "nodes": [
+    {
+      "id": "base",
+      "label": {
+        "ru": "Базовая модель",
+        "en": "Base model"
+      },
+      "role": "model",
+      "x": 0,
+      "y": 0,
+      "sublabel": {
+        "ru": "MODEL + CLIP",
+        "en": "MODEL + CLIP"
+      },
+      "termId": "load-checkpoint"
+    },
+    {
+      "id": "file",
+      "label": {
+        "ru": "Файл LoRA",
+        "en": "LoRA file"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 1,
+      "sublabel": {
+        "ru": "мегабайты поправок",
+        "en": "megabytes of corrections"
+      },
+      "termId": "lora"
+    },
+    {
+      "id": "loader",
+      "label": {
+        "ru": "LoraLoader",
+        "en": "LoraLoader"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "strength_model / strength_clip",
+        "en": "strength_model / strength_clip"
+      },
+      "termId": "lora-loader"
+    },
+    {
+      "id": "enc",
+      "label": {
+        "ru": "CLIP Text Encode",
+        "en": "CLIP Text Encode"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "+ слово-триггер",
+        "en": "+ trigger word"
+      },
+      "termId": "clip-text-encode"
+    },
+    {
+      "id": "samp",
+      "label": {
+        "ru": "KSampler",
+        "en": "KSampler"
+      },
+      "role": "model",
+      "x": 2,
+      "y": 0,
+      "sublabel": {
+        "ru": "модель с поправками",
+        "en": "patched model"
+      },
+      "termId": "ksampler"
+    },
+    {
+      "id": "img",
+      "label": {
+        "ru": "Картинка в стиле LoRA",
+        "en": "Image in the LoRA style"
+      },
+      "role": "output",
+      "x": 3,
+      "y": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "base",
+      "to": "loader",
+      "animated": true,
+      "label": {
+        "ru": "MODEL, CLIP",
+        "en": "MODEL, CLIP"
+      }
+    },
+    {
+      "from": "file",
+      "to": "loader",
+      "animated": true
+    },
+    {
+      "from": "loader",
+      "to": "samp",
+      "animated": true,
+      "label": {
+        "ru": "MODEL",
+        "en": "MODEL"
+      }
+    },
+    {
+      "from": "loader",
+      "to": "enc",
+      "animated": true,
+      "label": {
+        "ru": "CLIP",
+        "en": "CLIP"
+      }
+    },
+    {
+      "from": "enc",
+      "to": "samp",
+      "animated": true,
+      "label": {
+        "ru": "positive",
+        "en": "positive"
+      }
+    },
+    {
+      "from": "samp",
+      "to": "img",
+      "animated": true
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "base",
+        "file"
+      ],
+      "text": {
+        "ru": "Базовая модель и файл LoRA загружаются отдельно. LoRA — это только поправки к части весов.",
+        "en": "The base model and the LoRA file load separately. A LoRA is only corrections to some of the weights."
+      }
+    },
+    {
+      "highlight": [
+        "loader"
+      ],
+      "text": {
+        "ru": "LoraLoader записывает патч: «к этим весам прибавить поправку × силу». Сила задаётся отдельно для модели и для CLIP.",
+        "en": "LoraLoader records a patch: \"add the correction × strength to these weights\". Strength is set separately for the model and for CLIP."
+      }
+    },
+    {
+      "highlight": [
+        "enc"
+      ],
+      "text": {
+        "ru": "Изменённый CLIP кодирует промпт со словом-триггером, на которое обучали LoRA.",
+        "en": "The patched CLIP encodes the prompt with the trigger word the LoRA was trained on."
+      }
+    },
+    {
+      "highlight": [
+        "samp",
+        "img"
+      ],
+      "text": {
+        "ru": "Сэмплер работает с изменённой моделью — картинка получает стиль, персонажа или концепт из LoRA.",
+        "en": "The sampler runs the patched model, and the image gets the style, character or concept from the LoRA."
+      }
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "moe-routing",
+  "category": "weights",
+  "type": "flow",
+  "title": {
+    "ru": "Как MoE выбирает экспертов",
+    "en": "How MoE picks experts"
+  },
+  "caption": {
+    "ru": "Пример Qwen3-30B-A3B: в каждом слое 128 экспертов, на каждый токен работают 8.",
+    "en": "Example: Qwen3-30B-A3B has 128 experts in every layer, and 8 of them work on each token."
+  },
+  "nodes": [
+    {
+      "id": "tok",
+      "label": {
+        "ru": "Токен",
+        "en": "Token"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 1,
+      "sublabel": {
+        "ru": "вектор после внимания",
+        "en": "vector after attention"
+      },
+      "termId": "token"
+    },
+    {
+      "id": "router",
+      "label": {
+        "ru": "Маршрутизатор",
+        "en": "Router"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "оценка каждому эксперту",
+        "en": "a score for every expert"
+      },
+      "termId": "router"
+    },
+    {
+      "id": "chosen",
+      "label": {
+        "ru": "8 экспертов",
+        "en": "8 experts"
+      },
+      "role": "model",
+      "x": 2,
+      "y": 0,
+      "sublabel": {
+        "ru": "лучшие оценки",
+        "en": "top scores"
+      },
+      "termId": "expert"
+    },
+    {
+      "id": "idle",
+      "label": {
+        "ru": "120 экспертов",
+        "en": "120 experts"
+      },
+      "role": "note",
+      "x": 2,
+      "y": 2,
+      "sublabel": {
+        "ru": "не считаются",
+        "en": "not computed"
+      },
+      "termId": "expert"
+    },
+    {
+      "id": "sum",
+      "label": {
+        "ru": "Сумма с весами",
+        "en": "Weighted sum"
+      },
+      "role": "process",
+      "x": 3,
+      "y": 1,
+      "sublabel": {
+        "ru": "веса из оценок",
+        "en": "weights from the scores"
+      },
+      "termId": "moe"
+    },
+    {
+      "id": "out",
+      "label": {
+        "ru": "Следующий слой",
+        "en": "Next layer"
+      },
+      "role": "output",
+      "x": 4,
+      "y": 1,
+      "sublabel": {
+        "ru": "там выбор заново",
+        "en": "choice starts over"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "tok",
+      "to": "router",
+      "animated": true
+    },
+    {
+      "from": "router",
+      "to": "chosen",
+      "animated": true,
+      "label": {
+        "ru": "top-8",
+        "en": "top-8"
+      }
+    },
+    {
+      "from": "router",
+      "to": "idle",
+      "animated": false
+    },
+    {
+      "from": "chosen",
+      "to": "sum",
+      "animated": true
+    },
+    {
+      "from": "sum",
+      "to": "out",
+      "animated": true
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "tok"
+      ],
+      "text": {
+        "ru": "В каждом слое после внимания токен — это вектор чисел. В MoE он идёт не в один большой FFN-блок, а к маршрутизатору.",
+        "en": "In every layer, after attention, a token is a vector of numbers. In MoE it does not go into one big FFN block but to the router."
+      }
+    },
+    {
+      "highlight": [
+        "router"
+      ],
+      "text": {
+        "ru": "Маршрутизатор — маленькая линейная сеть — ставит оценку каждому из 128 экспертов.",
+        "en": "The router, a small linear network, gives a score to each of the 128 experts."
+      }
+    },
+    {
+      "highlight": [
+        "chosen",
+        "idle"
+      ],
+      "text": {
+        "ru": "Берутся 8 экспертов с лучшими оценками. Остальные 120 для этого токена не считаются вовсе — отсюда скорость.",
+        "en": "The 8 experts with the best scores are taken. The other 120 are not computed at all for this token, and that is where the speed comes from."
+      }
+    },
+    {
+      "highlight": [
+        "sum",
+        "out"
+      ],
+      "text": {
+        "ru": "Ответы восьми экспертов складываются с весами из оценок маршрутизатора, и результат уходит в следующий слой. Там выбор делается заново.",
+        "en": "The eight experts' outputs are added up with weights from the router's scores, and the result moves on to the next layer, where the choice is made again."
+      }
+    },
+    {
+      "highlight": [
+        "chosen",
+        "idle"
+      ],
+      "text": {
+        "ru": "Подвох — память: все 128 экспертов должны быть загружены, ведь следующий токен выберет других.",
+        "en": "The catch is memory: all 128 experts must stay loaded, because the next token will pick different ones."
+      }
+    }
+  ]
+}

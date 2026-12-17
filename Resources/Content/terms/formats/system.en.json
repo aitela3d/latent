@@ -1,0 +1,64 @@
+{
+  "pdf": {
+    "gist": "A document format that looks the same on any device: text, fonts, images and layout are \"frozen\". An ISO standard; language models can read a whole PDF.",
+    "deeper": "PDF was invented by Adobe in the early 1990s and is now an open ISO standard, ISO 32000. A document stores not just text but the exact position of every character on the page, along with the fonts. That is why a contract, a presentation or a layout looks the same on Mac, Windows and a phone.\n\nThe flip side is that a PDF is hard to edit, and it is not always easy to extract text from it. Inside there may be real text, or just the picture of a scan, with no text at all as far as the computer is concerned.",
+    "core": "**PDF and neural networks.**\n- Claude, ChatGPT and other models accept PDFs and see both the text and the pages as images, so tables and charts also get into the context.\n- Every page costs tokens. A 300-page document can take a noticeable part of the context window, and sometimes it is better to send only the chapters you need.\n- To search large archives, PDFs are split into chunks and indexed, which is how RAG is built.\n\n**Text or scan.** Try selecting a word with the mouse. If it selects, there is text. If not, it is an image, and for search you need OCR, text recognition. On a Mac, Preview and Photos can recognize text in images.\n\n**Useful tricks on a Mac.**\n- Any document can be turned into a PDF through File → Export as PDF or the print dialog.\n- In Preview you can merge PDFs, delete and rearrange pages, and sign.\n- A PDF can contain hidden metadata and layers: before sending important documents, check that nothing extra is in there.",
+    "example": "You upload an 80-page graphics card technical document to Claude and ask it to find the power consumption and connectors. The model answers based on the tables in the document.",
+    "analogy": "A PDF is a document printed and put under glass: it looks the same to everyone, but rewriting a paragraph is no longer so easy.",
+    "etymology": "Portable Document Format: portable between any systems without changing its look.",
+    "confusedWithNotes": {}
+  },
+  "zip": {
+    "gist": "The most common archive format: it gathers many files and folders into one and compresses them without loss. macOS creates and opens ZIP with built-in tools.",
+    "deeper": "ZIP appeared in 1989 and became the universal way to pack a project, a set of images or a dataset into one file for transfer. The compression is lossless: unpack it and you get the same files.\n\nOn a Mac, a ZIP is created from the Finder context menu with \"Compress\" and opened with a double click. Many formats are actually ZIP archives too: .docx and .xlsx documents, USDZ packages, browser extensions, .jar files. In Terminal, the commands for this are zip and unzip.",
+    "core": "**What compresses and what does not.**\n- Text, code, CSV and JSON shrink several times over.\n- Already-compressed files (JPEG, MP4, MP3, safetensors with model weights) barely get smaller. For them ZIP is useful only as \"one box instead of a thousand files\".\n\n**Pitfalls.**\n- Hidden macOS service files. An archive made in Finder contains a __MACOSX folder and .DS_Store files. On Windows and Linux they show up as junk, and dataset-loading scripts can stumble on them.\n- Russian file names. Archives from old Windows programs sometimes unpack with unreadable names, and the name encoding is to blame.\n- A password on a ZIP using the old encryption method is weak. For secrets, use an encrypted disk image or dedicated programs.\n\n**ZIP and datasets.** A set of images for a LoRA is convenient to pass as an archive. Before sending it to a cloud pod, check that there is no junk inside and that the folder structure is what the training program expects.",
+    "example": "You collect 40 photos for LoRA training, compress the folder into a ZIP, upload it to the pod and unpack it with the unzip command, and then delete the __MACOSX folder.",
+    "analogy": "ZIP is a suitcase with vacuum bags: all the things are in one place, the soft ones get compressed, and the hard ones just travel along with the rest.",
+    "etymology": "Zip means both \"zipper\" and \"to dash quickly\": the archive quickly zips many files into one.",
+    "confusedWithNotes": {
+      "tar-gz": "ZIP compresses each file separately; tar.gz first glues everything into one stream and then compresses it as a whole."
+    }
+  },
+  "tar-gz": {
+    "gist": "An archive from the Linux world: tar glues files into one stream, and gzip compresses it. It is how source code, program releases and large data sets are distributed.",
+    "deeper": "In Unix every utility does one thing. tar gathers files and folders, along with their access permissions, into one file, but does not compress. gzip compresses a single file. Together you get .tar.gz, or .tgz for short. There are also relatives with other compression: .tar.xz, .tar.bz2, .tar.zst.\n\nOn cloud servers and in repositories, tar.gz is more common than ZIP: it keeps the permission to run files and compresses many similar files well. On a Mac, Finder opens it with a double click, or you can use the tar command in Terminal.",
+    "core": null,
+    "example": "You download an archive with models to the pod and unpack it with a single tar command right into the ComfyUI folder.",
+    "analogy": "tar is tying books into one stack with twine; gzip is packing that stack into a vacuum bag.",
+    "etymology": "tar is \"tape archive\": the utility originally wrote files to magnetic tape. gz comes from gzip, GNU zip.",
+    "confusedWithNotes": {
+      "zip": "ZIP compresses files separately and is popular on Mac and Windows; tar.gz compresses everything together and is popular on Linux."
+    }
+  },
+  "dmg": {
+    "gist": "A macOS disk image: when opened, it mounts like a flash drive, with usually an app and a shortcut to the Applications folder inside. It is how most Mac apps outside the App Store are distributed.",
+    "deeper": "You open a .dmg and a virtual disk appears in Finder, and in its window there is the app and a hint to drag it to Applications. After copying, you need to eject the disk, and the .dmg itself can be deleted: the app is already installed.\n\nA disk image can do more than install. In Disk Utility you can create an encrypted image with a password, a solid safe for documents and keys. macOS checks a downloaded .dmg through Gatekeeper: apps from unknown developers without notarization will be refused by the system.",
+    "core": null,
+    "example": "You download LM Studio from the official site: you open the .dmg, drag the icon to Applications, eject the disk in the Finder sidebar and delete the .dmg from Downloads.",
+    "analogy": "A DMG is a gift box with an app: you open it, take the app out and throw the box away.",
+    "etymology": "DMG is short for disk image.",
+    "confusedWithNotes": {
+      "pkg": "From a DMG you usually drag the app yourself; a PKG is an installer that places the files around the system by itself."
+    }
+  },
+  "app-bundle": {
+    "gist": "An app on a Mac is not a single file but a folder with the .app extension, which Finder shows as one icon. Inside are the executable code, resources and Info.plist.",
+    "deeper": "Right-click an app and choose \"Show Package Contents\", and the Contents folder opens. In it are MacOS with the executable file itself, Resources with icons and translations, Frameworks with libraries, and Info.plist with the name, the version and a description of permissions.\n\nThat is why installing most Mac apps is just copying the .app to the Applications folder, and removing is moving it to the Trash. The app keeps its settings and data separately, in the user's ~/Library folder.",
+    "core": null,
+    "example": "You removed ComfyUI Desktop by dragging it to the Trash, but the models and settings stayed on the disk: they were stored not inside the .app but in separate folders.",
+    "analogy": "An .app is a suitcase that Finder shows closed: one handle outside, and inside everything the program needs to work.",
+    "etymology": "Bundle: a folder tied together into one whole.",
+    "confusedWithNotes": {}
+  },
+  "pkg": {
+    "gist": "A macOS installer: a wizard with \"Continue\" buttons that places files around the system, sometimes asking for an administrator password. Needed by apps for which copying an .app is not enough.",
+    "deeper": "A simple app only needs to be dragged to Applications. But some need more: installing a driver, a system extension, a background service or Terminal utilities. For that, .pkg is used: it launches Installer and can put files in system folders.\n\nSo a .pkg deserves more care. Download installers only from official sites, and enter the administrator password only when you understand why it is needed. Before installing, you can look at the list of files it will put on your Mac, from the Installer's menu.",
+    "core": null,
+    "example": "The official Python installer from python.org is a .pkg: it installs the interpreter on the system and adds the python3 and pip3 commands to Terminal.",
+    "analogy": "A DMG is a box you take the item out of yourself. A PKG is a wizard who comes and arranges the furniture in the rooms, sometimes asking for the key to your apartment.",
+    "etymology": "Pkg is short for package.",
+    "confusedWithNotes": {
+      "dmg": "A DMG is a disk image you copy the app from; a PKG is an installer that places the files by itself."
+    }
+  }
+}

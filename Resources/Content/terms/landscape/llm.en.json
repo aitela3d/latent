@@ -1,0 +1,125 @@
+{
+  "claude": {
+    "gist": "Anthropic's family of language models and the assistant of the same name. The lineup runs from the fast Haiku to the most capable Fable. The weights are closed.",
+    "deeper": "Claude comes in several classes. Haiku is the fastest and cheapest, Sonnet balances price and quality, and Opus is for powerful models for hard work. Above them stands the Fable class, Anthropic's most capable generally available models, while Mythos is available only to verified organizations. The version number grows with each generation.\n\nClaude works in apps, through the API and in Claude Code. The models are especially valued for programming, for working as an agent on long tasks and for careful texts.",
+    "core": "**How to choose a class.**\n- **Haiku** is for simple and high-volume tasks: classification, short answers, agent subtasks.\n- **Sonnet** is for everyday work with code and text.\n- **Opus** is for complex multi-step tasks and agents.\n- **Fable** is for the hardest tasks, where quality matters more than price.\n\n**What the models can do.** Context of up to a million tokens, analysis of images and PDFs, tool calls, computer control, reasoning before the answer.\n\n**As of December 2026.**\n- Claude Fable 5.2, since November 9, 2026, at 8 dollars per million input tokens and 40 for output.\n- Claude Opus 5.5, since September 22, 2026.\n- Claude Sonnet 5.5.\n- Claude Haiku 5.5, since October 7, 2026, from 0.10 dollars per million input tokens.\n- Claude Mythos 5.2, only for verified organizations.\nAll current models have a context of 1 million tokens.\n\n**For you.** In Claude Code you can choose a model for the task: a fast one for simple work, a powerful one for a hard refactoring. Through OpenRouter, Claude is called with the same code as other models.",
+    "example": "For batch labeling of a thousand descriptions you take Claude Haiku, and for rewriting a complex script you take Claude Opus. This way you save money without losing quality.",
+    "analogy": "The Claude classes are like a set of lenses: a fast, bright one for hard shooting and a compact one for everyday use.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "claude-code": "Claude is the models and the assistant. Claude Code is a separate agent tool for programming that runs on these models.",
+      "opus": "Opus is also the name of an open audio codec, unrelated to the Claude Opus model."
+    }
+  },
+  "gpt": {
+    "gist": "OpenAI's family of language models and the base of ChatGPT. The GPT-6 models now also have names: Astra, Sol, Terra, Luna.",
+    "deeper": "GPT is both an architecture and a brand. Technically, \"Generative Pre-trained Transformer\" describes almost any modern language model: a transformer pre-trained to predict the next token. But as a name it first of all means OpenAI's models.\n\nChatGPT is OpenAI's assistant, which runs on GPT models. People often use the word \"GPT\" as a synonym for any chatbot, which is inaccurate. Starting with the GPT-6 generation, OpenAI gives the models names that point to their purpose. So documentation and articles use both numbers and names.",
+    "core": "**How the lineup is built as of December 2026.**\n- **GPT-6.3 Astra** is the flagship for the hardest tasks, reasoning and code.\n- **GPT-6.2 Sol** is the main model for everyday work, code and agents.\n- **GPT-6.1 Terra** is a fast model for visual analysis, computer control and texts.\n- **GPT-6 Luna** is the most economical, for high-volume tasks.\nThere are also specialized variants, for example a model for cybersecurity.\n\n**Open models.** gpt-oss-20b and gpt-oss-120b with the Apache 2.0 license came out in August 2025, and you can run them locally.\n\n**How not to get confused.**\n- GPT in the name of a third-party product does not mean there is an OpenAI model inside.\n- \"A wrapper over GPT\" is slang for a product built on top of the OpenAI API.\n- Version numbers and names change fast, so check the model list in OpenAI's documentation.\n\n**For you.** GPT models are available in ChatGPT, through the OpenAI API and OpenRouter. The OpenAI API format became a standard, so many local servers answer the same way.",
+    "example": "In a service's settings you choose the model gpt-6.2-sol to process descriptions: it is cheaper than the flagship, and its quality is enough for your task.",
+    "analogy": "GPT is like \"xerox\": the name of one specific brand that people began to use for a whole class of things.",
+    "etymology": "Generative Pre-trained Transformer. Generative means it produces text, pre-trained means it is trained in advance, and transformer is the architecture.",
+    "confusedWithNotes": {
+      "llm": "An LLM is any large language model. GPT is one specific family of OpenAI models."
+    }
+  },
+  "gemini": {
+    "gist": "Google's family of multimodal models and the Gemini assistant. It understands text, images, audio and video. The Gemini 4 generation is split into Carbon, Neon and Hydrogen.",
+    "deeper": "Gemini was designed as multimodal from the start: one model accepts text, pictures, sound and video. It works in the Gemini app, in Google services and through the Gemini API. Specialized models are also released under the Gemini brand: the voice Live models, the Nano Banana image generation, the Gemini Omni video.\n\nFor developers, the large context and the free tier of Google AI Studio matter, where it is handy to try models. Gemini's open relatives are the Gemma models.",
+    "core": "**The Gemini 4 lineup as of December 2026.**\n- **Gemini 4 Carbon** is the strongest reasoning model: complex programming, science, multimodal work.\n- **Gemini 4 Neon** is frontier level with fast task execution.\n- **Gemini 4 Hydrogen** is fast and economical for everyday code and agents.\n- **Gemini 4 Live** is real-time voice dialogue, and **Live Translate** translates speech in 70+ languages.\nThe Gemini 3.x generation remains available as the previous one.\n\n**Related models under the Gemini brand.**\n- Nano Banana for images.\n- Gemini Omni for video generation and editing.\n\n**A special feature.** Gemini works well with long videos and documents: you can upload a clip and ask what is happening in it.\n\n**For you.** Gemini is handy for analyzing references: upload a video or a batch of pictures and ask it to describe the style, light and composition for prompts.",
+    "example": "You upload a one-minute ad clip to Gemini and ask it to break it down by frames with a description of the light and camera movement. You get a base for video prompts.",
+    "analogy": "Gemini is a universal translator between formats: it sees video, hears sound, reads text and answers in words.",
+    "etymology": "Gemini means \"the Twins\" and is the name of a constellation.",
+    "confusedWithNotes": {
+      "gemma": "Gemma is Google's open models for local running. Gemini is the closed models in services and the API."
+    }
+  },
+  "grok": {
+    "gist": "xAI's family of models and the assistant in the social network X. It includes language models and the Grok Imagine image and video generation.",
+    "deeper": "Grok is built into X and available in separate apps and through the API. The assistant can rely on fresh posts in X, so people use it for quick summaries of what is going on.\n\nThe API has the Grok language models and the Grok Imagine media models. The old Grok-1 and Grok-2 are published with open weights, but the current models are closed. The models are also available through aggregators, for example OpenRouter for text and media services for Grok Imagine.",
+    "core": "**What is in the family.**\n- **Grok** are language models for text, code and reasoning.\n- **Grok Imagine** generates images and video.\n- **Voice features** are in the apps.\n\n**As of December 2026.**\n- The flagship is Grok 4.7, the company's most capable model by its own words.\n- Images: grok-imagine-image-2.0.\n- Video: grok-imagine-video-1.5 and a lighter lite version.\n- Generation in the API costs from 0.02 dollars per image and from 0.02 dollars per second of video.\n\n**Notes on use.**\n- Opinions on quality differ a lot, so compare on your own tasks.\n- You are always responsible for what you publish, not the model.\n\n**For you.** Grok is available through OpenRouter and media-model aggregators. For a quick check of a video idea, Grok Imagine is one of the cheap options. Compare the result and the price with Veo, Kling and Seedance on the same prompt.",
+    "example": "You need to quickly understand what people write in X about a new video model. You ask Grok, and it collects a summary of fresh posts.",
+    "analogy": "Grok is an assistant that sits in the feed of a social network and always knows what is being discussed right now.",
+    "etymology": "Grok is a word from Robert Heinlein's novel \"Stranger in a Strange Land\". It means to understand something deeply and intuitively.",
+    "confusedWithNotes": {}
+  },
+  "llama": {
+    "gist": "Meta's family of open language models, which in 2023 to 2025 became the base of the local LLM world. The latest versions are Llama 4 Scout and Maverick.",
+    "deeper": "The first LLaMA came out in 2023 for researchers and quickly leaked online. Then Meta began to publish weights officially: Llama 2, 3, 3.1, 3.2, 3.3 and, in April 2025, Llama 4. An ecosystem of fine-tunes, formats and programs for local running grew around these models.\n\nLlama 4 are MoE models: Scout and Maverick each have 17 billion active parameters, with 16 and 128 experts respectively. After them, Meta switched to the closed Muse family.",
+    "core": "**Why Llama matters.**\n- It made open weights the norm for big companies.\n- Many fine-tunes were released on its base, including from NVIDIA.\n- Many tools and formats for local running developed around Llama.\n\n**License.** The Llama Community License is not open source in the strict sense. If, on the model's release date, a company's products have more than 700 million monthly active users, it must get a separate license from Meta. There are also acceptable use rules.\n\n**Sizes.**\n- Llama 3.2 has light models with 1 and 3 billion parameters for weak hardware.\n- Llama 3.3 has 70 billion parameters.\n- Llama 4 Scout and Maverick are large MoE models.\n\n**As of December 2026.** No new Llama has come out after Llama 4. Meta's flagship is now the closed Muse Spark.\n\n**For you.** On a Mac with 16 GB of memory, the small Llama 3.2 or modern alternatives like Gemma 4 and Qwen are more practical. Llama 4 needs much more memory even in quantized form.",
+    "example": "In LM Studio you find Llama 3.2 3B in GGUF format and run it on a Mac for simple tasks without internet.",
+    "analogy": "Llama is the first publicly available library of blueprints from which thousands of workshops began to build their own models.",
+    "etymology": "LLaMA stood for Large Language Model Meta AI. Later people began to write it as Llama.",
+    "confusedWithNotes": {
+      "llama-cpp": "llama.cpp is a program for running models on ordinary hardware. Llama is Meta's models. llama.cpp also runs many other models."
+    }
+  },
+  "deepseek": {
+    "gist": "A Chinese lab from Hangzhou and its open DeepSeek models. In January 2025 the reasoning DeepSeek-R1 under the MIT license shook the industry.",
+    "deeper": "DeepSeek was founded in July 2023 and belongs to the hedge fund High-Flyer, and Liang Wenfeng runs it. The company became famous for releasing strong models with open weights under the permissive MIT license and detailed technical reports. The release of DeepSeek-R1 in early 2025 showed that reasoning models at the level of the leaders can be had more cheaply than people thought.\n\nThe models are available in the app and through the DeepSeek API, and the weights are on Hugging Face.",
+    "core": "**Main models.**\n- **DeepSeek-R1** is a reasoning model from 2025, MIT.\n- **DeepSeek-V3 and V3.2** are general-purpose MoE models.\n- **DeepSeek-V4** is a new generation in Flash and Pro versions.\n- **DeepSeek-OCR** recognizes documents.\n\n**Why DeepSeek matters.**\n- MIT license: you can use it commercially and fine-tune it.\n- Detailed papers on training methods that other labs use.\n- Low API prices that put pressure on competitors' prices.\n\n**As of December 2026.** DeepSeek-V4-Flash and DeepSeek-V4-Pro are published on Hugging Face (April 2026, MIT). In the API, the name deepseek-flash is now served by DeepSeek-V4.1-Flash.\n\n**For you.** The full DeepSeek models are huge and do not run on a Mac with 16 GB. Use the API or OpenRouter, and locally use small models or distilled versions.\n\n**About data.** If you use the official app or API, your data is processed on the company's servers. Take this into account for confidential projects.",
+    "example": "You need a cheap model to label thousands of descriptions. You connect deepseek-flash through the API and spend noticeably less than on Western analogs.",
+    "analogy": "DeepSeek is a small team that showed you can build a racing car in a garage if you know physics well.",
+    "etymology": "The name joins \"deep\" and \"seek\": to search deeply.",
+    "confusedWithNotes": {}
+  },
+  "qwen": {
+    "gist": "Alibaba's family of models: Qwen language models of all sizes, many under Apache 2.0, plus Qwen-Image and voice models. One of the main pillars of open weights.",
+    "deeper": "The Qwen team at Alibaba releases the most open models of different sizes: from tiny ones for phones to giant MoE models. Many of them come under the Apache 2.0 license, so people readily use them for fine-tuning and commercial projects. Besides language models, the family has models for images, for speech recognition and synthesis, and for embeddings.\n\nAlibaba offers the most powerful versions through its Model Studio cloud, and the open ones on Hugging Face.",
+    "core": "**What is in the family.**\n- **Qwen** are language models, including reasoning and code ones.\n- **Qwen-VL and Omni** work with images, audio and video.\n- **Qwen-Image** generates and edits images.\n- **Qwen Audio** recognizes and synthesizes speech.\n- **Embeddings and rerankers** are for search.\n\n**Why Qwen is popular locally.**\n- Many sizes: you can pick one for your memory.\n- MoE variants with few active parameters run fast.\n- Apache 2.0 on many models.\n\n**As of December 2026.** The newest open model is Qwen4-35B-A3B (December 3, 2026, Apache 2.0): 35 billion parameters, of which about 3 billion are active. Qwen3.6 and Qwen3.8 also came out, including the giant Qwen3.8-2.4T-A95B. In Alibaba's cloud, qwen4-max is available.\n\n**For you.** Qwen models with few active parameters are a good choice for a Mac. In a 4-bit quant, a model with 35 billion parameters takes about 20 GB, so on 16 GB it is wiser to take smaller variants.",
+    "example": "You look for a local model to describe pictures for a LoRA dataset and choose a compact multimodal Qwen that fits in a Mac's memory.",
+    "analogy": "Qwen is a wholesale warehouse of models: any sizes and purposes, and many can be taken without extra conditions.",
+    "etymology": "Short for the Chinese Tongyi Qianwen. \"Qianwen\" means \"a thousand questions\".",
+    "confusedWithNotes": {
+      "qwen-image": "Qwen-Image is an image generation model. Plain Qwen usually means the language models."
+    }
+  },
+  "kimi": {
+    "gist": "The assistant and models of the Beijing company Moonshot AI. The Kimi K2 and K3 models came out with open weights. The flagship Kimi K3.1 Pro is for long programming tasks.",
+    "deeper": "Moonshot AI is a Beijing company led by Yang Zhilin, known for the Kimi assistant and the K series of models. Kimi K2, a MoE model with a trillion parameters and open weights, became one of the strongest open models of its time, especially in agent tasks and code.\n\nThe company keeps publishing weights: on Hugging Face there are K2.5, K2.6, K2.7-Code and K3. The strongest variant, Kimi K3.1 Pro, is available through the API.",
+    "core": "**What makes Kimi stand out.**\n- A focus on agents: long multi-step tasks, tool calls, programming.\n- Large MoE models with open weights.\n- Its own tools for developers, including a code agent.\n\n**As of December 2026.**\n- **Kimi K3.1 Pro** is the flagship for long programming tasks, and there is a fast highspeed version.\n- **Kimi K3** has open weights since June 2026, under its own license.\n- **K2.x** are the previous generations, also open.\n\n**How to use it.**\n- The Kimi app on computer and phone.\n- The Moonshot API and OpenRouter.\n- Locally only with very powerful hardware: models with a trillion parameters are not for 16 GB.\n\n**For you.** Kimi is a strong and inexpensive candidate for agents that write code. Before commercial use of the open weights, check the license on the model page.\n\n**The company name.** Moonshot means \"a flight to the Moon\", the term used for super-ambitious projects.",
+    "example": "You compare agents for editing ComfyUI scripts and try Kimi K3.1 Pro through OpenRouter. In price it is noticeably cheaper than some Western flagships.",
+    "analogy": "Kimi is like a strong player from another league who regularly beats the favorites in single matches.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "glm": {
+    "gist": "The GLM language models of the Chinese company Z.ai, formerly Zhipu AI. Many versions come out with open weights. GLM-5.4 is the flagship for code.",
+    "deeper": "Z.ai is a Chinese company that, until 2025, was called Zhipu AI outside China. In January 2026 it listed on the Hong Kong stock exchange. Its GLM models are known for strong results in programming and agent tasks together with open weights. The models are available through the company's API and at third-party providers.\n\nAs of December 2026 the flagship is GLM-5.4 with a context of a million tokens, based, by the company's own words, on a loop transformer. The open weights of GLM-5.3 and GLM-5.3-Flash are published on Hugging Face.",
+    "core": "**The lineup as of December 2026.**\n- **GLM-5.4** is the flagship for general programming, with a context of 1 million tokens.\n- **GLM-5.3-Flash and FlashX** are inexpensive and fast, FlashX at about 200 tokens per second.\n- **GLM-5.3, GLM-5.2** are the previous versions.\n\n**Where to use it.**\n- The Z.ai API.\n- Third-party platforms: for example, GLM-5.4 is available on the Mistral platform.\n- OpenRouter.\n- Locally, with the open weights, if your hardware is enough.\n\n**License.** Open GLM models come under their own license. Before commercial use, check the model card.\n\n**For you.** GLM is one more strong and inexpensive option for agents that write code. Compare it with Kimi, DeepSeek and Qwen on your own tasks.\n\n**The company.** Z.ai is the first big Chinese language model company to go public: the IPO on the Hong Kong exchange took place in January 2026. The GLM models are its main product.",
+    "example": "You set up a coding agent and choose among several inexpensive models. GLM-5.3-Flash wins on speed, and GLM-5.4 wins on the quality of complex edits.",
+    "analogy": "Z.ai is like a company that sells ready-made solutions and at the same time publishes the blueprints for anyone who wants them.",
+    "etymology": "GLM stands for General Language Model, the name of the model's original architecture.",
+    "confusedWithNotes": {}
+  },
+  "minimax": {
+    "gist": "A Shanghai AI company: the MiniMax M language models, H3 video and sound in the Hailuo app, speech synthesis and music. Some models have open weights.",
+    "deeper": "MiniMax is a public company from Shanghai, led by Yan Junjie. It makes at the same time the M series of language models, video generation known from the Hailuo app, speech synthesis and music. Some of the models come out with open weights under their own licenses.\n\nThe video line is especially noticeable: the H3 model generates video together with sound, and its weights are published on Hugging Face. This is a rare case where a strong video model is available both as a service and as open weights.",
+    "core": "**The lineup as of December 2026.**\n- **MiniMax M4** is the newest language model.\n- **MiniMax M3 and M3.1 Flash** are the previous versions, M3 with open weights.\n- **MiniMax H3** generates video with sound: from text, an image, video or audio. Open weights under the MiniMax H3 community license.\n- **MiniMax H3 Image** is for images.\n- **Speech 2.8** is speech synthesis.\n- **Music 3** is music.\n\n**Where to use it.**\n- The Hailuo AI app for video and pictures.\n- The MiniMax API and aggregators such as fal and Krea.\n- The open H3 weights are for powerful hardware. NVIDIA released an FP8 version.\n\n**For you.** H3 is a candidate for clips with sound. To run it locally you will need a rented graphics card with a lot of memory. On a Mac with 16 GB the model will not fit.\n\n**The company.** MiniMax is a public company, and its shares trade on the Hong Kong exchange.",
+    "example": "For an ad clip you need a short video with the sound of steps and music. You try MiniMax H3 through Hailuo and get a video right away with synchronized sound.",
+    "analogy": "MiniMax is a full-cycle studio: a screenwriter, a camera operator and a sound engineer in one company.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "hailuo": "Hailuo is MiniMax's app and video brand. MiniMax is the company that makes both language and media models."
+    }
+  },
+  "gemma": {
+    "gist": "Google's open models, relatives of Gemini. Gemma 4 came out in 2026 under Apache 2.0, in sizes from E2B to 31B, and is convenient to run locally.",
+    "deeper": "Gemma is Google's open line based on the same research as Gemini. The models are published on Hugging Face and meant to run on your own hardware, from a phone to a workstation. The family has many specialized variants: medical ones, ones for embeddings, ones for individual sciences.\n\nGemma 4 came out under Apache 2.0, which is a notable change: earlier Gemma versions were distributed under Google's own license. Google also publishes versions trained with quantization in mind (QAT), which lose less quality at 4 bits.",
+    "core": "**Gemma 4 sizes.**\n- **E2B and E4B** are tiny models for phones and weak hardware.\n- **12B** is the middle one, a good choice for a Mac with 16 GB in a 4-bit quant.\n- **31B** is the largest, for machines with a lot of memory.\n\n**Why QAT matters.** Usually a model is trained in full precision and then quantized, and the quality drops. With QAT the model \"gets used\" to low precision already during training, so the 4-bit version is closer to the original. Google releases such versions in GGUF and other formats.\n\n**Where to use it.**\n- LM Studio, Ollama, llama.cpp, MLX on a Mac.\n- For labeling datasets, describing pictures, translations, local agents.\n\n**As of December 2026.** The current generation is Gemma 4, with versions released from March to June 2026. New specialized variants, for example medical ones, keep appearing.\n\n**For you.** Gemma 4 12B in a QAT quant is one of the best candidates for a local model on your Mac, if you need privacy and work without internet.",
+    "example": "You caption 300 pictures for a LoRA dataset locally: you run Gemma 4 12B in a 4-bit quant in LM Studio, and the data never leaves the computer.",
+    "analogy": "Gemma is Gemini's younger sister that you can take home: smaller and more modest, but she lives with you.",
+    "etymology": "Gemma means \"gemstone\" in Latin. It also sounds like Gemini.",
+    "confusedWithNotes": {
+      "gemini": "Gemini is Google's closed models in services and the API. Gemma is open weights for local running."
+    }
+  },
+  "nemotron": {
+    "gist": "NVIDIA's open language models. The company releases its own Nemotron models and versions of other companies' models optimized for its GPUs, in formats like NVFP4.",
+    "deeper": "Besides graphics cards, NVIDIA publishes open models. The Nemotron family started with fine-tunes of Llama and then grew into its own MoE models. In parallel NVIDIA releases versions of other companies' models quantized into its own NVFP4 format for new GPUs, for example Qwen4 and MiniMax H3, and the Cosmos world models for robotics.\n\nAs of December 2026 the family includes Nemotron 3 Ultra with 550 billion parameters (55 active) and Nemotron 3.5, for example Lightning 30B-A3B and Super VL 120B-A12B.",
+    "core": null,
+    "example": "When you rent a pod with a new NVIDIA graphics card, you take NVIDIA's NVFP4 version of a model: it takes less memory and runs faster than full precision.",
+    "analogy": "NVIDIA makes both the engines and the ready-made tuning for them, so cars on its engines drive faster.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  }
+}

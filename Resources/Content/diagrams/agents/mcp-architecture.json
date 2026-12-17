@@ -1,0 +1,211 @@
+{
+  "id": "mcp-architecture",
+  "category": "agents",
+  "type": "flow",
+  "title": {
+    "ru": "Как устроен MCP",
+    "en": "How MCP is put together"
+  },
+  "caption": {
+    "ru": "Хост держит модель и по клиенту на каждый сервер; серверы бывают локальными и удалёнными.",
+    "en": "The host holds the model and one client per server; servers can be local or remote."
+  },
+  "nodes": [
+    {
+      "id": "model",
+      "label": {
+        "ru": "Модель",
+        "en": "Model"
+      },
+      "role": "model",
+      "x": 0,
+      "y": 1,
+      "sublabel": {
+        "ru": "видит инструменты",
+        "en": "sees the tools"
+      },
+      "termId": "tool-use"
+    },
+    {
+      "id": "host",
+      "label": {
+        "ru": "Хост",
+        "en": "Host"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "Claude Code, Claude, IDE",
+        "en": "Claude Code, Claude, an IDE"
+      },
+      "termId": "mcp-host-client-server"
+    },
+    {
+      "id": "c1",
+      "label": {
+        "ru": "Клиент 1",
+        "en": "Client 1"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 0,
+      "termId": "mcp-host-client-server"
+    },
+    {
+      "id": "c2",
+      "label": {
+        "ru": "Клиент 2",
+        "en": "Client 2"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 2,
+      "termId": "mcp-host-client-server"
+    },
+    {
+      "id": "s1",
+      "label": {
+        "ru": "Локальный сервер",
+        "en": "Local server"
+      },
+      "role": "input",
+      "x": 3,
+      "y": 0,
+      "sublabel": {
+        "ru": "stdio · например, Blender",
+        "en": "stdio · e.g. Blender"
+      },
+      "termId": "mcp-transports"
+    },
+    {
+      "id": "s2",
+      "label": {
+        "ru": "Удалённый сервер",
+        "en": "Remote server"
+      },
+      "role": "input",
+      "x": 3,
+      "y": 2,
+      "sublabel": {
+        "ru": "HTTP · например, Notion",
+        "en": "HTTP · e.g. Notion"
+      },
+      "termId": "connector"
+    },
+    {
+      "id": "prims",
+      "label": {
+        "ru": "Примитивы",
+        "en": "Primitives"
+      },
+      "role": "note",
+      "x": 4,
+      "y": 1,
+      "sublabel": {
+        "ru": "tools · resources · prompts",
+        "en": "tools · resources · prompts"
+      },
+      "termId": "mcp-primitives"
+    }
+  ],
+  "edges": [
+    {
+      "from": "model",
+      "to": "host",
+      "animated": true,
+      "label": {
+        "ru": "вызов",
+        "en": "call"
+      }
+    },
+    {
+      "from": "host",
+      "to": "c1",
+      "animated": true
+    },
+    {
+      "from": "host",
+      "to": "c2",
+      "animated": true
+    },
+    {
+      "from": "c1",
+      "to": "s1",
+      "animated": true,
+      "label": {
+        "ru": "JSON-RPC",
+        "en": "JSON-RPC"
+      }
+    },
+    {
+      "from": "c2",
+      "to": "s2",
+      "animated": true,
+      "label": {
+        "ru": "JSON-RPC",
+        "en": "JSON-RPC"
+      }
+    },
+    {
+      "from": "s1",
+      "to": "prims",
+      "animated": false
+    },
+    {
+      "from": "s2",
+      "to": "prims",
+      "animated": false
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "host"
+      ],
+      "text": {
+        "ru": "Хост — приложение, где живёт модель. Он решает, какие серверы подключить, и спрашивает разрешения на действия.",
+        "en": "The host is the app where the model lives. It decides which servers to connect and asks permission for actions."
+      }
+    },
+    {
+      "highlight": [
+        "c1",
+        "c2"
+      ],
+      "text": {
+        "ru": "На каждый сервер хост заводит своего клиента — отдельное соединение. Серверы не видят друг друга.",
+        "en": "The host creates one client per server, a separate connection. Servers cannot see each other."
+      }
+    },
+    {
+      "highlight": [
+        "s1",
+        "s2"
+      ],
+      "text": {
+        "ru": "Локальный сервер запускается на твоём компьютере и общается через stdio; удалённый работает в сети через Streamable HTTP.",
+        "en": "A local server runs on your computer and talks over stdio; a remote one runs online over Streamable HTTP."
+      }
+    },
+    {
+      "highlight": [
+        "prims"
+      ],
+      "text": {
+        "ru": "Серверы предоставляют инструменты (вызывает модель), ресурсы (подключает приложение) и промпты (выбирает пользователь).",
+        "en": "Servers offer tools (the model calls them), resources (the app attaches them) and prompts (the user picks them)."
+      }
+    },
+    {
+      "highlight": [
+        "model",
+        "host"
+      ],
+      "text": {
+        "ru": "Модель видит описания инструментов в контексте и просит вызвать нужный; хост передаёт вызов серверу и возвращает результат.",
+        "en": "The model sees tool descriptions in its context and asks for a call; the host passes it to the server and returns the result."
+      }
+    }
+  ]
+}

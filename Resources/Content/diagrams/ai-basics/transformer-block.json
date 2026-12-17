@@ -1,0 +1,150 @@
+{
+  "id": "transformer-block",
+  "category": "ai-basics",
+  "type": "stack",
+  "title": {
+    "ru": "Как текст проходит через LLM",
+    "en": "How text passes through an LLM"
+  },
+  "caption": {
+    "ru": "Читай снизу вверх. Числа — для Qwen3-8B: 36 блоков, векторы по 4096 чисел, словарь примерно на 152 тысячи токенов.",
+    "en": "Read from bottom to top. The numbers are for Qwen3-8B: 36 blocks, vectors of 4,096 numbers, a vocabulary of about 152 thousand tokens."
+  },
+  "layers": [
+    {
+      "id": "out",
+      "label": {
+        "ru": "Логиты следующего токена",
+        "en": "Next-token logits"
+      },
+      "role": "output",
+      "sublabel": {
+        "ru": "по числу на каждый токен словаря",
+        "en": "one number per vocabulary token"
+      },
+      "termId": "logits"
+    },
+    {
+      "id": "blocks",
+      "label": {
+        "ru": "Трансформерный блок × 36",
+        "en": "Transformer block × 36"
+      },
+      "role": "model",
+      "sublabel": {
+        "ru": "одинаковые блоки друг на друге",
+        "en": "identical blocks stacked"
+      },
+      "termId": "transformer",
+      "children": [
+        {
+          "id": "attn",
+          "label": {
+            "ru": "Attention",
+            "en": "Attention"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "токены обмениваются сведениями",
+            "en": "tokens exchange information"
+          },
+          "termId": "attention"
+        },
+        {
+          "id": "mlp",
+          "label": {
+            "ru": "MLP",
+            "en": "MLP"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "обработка каждого токена",
+            "en": "each token processed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emb",
+      "label": {
+        "ru": "Эмбеддинги",
+        "en": "Embeddings"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "вектор из 4096 чисел на токен",
+        "en": "a vector of 4,096 numbers per token"
+      },
+      "termId": "embedding"
+    },
+    {
+      "id": "tok",
+      "label": {
+        "ru": "Токены промпта",
+        "en": "Prompt tokens"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "номера из словаря",
+        "en": "numbers from the vocabulary"
+      },
+      "termId": "token"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "tok"
+      ],
+      "text": {
+        "ru": "Текст режут на токены — номера из словаря модели.",
+        "en": "The text is cut into tokens: numbers from the model's vocabulary."
+      }
+    },
+    {
+      "highlight": [
+        "emb"
+      ],
+      "text": {
+        "ru": "Каждый номер заменяют вектором из таблицы эмбеддингов. У Qwen3-8B в нём 4096 чисел.",
+        "en": "Each number is replaced by a vector from the embedding table. In Qwen3-8B it has 4,096 numbers."
+      }
+    },
+    {
+      "highlight": [
+        "attn"
+      ],
+      "text": {
+        "ru": "В каждом блоке attention даёт токенам обменяться сведениями: каждый смотрит на предыдущие. Порядок токенов модель узнаёт через RoPE прямо здесь.",
+        "en": "In every block, attention lets tokens exchange information: each one looks at the previous ones. The model learns the token order through RoPE right here."
+      }
+    },
+    {
+      "highlight": [
+        "mlp"
+      ],
+      "text": {
+        "ru": "MLP обрабатывает каждый токен по отдельности. Здесь сосредоточена большая часть параметров модели.",
+        "en": "The MLP processes each token on its own. Most of the model's parameters are here."
+      }
+    },
+    {
+      "highlight": [
+        "blocks"
+      ],
+      "text": {
+        "ru": "Блоков много: у Qwen3-8B их 36. С каждым представление текста становится богаче.",
+        "en": "There are many blocks: Qwen3-8B has 36. With each one the representation of the text gets richer."
+      }
+    },
+    {
+      "highlight": [
+        "out"
+      ],
+      "text": {
+        "ru": "В конце вектор последнего токена превращают в логиты — оценку для каждого токена словаря. Из них выбирают следующий токен.",
+        "en": "At the end, the last token's vector is turned into logits, a score for every vocabulary token. The next token is chosen from them."
+      }
+    }
+  ]
+}

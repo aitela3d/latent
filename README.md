@@ -1,0 +1,227 @@
+<p align="center">
+  <img src="docs/icon.png" width="128" height="128" alt="Latent app icon: a white L with a small burgundy star">
+</p>
+
+<h1 align="center">Latent</h1>
+
+<p align="center">
+  <b>A native macOS app for learning the vocabulary of the AI world.</b><br>
+  ComfyUI and generative pipelines, prompts and agents, model weights, GPUs, formats and industry slang.<br>
+  Flashcards with spaced repetition, short articles and step-by-step diagrams. Russian and English.<br>
+  <sub>Designed by me, built with Claude Code · <a href="#how-it-was-made">how it was made</a> ·
+  interesting facts: <a href="docs/latent-facts-en.pdf">EN</a> / <a href="docs/latent-facts-ru.pdf">RU</a> (PDF)</sub>
+</p>
+
+<p align="center">
+  <img alt="macOS 27+" src="https://img.shields.io/badge/macOS-27%2B-111827?logo=apple&logoColor=white">
+  <img alt="Apple silicon" src="https://img.shields.io/badge/Apple%20silicon-arm64-111827">
+  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white">
+  <img alt="SwiftUI" src="https://img.shields.io/badge/UI-SwiftUI-5A9BE0">
+  <img alt="Terms" src="https://img.shields.io/badge/terms-930-A62B45">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-80%20passing-2EA043">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/code-MIT-blue"></a>
+  <a href="#license"><img alt="Content CC BY 4.0" src="https://img.shields.io/badge/content-CC%20BY%204.0-blue"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/aitela3d/latent/releases/latest/download/Latent.dmg"><img alt="Download Latent for Mac" src="https://img.shields.io/badge/Download-Latent%20for%20Mac-2EA043?style=for-the-badge&logo=apple&logoColor=white"></a><br>
+  <sub>Free · 4 MB · macOS 27+ on Apple silicon · <a href="#install">first launch steps</a></sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/term.png" alt="Latent term card for GGUF: gist, example, analogy, where the name comes from and what it is confused with">
+</p>
+
+---
+
+## Why Latent
+
+The AI world speaks its own language: checkpoints and LoRAs, GGUF and Q4_K_M, MoE and KV cache,
+VRAM, FP8, CFG and denoise. Model cards, ComfyUI graphs and agent docs assume you already know it.
+Latent teaches the terms that really come up when you work with these tools, and explains each one
+as deep as you want to go.
+
+- **One term, three depths.** Every card has a short **Gist**, a **Deeper** explanation and
+  **To the core** for the mechanics. Plus a real example, an analogy, where the name comes from,
+  what it is often confused with and related terms.
+- **Spaced repetition that works.** Reviews are scheduled with **FSRS-6** through the official
+  [swift-fsrs](https://github.com/open-spaced-repetition/swift-fsrs) package. Sessions mix flip
+  cards, quizzes in both directions and abbreviation drills.
+- **Read and see, not only memorize.** 67 short articles and 44 animated diagrams that you step
+  through: how a LoRA plugs into a graph, what is inside a model file, how an agent loop runs.
+- **Two languages.** All content exists in Russian and English. The interface switches instantly,
+  and any card or article can be shown in the other language with one click.
+- **Checked facts.** Volatile facts (model versions, prices, GPU specs, CLI flags) were checked
+  against primary sources. Cards and articles list their sources and the date they are current as of.
+- **Native and calm.** SwiftUI with a solid custom interface, light and dark themes, accent colors,
+  soft sounds and full keyboard control.
+
+## Features
+
+| | |
+|---|---|
+| **Today**: one button starts the daily session: due reviews first, then new terms from your focus topics. Streak, level and a term of the day. | **Categories**: 12 topics and 57 sub-topics. Each topic has its terms in a learning order, articles, diagrams and an exam. |
+| <img src="docs/screenshots/today.png" alt="Today screen"> | <img src="docs/screenshots/categories.png" alt="Categories screen"> |
+| **Topic page**: terms grouped by sub-topic with levels Basic, Useful and Advanced, plus "Study now" for this topic only. | **Articles**: 67 short reads of 6 to 9 minutes. Diagrams live inside the text; Space opens one full screen. Terms are links. |
+| <img src="docs/screenshots/category.png" alt="Weights and Quantization topic page"> | <img src="docs/screenshots/article.png" alt="An article with a live diagram"> |
+| **Diagrams**: 44 diagrams of five kinds: flows, stacks, sequences, comparisons and matrices. | **Step by step**: walk through a diagram with ← → or A D. Each step highlights one part and explains it. |
+| <img src="docs/screenshots/diagrams.png" alt="Diagrams library"> | <img src="docs/screenshots/diagram.png" alt="A diagram at step 2 of 4"> |
+
+Also inside:
+
+- **Study sessions**: classic flip cards rated 1 to 4, quizzes term → gist and gist → term,
+  abbreviation → expansion, and a matching warm-up. Each answer button shows its next interval.
+- **Exams** per topic and sub-topic, with a "hard" variant. Exams never touch your review schedule.
+- **Library**: favorites, hard cards, notes, recently viewed and **your own terms**, which take part
+  in reviews, search and exams.
+- **Search** (⌘K) across terms, articles and diagrams in both languages, with typo tolerance.
+- **Statistics**: activity heatmap, reviews per day, forecast, retention, time per week.
+- **21 achievements**, levels and XP.
+- **AI explanations** (optional, off by default): "explain simpler", "give an analogy", "compare"
+  or your own question about a term, through [OpenRouter](https://openrouter.ai) with your own key.
+
+## What's inside
+
+| | |
+|---|---|
+| Terms | **930** in 12 topics and 57 sub-topics: 319 Basic, 449 Useful, 162 Advanced |
+| Articles | **67** in each language, 517 minutes of reading |
+| Diagrams | **44**, 164 steps in total |
+| Links | 7,352 links between terms and articles |
+| Sources | 1,379 unique source links |
+| Text | about 705,000 words in Russian and English together |
+
+| Topic | Terms |
+|---|---:|
+| ComfyUI & Generative Pipelines | 148 |
+| Prompt Engineering & Agents | 115 |
+| Programming & Dev Tools | 104 |
+| How AI Works | 86 |
+| 3D / CGI | 82 |
+| File & Media Formats | 77 |
+| Cloud GPU | 68 |
+| Weights & Quantization | 59 |
+| Industry & Slang | 58 |
+| Model Landscape | 48 |
+| Business & Startups | 46 |
+| Running Models Locally | 39 |
+
+Facts that change quickly are current as of **December 2026**.
+
+## Privacy
+
+- No account, no analytics, no ads.
+- Your progress stays on your Mac, in the app's sandbox container
+  (`~/Library/Containers/app.latent.Latent`). Settings has backup export and import.
+- Latent goes online only if you turn on AI explanations. Then the term's text and your question go
+  to OpenRouter with your own API key. The key is stored in the macOS Keychain and is never written
+  to files, logs or backups.
+
+## Install
+
+### Download
+
+You need a Mac with Apple silicon and macOS 27 or later.
+
+1. Download **[Latent.dmg](https://github.com/aitela3d/latent/releases/latest/download/Latent.dmg)**
+   from the [latest release](https://github.com/aitela3d/latent/releases/latest).
+2. Open it and drag **Latent** into **Applications**.
+3. Open Latent. The first time, macOS says it could not verify the app, because Latent is a free
+   app that is not notarized by Apple. Click **Done**, then go to
+   **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to the
+   message about Latent. Confirm with your password or Touch ID.
+
+You only need to do this once. To update, download the new version and replace the app. Your
+progress is kept. If you use AI explanations, after an update macOS may ask once whether Latent can
+use its saved key: click **Always Allow**.
+
+### Build from source
+
+**Requirements:** a Mac with Apple silicon, macOS 27 or later, Xcode 27 and
+[XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+
+```bash
+git clone https://github.com/aitela3d/latent.git
+cd latent
+```
+
+Open `project.yml` and set `DEVELOPMENT_TEAM` to your own team ID (any free Apple ID works:
+Xcode → Settings → Accounts). A stable signature keeps the Keychain key and the app's data container
+working between builds. Then build and install:
+
+```bash
+scripts/install.sh
+```
+
+Other scripts:
+
+| Script | What it does |
+|---|---|
+| `scripts/check.sh` | Debug build with warnings as errors, all tests, content validation |
+| `scripts/release.sh` | Ad-hoc signed, stripped `Latent.dmg` for a release |
+| `scripts/validate_content.py` | Checks every term, article and diagram: schema, links, ids, both languages |
+
+## Keyboard
+
+| Keys | Action |
+|---|---|
+| ⌘K | Search |
+| ⌘1 … ⌘9 | Today, Study, Categories, Articles, Diagrams, Exams, Library, Statistics, Achievements |
+| ⌘[ | Back |
+| ⌘N | New own term |
+| ⌃⌘S | Show or hide the sidebar |
+| ⌘, | Settings |
+| Space | Flip a card; in an article, open the diagram full screen |
+| 1 2 3 4 | Again, Hard, Good, Easy |
+| D | One level deeper on a term card |
+| ← → or A D | Previous or next diagram step |
+| Esc | Close the full-screen diagram or the search |
+
+## Architecture
+
+- **Swift 6** with strict concurrency, **SwiftUI**, `@Observable` state.
+- **User data** in SwiftData with a `VersionedSchema`, so progress survives future updates.
+- **Content** is read-only JSON and Markdown in `Resources/Content`, loaded at launch into an
+  immutable in-memory store with a search index.
+- **Interface strings** go through a small in-app localization layer, so the language switches
+  without a restart.
+- **Design system**: colors, spacing, fonts, motion and sounds come from tokens in
+  `Latent/DesignSystem`. The controls are custom and solid, without system translucency.
+- **One dependency:** [swift-fsrs](https://github.com/open-spaced-repetition/swift-fsrs) 6.0.0.
+
+| Folder | Lines | What is there |
+|---|---:|---|
+| `Latent/App`, `Home`, `Library`, `Settings` | 3,215 | Window, navigation and the main screens |
+| `Latent/Content`, `Reader`, `Diagrams` | 3,148 | Content store, search, article reader, diagram engine |
+| `Latent/Persistence`, `Stats` | 2,321 | SwiftData models, backups, statistics, achievements |
+| `Latent/SRS`, `Study`, `Exams` | 2,171 | FSRS scheduler, review queue, study modes, exams |
+| `Latent/DesignSystem` | 1,464 | Tokens and custom components |
+| `Latent/AI` | 1,052 | OpenRouter client, Keychain, explanation threads |
+| `Latent/L10n` | 736 | Russian and English interface strings |
+| `LatentTests` | 1,258 | 80 tests in 19 suites |
+| `Resources/Content` | 68,799 | 930 terms, 134 article files, 44 diagrams |
+
+## How it was made
+
+I designed Latent: the idea, the product and content specs ([SPEC](docs/SPEC.md),
+[CONTENT](docs/CONTENT.md)) and the decisions along the way. Claude Code (Claude Opus 5.5) built it:
+the code, the tests and all the learning content. Sonnet helpers translated the content into English
+and double-checked facts.
+
+About 10 hours of active work over three days: 16,308 lines of code and 68,799 lines of content.
+The numbers behind it are in the interesting facts PDF:
+[English](docs/latent-facts-en.pdf) · [Russian](docs/latent-facts-ru.pdf).
+
+## Credits
+
+- [swift-fsrs](https://github.com/open-spaced-repetition/swift-fsrs) by the
+  open-spaced-repetition project (MIT): the FSRS scheduler.
+- Every term and article lists the primary sources it was checked against.
+- Product names and trademarks (ComfyUI, NVIDIA, Hugging Face and others) belong to their owners.
+  Latent is an independent learning app and is not affiliated with them.
+
+## License
+
+- **Code:** [MIT](LICENSE).
+- **Learning content** in `Resources/Content` (terms, articles, diagrams):
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

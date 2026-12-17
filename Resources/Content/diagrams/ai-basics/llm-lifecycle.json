@@ -1,0 +1,206 @@
+{
+  "id": "llm-lifecycle",
+  "category": "ai-basics",
+  "type": "sequence",
+  "title": {
+    "ru": "Жизнь языковой модели: от данных до ответа",
+    "en": "The life of a language model: from data to answer"
+  },
+  "caption": {
+    "ru": "Путь LLM от сырых текстов до ответа в чате — шесть этапов.",
+    "en": "An LLM's path from raw text to a chat answer, in six stages."
+  },
+  "frames": [
+    {
+      "id": "data",
+      "label": {
+        "ru": "1. Данные",
+        "en": "1. Data"
+      },
+      "text": {
+        "ru": "Собирают огромный корпус текстов: веб-страницы, книги, код. Его чистят от мусора и повторов и режут на токены.",
+        "en": "A huge text corpus is collected: web pages, books, code. It is cleaned of junk and duplicates and split into tokens."
+      },
+      "items": [
+        {
+          "id": "web",
+          "label": {
+            "ru": "Веб-страницы",
+            "en": "Web pages"
+          }
+        },
+        {
+          "id": "books",
+          "label": {
+            "ru": "Книги",
+            "en": "Books"
+          }
+        },
+        {
+          "id": "code",
+          "label": {
+            "ru": "Код",
+            "en": "Code"
+          }
+        },
+        {
+          "id": "clean",
+          "label": {
+            "ru": "Очистка",
+            "en": "Cleaning"
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "pretrain",
+      "label": {
+        "ru": "2. Предобучение",
+        "en": "2. Pretraining"
+      },
+      "text": {
+        "ru": "Модель учится одному — предсказывать следующий токен. Это самый долгий и дорогой этап. На выходе — базовая модель: она умеет продолжать текст, но не вести диалог.",
+        "en": "The model learns one thing: to predict the next token. This is the longest and most expensive stage. The result is a base model: it can continue text, but it can't hold a conversation."
+      },
+      "items": [
+        {
+          "id": "next",
+          "label": {
+            "ru": "Следующий токен",
+            "en": "Next token"
+          },
+          "highlight": true
+        },
+        {
+          "id": "base",
+          "label": {
+            "ru": "Базовая модель",
+            "en": "Base model"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sft",
+      "label": {
+        "ru": "3. Дообучение на инструкциях",
+        "en": "3. Instruction tuning"
+      },
+      "text": {
+        "ru": "На тысячах примеров «запрос → хороший ответ» модель учат следовать инструкциям. Этот этап называют SFT — supervised fine-tuning.",
+        "en": "The model is taught to follow instructions using thousands of \"request → good answer\" examples. This stage is called SFT (supervised fine-tuning)."
+      },
+      "items": [
+        {
+          "id": "dialogs",
+          "label": {
+            "ru": "Примеры диалогов",
+            "en": "Example dialogues"
+          }
+        },
+        {
+          "id": "sft-item",
+          "label": {
+            "ru": "SFT",
+            "en": "SFT"
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "prefs",
+      "label": {
+        "ru": "4. Обучение на предпочтениях",
+        "en": "4. Preference training"
+      },
+      "text": {
+        "ru": "Люди или другие модели сравнивают пары ответов, и модель подстраивают под лучшие. Так она становится полезнее и аккуратнее. Самые известные методы — RLHF и DPO.",
+        "en": "People or other models compare pairs of answers, and the model is adjusted toward the better ones. This makes it more helpful and careful. The best-known methods are RLHF and DPO."
+      },
+      "items": [
+        {
+          "id": "pairs",
+          "label": {
+            "ru": "Сравнение ответов",
+            "en": "Comparing answers"
+          }
+        },
+        {
+          "id": "rlhf",
+          "label": {
+            "ru": "RLHF / DPO",
+            "en": "RLHF / DPO"
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "label": {
+        "ru": "5. Проверка и выпуск",
+        "en": "5. Testing and release"
+      },
+      "text": {
+        "ru": "Модель прогоняют через evals — наборы задач с понятным подсчётом результата. Потом её выпускают: открытыми весами или доступом через API.",
+        "en": "The model is run through evals: sets of tasks with a clear way to score the result. Then it is released, either as open weights or as access through an API."
+      },
+      "items": [
+        {
+          "id": "evals",
+          "label": {
+            "ru": "Evals",
+            "en": "Evals"
+          },
+          "termId": "eval",
+          "highlight": true
+        },
+        {
+          "id": "open",
+          "label": {
+            "ru": "Открытые веса",
+            "en": "Open weights"
+          }
+        },
+        {
+          "id": "api",
+          "label": {
+            "ru": "API",
+            "en": "API"
+          },
+          "termId": "api"
+        }
+      ]
+    },
+    {
+      "id": "inference",
+      "label": {
+        "ru": "6. Инференс",
+        "en": "6. Inference"
+      },
+      "text": {
+        "ru": "Каждый твой запрос — это инференс: модель по одному генерирует токены ответа. Веса при этом не меняются — модель ничему не учится на твоих запросах.",
+        "en": "Every request you send is inference: the model generates the answer tokens one by one. The weights don't change, so the model doesn't learn from your requests."
+      },
+      "items": [
+        {
+          "id": "prompt",
+          "label": {
+            "ru": "Промпт",
+            "en": "Prompt"
+          }
+        },
+        {
+          "id": "tokens",
+          "label": {
+            "ru": "Токены ответа",
+            "en": "Answer tokens"
+          },
+          "highlight": true
+        }
+      ]
+    }
+  ]
+}

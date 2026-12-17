@@ -1,0 +1,133 @@
+{
+  "id": "pbr-channels",
+  "category": "cgi",
+  "type": "stack",
+  "title": {
+    "ru": "Из чего состоит PBR-материал",
+    "en": "What a PBR material is made of"
+  },
+  "caption": {
+    "ru": "Набор карт, которые подключаются к одному шейдеру. Цветная только base color, остальные — данные.",
+    "en": "A set of maps wired into one shader. Only base color is a colour; the rest are data."
+  },
+  "layers": [
+    {
+      "id": "bsdf",
+      "label": {
+        "ru": "Principled BSDF",
+        "en": "Principled BSDF"
+      },
+      "role": "model",
+      "sublabel": {
+        "ru": "собирает карты в материал",
+        "en": "combines the maps into a material"
+      },
+      "termId": "bsdf"
+    },
+    {
+      "id": "albedo",
+      "label": {
+        "ru": "Base color",
+        "en": "Base color"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "sRGB · цвет без теней и бликов",
+        "en": "sRGB · colour without shadows or highlights"
+      },
+      "termId": "albedo"
+    },
+    {
+      "id": "metallic",
+      "label": {
+        "ru": "Metallic",
+        "en": "Metallic"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "Non-Color · металл или нет",
+        "en": "Non-Color · metal or not"
+      },
+      "termId": "metallic"
+    },
+    {
+      "id": "roughness",
+      "label": {
+        "ru": "Roughness",
+        "en": "Roughness"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "Non-Color · глянец ↔ мат",
+        "en": "Non-Color · gloss ↔ matte"
+      },
+      "termId": "roughness"
+    },
+    {
+      "id": "normal",
+      "label": {
+        "ru": "Normal map",
+        "en": "Normal map"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "Non-Color · мелкий рельеф для света",
+        "en": "Non-Color · fine relief for lighting"
+      },
+      "termId": "normal-map"
+    },
+    {
+      "id": "height",
+      "label": {
+        "ru": "Height / Displacement",
+        "en": "Height / Displacement"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "Non-Color · настоящий рельеф",
+        "en": "Non-Color · real relief"
+      },
+      "termId": "displacement"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "albedo"
+      ],
+      "text": {
+        "ru": "Base color — собственный цвет поверхности. Это единственная по-настоящему цветная карта, поэтому она в sRGB.",
+        "en": "Base color is the surface's own colour. It is the only true colour map, so it stays in sRGB."
+      }
+    },
+    {
+      "highlight": [
+        "metallic",
+        "roughness"
+      ],
+      "text": {
+        "ru": "Metallic решает, металл это или диэлектрик, roughness — насколько размыты отражения. Обе карты чёрно-белые и загружаются как Non-Color.",
+        "en": "Metallic decides metal or dielectric; roughness decides how blurry reflections are. Both are greyscale and loaded as Non-Color."
+      }
+    },
+    {
+      "highlight": [
+        "normal",
+        "height"
+      ],
+      "text": {
+        "ru": "Карта нормалей обманывает свет, имитируя мелкий рельеф, а карта высот через displacement двигает саму геометрию.",
+        "en": "The normal map fools the lighting with fine relief, while the height map, through displacement, moves the geometry itself."
+      }
+    },
+    {
+      "highlight": [
+        "bsdf"
+      ],
+      "text": {
+        "ru": "Principled BSDF принимает все карты и считает, как поверхность отражает и пропускает свет. Тот же набор карт понимают другие программы и движки.",
+        "en": "Principled BSDF takes all the maps and works out how the surface reflects and transmits light. Other apps and engines understand the same set of maps."
+      }
+    }
+  ]
+}

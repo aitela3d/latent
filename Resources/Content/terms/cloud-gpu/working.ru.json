@@ -1,0 +1,787 @@
+[
+  {
+    "id": "ssh",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 10,
+    "level": 1,
+    "names": [
+      "SSH",
+      "Secure Shell"
+    ],
+    "mono": false,
+    "expansion": "Secure Shell",
+    "translation": "Защищённая оболочка",
+    "gist": "Защищённое подключение к удалённому серверу из терминала. Набираешь на Mac одну команду — и дальше работаешь в командной строке пода так, будто сидишь за ним.",
+    "deeper": "SSH шифрует всё, что идёт между твоим компьютером и сервером, и проверяет, что подключаешься именно ты, — обычно по SSH-ключу.\n\nНа RunPod есть два способа. Basic SSH идёт через прокси RunPod и работает почти на любом поде, но не поддерживает копирование файлов через SCP и SFTP. Full SSH подключается к публичному IP пода через открытый TCP-порт и умеет всё, включая передачу файлов.\n\nКоманду подключения не нужно составлять самому: она есть в меню Connect.",
+    "core": "**Как выглядят команды.**\n- Basic SSH: `ssh 8y5rumuyb50m78-6441103b@ssh.runpod.io -i ~/.ssh/id_ed25519`.\n- Full SSH: `ssh root@213.173.108.12 -p 17445 -i ~/.ssh/id_ed25519` — адрес, порт и путь к ключу.\nОба примера — из документации RunPod; у твоего пода будут свои значения.\n\n**Что даёт SSH по сравнению с веб-терминалом.**\n- Стабильнее для долгой работы.\n- Можно копировать файлы через scp и rsync (в режиме Full SSH).\n- Можно пробросить порт и открыть ComfyUI на Mac по адресу localhost.\n- Работает из обычного Терминала, VS Code и Cursor.\n\n**Что важно помнить.**\n- Если соединение оборвётся, запущенная в нём программа обычно завершится. Долгие задачи запускай внутри tmux.\n- Приватный ключ никому не отправляй и не клади на сервер: туда идёт только публичный.\n- `exit` или Ctrl+D закрывает сессию, но не останавливает под.\n\n**Если не пускает.** Проверь, что публичный ключ добавлен в настройки аккаунта RunPod до создания пода, а в команде указан правильный путь к приватному ключу.",
+    "example": "Скопировал из Connect команду Full SSH, вставил в Терминал на Mac — и через секунду видишь приглашение root@…:~#. Дальше `cd /workspace/ComfyUI` и работаешь с файлами пода.",
+    "code": "ssh root@213.173.108.12 -p 17445 -i ~/.ssh/id_ed25519",
+    "analogy": "SSH — защищённая телефонная линия к удалённому компьютеру: говоришь команды, он выполняет, а подслушать разговор нельзя.",
+    "etymology": "Secure Shell — «защищённая оболочка»: оболочкой называют программу, принимающую команды в терминале.",
+    "confusedWith": [
+      {
+        "id": "web-terminal",
+        "note": "Веб-терминал открывается в браузере и подходит для быстрых команд; SSH — из твоего терминала, надёжнее и с передачей файлов."
+      }
+    ],
+    "related": [
+      "ssh-key",
+      "ssh-tunnel",
+      "tcp-port",
+      "tmux",
+      "rsync-scp",
+      "web-terminal",
+      "terminal"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://docs.runpod.io/pods/configuration/use-ssh",
+      "https://man.openbsd.org/ssh"
+    ]
+  },
+  {
+    "id": "ssh-key",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 20,
+    "level": 2,
+    "names": [
+      "SSH key",
+      "SSH-ключ",
+      "id_ed25519"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": "SSH-ключ",
+    "gist": "Пара файлов для входа по SSH без пароля: приватный ключ остаётся на твоём Mac, публичный ты отдаёшь серверу. Сервер пускает того, у кого есть приватная половина пары.",
+    "deeper": "Ключ создаётся командой ssh-keygen. Получаются два файла: например, ~/.ssh/id_ed25519 — приватный, и ~/.ssh/id_ed25519.pub — публичный.\n\nПубличный ключ можно показывать кому угодно: по нему нельзя войти. Его добавляют в настройки аккаунта RunPod, и RunPod сам подкладывает его в новые поды. Приватный ключ — твой пропуск: его нельзя никому отправлять и нельзя выкладывать в репозитории.\n\nДля одного пода ключ можно заменить через переменную окружения SSH_PUBLIC_KEY.",
+    "core": "**Как завести ключ на Mac.**\n1. В Терминале: `ssh-keygen -t ed25519`. На вопрос о пути нажми Enter, пароль к ключу — по желанию.\n2. Покажи публичную часть: `cat ~/.ssh/id_ed25519.pub`.\n3. Скопируй строку целиком в настройки аккаунта RunPod, раздел SSH-ключей.\n4. Создавай под — ключ попадёт в него автоматически.\n\n**Типичные ошибки.**\n- Ключ добавлен в аккаунт уже после создания пода — в этот под он не попал.\n- В команде ssh указан путь к .pub-файлу вместо приватного ключа.\n- Скопирована не вся строка публичного ключа.\n\n**Безопасность.**\n- Приватный ключ — как пароль от всех серверов, где лежит его пара.\n- Если ключ мог утечь, удали публичную часть из настроек аккаунта и создай новую пару.\n- Пароль на ключ защищает, если кто-то получит сам файл.\n\n**Почему ed25519.** Это современный тип ключа: короткий, быстрый и надёжный. Старые RSA-ключи тоже работают.",
+    "example": "После `ssh-keygen -t ed25519` публичный ключ выглядит как одна строка, начинающаяся с ssh-ed25519. Её и вставляешь в настройки RunPod.",
+    "code": "ssh-keygen -t ed25519\ncat ~/.ssh/id_ed25519.pub",
+    "analogy": "Публичный ключ — замок, который ты раздаёшь и вешаешь на двери серверов. Приватный — единственный ключ от этих замков, он всегда у тебя.",
+    "etymology": "Ed25519 — схема цифровой подписи на эллиптической кривой Curve25519.",
+    "confusedWith": [
+      {
+        "id": "hf-token",
+        "note": "HF token — секрет для доступа к Hugging Face по API; SSH-ключ — для входа на серверы."
+      }
+    ],
+    "related": [
+      "ssh",
+      "tcp-port",
+      "runpod",
+      "rsync-scp"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.runpod.io/pods/configuration/use-ssh",
+      "https://man.openbsd.org/ssh-keygen"
+    ]
+  },
+  {
+    "id": "ssh-tunnel",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 30,
+    "level": 2,
+    "names": [
+      "SSH tunnel",
+      "Port forwarding",
+      "ssh -L"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": "Проброс порта через SSH",
+    "gist": "Способ открыть веб-интерфейс с сервера у себя на Mac по адресу localhost через защищённое SSH-соединение. Без публичной ссылки и без ограничений прокси.",
+    "deeper": "Флаг -L команды ssh говорит: «всё, что придёт на этот порт моего компьютера, передавай на такой-то порт сервера». Например, `-L 8188:localhost:8188` — и ComfyUI пода открывается в браузере Mac по адресу http://localhost:8188.\n\nТак интерфейс не выставлен в интернет: доступ есть только у того, кто держит SSH-сессию. Это безопаснее публичной прокси-ссылки, где защиту приходится настраивать самому.\n\nНа RunPod для этого нужен Full SSH через публичный IP.",
+    "core": "**Когда пригодится.**\n- Не хочешь, чтобы интерфейс был доступен по публичной ссылке.\n- Долгие HTTP-запросы обрываются на прокси RunPod с ошибкой 524 через 100 секунд.\n- Нужен сервис, для которого не открыт HTTP-порт в шаблоне.\n\n**Как сделать.**\n1. Возьми из Connect команду Full SSH.\n2. Добавь `-L 8188:localhost:8188` — первое число — порт на Mac, второе — порт сервиса на поде.\n3. Открой http://localhost:8188 в браузере на Mac.\n4. Пока SSH-сессия открыта, туннель работает.\n\n**Несколько сервисов.** Можно указать несколько -L в одной команде: например, ComfyUI на 8188 и JupyterLab на 8888.\n\n**Если порт на Mac занят.** Например, у тебя локально запущен свой ComfyUI на 8188. Тогда возьми другой локальный порт: `-L 9188:localhost:8188` и открой localhost:9188.\n\n**Закрыть туннель.** Достаточно завершить SSH-сессию: `exit` или Ctrl+D.",
+    "example": "Команда с туннелем: на Mac открываешь http://localhost:8188 и работаешь в ComfyUI пода, хотя сам ComfyUI запущен на сервере в другой стране.",
+    "code": "ssh -L 8188:localhost:8188 root@213.173.108.12 -p 17445 -i ~/.ssh/id_ed25519",
+    "analogy": "Туннель — закрытая труба от твоего стола прямо к нужной двери на сервере: снаружи её не видно, а внутри всё доходит напрямую.",
+    "etymology": "Tunnel — «туннель», port forwarding — «перенаправление порта». -L — от local: слушает порт на локальной машине.",
+    "confusedWith": [
+      {
+        "id": "proxy-url",
+        "note": "Прокси-ссылка RunPod публична и идёт через Cloudflare; туннель — личный и идёт через твою SSH-сессию."
+      }
+    ],
+    "related": [
+      "ssh",
+      "proxy-url",
+      "tcp-port",
+      "port-8188",
+      "localhost"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://man.openbsd.org/ssh",
+      "https://docs.runpod.io/pods/configuration/expose-ports"
+    ]
+  },
+  {
+    "id": "web-terminal",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 40,
+    "level": 3,
+    "names": [
+      "Web terminal",
+      "Веб-терминал"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": "Веб-терминал",
+    "gist": "Терминал пода прямо в браузере: Connect → Start → Open Web Terminal. Удобен для быстрых команд, но не для долгих процессов.",
+    "deeper": "Веб-терминал не требует ни SSH-ключа, ни настройки: открыл и вводишь команды на поде. Поэтому его удобно использовать для первых шагов — посмотреть nvidia-smi, проверить место на диске, запустить загрузку.\n\nНо сессия живёт, пока открыта вкладка браузера, и RunPod не рекомендует запускать в нём долгие процессы. Для них лучше SSH вместе с tmux.\n\nЕсли кнопка Start не реагирует, документация советует обновить страницу.",
+    "core": null,
+    "example": "Открыл веб-терминал, набрал `df -h /workspace` и увидел, что на томе осталось 3 ГБ — прежде чем скачивать новую модель на 20 ГБ.",
+    "code": null,
+    "analogy": "Веб-терминал — окошко для быстрых вопросов к серверу: спросил, получил ответ, закрыл.",
+    "etymology": "Web terminal — «терминал в браузере».",
+    "confusedWith": [
+      {
+        "id": "ssh",
+        "note": "SSH — из твоего терминала, надёжнее для долгой работы и умеет передавать файлы."
+      }
+    ],
+    "related": [
+      "ssh",
+      "jupyterlab",
+      "tmux",
+      "pod",
+      "terminal"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://docs.runpod.io/pods/connect-to-a-pod"
+    ]
+  },
+  {
+    "id": "jupyterlab",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 50,
+    "level": 2,
+    "names": [
+      "JupyterLab",
+      "Jupyter",
+      "Jupyter Notebook"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Веб-среда с файловым менеджером, терминалом и блокнотами для кода на Python. Во многих шаблонах RunPod открывается на порту 8888 и даёт удобный доступ к файлам пода прямо из браузера.",
+    "deeper": "JupyterLab изначально сделан для исследователей данных: блокноты (.ipynb), где код, результаты и графики идут ячейками. Но на поде он полезен и без кода.\n\nСлева файловый менеджер — можно загрузить файл с Mac перетаскиванием или скачать результат. Есть встроенный терминал. Можно открыть и отредактировать текстовый файл или JSON воркфлоу.\n\nНа RunPod JupyterLab есть не во всех шаблонах: в Connect он появляется ссылкой в разделе HTTP Services, обычно на порту 8888.",
+    "core": "**Чем полезен на поде.**\n- Загрузка небольших файлов с Mac: воркфлоу, картинок-референсов, датасета для LoRA.\n- Скачивание результатов: правой кнопкой по файлу → Download.\n- Терминал без SSH — для команд, установки и загрузок.\n- Просмотр картинок прямо в браузере.\n- Блокноты от авторов моделей и тренеров: часто их дают как готовый пошаговый сценарий.\n\n**Ограничения.**\n- Большие файлы через браузер передаются медленно и могут обрываться. Для моделей на гигабайты лучше hf download или wget прямо на поде.\n- Сессия терминала в JupyterLab тоже может оборваться при закрытии вкладки. Долгие процессы — в tmux.\n- Доступ идёт через прокси RunPod, а ссылка публична. В примере из документации RunPod пароль задаётся переменной окружения JUPYTER_PASSWORD — проверь, как это сделано в твоём шаблоне.\n\n**Блокнот и ячейки.** Каждая ячейка выполняется отдельно, а переменные живут, пока работает ядро (kernel). Перезапуск ядра стирает их, но файлы на диске остаются.",
+    "example": "Нужно залить на под 30 картинок для обучения LoRA: открываешь JupyterLab, создаёшь папку /workspace/dataset и перетаскиваешь файлы из Finder.",
+    "code": null,
+    "analogy": "JupyterLab — рабочий стол сервера в браузере: папки, текстовый редактор и терминал в одном окне.",
+    "etymology": "Jupyter — от названий языков Julia, Python и R. Lab — «лаборатория», новое поколение интерфейса Jupyter.",
+    "confusedWith": [
+      {
+        "id": "web-terminal",
+        "note": "Веб-терминал — только командная строка; JupyterLab — ещё файлы, редактор и блокноты."
+      }
+    ],
+    "related": [
+      "web-terminal",
+      "proxy-url",
+      "pod-template",
+      "ssh",
+      "ipynb",
+      "python",
+      "terminal"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://docs.runpod.io/pods/connect-to-a-pod",
+      "https://jupyterlab.readthedocs.io/en/latest/"
+    ]
+  },
+  {
+    "id": "proxy-url",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 60,
+    "level": 1,
+    "names": [
+      "Proxy URL",
+      "HTTP port",
+      "HTTP proxy"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": "Прокси-ссылка",
+    "gist": "Публичная ссылка вида https://ID_пода-порт.proxy.runpod.net, по которой открывается веб-интерфейс с пода — ComfyUI, JupyterLab. Работает для HTTP-портов из настроек шаблона.",
+    "deeper": "Сервис на поде слушает внутренний порт, например ComfyUI — 8188. Если этот порт указан в шаблоне как HTTP, RunPod выдаёт ссылку https://[POD_ID]-[INTERNAL_PORT].proxy.runpod.net.\n\nЗапрос проходит цепочку: ты → Cloudflare → балансировщик RunPod → твой под. Соединение всегда по HTTPS, даже если сервис внутри работает по HTTP.\n\nСсылка публичная: открыть её может любой, кто её знает. Защиту при необходимости настраивают в самом приложении.",
+    "core": "**Главные ограничения.**\n- Таймаут 100 секунд: если сервис не ответил на запрос за это время, Cloudflare закрывает соединение с ошибкой 524.\n- Только HTTP и HTTPS: для SSH и других протоколов нужны TCP-порты.\n- Публичность: ID пода даёт лишь видимость скрытности. Не держи открытым интерфейс, через который можно что-то сломать или потратить твои деньги.\n\n**Почему ComfyUI обычно работает.** Интерфейс получает прогресс через веб-сокет, а не ждёт ответа на один долгий запрос. Но кастомные ноды или скрипты, которые держат запрос дольше 100 секунд, могут упираться в 524.\n\n**Что делать при 524.**\n- Разбить работу на короткие запросы с проверкой статуса.\n- Подключиться через SSH-туннель — там нет ограничения прокси.\n- Использовать прямой TCP-порт.\n\n**Где взять ссылку.** Меню Connect → HTTP Services. Если нужного порта там нет, добавь его в настройки шаблона или пода как HTTP-порт.",
+    "example": "Под abc123xyz, ComfyUI на порту 8188: интерфейс открывается по адресу https://abc123xyz-8188.proxy.runpod.net.",
+    "code": null,
+    "analogy": "Прокси-ссылка — общественная приёмная твоего пода: прийти может любой, кто знает адрес, а дежурный на входе выгоняет посетителей, которые задерживаются дольше 100 секунд.",
+    "etymology": "Proxy — «доверенный посредник»: сервер, который принимает запросы и передаёт их дальше.",
+    "confusedWith": [
+      {
+        "id": "ssh-tunnel",
+        "note": "SSH-туннель — личный доступ через localhost без таймаута прокси; прокси-ссылка — публичный адрес через Cloudflare."
+      },
+      {
+        "id": "tcp-port",
+        "note": "TCP-порт — прямое подключение по IP для SSH и других протоколов; прокси — только HTTP(S)."
+      }
+    ],
+    "related": [
+      "tcp-port",
+      "ssh-tunnel",
+      "port-8188",
+      "pod-template",
+      "jupyterlab",
+      "url"
+    ],
+    "diagramIds": [
+      "runpod-pod-anatomy"
+    ],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://docs.runpod.io/pods/configuration/expose-ports"
+    ]
+  },
+  {
+    "id": "tcp-port",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 70,
+    "level": 2,
+    "names": [
+      "TCP port",
+      "Public IP",
+      "Direct TCP"
+    ],
+    "mono": false,
+    "expansion": "TCP — Transmission Control Protocol",
+    "translation": "TCP-порт",
+    "gist": "Прямое подключение к поду по публичному IP и номеру порта, без HTTP-прокси. Так работает Full SSH и любые сервисы, которым не подходит прокси. Внешний номер порта обычно отличается от внутреннего.",
+    "deeper": "Если у пода есть публичный IP, RunPod может пробросить его внутренние TCP-порты наружу. Внутри сервис слушает, например, порт 22 (SSH), а снаружи он доступен на другом порту — например, 17445. Соответствие видно в Connect.\n\nЭто прямой путь без Cloudflare: нет таймаута в 100 секунд и нет ограничения только HTTP. Зато и защиты от посторонних нет — она на тебе.\n\nUDP поды не поддерживают, только TCP.",
+    "core": "**Зачем нужен.**\n- Full SSH: копирование файлов через scp и rsync, проброс портов.\n- Сервисы с долгими соединениями, которым мешает прокси.\n- Протоколы, отличные от HTTP.\n\n**Внешний и внутренний порт.** Номер снаружи назначает RunPod, и он может меняться при пересоздании пода. Программа на поде узнаёт назначенные порты из переменных окружения, а ты — из Connect.\n\n**Симметричные порты.** Если нужно, чтобы внешний номер совпадал с внутренним, RunPod предлагает указать в настройках номер больше 70000. Это не настоящий порт, а сигнал выделить одинаковые внешний и внутренний. Какие порты достались, видно в Connect, в разделе Direct TCP Ports.\n\n**Безопасность.** Открытый порт видят все. SSH защищён ключом, но не выставляй наружу сервисы без пароля.\n\n**Публичный IP есть не везде.** В Community Cloud и на части машин его может не быть — тогда остаются прокси и Basic SSH.",
+    "example": "В Connect написано: TCP 17445 → 22. Значит, подключаешься командой ssh root@IP -p 17445, а на поде это обычный SSH на порту 22.",
+    "code": null,
+    "analogy": "TCP-порт — отдельный служебный вход в здание с прямым номером на табличке: минуя общую приёмную, но и без охранника.",
+    "etymology": "TCP — Transmission Control Protocol, «протокол управления передачей»: надёжная доставка данных по сети. Port — «порт», номер входа на машине.",
+    "confusedWith": [
+      {
+        "id": "proxy-url",
+        "note": "Прокси — публичная HTTPS-ссылка через Cloudflare; TCP-порт — прямой IP-адрес и номер."
+      }
+    ],
+    "related": [
+      "proxy-url",
+      "ssh",
+      "ssh-tunnel",
+      "rsync-scp",
+      "localhost",
+      "url",
+      "client-server"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://docs.runpod.io/pods/configuration/expose-ports",
+      "https://docs.runpod.io/pods/configuration/use-ssh"
+    ]
+  },
+  {
+    "id": "hf-token",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 80,
+    "level": 2,
+    "names": [
+      "HF token",
+      "Hugging Face token",
+      "HF_TOKEN"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": "Токен Hugging Face",
+    "gist": "Секретный ключ доступа к Hugging Face. Нужен, чтобы скачивать закрытые и gated-модели, например часть моделей FLUX и Llama, и чтобы загружать свои. Задаётся переменной HF_TOKEN или командой hf auth login.",
+    "deeper": "Токен создают в настройках аккаунта Hugging Face. Есть три роли. Read — только чтение: скачивание приватных и gated-моделей. Write — ещё и загрузка: например, выложить обученную LoRA. Fine-grained — точечные права на конкретные репозитории.\n\nGated-модель — та, где автор просит принять условия или ответить на вопросы. Сначала принимаешь условия на странице модели в браузере, потом скачиваешь с токеном.\n\nЕсли задана переменная HF_TOKEN, она перекрывает токен, сохранённый на машине.",
+    "core": "**Как передать токен на поде.**\n- Переменная окружения HF_TOKEN — проще всего. На RunPod её лучше задавать через секреты: в шаблоне пишешь {{ RUNPOD_SECRET_имя }}, и токен не виден открытым текстом.\n- Команда `hf auth login` — токен сохраняется в файл в папке HF_HOME. Если HF_HOME лежит на container disk, после остановки пода вход придётся повторить.\n\n**Типичные ошибки.**\n- 401 или 403 при скачивании gated-модели: не приняты условия на странице модели или не передан токен.\n- Токен с ролью read не может отправить запрос на доступ через API — для этого нужен fine-grained с соответствующим правом.\n\n**Безопасность.**\n- Не вставляй токен прямо в публичные шаблоны, скриншоты и воркфлоу.\n- Для подов хватит токена только на чтение.\n- Утёк — удали его в настройках Hugging Face и создай новый.\n\n**Где ещё нужен.** Тренеры LoRA и скрипты, которые сами скачивают базовые модели, тоже читают HF_TOKEN.",
+    "example": "hf download для gated-модели выдаёт 401. Принимаешь условия на странице модели, задаёшь HF_TOKEN с ролью read — и загрузка идёт.",
+    "code": null,
+    "analogy": "HF token — пропуск в закрытый зал библиотеки: с пропуском на чтение (read) берёшь книги, с пропуском на запись (write) можешь ещё и ставить на полки свои.",
+    "etymology": "Token — «жетон», здесь — секретная строка, подтверждающая права.",
+    "confusedWith": [
+      {
+        "id": "ssh-key",
+        "note": "SSH-ключ — для входа на серверы; HF token — для доступа к Hugging Face по API."
+      }
+    ],
+    "related": [
+      "hf-download",
+      "hugging-face",
+      "hf-xet",
+      "env-file",
+      "environment-variable",
+      "api-key"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://huggingface.co/docs/hub/security-tokens",
+      "https://huggingface.co/docs/hub/models-gated",
+      "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables",
+      "https://docs.runpod.io/pods/templates/secrets"
+    ]
+  },
+  {
+    "id": "hf-download",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 90,
+    "level": 1,
+    "names": [
+      "hf download",
+      "huggingface-cli download"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Команда для загрузки файлов и целых репозиториев с Hugging Face прямо на сервер. Основной способ скачать модели на под: быстро, с докачкой и фильтрами по файлам.",
+    "deeper": "Команда входит в пакет huggingface_hub. Форма простая: `hf download <репозиторий> <файл> --local-dir <папка>`. Без --local-dir файлы попадают в кэш ~/.cache/huggingface/hub, а команда печатает путь к ним.\n\nМожно скачать репозиторий целиком или выбрать файлы шаблонами: `--include \"*.safetensors\" --exclude \"*.fp16.*\"`.\n\nЕсли скачать файл повторно, команда проверит, что он уже есть, и не будет качать заново. За скорость отвечает Xet — хранилище Hugging Face, через которое теперь идут все загрузки.",
+    "core": "**Как не потерять модели на поде.**\n- Указывай --local-dir в /workspace, например в папку models ComfyUI.\n- Или задай HF_HOME=/workspace/.cache/huggingface, чтобы и кэш жил на томе.\n- Без этого файлы попадут на container disk и пропадут после Stop.\n\n**Ловушка с подпапками.** С --local-dir файл сохраняется вместе с путём внутри репозитория. Файл split_files/vae/qwen_image_vae.safetensors окажется в models/vae/split_files/vae/. ComfyUI его всё равно найдёт, но в списке он будет с подпапкой в имени. Если мешает — перенеси файл командой mv.\n\n**Доступ.** Для закрытых и gated-моделей нужен HF_TOKEN или вход через `hf auth login`.\n\n**Скорость.** Задай HF_XET_HIGH_PERFORMANCE=1 — загрузка займёт весь канал и все ядра процессора.\n\n**Как поставить.** Команда есть в пакете huggingface_hub: `pip install -U huggingface_hub`. Также её можно запустить через uvx без установки: `uvx hf download …`.\n\n**Старое имя.** Раньше команда называлась huggingface-cli download — в старых инструкциях встречается именно так.",
+    "example": "Скачать VAE для Qwen-Image прямо в папку ComfyUI: файл окажется в models/vae/split_files/vae/qwen_image_vae.safetensors.",
+    "code": "hf download Comfy-Org/Qwen-Image split_files/vae/qwen_image_vae.safetensors --local-dir /workspace/ComfyUI/models/vae",
+    "analogy": "hf download — курьер со склада Hugging Face: называешь склад и товар, указываешь адрес доставки — и он везёт, а если машина сломалась, довезёт остаток.",
+    "etymology": "hf — сокращение от Hugging Face, download — «скачать».",
+    "confusedWith": [
+      {
+        "id": "wget",
+        "note": "wget и curl качают по прямой ссылке; hf download понимает репозитории, кэш, токены и фильтры."
+      }
+    ],
+    "related": [
+      "hugging-face",
+      "hf-token",
+      "hf-xet",
+      "wget",
+      "container-disk",
+      "safetensors",
+      "llama-cpp",
+      "cli"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://huggingface.co/docs/huggingface_hub/guides/download",
+      "https://huggingface.co/docs/huggingface_hub/guides/cli",
+      "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables"
+    ]
+  },
+  {
+    "id": "hf-xet",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 100,
+    "level": 2,
+    "names": [
+      "Xet",
+      "hf_xet",
+      "HF_XET_HIGH_PERFORMANCE"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Система хранения Hugging Face, через которую идут все загрузки и выгрузки. Хранит файлы блоками без дублей, а клиент hf_xet качает их параллельно. Переменная HF_XET_HIGH_PERFORMANCE=1 выжимает максимум из канала сервера.",
+    "deeper": "Раньше большие файлы на Hugging Face лежали в Git LFS, а для быстрой загрузки ставили отдельный пакет hf_transfer. Теперь хранилище — Xet: файлы разбиты на неизменяемые блоки, а одинаковые блоки хранятся один раз.\n\nКлиент — пакет hf_xet. В актуальных версиях huggingface_hub он ставится автоматически на распространённых платформах, включая x86_64 и arm64.\n\nhf_transfer и переменная HF_HUB_ENABLE_HF_TRANSFER устарели: их место заняли hf_xet и HF_XET_HIGH_PERFORMANCE.",
+    "core": "**Как ускорить загрузку на поде.**\n- Задай `HF_XET_HIGH_PERFORMANCE=1` в переменных окружения пода или перед командой.\n- В этом режиме hf_xet старается занять весь сетевой канал и все ядра процессора.\n- На сервере с быстрым интернетом это заметно сокращает загрузку моделей на десятки гигабайт — а значит, и оплаченное время GPU.\n\n**Что делать со старыми инструкциями.** Если в гайде написано `pip install hf_transfer` и `HF_HUB_ENABLE_HF_TRANSFER=1`, используй HF_XET_HIGH_PERFORMANCE — по документации это его аналог для hf_xet.\n\n**Когда скорость всё равно низкая.**\n- Мало vCPU: при максимальном режиме процессор тоже работает.\n- Медленная сеть у конкретной машины — частая история на маркетплейсах.\n- Медленный диск или network volume.\n\n**Если Xet мешает.** Переменная HF_HUB_DISABLE_XET отключает его — это крайний случай для диагностики.\n\n**Проверка.** Если `pip show hf_xet` ничего не находит, обнови пакет: `pip install -U huggingface_hub`.",
+    "example": "Перед загрузкой Wan 2.2 на под задал HF_XET_HIGH_PERFORMANCE=1, и hf download использует весь канал сервера, а не его часть.",
+    "code": "export HF_XET_HIGH_PERFORMANCE=1\nhf download Comfy-Org/Qwen-Image --include \"split_files/diffusion_models/qwen_image_fp8_e4m3fn.safetensors\" --local-dir /workspace/ComfyUI/models/diffusion_models",
+    "analogy": "Xet — склад, где товар хранится коробками: курьер везёт сразу много коробок разными машинами, а одинаковые коробки на складе лежат в одном экземпляре.",
+    "etymology": "Xet — название технологии хранения компании XetHub, которую купила Hugging Face.",
+    "confusedWith": [],
+    "related": [
+      "hf-download",
+      "hugging-face",
+      "hf-token",
+      "environment-variable",
+      "git-lfs"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables",
+      "https://huggingface.co/docs/huggingface_hub/guides/download",
+      "https://pypi.org/project/huggingface-hub/"
+    ]
+  },
+  {
+    "id": "wget",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 110,
+    "level": 2,
+    "names": [
+      "wget",
+      "curl"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Две классические команды для скачивания файла по прямой ссылке. На поде ими качают модели с Civitai, GitHub или по ссылке resolve с Hugging Face.",
+    "deeper": "wget создан именно для скачивания: `wget -O имя_файла URL`. curl — универсальный инструмент для HTTP-запросов, для скачивания ему нужны флаги: `curl -L -o имя_файла URL`. Флаг -L обязателен, если ссылка перенаправляет на другой адрес — так делает Hugging Face, отправляя на CDN.\n\nПрямая ссылка на файл Hugging Face выглядит так: https://huggingface.co/<репозиторий>/resolve/main/<путь к файлу>.\n\nДля закрытых файлов нужен токен в заголовке запроса.",
+    "core": "**Когда брать wget или curl, а не hf download.**\n- Файл не на Hugging Face: Civitai, GitHub Releases, сайт автора.\n- Нужен один файл по готовой ссылке, а huggingface_hub не установлен.\n\n**Частые флаги.**\n- `wget -O путь URL` — сохранить под нужным именем.\n- `wget -c URL` — докачать прерванную загрузку.\n- `curl -L -o путь URL` — скачать с переходом по перенаправлениям.\n- `curl -C - -L -o путь URL` — продолжить прерванную загрузку.\n\n**Токен.** Для gated-модели Hugging Face добавь заголовок: `--header=\"Authorization: Bearer $HF_TOKEN\"` у wget или `-H \"Authorization: Bearer $HF_TOKEN\"` у curl.\n\n**Типичная ошибка.** Скачался файл в несколько килобайт вместо гигабайтов. Это HTML-страница с ошибкой или входом: ссылка не прямая, нужен токен или -L.\n\n**Скорость.** Обе команды качают в одно соединение. Для очень больших файлов быстрее aria2c с несколькими соединениями или hf download с Xet.",
+    "example": "Скачать VAE для Qwen-Image по прямой ссылке без huggingface_hub — одной командой curl в папку vae.",
+    "code": "curl -L -o /workspace/ComfyUI/models/vae/qwen_image_vae.safetensors https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+    "analogy": "wget — курьер, который умеет только забирать посылки. curl — курьер-универсал: может и забрать, и отправить, и задать вопрос, но ему надо подробнее объяснять задание.",
+    "etymology": "wget — от World Wide Web и get, «получить». curl — от client URL, «клиент для адресов».",
+    "confusedWith": [
+      {
+        "id": "hf-download",
+        "note": "hf download понимает репозитории Hugging Face, кэш и токены; wget и curl — просто скачивание по ссылке."
+      }
+    ],
+    "related": [
+      "hf-download",
+      "aria2c",
+      "hf-token",
+      "df-du",
+      "tar-gz",
+      "hugging-face"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://www.gnu.org/software/wget/manual/wget.html",
+      "https://curl.se/docs/manpage.html",
+      "https://huggingface.co/docs/huggingface_hub/guides/download"
+    ]
+  },
+  {
+    "id": "aria2c",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 120,
+    "level": 3,
+    "names": [
+      "aria2c",
+      "aria2"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Загрузчик, который качает один файл в несколько соединений сразу. На серверах с быстрым каналом ускоряет загрузку больших моделей по прямым ссылкам.",
+    "deeper": "Многие серверы ограничивают скорость одного соединения. aria2c обходит это, открывая несколько соединений к одному файлу и качая разные его части параллельно.\n\nПо умолчанию он открывает одно соединение на сервер, поэтому нужные флаги указывают явно: `-x` — число соединений к серверу, `-s` — на сколько частей делить файл. Ещё полезны `-d` — папка и `-o` — имя файла.\n\nНа многих образах aria2c не установлен; на Ubuntu его ставят командой `apt install aria2`.",
+    "core": null,
+    "example": "`aria2c -x 8 -s 8 -d /workspace/ComfyUI/models/vae -o qwen_image_vae.safetensors <прямая ссылка>` — та же загрузка, что у curl, но в восемь соединений.",
+    "code": null,
+    "analogy": "wget — один грузчик, носящий коробки по очереди. aria2c — бригада, где каждый несёт свою часть.",
+    "etymology": "aria2 — название проекта, c — от client, консольный клиент.",
+    "confusedWith": [],
+    "related": [
+      "wget",
+      "hf-download",
+      "hf-xet",
+      "models-folder",
+      "safetensors"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://aria2.github.io/manual/en/html/aria2c.html"
+    ]
+  },
+  {
+    "id": "tmux",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 130,
+    "level": 2,
+    "names": [
+      "tmux",
+      "screen"
+    ],
+    "mono": true,
+    "expansion": "tmux — terminal multiplexer",
+    "translation": "Терминальный мультиплексор",
+    "gist": "Программа, которая держит терминальные сессии на сервере живыми, даже когда ты отключился. Запустил долгую загрузку или обучение в tmux — закрыл ноутбук — вернулся, а процесс работает.",
+    "deeper": "Обычно программа, запущенная в SSH-сессии, привязана к ней: оборвалось соединение — программа завершилась. tmux решает это. Внутри него ты запускаешь процесс, отсоединяешься, и tmux вместе с процессом продолжает работать на сервере в фоне.\n\nПотом подключаешься снова — по SSH, из веб-терминала, с другого компьютера — и возвращаешься в ту же сессию, видишь вывод и прогресс.\n\nscreen — более старый аналог с той же идеей.",
+    "core": "**Минимум команд tmux.**\n- `tmux new -s train` — новая сессия с именем train.\n- Ctrl+B, затем D — отсоединиться, процесс продолжит работать.\n- `tmux ls` — список сессий.\n- `tmux attach -t train` — вернуться в сессию.\n- `exit` внутри сессии — закрыть её.\n\n**То же в screen.**\n- `screen -S train` — новая сессия.\n- Ctrl+A, затем D — отсоединиться.\n- `screen -r train` — вернуться.\n\n**Что запускать внутри tmux.**\n- Обучение LoRA на часы.\n- Загрузку десятков гигабайт моделей.\n- ComfyUI, если ты запускаешь его сам, а не шаблон.\n\n**Чего tmux не спасает.** Остановку или удаление пода: tmux живёт внутри пода и умирает вместе с ним.\n\n**Если tmux нет.** На Ubuntu он ставится командой `apt install tmux`.\n\n**Прокрутка.** Чтобы пролистать вывод внутри tmux, нажми Ctrl+B, затем [ и листай стрелками; выход — Q.",
+    "example": "Запустил обучение LoRA в tmux, отсоединился, выключил Mac. Утром `tmux attach -t train` — и видишь лог: обучение дошло до конца, файлы в /workspace/output.",
+    "code": "tmux new -s train\n# запусти обучение, затем Ctrl+B, D\ntmux attach -t train",
+    "analogy": "tmux — комната на сервере, где программа работает за закрытой дверью: ты можешь уйти и вернуться, а работа не прерывается.",
+    "etymology": "tmux — terminal multiplexer, «мультиплексор терминала»: много сессий в одном терминале. screen — «экран».",
+    "confusedWith": [],
+    "related": [
+      "ssh",
+      "web-terminal",
+      "pod",
+      "stop-vs-terminate",
+      "comfyui"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://github.com/tmux/tmux/wiki/Getting-Started",
+      "https://www.gnu.org/software/screen/manual/screen.html"
+    ]
+  },
+  {
+    "id": "nvidia-smi",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 140,
+    "level": 1,
+    "names": [
+      "nvidia-smi"
+    ],
+    "mono": true,
+    "expansion": "NVIDIA System Management Interface",
+    "translation": null,
+    "gist": "Команда, показывающая состояние видеокарт NVIDIA: модель, занятая видеопамять, загрузка, температура, версия драйвера и максимальная поддерживаемая CUDA. Первое, что запускают на новом поде.",
+    "deeper": "nvidia-smi ставится вместе с драйвером и есть на любом сервере с видеокартой NVIDIA. Без параметров печатает таблицу: в шапке — версии драйвера и CUDA, ниже — по строке на каждую видеокарту.\n\nСамые полезные колонки: Memory-Usage — сколько видеопамяти занято из доступной, GPU-Util — насколько загружены вычисления, Temp и Pwr — температура и потребление.\n\nВ контейнерах список процессов внизу таблицы часто пуст: под не видит процессы хоста. Занятая память при этом показывается верно.",
+    "core": "**Что проверять сразу после запуска пода.**\n- Та ли видеокарта и сколько их.\n- Объём видеопамяти: например, 24564MiB у RTX 4090.\n- CUDA Version в шапке — максимальная версия CUDA, которую поддерживает драйвер. Если образ собран под более новую CUDA, PyTorch не заработает.\n\n**Как следить во время работы.**\n- `nvidia-smi -l 1` — обновлять каждую секунду, до Ctrl+C.\n- `watch -n 1 nvidia-smi` — то же через watch.\n\n**Как читать картину.**\n- Память почти полная, GPU-Util высокий — работа идёт, всё нормально.\n- GPU-Util низкий при запущенном обучении — видеокарта ждёт данные от процессора или диска.\n- Память занята, хотя ничего не запущено — модель осталась загруженной в ComfyUI или висит старый процесс.\n\n**Ограничения.** На Mac nvidia-smi нет: там видеокарта Apple. Для удобного графического мониторинга есть nvtop.",
+    "example": "Под не видит видеокарту: nvidia-smi не показывает ни одной GPU. Значит, под запустился с нулём видеокарт — так бывает после Stop и Start, если карту занял другой клиент.",
+    "code": "nvidia-smi\nnvidia-smi -l 1",
+    "analogy": "nvidia-smi — приборная панель видеокарты: спидометр загрузки, указатель «топлива» видеопамяти и термометр.",
+    "etymology": "SMI — System Management Interface, «интерфейс управления системой».",
+    "confusedWith": [
+      {
+        "id": "nvtop",
+        "note": "nvtop — интерактивный монитор с графиками; nvidia-smi — стандартная утилита с таблицей и точными данными."
+      }
+    ],
+    "related": [
+      "gpu-driver",
+      "nvtop",
+      "vram",
+      "oom",
+      "cuda",
+      "pod",
+      "gpu"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+      "https://docs.runpod.io/pods/manage-pods"
+    ]
+  },
+  {
+    "id": "nvtop",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 150,
+    "level": 3,
+    "names": [
+      "nvtop"
+    ],
+    "mono": true,
+    "expansion": "Neat Videocard TOP",
+    "translation": null,
+    "gist": "Интерактивный монитор видеокарт в терминале, похожий на htop: графики загрузки и видеопамяти в реальном времени, температура, потребление и процессы.",
+    "deeper": "nvtop удобнее nvidia-smi, когда нужно наблюдать: графики показывают, как меняется загрузка во время генерации или обучения, и сразу видно провалы, когда видеокарта простаивает.\n\nОн поддерживает видеокарты разных производителей: NVIDIA, AMD, Intel, Apple и другие. На Ubuntu ставится командой `apt install nvtop`, на Mac — через Homebrew.\n\nВыход — клавиша Q или F10. Если nvtop не запускается или его нельзя установить, всегда остаётся стандартный nvidia-smi.",
+    "core": null,
+    "example": "Во время обучения LoRA в nvtop видно, что загрузка GPU каждые несколько секунд падает до нуля — процессор не успевает готовить батчи.",
+    "code": null,
+    "analogy": "nvidia-smi — фотография приборной панели, nvtop — видео с неё.",
+    "etymology": "Neat Videocard TOP — «аккуратный top для видеокарт»; top — классическая программа мониторинга процессов в Unix.",
+    "confusedWith": [
+      {
+        "id": "nvidia-smi",
+        "note": "nvidia-smi — стандартная утилита NVIDIA с таблицей; nvtop — сторонний интерактивный монитор с графиками."
+      }
+    ],
+    "related": [
+      "nvidia-smi",
+      "vram",
+      "cpu",
+      "gpu",
+      "homebrew"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://github.com/Syllo/nvtop"
+    ]
+  },
+  {
+    "id": "df-du",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 160,
+    "level": 2,
+    "names": [
+      "df -h",
+      "du -sh"
+    ],
+    "mono": true,
+    "expansion": "df — disk free; du — disk usage",
+    "translation": null,
+    "gist": "Две команды для проверки места на диске. df -h показывает, сколько свободно на каждом разделе, du -sh — сколько занимает конкретная папка. Спасают, когда загрузка модели падает из-за нехватки места.",
+    "deeper": "На поде несколько разделов: корень / — это container disk, /workspace — volume disk или network volume. Модели занимают десятки гигабайт, и место кончается незаметно.\n\n`df -h` выводит таблицу разделов: размер, занято, свободно, процент заполнения. Флаг -h делает размеры читаемыми — в G и M, причём считает степенями 1024.\n\n`du -sh папка` считает, сколько занимает папка со всем содержимым. `du -sh *` — то же для каждого элемента текущей папки.",
+    "core": "**Типичные сценарии.**\n- Загрузка оборвалась с ошибкой «No space left on device» — `df -h` покажет, какой раздел заполнен.\n- Непонятно, куда ушло место на томе — `du -sh /workspace/*` покажет самые тяжёлые папки.\n- Перед загрузкой большой модели проверь `df -h /workspace`.\n\n**Где обычно прячутся гигабайты.**\n- Кэш Hugging Face: ~/.cache/huggingface — на container disk, если не перенесён.\n- Папка output ComfyUI с тысячами картинок и видео.\n- Дубли моделей: одна и та же модель скачана в две папки.\n- Чекпоинты обучения LoRA: каждый сохранённый шаг — отдельный файл.\n\n**Как удалить.** `rm путь_к_файлу`, для папки — `rm -r путь`. Удаление в терминале не попадает в корзину: проверь путь дважды.\n\n**Почему цифры могут отличаться.** df показывает раздел целиком, du — только посчитанные файлы. На сетевых томах df может показывать размер всего хранилища, а не только твоего тома.",
+    "example": "Модель на 20 ГБ не скачивается. `df -h` показывает: /workspace заполнен на 98%. `du -sh /workspace/ComfyUI/output` — 35 ГБ старых видео. Скачал нужное себе, удалил — место появилось.",
+    "code": "df -h\ndu -sh /workspace/*",
+    "analogy": "df — табло свободных мест на парковке, du — проверка, сколько мест заняли машины конкретной компании.",
+    "etymology": "df — disk free, «свободно на диске». du — disk usage, «использование диска». -h — human-readable, «для людей», -s — summarize, «итог».",
+    "confusedWith": [],
+    "related": [
+      "container-disk",
+      "volume-disk",
+      "network-volume",
+      "hf-download"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html",
+      "https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html"
+    ]
+  },
+  {
+    "id": "runpodctl",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 170,
+    "level": 2,
+    "names": [
+      "runpodctl",
+      "Runpod CLI"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Консольная утилита RunPod: управление подами из терминала и передача файлов между Mac и подом по одноразовому коду. На каждом поде уже установлена.",
+    "deeper": "runpodctl умеет создавать, запускать, останавливать и удалять поды: `runpodctl pod list`, `runpodctl pod stop ID` и так далее. Для этого её один раз настраивают API-ключом RunPod.\n\nНо чаще всего она нужна для файлов. На одной машине `runpodctl send файл` печатает одноразовый код вроде 8338-galileo-collect-fidel. На другой `runpodctl receive <код>` принимает файл. Ни SSH, ни публичного IP не нужно.\n\nНа Mac утилиту ставят отдельно, по инструкции RunPod.",
+    "core": "**Передача файлов.**\n- С пода на Mac: на поде `runpodctl send /workspace/ComfyUI/output/video.mp4`, на Mac — `runpodctl receive <код>`.\n- С Mac на под — наоборот.\n- Код одноразовый: после передачи он больше не работает.\n- Подходит для небольших и средних файлов. Для больших объёмов документация советует другие способы — rsync, scp или облачное хранилище.\n\n**Управление подами.**\n- `runpodctl pod list` — список подов.\n- `runpodctl pod start ID`, `runpodctl pod stop ID` — запуск и остановка.\n- `runpodctl pod delete ID` — удаление, то же, что Terminate.\n\n**API-ключ.** Утилиту настраивают командой `runpodctl config --apiKey <ключ>`. Ключ даёт полный доступ к аккаунту и деньгам на нём: не вставляй его в скриншоты, шаблоны и чаты.\n\n**Когда что выбирать.** Одна-две картинки — скачай через JupyterLab. Папка с результатами или обученная LoRA — runpodctl send. Сотни гигабайт или регулярная синхронизация — rsync.",
+    "example": "Обучил LoRA на поде: `runpodctl send /workspace/output/my_lora.safetensors`, на Mac — `runpodctl receive` с полученным кодом, и файл у тебя.",
+    "code": "runpodctl send my_lora.safetensors\n# на другой машине:\nrunpodctl receive 8338-galileo-collect-fidel",
+    "analogy": "runpodctl send — как передать посылку через ячейку с одноразовым кодом: кладёшь, сообщаешь код, получатель забирает.",
+    "etymology": "ctl — от control, «управление»: так часто называют консольные утилиты управления.",
+    "confusedWith": [
+      {
+        "id": "rsync-scp",
+        "note": "rsync и scp работают по SSH и подходят для больших объёмов; runpodctl send не требует SSH и удобен для отдельных файлов."
+      }
+    ],
+    "related": [
+      "runpod",
+      "rsync-scp",
+      "pod",
+      "network-volume",
+      "cli"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://docs.runpod.io/runpodctl/transfer-files",
+      "https://docs.runpod.io/pods/manage-pods"
+    ]
+  },
+  {
+    "id": "rsync-scp",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 180,
+    "level": 2,
+    "names": [
+      "rsync",
+      "scp"
+    ],
+    "mono": true,
+    "expansion": "scp — secure copy",
+    "translation": null,
+    "gist": "Две команды для копирования файлов по SSH. scp копирует один раз, rsync синхронизирует: передаёт только изменённое и умеет продолжать после обрыва. На RunPod нужны Full SSH и публичный IP.",
+    "deeper": "scp похож на обычное копирование, только один из путей — на сервере: `scp -P порт -i ключ root@IP:/путь/файл ./`. Флаг порта у scp — заглавная -P.\n\nrsync умнее: сравнивает файлы с двух сторон и передаёт только новые и изменённые. Прервалась передача — запустил ту же команду снова, и копирование продолжится. Это удобно для папки output, которую ты забираешь каждый день.\n\nНа RunPod оба способа работают только через Full SSH: Basic SSH через прокси не поддерживает SCP и SFTP. Для rsync он должен быть установлен и на поде.",
+    "core": "**Частые команды.**\n- Забрать один файл: `scp -P 17445 -i ~/.ssh/id_ed25519 root@IP:/workspace/output/lora.safetensors ./`.\n- Залить файл на под: поменять местами пути.\n- Забрать папку: `scp -r …`.\n- Синхронизировать папку: `rsync -avP -e \"ssh -p 17445 -i ~/.ssh/id_ed25519\" root@IP:/workspace/ComfyUI/output/ ./output/`.\n\n**Что значат флаги rsync.**\n- `-a` — копировать папки целиком, сохраняя даты и права.\n- `-v` — показывать, что копируется.\n- `-P` — показывать прогресс и сохранять недокачанные файлы для продолжения.\n- `-e` — как подключаться: здесь ssh с портом и ключом.\n\n**Ловушка со слэшем.** В rsync `output/` в конце означает «содержимое папки», а `output` без слэша — «саму папку». От этого зависит, появится ли лишняя вложенная папка.\n\n**Когда что выбирать.** Один файл — scp или runpodctl. Регулярно забирать результаты или переносить сотни гигабайт — rsync.",
+    "example": "Каждый вечер забираешь новые видео с пода одной командой rsync: уже скачанные файлы пропускаются, копируются только новые.",
+    "code": "rsync -avP -e \"ssh -p 17445 -i ~/.ssh/id_ed25519\" root@213.173.108.12:/workspace/ComfyUI/output/ ./output/",
+    "analogy": "scp — переписать тетрадь целиком. rsync — сверить две тетради и дописать только новые страницы.",
+    "etymology": "scp — secure copy, «безопасное копирование». rsync — remote sync, «удалённая синхронизация».",
+    "confusedWith": [
+      {
+        "id": "runpodctl",
+        "note": "runpodctl send работает без SSH по одноразовому коду; rsync и scp требуют Full SSH."
+      }
+    ],
+    "related": [
+      "ssh",
+      "ssh-key",
+      "tcp-port",
+      "runpodctl"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.runpod.io/runpodctl/transfer-files",
+      "https://docs.runpod.io/pods/configuration/use-ssh",
+      "https://man7.org/linux/man-pages/man1/rsync.1.html"
+    ]
+  },
+  {
+    "id": "oom-killer",
+    "category": "cloud-gpu",
+    "subcategory": "working",
+    "order": 190,
+    "level": 2,
+    "names": [
+      "OOM killer",
+      "Killed",
+      "Exit code 137"
+    ],
+    "mono": false,
+    "expansion": "OOM — Out Of Memory",
+    "translation": "Убийца процессов при нехватке памяти",
+    "gist": "Механизм Linux, который убивает процесс, когда кончается оперативная память. На поде выглядит так: ComfyUI или обучение внезапно пропадает, а в терминале — одно слово «Killed».",
+    "deeper": "Это не та ошибка нехватки видеопамяти, к которой привыкаешь в ComfyUI. «CUDA out of memory» — кончилась VRAM, и Python сообщает об этом понятной ошибкой. Здесь кончилась обычная RAM, и ядро Linux молча завершает процесс, чтобы спасти систему.\n\nВ контейнерах у каждого пода свой лимит памяти, и его превышение приводит к тому же. Код завершения такого процесса — 137.\n\nЧастая причина — загрузка большой модели целиком в RAM или выгрузка блоков из видеопамяти в оперативную на поде с небольшой RAM.",
+    "core": "**Как узнать.**\n- В терминале или логе последняя строка — «Killed», без трейсбэка Python.\n- Процесс завершился с кодом 137.\n- В nvidia-smi видеопамять свободна — значит, дело не в VRAM.\n\n**Почему случается на подах.**\n- RAM выдаётся в комплекте с видеокартой, и объём зависит от машины: у RTX 4090 на странице цен RunPod в декабре 2026 года — 41 ГБ.\n- Большие модели при загрузке проходят через RAM.\n- Block swap и offloading держат части модели в оперативной памяти.\n- ComfyUI кэширует выгруженные модели в RAM, если в воркфлоу их несколько.\n\n**Что делать.**\n- Выбрать предложение с большей RAM: у той же видеокарты на разных машинах она разная.\n- Взять квантованные модели — FP8 или GGUF вместо BF16.\n- Уменьшить block swap или выгрузку, если видеопамять позволяет.\n- Не грузить несколько тяжёлых моделей в одном воркфлоу без необходимости.\n\n**Как следить.** Команда `free -h` показывает занятую и свободную RAM, а `htop` — какие процессы её занимают.",
+    "example": "Wan 2.2 с block swap на поде с 41 ГБ RAM: на загрузке второй модели ComfyUI пропадает, в терминале — «Killed». Тот же воркфлоу на машине со 125 ГБ RAM работает.",
+    "code": null,
+    "analogy": "OOM killer — вышибала в переполненном клубе: когда мест нет совсем, он выводит самого прожорливого гостя, не объясняя причин.",
+    "etymology": "OOM — Out Of Memory, «нехватка памяти». Killer — «убийца». 137 = 128 + 9: процесс завершён сигналом номер 9, SIGKILL.",
+    "confusedWith": [
+      {
+        "id": "oom",
+        "note": "OOM в ComfyUI обычно про видеопамять — «CUDA out of memory»; OOM killer — про оперативную память, и сообщения об ошибке почти нет."
+      }
+    ],
+    "related": [
+      "ram",
+      "oom",
+      "block-swap",
+      "offloading",
+      "vram",
+      "nvidia-smi"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://docs.docker.com/engine/containers/resource_constraints/",
+      "https://www.runpod.io/pricing"
+    ]
+  }
+]

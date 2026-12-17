@@ -1,0 +1,428 @@
+{
+  "id": "image-formats",
+  "category": "formats",
+  "type": "matrix",
+  "title": {
+    "ru": "Форматы картинок: что умеет каждый",
+    "en": "Image formats: what each one can do"
+  },
+  "caption": {
+    "ru": "Шесть популярных форматов по семи свойствам, которые важны при генерации и публикации картинок. Поддержка в браузерах — на декабрь 2026 года.",
+    "en": "Six popular formats across seven properties that matter when you generate and publish images. Browser support as of December 2026."
+  },
+  "rows": [
+    {
+      "id": "lossless",
+      "label": {
+        "ru": "Сжатие без потерь",
+        "en": "Lossless compression"
+      },
+      "termId": "lossy-vs-lossless"
+    },
+    {
+      "id": "lossy",
+      "label": {
+        "ru": "Сжатие с потерями",
+        "en": "Lossy compression"
+      },
+      "termId": "lossy-vs-lossless"
+    },
+    {
+      "id": "alpha",
+      "label": {
+        "ru": "Прозрачность",
+        "en": "Transparency"
+      },
+      "termId": "alpha-channel"
+    },
+    {
+      "id": "anim",
+      "label": {
+        "ru": "Анимация",
+        "en": "Animation"
+      }
+    },
+    {
+      "id": "hdr",
+      "label": {
+        "ru": "10+ бит и HDR",
+        "en": "10+ bit and HDR"
+      },
+      "termId": "bit-depth"
+    },
+    {
+      "id": "web",
+      "label": {
+        "ru": "Открывается в браузерах",
+        "en": "Opens in browsers"
+      }
+    },
+    {
+      "id": "comfy",
+      "label": {
+        "ru": "Хранит workflow ComfyUI",
+        "en": "Stores the ComfyUI workflow"
+      },
+      "termId": "png-workflow"
+    }
+  ],
+  "columns": [
+    {
+      "id": "png",
+      "label": {
+        "ru": "PNG",
+        "en": "PNG"
+      },
+      "termId": "png"
+    },
+    {
+      "id": "jpeg",
+      "label": {
+        "ru": "JPEG",
+        "en": "JPEG"
+      },
+      "termId": "jpeg"
+    },
+    {
+      "id": "webp",
+      "label": {
+        "ru": "WebP",
+        "en": "WebP"
+      },
+      "termId": "webp"
+    },
+    {
+      "id": "avif",
+      "label": {
+        "ru": "AVIF",
+        "en": "AVIF"
+      },
+      "termId": "avif"
+    },
+    {
+      "id": "heic",
+      "label": {
+        "ru": "HEIC",
+        "en": "HEIC"
+      },
+      "termId": "heic"
+    },
+    {
+      "id": "gif",
+      "label": {
+        "ru": "GIF",
+        "en": "GIF"
+      },
+      "termId": "gif"
+    }
+  ],
+  "cells": [
+    {
+      "row": "lossless",
+      "column": "png",
+      "mark": "yes"
+    },
+    {
+      "row": "lossless",
+      "column": "jpeg",
+      "mark": "no"
+    },
+    {
+      "row": "lossless",
+      "column": "webp",
+      "mark": "yes"
+    },
+    {
+      "row": "lossless",
+      "column": "avif",
+      "mark": "yes"
+    },
+    {
+      "row": "lossless",
+      "column": "heic",
+      "mark": "partial",
+      "label": {
+        "ru": "редко",
+        "en": "rarely"
+      }
+    },
+    {
+      "row": "lossless",
+      "column": "gif",
+      "mark": "partial",
+      "label": {
+        "ru": "но всего 256 цветов",
+        "en": "but only 256 colours"
+      }
+    },
+    {
+      "row": "lossy",
+      "column": "png",
+      "mark": "no"
+    },
+    {
+      "row": "lossy",
+      "column": "jpeg",
+      "mark": "yes"
+    },
+    {
+      "row": "lossy",
+      "column": "webp",
+      "mark": "yes"
+    },
+    {
+      "row": "lossy",
+      "column": "avif",
+      "mark": "yes"
+    },
+    {
+      "row": "lossy",
+      "column": "heic",
+      "mark": "yes"
+    },
+    {
+      "row": "lossy",
+      "column": "gif",
+      "mark": "no"
+    },
+    {
+      "row": "alpha",
+      "column": "png",
+      "mark": "yes"
+    },
+    {
+      "row": "alpha",
+      "column": "jpeg",
+      "mark": "no"
+    },
+    {
+      "row": "alpha",
+      "column": "webp",
+      "mark": "yes"
+    },
+    {
+      "row": "alpha",
+      "column": "avif",
+      "mark": "yes"
+    },
+    {
+      "row": "alpha",
+      "column": "heic",
+      "mark": "partial",
+      "label": {
+        "ru": "редко используется",
+        "en": "rarely used"
+      }
+    },
+    {
+      "row": "alpha",
+      "column": "gif",
+      "mark": "partial",
+      "label": {
+        "ru": "только вкл/выкл",
+        "en": "on/off only"
+      }
+    },
+    {
+      "row": "anim",
+      "column": "png",
+      "mark": "partial",
+      "label": {
+        "ru": "APNG",
+        "en": "APNG"
+      }
+    },
+    {
+      "row": "anim",
+      "column": "jpeg",
+      "mark": "no"
+    },
+    {
+      "row": "anim",
+      "column": "webp",
+      "mark": "yes"
+    },
+    {
+      "row": "anim",
+      "column": "avif",
+      "mark": "yes"
+    },
+    {
+      "row": "anim",
+      "column": "heic",
+      "mark": "partial",
+      "label": {
+        "ru": "серии кадров",
+        "en": "image sequences"
+      }
+    },
+    {
+      "row": "anim",
+      "column": "gif",
+      "mark": "yes"
+    },
+    {
+      "row": "hdr",
+      "column": "png",
+      "mark": "partial",
+      "label": {
+        "ru": "16 бит; HDR с 2025",
+        "en": "16-bit; HDR since 2025"
+      }
+    },
+    {
+      "row": "hdr",
+      "column": "jpeg",
+      "mark": "no",
+      "label": {
+        "ru": "8 бит",
+        "en": "8-bit"
+      }
+    },
+    {
+      "row": "hdr",
+      "column": "webp",
+      "mark": "no",
+      "label": {
+        "ru": "8 бит",
+        "en": "8-bit"
+      }
+    },
+    {
+      "row": "hdr",
+      "column": "avif",
+      "mark": "yes",
+      "label": {
+        "ru": "10–12 бит",
+        "en": "10–12-bit"
+      }
+    },
+    {
+      "row": "hdr",
+      "column": "heic",
+      "mark": "yes",
+      "label": {
+        "ru": "10 бит",
+        "en": "10-bit"
+      }
+    },
+    {
+      "row": "hdr",
+      "column": "gif",
+      "mark": "no"
+    },
+    {
+      "row": "web",
+      "column": "png",
+      "mark": "yes"
+    },
+    {
+      "row": "web",
+      "column": "jpeg",
+      "mark": "yes"
+    },
+    {
+      "row": "web",
+      "column": "webp",
+      "mark": "yes"
+    },
+    {
+      "row": "web",
+      "column": "avif",
+      "mark": "yes"
+    },
+    {
+      "row": "web",
+      "column": "heic",
+      "mark": "partial",
+      "label": {
+        "ru": "только Safari",
+        "en": "Safari only"
+      }
+    },
+    {
+      "row": "web",
+      "column": "gif",
+      "mark": "yes"
+    },
+    {
+      "row": "comfy",
+      "column": "png",
+      "mark": "yes",
+      "label": {
+        "ru": "Save Image",
+        "en": "Save Image"
+      }
+    },
+    {
+      "row": "comfy",
+      "column": "jpeg",
+      "mark": "no"
+    },
+    {
+      "row": "comfy",
+      "column": "webp",
+      "mark": "yes",
+      "label": {
+        "ru": "Save Animated WEBP",
+        "en": "Save Animated WEBP"
+      }
+    },
+    {
+      "row": "comfy",
+      "column": "avif",
+      "mark": "no"
+    },
+    {
+      "row": "comfy",
+      "column": "heic",
+      "mark": "no"
+    },
+    {
+      "row": "comfy",
+      "column": "gif",
+      "mark": "no"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "lossless",
+        "lossy"
+      ],
+      "text": {
+        "ru": "Первое решение — нужны ли потери. PNG хранит каждый пиксель, JPEG выбрасывает детали ради размера. WebP и AVIF умеют и так, и так.",
+        "en": "The first decision is whether loss is acceptable. PNG keeps every pixel, JPEG throws away detail for size. WebP and AVIF can do both."
+      }
+    },
+    {
+      "highlight": [
+        "alpha",
+        "anim"
+      ],
+      "text": {
+        "ru": "Прозрачность и анимация: JPEG не умеет ни того, ни другого, у GIF прозрачность только «да/нет», а WebP и AVIF справляются полноценно.",
+        "en": "Transparency and animation: JPEG can do neither, GIF has only on/off transparency, while WebP and AVIF handle both properly."
+      }
+    },
+    {
+      "highlight": [
+        "hdr"
+      ],
+      "text": {
+        "ru": "Глубина цвета: большинство форматов ограничены 8 битами. AVIF и HEIC хранят 10 бит и HDR, PNG — 16 бит, а с третьей редакции 2025 года и HDR.",
+        "en": "Colour depth: most formats stop at 8 bits. AVIF and HEIC store 10 bits and HDR, PNG stores 16 bits and, since its 2025 third edition, HDR too."
+      }
+    },
+    {
+      "highlight": [
+        "web",
+        "comfy"
+      ],
+      "text": {
+        "ru": "Для работы с ComfyUI главный — PNG: в нём сохраняется workflow. HEIC с iPhone лучше перевести в PNG или JPEG — браузеры, кроме Safari, его не открывают.",
+        "en": "For ComfyUI work PNG is the main one: it keeps the workflow. Convert iPhone HEIC to PNG or JPEG — browsers other than Safari cannot open it."
+      }
+    }
+  ]
+}

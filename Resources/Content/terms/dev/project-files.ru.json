@@ -1,0 +1,517 @@
+[
+  {
+    "id": "source-file",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 10,
+    "level": 1,
+    "names": [
+      "Source code",
+      "Исходный код",
+      "Исходники"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Текст программы, который пишет человек или модель: файлы .py, .js, .swift и другие. Из исходников собирают или запускают программу; «собрать из исходников» — сделать программу самому.",
+    "deeper": "Исходный код — это обычный текст, который можно открыть в любом редакторе. Программа, которую ты запускаешь двойным щелчком, получена из него сборкой или выполняется интерпретатором. Открытые проекты публикуют исходники на GitHub, и любой может их прочитать, изменить и запустить.\n\nВ README часто есть два пути: скачать готовую сборку для своей системы или собрать из исходников. Второй путь нужен, когда готовой сборки нет, нужна самая свежая версия или ты хочешь что-то поменять в коде.",
+    "core": "**Как выглядит проект с исходниками.** Папка с файлами кода, разложенными по подпапкам, плюс служебные файлы: README с описанием, файл зависимостей вроде requirements.txt или package.json, лицензия, .gitignore. Папки src или lib обычно содержат сам код, tests — тесты, docs — документацию.\n\n**«Собрать из исходников» на практике.**\n1. Склонировать репозиторий командой git clone.\n2. Установить нужные инструменты: компилятор, Python, Node.js.\n3. Поставить зависимости.\n4. Запустить сборку по инструкции из README.\n\nДля Python-проектов вроде ComfyUI «сборка» сводится к установке зависимостей и запуску main.py. Для llama.cpp — к настоящей компиляции C++.\n\n**Почему исходники стоит читать перед запуском.** Кастомная нода или скрипт — это чужой код, который получает доступ к твоим файлам. Если проект малоизвестный, полезно хотя бы пролистать код или попросить языковую модель объяснить, что он делает.\n\n**Кодировка.** Исходники почти всегда хранят в UTF-8, иначе русские комментарии и строки превращаются в кракозябры.",
+    "example": "Готовой сборки свежего llama.cpp для твоей задачи ещё нет. Клонируешь репозиторий, запускаешь cmake по инструкции — и через пару минут у тебя программа, собранная из исходников.",
+    "code": "git clone https://github.com/comfyanonymous/ComfyUI\ncd ComfyUI\nls",
+    "analogy": "Исходный код — рецепт, а программа — готовое блюдо. Рецептом можно поделиться, изменить его и приготовить заново; блюдо можно только съесть.",
+    "etymology": "Source — «источник»: текст, из которого получается программа.",
+    "confusedWith": [],
+    "related": [
+      "readme",
+      "programming-language",
+      "build",
+      "repository",
+      "clone",
+      "open-source-license"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+      "https://github.com/ggml-org/llama.cpp"
+    ]
+  },
+  {
+    "id": "ipynb",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 20,
+    "level": 2,
+    "names": [
+      ".ipynb",
+      "Jupyter Notebook",
+      "Ноутбук"
+    ],
+    "mono": true,
+    "expansion": "IPython Notebook",
+    "translation": "ноутбук Jupyter",
+    "gist": "Файл ноутбука Jupyter: ячейки с кодом, текстом и результатами — графиками, картинками, таблицами. Главный формат экспериментов в ИИ и способ запускать модели в Google Colab.",
+    "deeper": "Ноутбук — документ из ячеек. В ячейке кода пишут Python и запускают её отдельно, а результат появляется прямо под ней: число, таблица, сгенерированная картинка. Между ячейками — текст на Markdown с объяснениями.\n\nВнутри файл .ipynb — это JSON со списком ячеек, их кодом и сохранёнными результатами. Поэтому ноутбук с картинками внутри может весить мегабайты, а на GitHub он показывается уже отрисованным. Открывают ноутбуки в JupyterLab, VS Code или Google Colab.",
+    "core": "**Почему ноутбуки так популярны в ИИ.**\n- Можно загрузить модель один раз и много раз запускать генерацию в следующей ячейке, не перезапуская всё.\n- Результаты, графики и пояснения живут в одном документе — удобно делиться экспериментом.\n- Google Colab и Kaggle дают запускать ноутбуки на облачных видеокартах прямо в браузере.\n\n**Подводные камни.**\n- **Порядок ячеек.** Ячейки можно выполнить в любом порядке, и состояние перестаёт соответствовать тому, что видно на экране. Если что-то странное, перезапусти ядро и выполни всё сверху вниз.\n- **Ядро.** Kernel — процесс Python, который выполняет код. «Kernel died» часто значит нехватку памяти.\n- **Секреты.** Токены и ключи, вписанные прямо в ячейку, сохраняются в файл. Перед публикацией ноутбука их нужно убрать или хранить отдельно.\n- **Git.** Из-за сохранённых результатов изменения ноутбука трудно сравнивать; перед коммитом результаты часто очищают.\n\n**Восклицательный знак.** Строка `!pip install diffusers` в ячейке выполняет команду терминала, а не Python.",
+    "example": "Находишь на GitHub ноутбук для обучения LoRA с кнопкой Open in Colab. Открываешь, выбираешь видеокарту в меню Runtime и запускаешь ячейки по порядку сверху вниз.",
+    "code": "!pip install -q diffusers transformers\nfrom diffusers import DiffusionPipeline",
+    "analogy": "Ноутбук — лабораторный журнал: запись опыта, результат и пометки на полях на одной странице.",
+    "etymology": "ipynb — IPython Notebook. Проект Jupyter вырос из IPython в 2014 году.",
+    "confusedWith": [
+      {
+        "id": "jupyterlab",
+        "note": "JupyterLab — программа-среда, в которой открывают и запускают ноутбуки; .ipynb — сам файл."
+      }
+    ],
+    "related": [
+      "jupyterlab",
+      "json",
+      "markdown",
+      "lora",
+      "python",
+      "runtime"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://nbformat.readthedocs.io/en/latest/format_description.html",
+      "https://jupyter.org/",
+      "https://jupyter.org/about"
+    ]
+  },
+  {
+    "id": "requirements-txt",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 30,
+    "level": 1,
+    "names": [
+      "requirements.txt"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": "файл зависимостей Python",
+    "gist": "Текстовый список Python-библиотек, которые нужны проекту, — по одной на строку, часто с версиями. Ставится командой pip install -r requirements.txt.",
+    "deeper": "Почти у каждого Python-проекта и у большинства кастомных нод ComfyUI в корне лежит requirements.txt. В нём перечислены библиотеки: torch, numpy, opencv-python, иногда с точной версией или диапазоном. Команда pip install -r ставит всё по списку.\n\nЭто соглашение, а не стандарт Python: формат понимает pip, и uv тоже умеет его читать. В новых проектах зависимости всё чаще описывают в pyproject.toml, но requirements.txt никуда не делся.",
+    "core": "**Как читать строки.**\n- `numpy` — любая версия.\n- `numpy==1.26.4` — строго эта версия.\n- `numpy>=1.26,<2` — диапазон.\n- `torch --index-url …` или строки с `-f` — откуда скачивать, например сборки PyTorch под нужную версию CUDA.\n- `-r other.txt` — подключить другой файл.\n- `#` — комментарий.\n\n**Где ломается.**\n- Строгие версии разных нод конфликтуют: одна требует numpy 1.x, другая — 2.x. Установка одной ломает другую. Поэтому для экспериментов держат отдельные окружения, а в ComfyUI Manager есть проверка конфликтов.\n- Строка `torch` без указания сборки может поставить версию без нужной поддержки CUDA и тем самым заменить рабочую.\n\n**Безопасная привычка.** Прежде чем ставить зависимости новой ноды в основной ComfyUI, открой requirements.txt и посмотри, нет ли там torch, numpy или других базовых библиотек с жёсткой версией.\n\n**Как сделать свой.** `pip freeze > requirements.txt` записывает всё, что стоит в окружении, с точными версиями.",
+    "example": "Ставишь кастомную ноду для апскейла, и после pip install -r requirements.txt перестают работать другие ноды. В файле оказалась строка numpy==1.24 — она откатила общую библиотеку.",
+    "code": "pip install -r requirements.txt\n# или быстрее\nuv pip install -r requirements.txt",
+    "analogy": "requirements.txt — список покупок к рецепту: без него приходится гадать, каких ингредиентов не хватает.",
+    "etymology": "Requirements — «требования»: что нужно проекту для работы.",
+    "confusedWith": [
+      {
+        "id": "pyproject-toml",
+        "note": "pyproject.toml — современное стандартное описание проекта целиком, включая зависимости; requirements.txt — просто список пакетов для pip."
+      }
+    ],
+    "related": [
+      "pyproject-toml",
+      "custom-nodes",
+      "lockfile",
+      "pip",
+      "uv",
+      "dependency",
+      "venv"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://pip.pypa.io/en/stable/reference/requirements-file-format/",
+      "https://docs.astral.sh/uv/pip/dependencies/"
+    ]
+  },
+  {
+    "id": "pyproject-toml",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 40,
+    "level": 2,
+    "names": [
+      "pyproject.toml"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": "файл описания Python-проекта",
+    "gist": "Стандартный файл описания Python-проекта: название, версия, зависимости, настройки сборки и инструментов. Формат TOML; его читают pip, uv, линтеры и тесты.",
+    "deeper": "pyproject.toml — современная замена россыпи файлов вроде setup.py и setup.cfg. В таблице [project] указывают имя, версию, нужную версию Python и список зависимостей. Таблица [build-system] говорит, чем собирать пакет. В разделах [tool.*] хранятся настройки разных инструментов: линтера ruff, тестов, проверки типов.\n\nКогда ты запускаешь `uv sync` или `pip install .`, именно этот файл говорит, что ставить. Кастомные ноды для реестра ComfyUI тоже описываются через pyproject.toml.",
+    "core": "**Главные части.**\n- `[project]` — имя, версия, `requires-python`, `dependencies` — список библиотек.\n- `[dependency-groups]` или `[project.optional-dependencies]` — дополнительные наборы, например только для разработки.\n- `[build-system]` — инструмент сборки пакета.\n- `[tool.uv]`, `[tool.ruff]` и другие — настройки инструментов.\n\n**Что такое requires-python.** Строка вроде `requires-python = \">=3.10\"` говорит, на каких версиях Python проект работает. Если твоя версия не подходит, установка остановится с понятной ошибкой.\n\n**pyproject.toml и uv.** Команда `uv add requests` сама добавляет библиотеку в этот файл и обновляет файл блокировки uv.lock. `uv run` перед запуском проверяет, что окружение соответствует описанию.\n\n**pyproject.toml и requirements.txt.** Первый описывает проект: что ему нужно в общем виде. Второй — часто просто список для установки. В одном репозитории могут быть оба.\n\n**Ноды ComfyUI.** Реестр кастомных нод использует pyproject.toml для метаданных: имени, версии, описания и ссылки на репозиторий.",
+    "example": "Клонируешь инструмент для подготовки датасета. В корне только pyproject.toml и uv.lock — значит, всё ставится одной командой uv sync.",
+    "code": "[project]\nname = \"my-tool\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"pillow>=11\", \"requests\"]",
+    "analogy": "pyproject.toml — паспорт проекта: имя, возраст, требования к среде и список того, без чего он не живёт.",
+    "etymology": "py — Python; project — проект; .toml — формат файла.",
+    "confusedWith": [
+      {
+        "id": "requirements-txt",
+        "note": "requirements.txt — только список пакетов; pyproject.toml описывает весь проект и настройки инструментов."
+      }
+    ],
+    "related": [
+      "toml",
+      "requirements-txt",
+      "lockfile",
+      "custom-nodes",
+      "uv",
+      "pip",
+      "dependency"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/",
+      "https://docs.astral.sh/uv/concepts/projects/layout/",
+      "https://docs.comfy.org/registry/specifications"
+    ]
+  },
+  {
+    "id": "package-json",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 50,
+    "level": 2,
+    "names": [
+      "package.json"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": "файл описания JavaScript-проекта",
+    "gist": "Паспорт проекта на JavaScript или TypeScript: имя, версия, зависимости и команды запуска. По нему npm, pnpm и Bun ставят пакеты и выполняют скрипты.",
+    "deeper": "В корне любого проекта на Node.js лежит package.json. Поле dependencies перечисляет библиотеки для работы, devDependencies — инструменты разработки вроде TypeScript и линтера. Команда npm install читает файл и скачивает всё в папку node_modules.\n\nВ разделе scripts записаны короткие команды: `npm run dev` запускает режим разработки, `npm run build` — сборку, `npm test` — тесты. Поэтому, открыв незнакомый веб-проект, сначала смотрят именно сюда. Там сразу видно, как проект запускать.",
+    "core": "**Что важно в файле.**\n- `name`, `version` — имя и версия по правилам SemVer.\n- `scripts` — команды проекта: `dev`, `build`, `start`, `test`.\n- `dependencies` и `devDependencies` — библиотеки с диапазонами версий: `^1.4.0` значит «1.4.0 и новее, но не 2.0».\n- `engines` — нужная версия Node.js.\n- `bin` — команды, которые появятся в терминале после глобальной установки пакета.\n\n**Типичный путь запуска веб-проекта.**\n1. `npm install` — поставить зависимости.\n2. `npm run dev` — запустить локальный сервер разработки.\n3. Открыть адрес вида http://localhost:5173 в браузере.\n\n**ИИ-инструменты как npm-пакеты.** Многие агенты для программирования и MCP-серверы распространяются через npm. Строка `npx пакет` скачивает и запускает его без отдельной установки — удобно, но это выполнение чужого кода, поэтому ставь только известные пакеты.\n\n**Блокировка версий.** Рядом лежит package-lock.json, pnpm-lock.yaml или bun.lock — файл с точными версиями всего дерева зависимостей.",
+    "example": "Агент сделал тебе веб-приложение для просмотра генераций. В package.json видишь скрипт dev — значит, запуск: npm install, затем npm run dev.",
+    "code": "{\n  \"name\": \"gallery\",\n  \"scripts\": { \"dev\": \"vite\", \"build\": \"vite build\" },\n  \"dependencies\": { \"react\": \"^19.0.0\" }\n}",
+    "analogy": "package.json — накладная и инструкция на коробке: что внутри, какие детали докупить и какой кнопкой включать.",
+    "etymology": "Package — «пакет»: так в мире JavaScript называют библиотеку или проект.",
+    "confusedWith": [],
+    "related": [
+      "node-modules",
+      "lockfile",
+      "json",
+      "npm",
+      "nodejs",
+      "semver",
+      "dependency"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-json",
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json"
+    ]
+  },
+  {
+    "id": "node-modules",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 60,
+    "level": 2,
+    "names": [
+      "node_modules"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Папка, куда npm, pnpm или Bun складывают все библиотеки JavaScript-проекта. Бывает огромной, в Git не хранится и всегда пересоздаётся командой установки.",
+    "deeper": "Каждая библиотека тянет свои зависимости, а те — свои. В итоге даже небольшой веб-проект после npm install получает node_modules на сотни мегабайт и десятки тысяч файлов. Это нормально.\n\nПапку не коммитят в Git и не переносят между компьютерами: она указана в .gitignore и восстанавливается по package.json и файлу блокировки. Если с зависимостями творится что-то странное, частый совет — удалить node_modules и поставить всё заново.",
+    "core": "**Что полезно знать.**\n- **Место.** Несколько старых проектов с node_modules легко съедают гигабайты. Папки можно смело удалять у проектов, которыми ты не пользуешься: при необходимости их восстановит `npm install`.\n- **Резервные копии и облака.** Синхронизация node_modules через iCloud или Dropbox сильно тормозит из-за количества файлов. Такие папки лучше держать вне синхронизируемых каталогов.\n- **pnpm.** Хранит каждую версию пакета на диске один раз и подключает её в проекты ссылками — экономит место, если проектов много.\n- **npx и глобальные пакеты.** Глобальная установка `npm install -g` кладёт пакет в общую системную папку, а не в node_modules проекта.\n\n**«Удали node_modules и переустанови».** Работает, потому что убирает остатки старых и частично установленных версий. Команда `npm ci` делает это строго по lock-файлу: удаляет папку и ставит ровно те версии, что записаны.\n\n**Python-аналог.** В Python похожую роль играет папка виртуального окружения .venv: в ней лежат библиотеки проекта, и её тоже не коммитят.",
+    "example": "Диск Mac забит, а в папке Developer найдено восемь старых веб-проектов с node_modules по 400 МБ. Удаляешь эти папки — освобождаешь три гигабайта без потерь.",
+    "code": "rm -rf node_modules\nnpm ci",
+    "analogy": "node_modules — склад запчастей при мастерской: огромный и захламлённый, но по накладной его всегда можно собрать заново.",
+    "etymology": "Node — от Node.js; modules — «модули», то есть библиотеки.",
+    "confusedWith": [],
+    "related": [
+      "package-json",
+      "lockfile",
+      "gitignore",
+      "npm",
+      "venv"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.npmjs.com/cli/v11/configuring-npm/folders",
+      "https://pnpm.io/"
+    ]
+  },
+  {
+    "id": "lockfile",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 70,
+    "level": 2,
+    "names": [
+      "Lockfile",
+      "Lock-файл",
+      "Файл блокировки версий"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Файл с точными версиями всех зависимостей проекта, включая вложенные: uv.lock, package-lock.json, poetry.lock. Гарантирует, что у всех установится одно и то же.",
+    "deeper": "В описании проекта зависимости обычно указаны диапазоном: «numpy 2.x». Сегодня это 2.3, через месяц — 2.4. Lock-файл фиксирует, какие именно версии всех пакетов, включая зависимости зависимостей, были установлены, когда всё работало.\n\nУстановка по lock-файлу даёт ту же самую сборку на другом компьютере или облачном поде. Его создают и обновляют инструменты автоматически, а хранят в Git рядом с проектом. Править его руками не нужно.",
+    "core": "**Какие бывают.**\n- Python: uv.lock у uv, poetry.lock у Poetry, а также стандартный формат pylock.toml из PEP 751.\n- JavaScript: package-lock.json у npm, pnpm-lock.yaml у pnpm, bun.lock у Bun.\n- Rust: Cargo.lock; Swift: Package.resolved.\n\n**Правила.**\n- Руками lock-файл не правят: его пишет инструмент. В uv.lock прямо сказано, что это TOML, которым управляет uv.\n- Если меняешь зависимости, коммить и описание проекта, и обновлённый lock-файл вместе.\n- `npm ci` и `uv sync --locked` ставят строго по lock-файлу и падают, если он не соответствует описанию.\n\n**Зачем это тебе.** Воспроизводимость. Рабочая сборка ComfyUI на поде, которую можно повторить через полгода, держится именно на зафиксированных версиях. requirements.txt с точными версиями из `pip freeze` — упрощённая форма того же.\n\n**Обратная сторона.** Зафиксированные версии сами не обновляются, включая исправления безопасности. Поэтому lock-файлы периодически обновляют специальной командой и проверяют, что всё работает.",
+    "example": "Через полгода разворачиваешь тот же инструмент на новом поде. Благодаря uv.lock команда uv sync ставит ровно те же версии, и всё запускается без сюрпризов.",
+    "code": "uv lock          # обновить uv.lock\nuv sync --locked # поставить строго по нему",
+    "analogy": "Lock-файл — фотография собранного шкафа со всеми номерами деталей: по ней кто угодно соберёт точно такой же, а не «примерно похожий».",
+    "etymology": "Lock — «замок, фиксировать»: файл фиксирует версии.",
+    "confusedWith": [
+      {
+        "id": "requirements-txt",
+        "note": "requirements.txt — обычно список нужных пакетов, часто без точных версий; lock-файл фиксирует точные версии всего дерева."
+      }
+    ],
+    "related": [
+      "package-json",
+      "pyproject-toml",
+      "requirements-txt",
+      "dependency",
+      "uv",
+      "npm",
+      "semver"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.astral.sh/uv/concepts/projects/layout/",
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json",
+      "https://peps.python.org/pep-0751/"
+    ]
+  },
+  {
+    "id": "gitignore",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 80,
+    "level": 2,
+    "names": [
+      ".gitignore"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Файл со списком того, что Git должен игнорировать: секреты, большие модели, временные файлы, node_modules, .venv. Спасает от случайной публикации ключей.",
+    "deeper": "Git отслеживает все файлы в папке репозитория. В .gitignore перечисляют шаблоны того, что в историю попадать не должно: `.env` с ключами, `*.safetensors` с весами, папки `output/`, `__pycache__/`, `node_modules/`, системный мусор вроде `.DS_Store`.\n\nПравило работает только для файлов, которые ещё не были добавлены в Git. Если файл уже закоммичен, его нужно сначала убрать из отслеживания, иначе он останется в истории. Поэтому .gitignore лучше создать в самом начале, до первого коммита.",
+    "core": "**Синтаксис.**\n- `secret.txt` — конкретный файл в любой папке.\n- `*.log` — все файлы с таким расширением.\n- `output/` — папка целиком.\n- `!keep.png` — исключение из правила.\n- `#` — комментарий.\n\n**Что обязательно игнорировать в ИИ-проектах.**\n- `.env` и любые файлы с ключами API и токенами.\n- Веса моделей: `*.safetensors`, `*.ckpt`, `*.gguf` — они огромные, а GitHub блокирует файлы больше 100 МиБ.\n- Результаты генераций, кэши и виртуальные окружения.\n\n**Если ключ уже утёк.** Удаление файла новым коммитом не помогает: ключ остаётся в истории. Единственное надёжное действие — сразу отозвать ключ у провайдера и выпустить новый. GitHub и сами провайдеры сканируют публичные репозитории и могут автоматически отключить найденный ключ.\n\n**Готовые шаблоны.** GitHub предлагает шаблоны .gitignore для Python, Node и других языков при создании репозитория, а в репозитории github/gitignore собраны готовые варианты.",
+    "example": "Публикуешь на GitHub свой скрипт для пакетной генерации. В .gitignore заранее вписаны .env, outputs/ и *.safetensors — ключ API и гигабайты картинок в репозиторий не попадут.",
+    "code": ".env\n.venv/\n__pycache__/\noutputs/\n*.safetensors\n.DS_Store",
+    "analogy": ".gitignore — список «не фотографировать» для фотографа на мероприятии: эти предметы и людей в альбом не включать.",
+    "etymology": "git + ignore — «игнорировать». Точка в начале делает файл скрытым в Unix-системах.",
+    "confusedWith": [],
+    "related": [
+      "env-file",
+      "git",
+      "api-key",
+      "commit",
+      "repository",
+      "git-lfs",
+      "safetensors"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://git-scm.com/docs/gitignore",
+      "https://github.com/github/gitignore",
+      "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github",
+      "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning"
+    ]
+  },
+  {
+    "id": "readme",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 90,
+    "level": 1,
+    "names": [
+      "README",
+      "README.md"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": "«прочти меня»",
+    "gist": "Главный файл с описанием проекта: что это, как установить и запустить. GitHub показывает его на странице репозитория. Читать в первую очередь.",
+    "deeper": "README обычно написан на Markdown и лежит в корне репозитория. В хорошем README есть короткое описание, требования к системе, установка, пример запуска, частые проблемы и лицензия. Для кастомных нод ComfyUI там же — какие модели скачать и в какие папки положить.\n\nБольшая часть проблем с установкой решается внимательным чтением README: там указаны нужная версия Python, CUDA, обязательные модели и известные несовместимости. Пять минут чтения часто экономят час поиска ошибок.",
+    "core": "**Как читать README быстро.**\n1. **Описание и скриншоты** — подходит ли проект под задачу.\n2. **Requirements** — версии Python, CUDA, объём видеопамяти, поддержка Mac.\n3. **Installation** — команды установки. Не пропускай шаги со скачиванием моделей.\n4. **Usage** — пример запуска или пример workflow.\n5. **Known issues** или **FAQ** — частые ошибки и их решения.\n\n**Признаки заброшенного проекта.** README обещает поддержку старых версий, последнее изменение было год назад, в разделе Issues много нерешённых жалоб. Такой проект может не работать с текущим ComfyUI.\n\n**README и нейросети.** Если README длинный или на английском, его можно отдать языковой модели с вопросом: «Как установить это на Mac с M2 Pro?» Но команды, которые она предложит, сверяй с самим README.\n\n**Другие служебные файлы рядом.** LICENSE — условия использования, CHANGELOG — история изменений, CONTRIBUTING — правила участия в разработке.",
+    "example": "Кастомная нода не находит модель. В README раздел Installation говорит положить файл в models/sams — ты положил в models/checkpoints.",
+    "code": "# Мой проект\n\n## Установка\n```bash\npip install -r requirements.txt\n```",
+    "analogy": "README — инструкция в коробке с мебелью: собрать можно и без неё, но обычно останутся лишние детали и кривая дверца.",
+    "etymology": "Read me — «прочти меня». Заглавные буквы исторически помогали файлу выделяться в списке и стоять в начале.",
+    "confusedWith": [],
+    "related": [
+      "markdown",
+      "custom-nodes",
+      "repository",
+      "github",
+      "open-source-license"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+    ]
+  },
+  {
+    "id": "dockerfile",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 100,
+    "level": 2,
+    "names": [
+      "Dockerfile"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Текстовый рецепт сборки Docker-образа: от какого образа начать, что установить, какие файлы скопировать и какую команду запустить. По нему собирают образы для облачных подов.",
+    "deeper": "Dockerfile — последовательность инструкций. FROM задаёт базовый образ, например с Python и CUDA. RUN выполняет команды при сборке: поставить пакеты, скачать код. COPY кладёт файлы из проекта внутрь образа. CMD указывает, что запустить при старте контейнера.\n\nКоманда docker build читает Dockerfile и собирает образ. Его можно загрузить в реестр вроде Docker Hub и запускать на любом сервере — так делают свои шаблоны для RunPod и других облаков.",
+    "core": "**Основные инструкции.**\n- `FROM` — базовый образ, например официальный PyTorch с CUDA.\n- `RUN` — команда при сборке.\n- `COPY` — скопировать файлы в образ.\n- `WORKDIR` — рабочая папка.\n- `ENV` — переменная окружения.\n- `EXPOSE` — порт, который слушает приложение.\n- `CMD` и `ENTRYPOINT` — команда при запуске контейнера.\n\n**Слои и кэш.** Каждая инструкция создаёт слой. Если инструкция и всё до неё не изменились, Docker берёт слой из кэша. Поэтому сначала ставят зависимости, а код копируют в конце: правка кода не заставляет переустанавливать всё.\n\n**Почему модели обычно не запекают в образ.** Образ с моделями на десятки гигабайт долго качается на каждый новый под. Чаще модели держат на сетевом томе или скачивают при старте.\n\n**Секреты.** Токены и ключи не пишут в Dockerfile: они останутся в слоях образа. Их передают переменными окружения при запуске.\n\n**Где ты это встретишь.** Шаблоны подов RunPod, Docker-образы ComfyUI от сообщества, репозитории с моделями, где есть готовый Dockerfile для запуска на сервере.",
+    "example": "Открываешь Dockerfile популярного образа ComfyUI: FROM с CUDA, RUN pip install, COPY стартового скрипта и CMD, который запускает сервер на порту 8188.",
+    "code": "FROM pytorch/pytorch:latest\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"python\", \"main.py\", \"--listen\", \"0.0.0.0\"]",
+    "analogy": "Dockerfile — рецепт на карточке, а образ — заготовка в морозилке, приготовленная по нему. Контейнер — эта заготовка, разогретая и поданная на стол.",
+    "etymology": "Docker — «докер, портовый грузчик»: технология перекладывает «контейнеры» с программами между машинами.",
+    "confusedWith": [
+      {
+        "id": "docker-image",
+        "note": "Dockerfile — текстовый рецепт; образ — собранный по нему результат, из которого запускают контейнеры."
+      }
+    ],
+    "related": [
+      "docker-image",
+      "container",
+      "docker-compose",
+      "pod-template",
+      "docker",
+      "environment-variable",
+      "runpod"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.docker.com/reference/dockerfile/",
+      "https://docs.docker.com/build/cache/"
+    ]
+  },
+  {
+    "id": "docker-compose",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 110,
+    "level": 2,
+    "names": [
+      "Docker Compose",
+      "compose.yaml",
+      "docker-compose.yml"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Файл и команда для запуска нескольких связанных контейнеров одной командой: например, Open WebUI вместе с Ollama. Описывается в compose.yaml.",
+    "deeper": "Приложение часто состоит из нескольких частей: веб-интерфейс, база данных, сервер модели. Вместо того чтобы запускать каждый контейнер длинной командой, их описывают в одном YAML-файле: какие образы, какие порты открыть, какие папки подключить, какие переменные передать.\n\nКоманда `docker compose up -d` поднимает всё сразу в фоне, `docker compose down` останавливает. Предпочтительное имя файла — compose.yaml, старое docker-compose.yml тоже поддерживается. Файл удобно хранить в Git рядом с проектом.",
+    "core": "**Что описывают в compose.yaml.**\n- `services` — контейнеры: имя, образ, команда.\n- `ports` — проброс портов, например `\"3000:8080\"`: порт 3000 на твоём Mac ведёт в порт 8080 контейнера.\n- `volumes` — папки и тома для данных, которые должны переживать перезапуск.\n- `environment` или `env_file` — переменные окружения и ключи.\n- `depends_on` — порядок запуска.\n\n**Главные команды.**\n- `docker compose up -d` — запустить в фоне.\n- `docker compose logs -f` — смотреть логи.\n- `docker compose pull` и затем `up -d` — обновить образы.\n- `docker compose down` — остановить и удалить контейнеры. Данные в томах останутся.\n\n**Где встретишь.** Инструкции по установке Open WebUI, локальных RAG-систем, баз данных, n8n и других сервисов часто дают готовый compose.yaml: скопировал, запустил — и всё работает.\n\n**На Mac.** Нужен Docker Desktop или аналог. Учти: проброс видеокарты в контейнеры Docker Desktop поддерживает только на Windows с WSL 2, поэтому на Mac модели внутри контейнера считаются на процессоре. Ollama для скорости лучше ставить нативно, а в Docker держать только интерфейс.",
+    "example": "Ставишь Open WebUI по инструкции: сохраняешь compose.yaml, запускаешь docker compose up -d и открываешь http://localhost:3000.",
+    "code": "services:\n  webui:\n    image: ghcr.io/open-webui/open-webui:main\n    ports: [\"3000:8080\"]\n    volumes: [\"webui:/app/backend/data\"]\nvolumes:\n  webui:",
+    "analogy": "Если Dockerfile — рецепт одного блюда, то compose.yaml — меню банкета: какие блюда, в каком порядке и на какие столы подавать.",
+    "etymology": "Compose — «составлять»: собирать приложение из нескольких контейнеров.",
+    "confusedWith": [
+      {
+        "id": "dockerfile",
+        "note": "Dockerfile собирает один образ; compose.yaml запускает и связывает несколько готовых контейнеров."
+      }
+    ],
+    "related": [
+      "container",
+      "dockerfile",
+      "yaml",
+      "open-webui",
+      "tcp-port",
+      "docker",
+      "ollama"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.docker.com/compose/intro/compose-application-model/",
+      "https://docs.openwebui.com/getting-started/quick-start/",
+      "https://docs.docker.com/desktop/features/gpu/"
+    ]
+  },
+  {
+    "id": "makefile",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 120,
+    "level": 3,
+    "names": [
+      "Makefile",
+      "make"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Файл с набором именованных команд для утилиты make: `make build`, `make install`, `make test`. Старый способ описывать сборку, особенно в проектах на C и C++.",
+    "deeper": "Makefile состоит из правил: цель, от чего она зависит и какие команды её получают. make смотрит на даты файлов и пересобирает только то, что изменилось. Изначально это инструмент сборки программ на C, но многие проекты используют его просто как список удобных команд.\n\nЕсли в README написано «запусти make», значит, нужные шаги уже описаны в Makefile. На Mac make появляется вместе с Command Line Tools от Apple.",
+    "core": null,
+    "example": "В репозитории инструмента для LoRA есть Makefile, а README говорит: make setup. Внутри цель setup просто создаёт окружение и ставит зависимости.",
+    "code": "setup:\n\tpython3 -m venv .venv\n\t.venv/bin/pip install -r requirements.txt",
+    "analogy": "Makefile — пульт с подписанными кнопками: «собрать», «проверить», «установить». Нажал — и выполнилась вся цепочка.",
+    "etymology": "Make — «делать, изготавливать».",
+    "confusedWith": [],
+    "related": [
+      "build",
+      "c-cpp",
+      "compiler",
+      "cli"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://www.gnu.org/software/make/manual/make.html"
+    ]
+  },
+  {
+    "id": "xcodeproj",
+    "category": "dev",
+    "subcategory": "project-files",
+    "order": 130,
+    "level": 3,
+    "names": [
+      ".xcodeproj",
+      "Xcode project"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": "проект Xcode",
+    "gist": "Папка-проект Xcode с настройками сборки приложения для Mac или iPhone. Иногда её генерируют из простого текстового описания инструментом XcodeGen.",
+    "deeper": "Проект Xcode хранит список файлов, цели сборки, настройки подписи, иконки и зависимости. В Finder он выглядит как один файл, но на деле это папка со служебными файлами, которые трудно читать и сравнивать.\n\nПоэтому многие проекты описывают настройки в project.yml, а файл .xcodeproj генерируют командой xcodegen generate. Так устроено и это приложение: проект пересоздаётся из описания, а не правится вручную. Так проще следить за изменениями.",
+    "core": null,
+    "example": "Чтобы собрать Latent, сначала запускают xcodegen generate: он создаёт Latent.xcodeproj по файлу project.yml, а затем Xcode собирает приложение.",
+    "code": "xcodegen generate\nxcodebuild -scheme Latent build",
+    "analogy": ".xcodeproj — сборочный чертёж приложения Apple: какие детали взять и как их скрепить.",
+    "etymology": null,
+    "confusedWith": [],
+    "related": [
+      "app-bundle",
+      "yaml",
+      "swift",
+      "ide",
+      "build"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://github.com/yonaskolb/XcodeGen",
+      "https://developer.apple.com/documentation/xcode/creating-an-xcode-project-for-an-app"
+    ]
+  }
+]

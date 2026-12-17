@@ -1,0 +1,209 @@
+{
+  "id": "comfy-folders",
+  "category": "comfyui",
+  "type": "stack",
+  "title": {
+    "ru": "Папки ComfyUI",
+    "en": "ComfyUI folders"
+  },
+  "caption": {
+    "ru": "Куда класть файлы. Неправильная папка — главная причина «модель не видна в списке».",
+    "en": "Where files go. The wrong folder is the main reason a model does not show up in the list."
+  },
+  "layers": [
+    {
+      "id": "root",
+      "label": {
+        "ru": "ComfyUI/",
+        "en": "ComfyUI/"
+      },
+      "role": "process",
+      "children": [
+        {
+          "id": "models",
+          "label": {
+            "ru": "models/",
+            "en": "models/"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "все веса",
+            "en": "all weights"
+          },
+          "termId": "models-folder",
+          "children": [
+            {
+              "id": "ckpts",
+              "label": {
+                "ru": "checkpoints/",
+                "en": "checkpoints/"
+              },
+              "role": "model",
+              "sublabel": {
+                "ru": "модели «всё в одном»",
+                "en": "all-in-one models"
+              },
+              "termId": "checkpoint"
+            },
+            {
+              "id": "dm",
+              "label": {
+                "ru": "diffusion_models/",
+                "en": "diffusion_models/"
+              },
+              "role": "model",
+              "sublabel": {
+                "ru": "отдельные модели, GGUF",
+                "en": "standalone models, GGUF"
+              },
+              "termId": "diffusion-model"
+            },
+            {
+              "id": "te",
+              "label": {
+                "ru": "text_encoders/",
+                "en": "text_encoders/"
+              },
+              "role": "input",
+              "sublabel": {
+                "ru": "CLIP, T5, Qwen",
+                "en": "CLIP, T5, Qwen"
+              },
+              "termId": "text-encoder"
+            },
+            {
+              "id": "vae",
+              "label": {
+                "ru": "vae/",
+                "en": "vae/"
+              },
+              "role": "output",
+              "sublabel": {
+                "ru": "VAE",
+                "en": "VAE"
+              },
+              "termId": "vae"
+            },
+            {
+              "id": "loras",
+              "label": {
+                "ru": "loras/",
+                "en": "loras/"
+              },
+              "role": "process",
+              "sublabel": {
+                "ru": "LoRA, LyCORIS",
+                "en": "LoRA, LyCORIS"
+              },
+              "termId": "lora"
+            },
+            {
+              "id": "cn",
+              "label": {
+                "ru": "controlnet/",
+                "en": "controlnet/"
+              },
+              "role": "process",
+              "sublabel": {
+                "ru": "ControlNet",
+                "en": "ControlNet"
+              },
+              "termId": "controlnet"
+            },
+            {
+              "id": "other",
+              "label": {
+                "ru": "upscale_models/ · clip_vision/ · embeddings/",
+                "en": "upscale_models/ · clip_vision/ · embeddings/"
+              },
+              "role": "note"
+            }
+          ]
+        },
+        {
+          "id": "custom",
+          "label": {
+            "ru": "custom_nodes/",
+            "en": "custom_nodes/"
+          },
+          "role": "process",
+          "sublabel": {
+            "ru": "паки нод",
+            "en": "node packs"
+          },
+          "termId": "custom-nodes"
+        },
+        {
+          "id": "input",
+          "label": {
+            "ru": "input/",
+            "en": "input/"
+          },
+          "role": "input",
+          "sublabel": {
+            "ru": "загруженные картинки и видео",
+            "en": "uploaded images and videos"
+          },
+          "termId": "load-image"
+        },
+        {
+          "id": "output",
+          "label": {
+            "ru": "output/",
+            "en": "output/"
+          },
+          "role": "output",
+          "sublabel": {
+            "ru": "результаты с метаданными",
+            "en": "results with metadata"
+          },
+          "termId": "save-image"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "models",
+        "ckpts",
+        "dm"
+      ],
+      "text": {
+        "ru": "Модели — в models/. Чекпойнты «всё в одном» — в checkpoints, отдельные диффузионные модели и GGUF — в diffusion_models.",
+        "en": "Models live in models/. All-in-one checkpoints go to checkpoints, standalone diffusion models and GGUF to diffusion_models."
+      }
+    },
+    {
+      "highlight": [
+        "te",
+        "vae",
+        "loras",
+        "cn"
+      ],
+      "text": {
+        "ru": "Энкодеры, VAE, LoRA и ControlNet — каждый в свою подпапку. Ноды загрузки видят только свою папку.",
+        "en": "Encoders, VAEs, LoRAs and ControlNets each have their own subfolder. Each loader node sees only its folder."
+      }
+    },
+    {
+      "highlight": [
+        "custom"
+      ],
+      "text": {
+        "ru": "custom_nodes — код расширений. Manager ставит паки сюда.",
+        "en": "custom_nodes holds extension code. The Manager installs packs here."
+      }
+    },
+    {
+      "highlight": [
+        "input",
+        "output"
+      ],
+      "text": {
+        "ru": "input — то, что ты загружаешь в граф, output — результаты. Подпапки внутри models можно создавать для порядка.",
+        "en": "input is what you load into the graph, output is the results. You can create subfolders inside models to stay organised."
+      }
+    }
+  ]
+}

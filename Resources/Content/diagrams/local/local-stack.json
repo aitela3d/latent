@@ -1,0 +1,281 @@
+{
+  "id": "local-stack",
+  "category": "local",
+  "type": "stack",
+  "title": {
+    "ru": "Из чего состоит локальный запуск",
+    "en": "What a local model setup is made of"
+  },
+  "caption": {
+    "ru": "Слои локального запуска на Mac сверху вниз: где ты общаешься с моделью, кто принимает запросы, кто считает и на каком железе.",
+    "en": "The layers of running a model locally on a Mac, top to bottom: where you talk to the model, what takes the requests, what does the maths and on which hardware."
+  },
+  "layers": [
+    {
+      "id": "ui",
+      "label": {
+        "ru": "Где ты работаешь",
+        "en": "Where you work"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "чат, редактор кода, агент",
+        "en": "chat, code editor, agent"
+      },
+      "children": [
+        {
+          "id": "chatui",
+          "label": {
+            "ru": "Чат в браузере",
+            "en": "Chat in the browser"
+          },
+          "role": "input",
+          "sublabel": {
+            "ru": "Open WebUI, Llama Chat",
+            "en": "Open WebUI, Llama Chat"
+          },
+          "termId": "open-webui"
+        },
+        {
+          "id": "apps",
+          "label": {
+            "ru": "Свои программы",
+            "en": "Your own programs"
+          },
+          "role": "input",
+          "sublabel": {
+            "ru": "запросы в формате OpenAI",
+            "en": "requests in the OpenAI format"
+          },
+          "termId": "openai-compatible-api"
+        }
+      ]
+    },
+    {
+      "id": "server",
+      "label": {
+        "ru": "Локальный сервер",
+        "en": "Local server"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "адрес localhost и свой порт",
+        "en": "a localhost address and its own port"
+      },
+      "termId": "localhost",
+      "children": [
+        {
+          "id": "ollama",
+          "label": {
+            "ru": "Ollama",
+            "en": "Ollama"
+          },
+          "role": "process",
+          "sublabel": {
+            "ru": ":11434",
+            "en": ":11434"
+          },
+          "termId": "ollama"
+        },
+        {
+          "id": "lms",
+          "label": {
+            "ru": "LM Studio",
+            "en": "LM Studio"
+          },
+          "role": "process",
+          "sublabel": {
+            "ru": ":1234",
+            "en": ":1234"
+          },
+          "termId": "lm-studio"
+        },
+        {
+          "id": "lsrv",
+          "label": {
+            "ru": "llama-server",
+            "en": "llama-server"
+          },
+          "role": "process",
+          "sublabel": {
+            "ru": ":9931",
+            "en": ":9931"
+          },
+          "termId": "llama-server"
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "label": {
+        "ru": "Движок",
+        "en": "Engine"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "загружает веса и считает",
+        "en": "loads the weights and does the maths"
+      },
+      "termId": "inference-engine",
+      "children": [
+        {
+          "id": "lcpp",
+          "label": {
+            "ru": "llama.cpp",
+            "en": "llama.cpp"
+          },
+          "role": "process",
+          "sublabel": {
+            "ru": "читает GGUF",
+            "en": "reads GGUF"
+          },
+          "termId": "llama-cpp"
+        },
+        {
+          "id": "mlxe",
+          "label": {
+            "ru": "MLX",
+            "en": "MLX"
+          },
+          "role": "process",
+          "sublabel": {
+            "ru": "только Apple Silicon",
+            "en": "Apple Silicon only"
+          },
+          "termId": "mlx"
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "label": {
+        "ru": "Файл модели",
+        "en": "Model file"
+      },
+      "role": "model",
+      "sublabel": {
+        "ru": "веса в квантованном виде",
+        "en": "quantized weights"
+      },
+      "children": [
+        {
+          "id": "gguf",
+          "label": {
+            "ru": "GGUF",
+            "en": "GGUF"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "например Q4_K_M",
+            "en": "e.g. Q4_K_M"
+          },
+          "termId": "gguf"
+        },
+        {
+          "id": "mlxf",
+          "label": {
+            "ru": "MLX-модель",
+            "en": "MLX model"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "например 4bit",
+            "en": "e.g. 4bit"
+          },
+          "termId": "mlx-lm"
+        }
+      ]
+    },
+    {
+      "id": "hw",
+      "label": {
+        "ru": "Железо Mac",
+        "en": "Mac hardware"
+      },
+      "role": "output",
+      "sublabel": {
+        "ru": "главный предел — объём памяти",
+        "en": "the main limit is memory size"
+      },
+      "termId": "apple-silicon",
+      "children": [
+        {
+          "id": "mem",
+          "label": {
+            "ru": "Общая память",
+            "en": "Unified memory"
+          },
+          "role": "output",
+          "sublabel": {
+            "ru": "веса + KV-кэш",
+            "en": "weights + KV cache"
+          },
+          "termId": "unified-memory"
+        },
+        {
+          "id": "gpu",
+          "label": {
+            "ru": "Видеоядра",
+            "en": "GPU cores"
+          },
+          "role": "output",
+          "sublabel": {
+            "ru": "считают через Metal",
+            "en": "compute through Metal"
+          },
+          "termId": "metal"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "ui",
+        "chatui",
+        "apps"
+      ],
+      "text": {
+        "ru": "Сверху — то, с чем ты работаешь: чат в браузере, редактор кода, агент. Им всё равно, где модель: они шлют запросы в формате OpenAI.",
+        "en": "At the top is what you work with: a chat in the browser, a code editor, an agent. They don't care where the model lives: they send requests in the OpenAI format."
+      }
+    },
+    {
+      "highlight": [
+        "server",
+        "ollama",
+        "lms",
+        "lsrv"
+      ],
+      "text": {
+        "ru": "Запросы принимает локальный сервер на localhost. Он держит модель в памяти и решает, когда её выгрузить. У каждой программы свой порт.",
+        "en": "A local server on localhost takes the requests. It keeps the model in memory and decides when to unload it. Each program has its own port."
+      }
+    },
+    {
+      "highlight": [
+        "engine",
+        "lcpp",
+        "mlxe",
+        "files",
+        "gguf",
+        "mlxf"
+      ],
+      "text": {
+        "ru": "Внутри работает движок. llama.cpp читает файлы GGUF, MLX — модели в своём формате. Формат файла определяет, какой движок нужен.",
+        "en": "Inside, an engine does the work. llama.cpp reads GGUF files, MLX reads models in its own format. The file format decides which engine you need."
+      }
+    },
+    {
+      "highlight": [
+        "hw",
+        "mem",
+        "gpu"
+      ],
+      "text": {
+        "ru": "Внизу — железо Mac: общая память, где лежат веса и KV-кэш, и видеоядра, которые считают через Metal. Объём памяти — главный предел.",
+        "en": "At the bottom is the Mac hardware: unified memory holding the weights and the KV cache, and GPU cores computing through Metal. Memory size is the main limit."
+      }
+    }
+  ]
+}

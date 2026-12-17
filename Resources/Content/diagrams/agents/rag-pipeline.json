@@ -1,0 +1,235 @@
+{
+  "id": "rag-pipeline",
+  "category": "agents",
+  "type": "flow",
+  "title": {
+    "ru": "Конвейер RAG",
+    "en": "The RAG pipeline"
+  },
+  "caption": {
+    "ru": "Сначала документы индексируют, потом на каждый вопрос находят нужные фрагменты и отдают их модели.",
+    "en": "Documents are indexed first; then, for each question, the right chunks are found and handed to the model."
+  },
+  "nodes": [
+    {
+      "id": "docs",
+      "label": {
+        "ru": "Документы",
+        "en": "Documents"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 0,
+      "sublabel": {
+        "ru": "PDF, страницы, база знаний",
+        "en": "PDFs, pages, a knowledge base"
+      },
+      "termId": "rag"
+    },
+    {
+      "id": "chunk",
+      "label": {
+        "ru": "Нарезка",
+        "en": "Chunking"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "по несколько сотен токенов",
+        "en": "a few hundred tokens each"
+      },
+      "termId": "chunking"
+    },
+    {
+      "id": "emb",
+      "label": {
+        "ru": "Эмбеддинги",
+        "en": "Embeddings"
+      },
+      "role": "model",
+      "x": 2,
+      "y": 0,
+      "termId": "embedding"
+    },
+    {
+      "id": "vdb",
+      "label": {
+        "ru": "Векторная база",
+        "en": "Vector database"
+      },
+      "role": "process",
+      "x": 3,
+      "y": 0,
+      "termId": "vector-database"
+    },
+    {
+      "id": "q",
+      "label": {
+        "ru": "Вопрос",
+        "en": "Question"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 2,
+      "termId": "prompt"
+    },
+    {
+      "id": "search",
+      "label": {
+        "ru": "Поиск",
+        "en": "Search"
+      },
+      "role": "process",
+      "x": 3,
+      "y": 2,
+      "sublabel": {
+        "ru": "по смыслу + по словам",
+        "en": "by meaning + by words"
+      },
+      "termId": "hybrid-search"
+    },
+    {
+      "id": "rerank",
+      "label": {
+        "ru": "Реранкер",
+        "en": "Reranker"
+      },
+      "role": "process",
+      "x": 4,
+      "y": 2,
+      "sublabel": {
+        "ru": "лучшие 5–20",
+        "en": "the top 5–20"
+      },
+      "termId": "reranker"
+    },
+    {
+      "id": "llm",
+      "label": {
+        "ru": "Модель",
+        "en": "Model"
+      },
+      "role": "model",
+      "x": 4,
+      "y": 1,
+      "sublabel": {
+        "ru": "отвечает по фрагментам",
+        "en": "answers from the chunks"
+      },
+      "termId": "grounding"
+    },
+    {
+      "id": "ans",
+      "label": {
+        "ru": "Ответ с цитатами",
+        "en": "Answer with citations"
+      },
+      "role": "output",
+      "x": 4,
+      "y": 0,
+      "termId": "citations"
+    }
+  ],
+  "edges": [
+    {
+      "from": "docs",
+      "to": "chunk",
+      "animated": true
+    },
+    {
+      "from": "chunk",
+      "to": "emb",
+      "animated": true
+    },
+    {
+      "from": "emb",
+      "to": "vdb",
+      "animated": true
+    },
+    {
+      "from": "q",
+      "to": "search",
+      "animated": true
+    },
+    {
+      "from": "vdb",
+      "to": "search",
+      "animated": true,
+      "label": {
+        "ru": "кандидаты",
+        "en": "candidates"
+      }
+    },
+    {
+      "from": "search",
+      "to": "rerank",
+      "animated": true
+    },
+    {
+      "from": "rerank",
+      "to": "llm",
+      "animated": true,
+      "label": {
+        "ru": "фрагменты",
+        "en": "chunks"
+      }
+    },
+    {
+      "from": "llm",
+      "to": "ans",
+      "animated": true
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "docs",
+        "chunk"
+      ],
+      "text": {
+        "ru": "Заранее: документы режут на фрагменты, чтобы искать и подкладывать модели только нужные места.",
+        "en": "Ahead of time, documents are cut into chunks so only the relevant parts are searched and handed to the model."
+      }
+    },
+    {
+      "highlight": [
+        "emb",
+        "vdb"
+      ],
+      "text": {
+        "ru": "Каждый фрагмент превращается в эмбеддинг и сохраняется в векторной базе вместе с текстом и источником.",
+        "en": "Each chunk becomes an embedding and is stored in a vector database with its text and source."
+      }
+    },
+    {
+      "highlight": [
+        "q",
+        "search"
+      ],
+      "text": {
+        "ru": "На вопрос система ищет кандидатов: по смыслу через эмбеддинги и по точным словам через BM25.",
+        "en": "For a question, the system finds candidates: by meaning via embeddings and by exact words via BM25."
+      }
+    },
+    {
+      "highlight": [
+        "rerank"
+      ],
+      "text": {
+        "ru": "Реранкер внимательно сравнивает каждый кандидат с вопросом и оставляет лучшие.",
+        "en": "A reranker compares each candidate carefully with the question and keeps the best."
+      }
+    },
+    {
+      "highlight": [
+        "llm",
+        "ans"
+      ],
+      "text": {
+        "ru": "Модель получает вопрос и найденные фрагменты, отвечает по ним и указывает, откуда взят каждый факт.",
+        "en": "The model gets the question and the chunks, answers from them and shows where each fact came from."
+      }
+    }
+  ]
+}

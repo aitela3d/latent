@@ -1,0 +1,197 @@
+{
+  "id": "diffusion-forward-reverse",
+  "category": "ai-basics",
+  "type": "sequence",
+  "title": {
+    "ru": "Диффузия: туда и обратно",
+    "en": "Diffusion: there and back"
+  },
+  "caption": {
+    "ru": "Полоса — сколько шума в латенте. Прямой процесс его добавляет, обратный — убирает.",
+    "en": "The bar is how much noise the latent holds. The forward process adds it; the reverse process removes it."
+  },
+  "frames": [
+    {
+      "id": "clean",
+      "label": {
+        "ru": "1. Картинка",
+        "en": "1. Image"
+      },
+      "text": {
+        "ru": "Исходная картинка, точнее её латент. Шума нет.",
+        "en": "The original image, or rather its latent. No noise."
+      },
+      "items": [
+        {
+          "id": "x0",
+          "label": {
+            "ru": "Шум: 0%",
+            "en": "Noise: 0%"
+          },
+          "termId": "latent"
+        }
+      ],
+      "progress": 0.0
+    },
+    {
+      "id": "forward",
+      "label": {
+        "ru": "2. Прямой процесс",
+        "en": "2. Forward process"
+      },
+      "text": {
+        "ru": "Шаг за шагом добавляем гауссов шум. Учить тут ничего не нужно — это формула.",
+        "en": "Step by step, Gaussian noise is added. Nothing needs to be learned here; it is a formula."
+      },
+      "items": [
+        {
+          "id": "add",
+          "label": {
+            "ru": "+ шум",
+            "en": "+ noise"
+          },
+          "termId": "noise",
+          "highlight": true
+        },
+        {
+          "id": "half",
+          "label": {
+            "ru": "Шум: 50%",
+            "en": "Noise: 50%"
+          }
+        }
+      ],
+      "progress": 0.5
+    },
+    {
+      "id": "noise",
+      "label": {
+        "ru": "3. Чистый шум",
+        "en": "3. Pure noise"
+      },
+      "text": {
+        "ru": "От картинки ничего не осталось. В статье DDPM на это уходило 1000 мелких шагов.",
+        "en": "Nothing is left of the image. In the DDPM paper this took 1,000 small steps."
+      },
+      "items": [
+        {
+          "id": "pure",
+          "label": {
+            "ru": "Шум: 100%",
+            "en": "Noise: 100%"
+          },
+          "termId": "forward-reverse-process",
+          "highlight": true
+        }
+      ],
+      "progress": 1.0
+    },
+    {
+      "id": "reverse",
+      "label": {
+        "ru": "4. Обратный процесс",
+        "en": "4. Reverse process"
+      },
+      "text": {
+        "ru": "Генерация идёт обратно. На каждом шаге модель предсказывает, что убрать, сверяясь с промптом.",
+        "en": "Generation runs backwards. At each step the model predicts what to remove, checking against the prompt."
+      },
+      "items": [
+        {
+          "id": "model",
+          "label": {
+            "ru": "Модель",
+            "en": "Model"
+          },
+          "termId": "diffusion-model",
+          "highlight": true
+        },
+        {
+          "id": "prompt",
+          "label": {
+            "ru": "Промпт",
+            "en": "Prompt"
+          },
+          "termId": "conditioning"
+        },
+        {
+          "id": "pred",
+          "label": {
+            "ru": "Что убрать",
+            "en": "What to remove"
+          },
+          "termId": "noise-prediction"
+        }
+      ],
+      "progress": 0.6
+    },
+    {
+      "id": "detail",
+      "label": {
+        "ru": "5. Детали",
+        "en": "5. Details"
+      },
+      "text": {
+        "ru": "Сначала проявляется композиция, потом формы, в самом конце — мелкие детали.",
+        "en": "Composition appears first, then shapes, and the fine details only at the very end."
+      },
+      "items": [
+        {
+          "id": "comp",
+          "label": {
+            "ru": "Композиция",
+            "en": "Composition"
+          }
+        },
+        {
+          "id": "shape",
+          "label": {
+            "ru": "Формы",
+            "en": "Shapes"
+          }
+        },
+        {
+          "id": "fine",
+          "label": {
+            "ru": "Детали",
+            "en": "Details"
+          },
+          "termId": "sigma",
+          "highlight": true
+        }
+      ],
+      "progress": 0.2
+    },
+    {
+      "id": "done",
+      "label": {
+        "ru": "6. Результат",
+        "en": "6. Result"
+      },
+      "text": {
+        "ru": "За 20–30 шагов семплера латент очищен, и VAE превращает его в картинку.",
+        "en": "After 20–30 sampler steps the latent is clean, and the VAE turns it into an image."
+      },
+      "items": [
+        {
+          "id": "steps",
+          "label": {
+            "ru": "20–30 шагов",
+            "en": "20–30 steps"
+          },
+          "termId": "steps"
+        },
+        {
+          "id": "vae",
+          "label": {
+            "ru": "VAE Decode",
+            "en": "VAE Decode"
+          },
+          "termId": "vae-decode",
+          "highlight": true
+        }
+      ],
+      "progress": 0.0
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "prompt-parts",
+  "category": "agents",
+  "type": "stack",
+  "title": {
+    "ru": "Анатомия хорошего промпта",
+    "en": "Anatomy of a good prompt"
+  },
+  "caption": {
+    "ru": "Не обязательный шаблон, а набор частей, из которых собирается понятное задание.",
+    "en": "Not a mandatory template, but the parts a clear task is built from."
+  },
+  "layers": [
+    {
+      "id": "format",
+      "label": {
+        "ru": "Формат ответа",
+        "en": "Output format"
+      },
+      "role": "output",
+      "sublabel": {
+        "ru": "структура, длина, схема",
+        "en": "structure, length, schema"
+      },
+      "termId": "structured-output"
+    },
+    {
+      "id": "examples",
+      "label": {
+        "ru": "Примеры",
+        "en": "Examples"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "2–5 разных образцов",
+        "en": "2–5 varied samples"
+      },
+      "termId": "few-shot"
+    },
+    {
+      "id": "task",
+      "label": {
+        "ru": "Задача и критерии",
+        "en": "Task and criteria"
+      },
+      "role": "model",
+      "sublabel": {
+        "ru": "что сделать и как понять, что готово",
+        "en": "what to do and how to tell it's done"
+      },
+      "termId": "prompt"
+    },
+    {
+      "id": "data",
+      "label": {
+        "ru": "Данные",
+        "en": "Data"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "документы в XML-тегах",
+        "en": "documents in XML tags"
+      },
+      "termId": "xml-tags"
+    },
+    {
+      "id": "context",
+      "label": {
+        "ru": "Контекст",
+        "en": "Context"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "для кого, зачем, ограничения",
+        "en": "for whom, why, constraints"
+      },
+      "termId": "context-engineering"
+    },
+    {
+      "id": "role",
+      "label": {
+        "ru": "Роль и правила",
+        "en": "Role and rules"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "обычно в системном промпте",
+        "en": "usually in the system prompt"
+      },
+      "termId": "system-prompt"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "role",
+        "context"
+      ],
+      "text": {
+        "ru": "Сначала — кто модель и в какой ситуации работает: для кого результат, зачем он нужен, какие ограничения.",
+        "en": "First: who the model is and the situation: who the result is for, why it is needed, what the limits are."
+      }
+    },
+    {
+      "highlight": [
+        "data"
+      ],
+      "text": {
+        "ru": "Длинные документы кладут в начало и оборачивают тегами — так модель не путает данные с инструкциями.",
+        "en": "Long documents go near the top, wrapped in tags, so the model does not confuse data with instructions."
+      }
+    },
+    {
+      "highlight": [
+        "task"
+      ],
+      "text": {
+        "ru": "Главное — сама задача и критерии готовности: конкретно, без двусмысленностей.",
+        "en": "The core is the task itself and the criteria for done: specific and unambiguous."
+      }
+    },
+    {
+      "highlight": [
+        "examples",
+        "format"
+      ],
+      "text": {
+        "ru": "Примеры показывают желаемый результат лучше описаний, а формат ответа задаёт структуру — вплоть до JSON-схемы.",
+        "en": "Examples show the desired result better than descriptions, and the output format sets the structure, down to a JSON schema."
+      }
+    }
+  ]
+}

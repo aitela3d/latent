@@ -1,0 +1,218 @@
+{
+  "local-inference": {
+    "gist": "Running a neural network on your own computer instead of through a cloud service. Your data goes nowhere, you don't need the internet, and you don't pay for every request.",
+    "deeper": "Normally you talk to a model through a website or an API: your request flies off to a company's server, a powerful GPU processes it there, and the answer comes back. With local inference, the whole model sits on your disk and runs on your own hardware.\n\nThe upsides are privacy, working without the internet, no limits and no per-token fees, and full control over the model and its settings. The downsides: local models are smaller and weaker than cloud flagships, and speed is limited by your computer's memory and power.\n\nOn a Mac, text models run with Ollama, LM Studio, llama.cpp and MLX; for images there are ComfyUI and Draw Things.",
+    "core": "**What actually works on a Mac with 16 GB.**\n- Language models with 7-14B parameters at 4-bit quantization: chat, translation, text work, simple agents.\n- Speech recognition and speech synthesis, plus embeddings for searching your own documents.\n- Image generation with quantized versions of models: slower than on an NVIDIA GPU, but it works.\n\n**Where running locally falls short.**\n- Flagship models like Claude or GPT are not released publicly, and open models with hundreds of billions of parameters need hundreds of gigabytes of memory.\n- A long context eats memory: on 16 GB the practical limit is tens of thousands of tokens, not a million.\n- Answers come more slowly than from a cloud API running on server GPUs.\n\n**When running locally is the right choice.**\n- The data must not leave your machine: personal documents, code under NDA, medical records.\n- You need lots of cheap requests: labeling, classification, translating thousands of lines.\n- You want to experiment: change quants, samplers and system prompts, or run uncensored models.\n- There's no internet: a plane, a train, a country house.",
+    "example": "You download an 8B model at 4 bits in LM Studio, about 5 GB, and translate work emails right on the plane, with no internet and without sending your text to someone else's cloud.",
+    "analogy": "A cloud model is a restaurant: tasty and fast, but the recipe isn't yours and the bill comes every time. A local model is your own kitchen: simpler food, but the ingredients never leave your home.",
+    "etymology": "On-device means \"on the device\"; local means \"nearby, your own\".",
+    "confusedWithNotes": {
+      "inference-api": "An inference API is someone else's model on someone else's server, paid per request; local inference is a model on your own computer."
+    }
+  },
+  "inference-engine": {
+    "gist": "The program that loads a model's weights and does the computation on your hardware. llama.cpp, MLX and vLLM are engines; Ollama and LM Studio are friendly wrappers around them.",
+    "deeper": "A model file is just numbers. To get an answer you need a program that reads the file, lays the weights out in memory, runs tokens through them and applies a sampler. That program is the engine.\n\nEngines differ in which file formats they understand, what hardware they run on and how fast they are. llama.cpp reads GGUF and runs almost anywhere. MLX is Apple's framework for the Mac. vLLM and SGLang are server engines for GPUs, built to serve many users at once.\n\nApps like Ollama and LM Studio don't do the computing themselves: they use built-in engines and add an interface, a model catalog and an API.",
+    "core": "**How to choose an engine.**\n- The model file decides the engine: GGUF means llama.cpp and everything built on it; the MLX format means MLX; full-precision safetensors means vLLM, SGLang or Transformers.\n- Your hardware narrows the choice: on a Mac, llama.cpp or MLX; on a gaming GPU, llama.cpp or ExLlamaV3; on a server for many users, vLLM or SGLang.\n- Your task decides the mode: for one person chatting, the speed of a single answer matters; for a service handling hundreds of requests, total throughput does.\n\n**What this looks like in apps.**\n- On a Mac, LM Studio offers two engines: llama.cpp for GGUF and MLX for MLX models. You can download the same model in both formats and compare speed.\n- On a Mac, Ollama runs MLX versions of models, the ones with mlx in the name, on its own MLX engine, and since summer 2026 it runs GGUF files through llama.cpp.\n\n**Why it's worth knowing.** When a model won't load or runs suspiciously slowly, the cause is often the engine: it doesn't yet support the model's architecture, the file format or your GPU. Updating the program often fixes it.",
+    "example": "LM Studio shows each model's format: GGUF runs on the llama.cpp engine, MLX on the MLX engine. If the MLX version of the same model answers faster on your Mac, you keep that one.",
+    "analogy": "The model is the sheet music, the engine is the musician. Different musicians play the same notes at different speeds, and some notes a particular musician simply can't read.",
+    "etymology": "Engine is a motor. Runtime means the environment where a program executes; backend means the inner part, the thing that works beneath the interface.",
+    "confusedWithNotes": {
+      "ollama": "Ollama is an app with a model catalog and an API; the computing isn't done by Ollama itself but by its built-in MLX and llama.cpp engines."
+    }
+  },
+  "llama-cpp": {
+    "gist": "An open-source C/C++ engine for running language models in GGUF format on almost any hardware, from a Mac to NVIDIA GPUs. It's the foundation of many local LLM apps.",
+    "deeper": "llama.cpp appeared in 2023 as a way to run the LLaMA model on an ordinary laptop. Today it's developed by the ggml-org team together with Hugging Face. The project supports more than 150 architecture variants, and version 1.0 came out in November 2026.\n\nIts strengths are quantization, running on CPU, Metal, CUDA, ROCm and Vulkan, and the ability to split a model between the GPU and system RAM.\n\nIt comes with a terminal chat, a server with an OpenAI-compatible API and a built-in web chat, and utilities for quantizing and benchmarking.",
+    "core": "**How to install it on a Mac.**\n- `brew install llama.cpp`, or the installer from the llama.app website.\n- `llama cli -hf <repo>` downloads a model from Hugging Face and opens a chat in the terminal; `llama serve` starts a server. The classic llama-cli and llama-server programs are available too.\n- If you don't specify a quant, it picks Q4_K_M, and if that doesn't exist, the first file in the repository.\n\n**The main settings.**\n- `-c` is the context size.\n- `-ngl` is how many layers to keep on the GPU; by default it's chosen automatically.\n- `-fa` is FlashAttention, auto by default.\n- `-ctk` and `-ctv` control KV-cache quantization.\n- `-t` is the number of CPU threads.\nThe `--fit` option, on by default, automatically fits any settings you didn't specify to the free memory.\n\n**Where else it runs.** LM Studio uses llama.cpp as one of its engines, Ollama has run GGUF models through it since summer 2026, and Jan, KoboldCpp and TextGen are built on it. The project team, together with Hugging Face, also released its own Llama app for Mac and Windows: a menu-bar icon, a chat and a local API.\n\n**When to pick it specifically.** When you need full control: a brand-new model the wrappers don't support yet, fine-grained memory tuning, precise speed measurements.",
+    "example": "The command `llama cli -hf bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0` downloads the model from Hugging Face by itself and a minute later opens a chat right in your terminal.",
+    "analogy": "llama.cpp is a universal motor that gets installed in different cars: LM Studio, Jan, KoboldCpp. The cabins differ, but many of the cars share one engine.",
+    "etymology": "LLaMA is the Meta model the project was created for; .cpp is the C++ file extension. ggml is the tensor library the engine is built on.",
+    "confusedWithNotes": {
+      "ollama": "Ollama is a convenient wrapper with a model catalog; llama.cpp is the engine and a set of programs for people who want to configure everything themselves.",
+      "gguf": "GGUF is a model file format; llama.cpp is the program that runs that file."
+    }
+  },
+  "llama-server": {
+    "gist": "The server from llama.cpp: it keeps a model in memory and answers requests through an OpenAI-compatible API. It also opens a built-in web chat in your browser.",
+    "deeper": "A terminal chat is fine for talking to a model yourself. llama-server is for when other programs need to reach the model: a code editor, an agent, a script, Open WebUI.\n\nThe server listens on an address on your computer and accepts requests in the OpenAI format, so code written for OpenAI switches to a local model just by changing the address. The built-in web chat is called Llama Chat.\n\nIn router mode you start the server without a model, and it loads and unloads the models it needs as requests come in.",
+    "core": "**How to start it.**\n- `llama-server -m model.gguf` runs a model from a file.\n- `llama-server -hf <repo>` runs a model from Hugging Face; the mmproj file for images is downloaded automatically if the repository has one.\n- By default the server listens only on 127.0.0.1, meaning it's reachable only from your own computer.\n- As of December 2026 the default port is 9931; in older versions and many guides it's 8080. You set your own with the `--port` flag.\n\n**What it can do.**\n- Endpoints in the OpenAI format: chat completions, completions, embeddings.\n- Jinja chat templates, enabled by default.\n- Speculative decoding with a draft model.\n- Several requests in parallel, with the `-np` flag.\n- Tools from MCP servers; as of December 2026, only over stdio.\n\n**Security.** With the `--host 0.0.0.0` flag the server becomes reachable from every device on your network. In that case set a key with `--api-key`, otherwise anyone who knows the address can connect to your model.",
+    "example": "You start llama-server with a coding model and enter the address http://127.0.0.1:9931/v1 in your editor's settings, so autocomplete runs on the local model with no cloud involved.",
+    "analogy": "A terminal chat is talking to the model in person. llama-server is the same model put on a phone line: any of your programs can call it.",
+    "etymology": "Server means \"one who serves\": a program that answers requests from other programs.",
+    "confusedWithNotes": {
+      "ollama": "Ollama also runs a local server, but it manages models and settings itself; with llama-server you start it by hand with the flags you want."
+    }
+  },
+  "ollama": {
+    "gist": "A popular program for running language models with a single command, such as `ollama run gemma4`. It downloads the model, keeps it in memory and gives you a local API.",
+    "deeper": "Ollama hides almost all the settings: you don't have to pick a quant file or set layers and templates, because models from the ollama.com catalog come with everything already filled in. It runs as a background service: there's an app for Mac and Windows, an ollama command in the terminal and an API on port 11434.\n\nOn a Mac, since 2026 Ollama has had an MLX engine for MLX versions of models, such as gemma4:12b-mlx, and it runs GGUF files through llama.cpp. You can take models from its own catalog or straight from Hugging Face. There are also cloud models, which run not on your machine but on Ollama's servers.",
+    "core": "**The main commands.**\n- `ollama run gemma4` downloads the model and opens a chat.\n- `ollama pull`, `ollama ls`, `ollama rm` download, list and delete models.\n- `ollama ps` shows which models are in memory, how much they take, what share is on the GPU and how much context is allocated.\n- `ollama stop` unloads a model from memory.\n- `ollama run hf.co/<author>/<repo>:Q4_K_M` runs a GGUF from Hugging Face at the quant you want.\n\n**Pitfalls.**\n- The default context depends on video memory: with less than 24 GB it's 4096 tokens. For agents and coding the documentation recommends 64,000 or more. You change it with a slider in the app or with the OLLAMA_CONTEXT_LENGTH variable.\n- After 5 minutes without requests the model is unloaded, and the next answer has to wait for it to load. You change this with the keep_alive parameter.\n- The server listens only on 127.0.0.1. To let devices from your network in, you set OLLAMA_HOST.\n- Catalog names are short, and it isn't always clear which quant you downloaded. You can see it on the model's page.\n\n**When to use Ollama and when something else.** Ollama is handy as a background API for agents and other programs. To pick and compare models by eye, LM Studio is more convenient; for full control, llama.cpp.",
+    "example": "`ollama run gemma4`: after the download you have a chat with Google's model right in your terminal, and Open WebUI or your code editor connects to http://localhost:11434.",
+    "analogy": "Ollama is a coffee machine with capsules: pop in a capsule, press a button, get coffee. You can't fine-tune the grind, but it's quick and hard to get wrong.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "llama-cpp": "llama.cpp is an engine with manual settings; Ollama is a wrapper that picks the settings for you and uses llama.cpp or MLX inside.",
+      "lm-studio": "LM Studio is an app with a window where you can see quants and settings; Ollama more often works in the background as an API."
+    }
+  },
+  "ollama-modelfile": {
+    "gist": "A text recipe for a model in Ollama: which file to build it from, with which parameters, system prompt and chat template.",
+    "deeper": "A Modelfile is similar to a Dockerfile. The FROM line names the base: a model from the catalog, a GGUF file or a folder with safetensors. After that, PARAMETER sets options like temperature and num_ctx, SYSTEM sets the system prompt, and TEMPLATE sets the chat template.\n\nThe command `ollama create name -f Modelfile` builds a new model under your own name. People use this, for example, to make a translator with a fixed prompt, or a model with a larger context so they don't have to set it every time. A Modelfile is also how you plug in a GGUF you downloaded by hand.",
+    "core": null,
+    "example": "A Modelfile of three lines: FROM gemma4, PARAMETER num_ctx 32768, and SYSTEM with an instruction to answer in Russian. After `ollama create`, the model with those settings is available under a new name.",
+    "analogy": "A Modelfile is a recipe card: the base, the spices and the serving are written down once, and after that the dish is made from it without any questions.",
+    "etymology": "Named by analogy with a Dockerfile, the recipe file for a container in Docker.",
+    "confusedWithNotes": {}
+  },
+  "lm-studio": {
+    "gist": "An app for Mac, Windows and Linux: a model catalog, a chat and a local server in one window. On a Mac it runs models in both GGUF and MLX format.",
+    "deeper": "LM Studio is the most visual way to get started. You search for a model right in the app, see all its quants with their sizes, download one and start chatting at once.\n\nInside are two engines: llama.cpp for GGUF files and, on a Mac with Apple Silicon, MLX. Settings such as context, GPU layers, KV-cache quantization and samplers are changed with the mouse.\n\nTurn on the server and you get an OpenAI-compatible API on port 1234. There's also a command-line tool, lms, for managing everything without the window.",
+    "core": "**Where to start on a Mac.**\n- You need Apple Silicon and macOS 14 or newer. 16 GB of memory or more is recommended; with 8 GB, only small models with a short context.\n- Popular models often come in both GGUF and MLX versions. Try both and keep whichever is faster on your Mac.\n\n**Useful features.**\n- Speculative decoding with a draft model.\n- Endpoints compatible with the OpenAI and Anthropic APIs: editors, agents and your own scripts can connect to the model.\n- `lms get`, `lms load`, `lms ls`, `lms server start` do the same things from the terminal.\n\n**Pitfalls.**\n- The context size is set when you load a model. It determines both how long a document the model can hold and how much memory it uses.\n- The bigger the context, the more memory goes to the KV cache. If your Mac starts to slow down, reduce the context or turn on cache quantization.\n- Models take up a lot of space. The models folder is shown in the settings, so delete what you don't need.\n\n**When to use LM Studio and when Ollama.** LM Studio is for choosing, comparing and configuring models by eye. Ollama is for keeping a model running in the background for other programs.",
+    "example": "You type qwen in LM Studio's search, pick the MLX version at 4 bits and a minute later you're chatting. With the server turned on, you connect your own script to the model at http://localhost:1234/v1.",
+    "analogy": "Ollama is a capsule coffee machine, LM Studio is a coffee machine with a screen and settings: the same beans, but you can see what you're choosing.",
+    "etymology": "LM stands for language model; studio is a workspace.",
+    "confusedWithNotes": {
+      "ollama": "Ollama decides almost everything for you and works in the background; in LM Studio you can see the quants and settings of each model."
+    }
+  },
+  "mlx": {
+    "gist": "Apple's machine learning framework for Macs with Apple Silicon. It's designed around unified memory: the CPU and GPU cores work on the same data without copying.",
+    "deeper": "MLX was built by Apple researchers. It feels similar to NumPy and PyTorch, with APIs for Python, Swift, C and C++. Its main trait is that it works with the Mac's unified memory: arrays don't have to be moved from system RAM into video memory.\n\nFor an ordinary user, MLX is first of all an engine and a model format. Ollama runs MLX versions of models on it, LM Studio offers it as a second engine next to llama.cpp, and the mlx-community organization on Hugging Face hosts ready-made MLX versions of popular models.",
+    "core": "**What you run through MLX.**\n- Language models: the mlx-lm package.\n- Images: mflux, with FLUX.2, Z-Image, Qwen Image and other models rewritten for MLX.\n- Speech, embeddings and models that understand images: separate community packages.\n\n**MLX or GGUF on a Mac.**\n- The same model often exists in both formats. MLX versions are usually quantized to 3-8 bits, GGUF to quants like Q4_K_M.\n- Speed depends on the model and the engine versions. Compare both on your own machine; in LM Studio it takes a couple of clicks.\n- GGUF runs on any hardware, MLX only on a Mac with Apple Silicon.\n\n**New chips.** The M5's GPU cores gained Neural Accelerators, blocks for matrix math. Ollama's MLX engine uses them to process the prompt and generate the answer faster.\n\n**Limits.** MLX computes only on the CPU and GPU cores and doesn't use the Neural Engine. Models that barely fit into the memory available to the GPU slow down badly; mlx-lm warns about this and suggests raising the limit via `iogpu.wired_limit_mb`.",
+    "example": "In LM Studio a model has two versions: GGUF Q4_K_M and MLX 4bit. You load them one after the other, ask the same question and see which gives more tokens per second.",
+    "analogy": "CUDA is the native language of NVIDIA GPUs, MLX is the native language of Apple chips: a program written in it uses the Mac with no translator.",
+    "etymology": "The ML in the name stands for machine learning.",
+    "confusedWithNotes": {
+      "metal": "Metal is Apple's low-level interface to the GPU cores; MLX is a machine learning framework that runs on top of Metal.",
+      "gguf": "GGUF is a format for llama.cpp on any hardware; MLX models are stored in safetensors with their own layout and work only on a Mac."
+    }
+  },
+  "mlx-lm": {
+    "gist": "A package built on MLX for running and quantizing language models on a Mac. It downloads models from Hugging Face, opens a chat in the terminal and starts a local server.",
+    "deeper": "You install it with `pip install mlx-lm`. After that, `mlx_lm.chat` opens a chat in the terminal, `mlx_lm.generate` gives an answer to a single prompt, and `mlx_lm.server` starts a server.\n\nReady-made models live in the mlx-community organization on Hugging Face. The name usually states the bit width, for example Llama-3.2-3B-Instruct-4bit. If the version you want doesn't exist, `mlx_lm.convert -q` will make a 4-bit one from the original model and, if you like, upload it to Hugging Face. The package is developed at Apple together with MLX itself.",
+    "core": "**Typical commands.**\n- `mlx_lm.chat --model mlx-community/<model>` opens a chat in the terminal.\n- `mlx_lm.convert --model <source model> -q` quantizes to 4 bits; with `--upload-repo` it uploads to Hugging Face right away.\n- `mlx_lm.server --model <model>` starts a local API.\n\n**Big models.** If a model takes up almost all your memory, mlx-lm warns that generation will be slow. If the model still fits in physical memory, it helps to raise the system limit for wired memory: `sudo sysctl iogpu.wired_limit_mb=N`, where N is larger than the model's size in megabytes but smaller than the Mac's total memory. Wiring memory in mlx-lm works on macOS 15 and newer.\n\n**Prompt cache.** `mlx_lm.cache_prompt` saves an already processed long prompt, such as a big document, so that follow-up questions about it start without reprocessing.\n\n**When to use mlx-lm and when LM Studio.** LM Studio uses the same MLX and is more convenient for everyday work. mlx-lm is for scripts, quantizing your own models and experiments.",
+    "example": "The model you want isn't in MLX format? `mlx_lm.convert --model mistralai/Mistral-7B-Instruct-v0.3 -q`, and a few minutes later you have your own 4-bit version in the mlx_model folder.",
+    "analogy": "MLX is the motor, mlx-lm is a ready-made car built on that motor, made specifically for language models.",
+    "etymology": "LM stands for language model.",
+    "confusedWithNotes": {
+      "mlx": "MLX is a general framework for any kind of computation; mlx-lm is a package built on it specifically for language models."
+    }
+  },
+  "vllm": {
+    "gist": "An open-source server engine for serving a language model to many users at once, quickly. The standard choice for your own API on a rented GPU.",
+    "deeper": "vLLM grew out of research on PagedAttention: the KV cache is stored in small pages, like memory in an operating system, so almost none of it is wasted. Together with continuous batching, this lets one GPU serve many parallel requests.\n\nYou start a model with `vllm serve`, after which an OpenAI-compatible API is available. It supports NVIDIA, AMD and Intel GPUs and CPUs, and through plugins TPUs, Apple Silicon and other hardware.\n\nFor one person chatting, vLLM is overkill: its strength is heavy load.",
+    "core": "**Where vLLM fits.**\n- Your own API on a rented GPU: a model on RunPod that your app calls.\n- Batch processing: running tens of thousands of texts through a model.\n- Serverless: RunPod has ready-made workers built on vLLM.\n\n**What to know.**\n- The main format is safetensors: full precision, FP8 and quantized formats for servers. The documentation calls GGUF support highly experimental.\n- vLLM reserves most of the video memory for the KV cache up front. That's by design, not a leak.\n- By default the server runs at http://localhost:8000.\n- Default generation parameters are taken from the model's generation_config.json, if it has one.\n\n**vLLM, SGLang or llama.cpp.**\n- vLLM and SGLang are for many users and maximum total speed on server GPUs.\n- llama.cpp is for a single user, limited memory and any hardware, including a Mac.",
+    "example": "`vllm serve Qwen/Qwen3-8B` on a rented RTX 4090, and your bot calls the model at the pod's address on port 8000, just as it would call OpenAI.",
+    "analogy": "llama.cpp is a home kitchen for one; vLLM is a restaurant kitchen, set up to send out hundreds of dishes at the same time.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "llama-cpp": "llama.cpp is built for a single user and any hardware; vLLM is built for a server with a GPU and many simultaneous requests."
+    }
+  },
+  "sglang": {
+    "gist": "An open-source server engine for LLMs and the main rival to vLLM. Especially strong in agent workloads and requests that share a beginning; it can also generate images and video.",
+    "deeper": "Like vLLM, SGLang is for when a model has to serve many requests: your own API, agents, batch processing. Its signature idea is RadixAttention: the shared prefix of different requests, such as a long system prompt, is stored in the cache once and reused.\n\nIt runs on NVIDIA and AMD GPUs, on TPUs and, as of December 2026, on a Mac through Metal and MLX. The package also includes SGLang Diffusion, an engine for images, video and audio.",
+    "core": null,
+    "example": "An agent makes hundreds of requests with the same 10,000-token system prompt. SGLang processes that prompt once and then takes it from the cache.",
+    "analogy": "If vLLM is a restaurant kitchen, SGLang is a kitchen where the shared prep is done once for all the orders.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "vllm": "Both are server engines for many users; SGLang is especially good when requests share a long common beginning."
+    }
+  },
+  "tensorrt-llm": {
+    "gist": "NVIDIA's library for running LLMs on its GPUs at maximum performance. Harder to set up than vLLM, and it works only on NVIDIA.",
+    "deeper": "TensorRT-LLM uses special NVIDIA kernels for common operations, including the FP8 and FP4 formats on newer GPU generations, plus its own runtime. NVIDIA promotes it as a way to squeeze the most out of Hopper and Blackwell.\n\nThe price of the speed is complexity: more installation steps, less flexibility, and NVIDIA GPUs only. That's why it's more often used by companies serving models at large scale, while for their own experiments people pick vLLM or SGLang. Besides language models, the library also supports image and video generation.",
+    "core": null,
+    "example": "A large service on Blackwell cards tries TensorRT-LLM to serve the same stream of requests with fewer GPUs.",
+    "analogy": "vLLM is a good all-round car; TensorRT-LLM is a race car from the track's own manufacturer: faster, but it drives only on that track.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "vllm": "vLLM is an open, general-purpose engine; TensorRT-LLM is NVIDIA's solution, tuned for its own GPUs."
+    }
+  },
+  "exllama": {
+    "gist": "An engine for running quantized LLMs fast on NVIDIA and AMD gaming GPUs. It uses its own EXL2 and EXL3 formats with flexible bit width.",
+    "deeper": "ExLlama is aimed at people who have a gaming GPU and want to fit a bigger model into it. The EXL3 format, based on the QTIP method, lets you choose the bit width to fit your video memory exactly, and it holds quality well at low bits; the KV cache can also be compressed to 2-8 bits.\n\nExLlamaV2 is no longer developed; work continues in ExLlamaV3. Its server with an OpenAI-compatible API is TabbyAPI. It runs on NVIDIA with CUDA starting from the Turing generation and on AMD RDNA with ROCm; it doesn't work on a Mac.",
+    "core": null,
+    "example": "On an RTX 4090 with 24 GB, a 32B model in EXL3 at 4 bits per weight fits together with a decent context.",
+    "analogy": "GGUF is off-the-rack clothing in standard sizes; EXL3 is made-to-measure tailoring: the bit width is fitted exactly to your GPU.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "exl3": "EXL3 and EXL2 are quantized file formats; ExLlamaV3 is the engine that runs them.",
+      "gguf": "GGUF runs almost anywhere, including a Mac and a CPU; EXL3 runs only on NVIDIA and AMD GPUs, but its bit width can be chosen more flexibly."
+    }
+  },
+  "textgen": {
+    "gist": "An open-source app for local LLMs from the developer oobabooga, formerly called text-generation-webui. It supports several engines and can train LoRAs.",
+    "deeper": "For a long time, text-generation-webui was the main web interface for local language models. The project is now called TextGen and is released as a desktop app for Linux, Windows and macOS.\n\nInside, you can switch engines without restarting: llama.cpp, ik_llama.cpp, Transformers, ExLlamaV3 and TensorRT-LLM. It has an OpenAI- and Anthropic-compatible API, tool calling with MCP support and a tab for training LoRAs. The portable builds work with GGUF; the other formats require a full installation.",
+    "core": null,
+    "example": "If you want to compare one model in GGUF and in EXL3 on your own GPU, in TextGen you do it by switching the engine within a single interface.",
+    "analogy": "TextGen is a workshop with a full set of tools: harder to use than LM Studio, but you can change almost everything.",
+    "etymology": "oobabooga is the project author's nickname on GitHub.",
+    "confusedWithNotes": {
+      "lm-studio": "LM Studio is simpler and closed-source; TextGen is open, supports more engines and can train LoRAs."
+    }
+  },
+  "open-webui": {
+    "gist": "An open-source, ChatGPT-style web interface for your own models. It doesn't run models itself: it connects to Ollama or any OpenAI-compatible server.",
+    "deeper": "Open WebUI turns a local model into a familiar chat: conversation history, working with documents, multiple users, picking a model from a list. You set it up on your own computer or server, and it can work entirely without the internet.\n\nYou can connect Ollama, llama-server, LM Studio, vLLM and cloud APIs: anything that speaks the OpenAI language. That puts both local models and, say, models through OpenRouter in a single window.",
+    "core": "**How to install it.**\n- `pip install open-webui`, then `open-webui serve`, and the interface opens at http://localhost:8080.\n- With Docker: in a typical command the container is published on port 3000, and the interface is at http://localhost:3000.\n- There's an image with Ollama built in, everything in one container.\n\n**What it can do.**\n- Chat with local and cloud models in one window.\n- Working with files: upload a document and the model answers based on it.\n- Accounts for several people: handy when the model runs on one powerful computer and the whole family or team uses it.\n- Agents and tools.\n\n**Pitfalls.**\n- If Open WebUI is in Docker and Ollama is on the Mac itself, localhost inside the container points to the container itself. You need the address host.docker.internal, which the official run command already includes.\n- The context length is set on the model server's side. If answers about a long document look odd, check the context in Ollama or LM Studio.\n- The interface is open to anyone who can reach the port. If you expose it to the network, watch your accounts and passwords.",
+    "example": "Ollama runs on your Mac, Open WebUI runs in Docker, and at home you have your own ChatGPT: with history, documents and no data sent outside.",
+    "analogy": "Ollama is the engine, Open WebUI is the cabin with the steering wheel and the dashboard.",
+    "etymology": "WebUI stands for web user interface, an interface in the browser.",
+    "confusedWithNotes": {
+      "ollama": "Ollama runs the model and answers requests; Open WebUI only displays the chat and forwards messages to the model server."
+    }
+  },
+  "jan": {
+    "gist": "An open-source desktop app for chatting with local models. It runs on llama.cpp, also connects to cloud APIs and provides a local server on port 1337.",
+    "deeper": "Jan is an open-source alternative to LM Studio: chat, model downloads, settings and an OpenAI-compatible server at localhost:1337. Inside is the built-in llama.cpp engine.\n\nBesides local models, you can connect cloud ones, such as OpenAI, Anthropic, Mistral, Groq and others, and switch between them in one window. For the Mac, the developers give memory guidelines: 8 GB for 3B models, 16 GB for 7B, 32 GB for 13B.",
+    "core": null,
+    "example": "If you want an app like LM Studio but with open source code, you install Jan, download a model and chat offline, and when you need to, switch to Claude in the same window.",
+    "analogy": "Jan is like LM Studio with the blueprints open: you can look at how everything is built and change it.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "lm-studio": "Both are desktop apps for local models; Jan has open source code and built-in connections to cloud APIs."
+    }
+  },
+  "koboldcpp": {
+    "gist": "A single-file program for running GGUF models with no installation. Built on llama.cpp and especially loved by people who write stories with a model and play role-playing games.",
+    "deeper": "You download KoboldCpp as a single executable file for Windows, Linux or macOS, pick a GGUF model in the launch window and open the KoboldAI Lite interface in your browser at localhost:5001.\n\nThe interface is geared toward stories and role-playing: memory, world info, author's notes, character cards. The program also does more than text: image generation, speech recognition through Whisper and speech synthesis. It has APIs compatible with OpenAI, Ollama, A1111 and ComfyUI, so it can be connected to other apps.",
+    "core": null,
+    "example": "For an interactive story with recurring characters, you take KoboldCpp: the world and the heroes are described in separate fields, and the program inserts them into the request for you.",
+    "analogy": "KoboldCpp is a Swiss Army knife in a single file: open it and get to work, and inside there are surprisingly many tools.",
+    "etymology": "A kobold is a creature from German folklore, named after the KoboldAI project; Cpp points to C++ and the kinship with llama.cpp.",
+    "confusedWithNotes": {}
+  },
+  "draw-things": {
+    "gist": "An app for generating images and video on Mac, iPhone and iPad. It works offline and supports SDXL, FLUX, Qwen Image, Wan and training LoRAs right on the device.",
+    "deeper": "Draw Things is the simplest way to generate locally on a Mac without ComfyUI and Python. The app is free, installs from the App Store, and models are downloaded from a built-in list or imported from files.\n\nThe app uses Apple's built-in frameworks to run faster on Apple Silicon. It has ControlNet, inpainting and outpainting, a pose editor and on-device LoRA training. It supports image and video models: SDXL, FLUX.1 and FLUX.2, Qwen Image, Z Image, Wan 2.2, LTX-2.3 and others.",
+    "core": "**When to use Draw Things and when ComfyUI.**\n- Draw Things installs from the App Store, with no Python, dependencies or custom nodes. It's good for generating quickly and trying out models on a Mac.\n- ComfyUI is for when you need a complex graph: your own processing chains, rare custom nodes, exactly reproducing someone else's workflow.\n\n**What it can do.**\n- Text to image, image to image, inpainting and outpainting.\n- ControlNet and a pose editor.\n- LoRAs: plugging in ready-made ones and training your own right on the device.\n- Video models like Wan 2.2 and LTX-2.3.\n- Everything offline: prompts and images stay on the device.\n\n**What to keep in mind on a Mac with 16 GB.**\n- Heavy models like Qwen Image and FLUX.2 weigh tens of gigabytes at full precision. Choose quantized versions if the app offers them.\n- Video takes noticeably longer to generate than on NVIDIA GPUs. For serious work with Wan, renting a cloud GPU pays off.\n- Models take up a lot of disk space, so keep an eye on your free space.",
+    "example": "You download Draw Things from the App Store, pick SDXL from the list, and a couple of minutes later you're generating images on your MacBook right on the plane.",
+    "analogy": "ComfyUI is a construction kit you build your own camera from. Draw Things is a ready-made camera with good settings.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "comfyui-mac": "ComfyUI on a Mac is a flexible node graph on PyTorch and MPS; Draw Things is a ready-made App Store app with its own engine."
+    }
+  },
+  "mflux": {
+    "gist": "An open-source project that rewrites image generation models for MLX: FLUX.2, Z-Image, Qwen Image and others. You run it on a Mac from the command line.",
+    "deeper": "MFLUX started as a line-by-line port of FLUX to MLX, and now it supports many model families. The models are implemented from scratch on MLX, without PyTorch, and run directly on the Mac's GPU cores.\n\nYou install it with uv: `uv tool install --upgrade mflux`. Each model has its own command, for example mflux-generate-z-image-turbo. There's quantization to save memory and a Python API, but no graphical interface, only the terminal and code. In return, it's easy to build into your own scripts.",
+    "core": null,
+    "example": "You need to generate a hundred images with a script right on your Mac: mflux runs from the terminal, and it's easy to call in a loop.",
+    "analogy": "Draw Things is a camera with a screen; mflux is the same lens, but controlled from the command line.",
+    "etymology": "MFLUX is MLX plus FLUX: the project began as a port of FLUX to MLX.",
+    "confusedWithNotes": {}
+  },
+  "quant-uploaders": {
+    "gist": "People and organizations on Hugging Face who publish ready-made quantized versions of other people's models: bartowski, unsloth, lmstudio-community, ggml-org, mlx-community.",
+    "deeper": "Model authors usually publish weights at full precision. The GGUF and MLX versions for running locally are more often made by others: they take a model, quantize it into about ten variants and publish it with a table of sizes.\n\nbartowski has a wide set of GGUF quants made with imatrix. unsloth has its own dynamic quants marked UD in the name; the team is also known for fixing chat templates and bugs in models. ggml-org is the organization of the llama.cpp developers, and mlx-community hosts the MLX versions.",
+    "core": null,
+    "example": "You look for Qwen in GGUF and see repositories from bartowski and unsloth. You compare the quant sizes and take the one that fits in memory with room to spare for the context.",
+    "analogy": "A studio releases a film in its original master, and the quant distributors release it in different sizes: for a phone, a laptop and a TV.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "id": "git-flow",
+  "category": "dev",
+  "type": "flow",
+  "title": {
+    "ru": "Путь изменения в Git и GitHub",
+    "en": "How a change travels through Git and GitHub"
+  },
+  "caption": {
+    "ru": "От клона до слияния: правки живут в ветке, сохраняются коммитами, уходят на GitHub и попадают в main через пул-реквест.",
+    "en": "From clone to merge: edits live on a branch, are saved as commits, go up to GitHub and reach main through a pull request."
+  },
+  "nodes": [
+    {
+      "id": "remote",
+      "label": {
+        "ru": "Репозиторий на GitHub",
+        "en": "Repository on GitHub"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 0,
+      "sublabel": {
+        "ru": "ветка main — общая версия",
+        "en": "the main branch is the shared version"
+      },
+      "termId": "repository"
+    },
+    {
+      "id": "local",
+      "label": {
+        "ru": "Клон на Mac",
+        "en": "Clone on your Mac"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "git clone, потом git pull",
+        "en": "git clone, then git pull"
+      },
+      "termId": "clone"
+    },
+    {
+      "id": "branch",
+      "label": {
+        "ru": "Ветка",
+        "en": "Branch"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 0,
+      "sublabel": {
+        "ru": "git switch -c fix-paths",
+        "en": "git switch -c fix-paths"
+      },
+      "termId": "branch"
+    },
+    {
+      "id": "commit",
+      "label": {
+        "ru": "Коммиты",
+        "en": "Commits"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "git add + git commit",
+        "en": "git add + git commit"
+      },
+      "termId": "commit"
+    },
+    {
+      "id": "pr",
+      "label": {
+        "ru": "Пул-реквест",
+        "en": "Pull request"
+      },
+      "role": "model",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "diff, ревью, проверки",
+        "en": "diff, review, checks"
+      },
+      "termId": "pull-request"
+    },
+    {
+      "id": "main",
+      "label": {
+        "ru": "Слияние в main",
+        "en": "Merge into main"
+      },
+      "role": "output",
+      "x": 0,
+      "y": 1,
+      "sublabel": {
+        "ru": "изменение стало общим",
+        "en": "the change is now shared"
+      },
+      "termId": "merge"
+    }
+  ],
+  "edges": [
+    {
+      "from": "remote",
+      "to": "local",
+      "animated": true,
+      "label": {
+        "ru": "clone",
+        "en": "clone"
+      }
+    },
+    {
+      "from": "local",
+      "to": "branch",
+      "animated": true
+    },
+    {
+      "from": "branch",
+      "to": "commit",
+      "animated": true
+    },
+    {
+      "from": "commit",
+      "to": "pr",
+      "animated": true,
+      "label": {
+        "ru": "push",
+        "en": "push"
+      }
+    },
+    {
+      "from": "pr",
+      "to": "main",
+      "animated": true,
+      "label": {
+        "ru": "merge",
+        "en": "merge"
+      }
+    },
+    {
+      "from": "main",
+      "to": "remote",
+      "animated": false
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "remote",
+        "local"
+      ],
+      "text": {
+        "ru": "Проект лежит на GitHub. git clone скачивает копию со всей историей, а git pull потом подтягивает свежие изменения.",
+        "en": "The project lives on GitHub. git clone downloads a copy with the full history, and git pull later fetches fresh changes."
+      }
+    },
+    {
+      "highlight": [
+        "local",
+        "branch"
+      ],
+      "text": {
+        "ru": "Для каждой задачи — своя ветка. Основная версия main остаётся нетронутой, пока ты или агент экспериментируете.",
+        "en": "Each task gets its own branch. The main version stays untouched while you or an agent experiment."
+      }
+    },
+    {
+      "highlight": [
+        "branch",
+        "commit"
+      ],
+      "text": {
+        "ru": "Каждый законченный шаг сохраняется коммитом с описанием. Неудачный шаг легко отменить — вернуться к прошлому коммиту.",
+        "en": "Each finished step is saved as a commit with a message. A bad step is easy to undo by going back to an earlier commit."
+      }
+    },
+    {
+      "highlight": [
+        "commit",
+        "pr"
+      ],
+      "text": {
+        "ru": "git push отправляет ветку на GitHub, и там открывают пул-реквест: виден diff, идут обсуждение и автоматические проверки.",
+        "en": "git push sends the branch to GitHub, where a pull request is opened: you see the diff, discuss it and run automatic checks."
+      }
+    },
+    {
+      "highlight": [
+        "pr",
+        "main"
+      ],
+      "text": {
+        "ru": "После ревью ветку сливают в main. Если те же строки менялись в main, сначала разрешают конфликт слияния.",
+        "en": "After review the branch is merged into main. If the same lines changed in main, the merge conflict is resolved first."
+      }
+    },
+    {
+      "highlight": [
+        "main",
+        "remote"
+      ],
+      "text": {
+        "ru": "Изменение стало частью общей версии. Остальные получат его своим git pull.",
+        "en": "The change is now part of the shared version. Everyone else gets it with their own git pull."
+      }
+    }
+  ]
+}

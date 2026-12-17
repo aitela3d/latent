@@ -1,0 +1,215 @@
+{
+  "b2b": {
+    "gist": "A model in which a company sells goods or services to other companies, not to private individuals.",
+    "deeper": "In B2B the buyer is an organization: a studio, a shop, a factory, an IT company. Deals are usually larger and longer than sales to people: several people make the decision, and you need contracts, invoices, approvals and after-sales support.\n\nIn the AI world almost every API is B2B: OpenAI, Anthropic, fal or Replicate sell access to models to companies and developers who build them into their products. A freelancer who makes ad videos for a brand also works in B2B.",
+    "core": "**How B2B differs from selling to people.**\n- **A long deal cycle.** From the first email to payment, weeks or months can pass.\n- **Several participants.** A manager, accounting, lawyers and a director make the decision.\n- **Documents.** A contract, an NDA, an invoice, an acceptance act, sometimes an SLA with quality guarantees.\n- **Long relationships.** The client comes back if the work is done well, so deadlines and predictability matter.\n\n**Typical B2B models in AI.**\n- Access to models through an API, paid per token or per generation.\n- Corporate assistant plans with user management.\n- Custom development: pipelines, LoRA training, automation for a specific company.\n\n**For you.** When you make visuals for a brand or an agency, you are in B2B: think not only about the picture but also about documents, deadlines, revisions and who on the client's side makes the decision. Agree in advance how many revision rounds are included in the price.",
+    "example": "You make a series of ad images for a coffee shop chain under a contract and send the company an invoice — this is a B2B deal.",
+    "analogy": "B2B is like a wholesale depot: it sells not to passersby but to other shops, in big batches and for a long time.",
+    "etymology": "Business-to-Business: business for business; the digit 2 is read as \"to\".",
+    "confusedWithNotes": {
+      "b2c": "B2C is selling to private people; B2B is selling to companies."
+    }
+  },
+  "b2c": {
+    "gist": "A model in which a company sells goods or services directly to private individuals — for example, an app subscription.",
+    "deeper": "In B2C the buyer is an ordinary person. They decide on their own and fast, the checks are smaller, but there are many buyers. So simplicity, a clear price, marketing and a convenient interface matter, not contracts and approvals.\n\nChatGPT Plus, a Midjourney subscription or Suno for a private user is B2C. Often the same company works in both B2C and B2B: it sells a subscription to people and an API to companies.",
+    "core": "**How B2C differs from B2B.**\n- **A short path to purchase.** A person sees it, tries it and pays by card in a minute.\n- **A mass of small customers.** Revenue is made of thousands and millions of small payments.\n- **Marketing and product decide.** Advertising, reviews, convenience and a free version to try are important.\n- **Churn.** People easily cancel a subscription, so the product has to bring value every month.\n\n**Typical B2C models in AI.**\n- Subscriptions to assistants and generators.\n- Freemium — a free tier with limits and paid plans.\n- Credits: a pack of generations for a fixed price.\n\n**For you.** As a user you most often buy AI services in B2C. If you sell your own work, such as presets or courses, to private people, you are in B2C yourself, and a clear price and an easy way to pay matter. The fewer steps to payment, the more purchases.",
+    "example": "You sign up for a personal subscription to a video generator for a fixed sum per month — this is B2C.",
+    "analogy": "B2C is a neighborhood retail shop: each customer brings a little, but there are many customers.",
+    "etymology": "Business-to-Consumer: business for the consumer.",
+    "confusedWithNotes": {
+      "b2b": "B2B is selling to companies; B2C is selling to private people.",
+      "d2c": "D2C is a kind of B2C in which the manufacturer sells on its own, without intermediary shops."
+    }
+  },
+  "c2c": {
+    "gist": "A model in which private people sell to each other and a company only provides the platform — like eBay or a classifieds board.",
+    "deeper": "In C2C both sides of the deal are private individuals. The platform does not sell anything itself but connects sellers and buyers and earns from commissions, advertising or paid promotion of listings. Examples are eBay, Facebook Marketplace and classifieds boards.\n\nIn the world of generative AI, platforms where people exchange models and workflows have similar logic: authors publish LoRAs and checkpoints, other users download them, and the platform earns from subscriptions, promotion and generation.",
+    "core": "**How a C2C platform earns.**\n- **A commission** on each deal.\n- **Paid placement** or promotion of listings.\n- **Subscriptions** for active sellers.\n- **Advertising** on the platform.\n\n**The main problems of C2C.**\n- **Trust.** The buyer does not know the seller, so reviews, ratings and deal protection are needed.\n- **Quality.** The platform does not make the goods and cannot vouch for everything.\n- **Chicken and egg.** Without sellers buyers will not come, and the other way around: such a platform is hard to launch.\n\n**For you.** If you sell your presets, LoRAs or workflows on a platform for creators, you are a participant in a C2C model or something like it. Read the platform's rules on commission and on rights to the files you upload.\n\n**Commission and price.** If the platform takes a percentage of a sale, build it into the price in advance: otherwise, after the commission and taxes, you may find you are working almost for free.",
+    "example": "You sell a used graphics card to another person through a classifieds site. The site charges for promoting the listing but does not take part in the deal as a seller.",
+    "analogy": "C2C is a flea market: the residents trade themselves, and the market owner rents them the spots.",
+    "etymology": "Consumer-to-Consumer: consumer for consumer.",
+    "confusedWithNotes": {
+      "marketplace": "A marketplace is a platform of many sellers, where companies can also trade; C2C is specifically deals between private people."
+    }
+  },
+  "c2b": {
+    "gist": "A model in which private people create the value and companies buy it: stock photos, reviews, ideas, freelancers' work.",
+    "deeper": "In C2B the direction is the reverse of the usual: a person sells or gives something to a company. It might be a photo on a photo stock, a video for a brand's advertising, a product review or an idea for a new product. A classic variant is a reverse auction, where the buyer names a price and the sellers decide whether they agree.\n\nA freelancer who sells their services to companies through a platform also works by logic close to C2B. The platform earns from the commission.",
+    "core": null,
+    "example": "You upload your renders to a photo stock, and companies buy a license for them for advertising. This is C2B: a person sells, a business buys.",
+    "analogy": "C2B is like a craft fair where the people who come for the goods are not passersby but companies' buyers.",
+    "etymology": "Consumer-to-Business: the consumer sells to business.",
+    "confusedWithNotes": {}
+  },
+  "b2b2c": {
+    "gist": "A model in which a company sells its product to another company, which delivers it to end people.",
+    "deeper": "B2B2C has three participants: the technology supplier, the partner company and its customers. The supplier sells to the partner, but the product is in the end used by ordinary people. A classic example is insurance sold when you buy a ticket.\n\nIn AI this is a common scheme: a company buys access to a language model through an API and builds it into its app for millions of users. People use the app's feature and often do not know whose model is inside. Hence the slang \"a wrapper over GPT\".",
+    "core": null,
+    "example": "A photo-editing app adds a \"remove background\" feature that works through the API of a third-party AI service. The service sells to the app, and the app's customers use the feature.",
+    "analogy": "B2B2C is like an engine maker: it sells engines to a car factory, and the car buyers are the ones who drive them.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "d2c": {
+    "gist": "A kind of B2C where the manufacturer sells its goods to people itself, without shops or intermediaries, usually through its own website.",
+    "deeper": "A D2C brand makes a product and sells it to buyers itself — through its own online store, social networks, sometimes through its own offline points. It does not give part of the price to retail and gets a direct link with customers: their data, reviews, repeat purchases.\n\nSuch brands need a lot of content: product photos, ad videos, visuals for social media. That is why D2C companies are frequent clients for product shooting, 3D visualization and generative AI. Another reason is speed: D2C brands often launch new products and campaigns faster than classic manufacturers.",
+    "core": null,
+    "example": "A young cosmetics brand sells creams only through its own website and orders from you a series of product renders for product pages and ads.",
+    "analogy": "D2C is like a farmer who sells the harvest from his own stall, not through a supermarket.",
+    "etymology": "Direct-to-Consumer: directly to the consumer; DTC means the same thing.",
+    "confusedWithNotes": {
+      "b2c": "B2C is any sales to people, including through intermediary shops; D2C is when the manufacturer sells itself."
+    }
+  },
+  "p2p": {
+    "gist": "A scheme in which participants interact directly, without a central intermediary: in business, deals between people; in technology, networks with no main server.",
+    "deeper": "P2P has two meanings. In technology it is a network where each computer is both a client and a server: torrents work this way, and they are also used to distribute large model weights. In business it means deals and exchange directly between people through a platform: renting housing, loans, swapping things. This is part of the so-called sharing economy.\n\nA platform in a P2P business does not own the goods but connects people and takes a commission, as in C2C.",
+    "core": null,
+    "example": "You download a large model weights file through a torrent: parts of the file come from other users, not from a single server. This is a P2P network.",
+    "analogy": "P2P is like swapping books between neighbors: no library, directly from hand to hand.",
+    "etymology": "Peer-to-peer: an equal to an equal.",
+    "confusedWithNotes": {
+      "c2c": "C2C is deals between people through a platform; P2P is broader and in technology means a network with no central server."
+    }
+  },
+  "saas": {
+    "gist": "Software you use over the internet by subscription instead of buying and installing it: Figma, Notion, ChatGPT.",
+    "deeper": "In SaaS the provider keeps the program on its own servers, updates it and watches over it, and you simply log in through a browser or an app and pay regularly. You do not own a copy of the program — you rent access to it.\n\nThe model became mainstream in the 2000s and displaced buying \"boxed\" software in many niches. Almost all AI services for people are SaaS: assistants, image and video generators, voice-over services. SaaS usually has several plans: free or trial, personal, team and enterprise.",
+    "core": "**What SaaS gives the user.**\n- Nothing to install or update.\n- Works from any device.\n- Data and projects are stored in the cloud.\n\n**The other side.**\n- **Regular payments.** Over the long run a subscription can cost more than a purchase.\n- **Dependence on the provider.** It can raise the price, cut a plan or shut the service down.\n- **Data at someone else's company.** Your files sit on its servers and follow its rules.\n\n**How a SaaS company earns.** The main metrics are recurring revenue MRR and ARR, customer churn and acquisition cost. The business is profitable when a customer pays for longer than it takes to pay back their acquisition.\n\n**For you.** ComfyUI on your computer is not SaaS, while Comfy Cloud or Krea is SaaS. When choosing between them, compare not only the price but also control over data and the risk that the service will change. And keep copies of important projects with you.",
+    "example": "You do not buy a voice-over program but pay monthly for ElevenLabs and work in the browser — this is SaaS.",
+    "analogy": "SaaS is like car sharing: you use the car when you need it, and repairs, insurance and fuel are the company's job.",
+    "etymology": "Software as a Service: software offered as a service.",
+    "confusedWithNotes": {
+      "paas": "PaaS gives a platform to run your code; SaaS is a ready program for the end user."
+    }
+  },
+  "paas": {
+    "gist": "A cloud platform where you run your own code without thinking about servers, networks and the operating system.",
+    "deeper": "PaaS stands between SaaS and IaaS. The provider gives a ready environment: a runtime, databases, scaling, logs. You bring only your application or code, and the platform itself decides on which servers to run it.\n\nIn the AI world, serverless platforms play a similar role: you upload your model or workflow, and the platform runs it on graphics cards on demand and charges for running time. Updates, server security and scaling stay with the provider.",
+    "core": "**Who is responsible for what.** By the classic NIST definition, in PaaS the user manages their own applications and their settings, while the servers, network, OS and storage stay with the provider.\n\n**When PaaS is convenient.**\n- You need to launch a service quickly without an administrator.\n- The load varies, and you want to pay only for real usage.\n- The team is small and does not want to deal with servers.\n\n**Limitations.**\n- Less freedom: you cannot install just anything, only what the platform supports.\n- Lock-in to the provider: moving to another platform can be painful.\n- With a large steady load it can cost more than your own infrastructure.\n\n**Examples from the AI world.** Runpod serverless endpoints, deploying your own models on fal or Replicate — these are PaaS in spirit: you bring the model, and the platform takes care of GPUs and scaling.\n\n**For you.** If you need to turn your ComfyUI workflow into a service for a client, the PaaS approach saves you from administering servers.",
+    "example": "You package your workflow into a container and deploy it as a serverless endpoint: the platform brings up a graphics card itself when a request arrives.",
+    "analogy": "PaaS is like a professional kitchen for rent: the stove, dishes and hood are ready, and you come with your own ingredients and recipe.",
+    "etymology": "Platform as a Service: a platform offered as a service.",
+    "confusedWithNotes": {
+      "iaas": "IaaS gives raw servers that you set up yourself; PaaS gives a ready environment to run code."
+    }
+  },
+  "iaas": {
+    "gist": "Renting computing resources in the cloud — servers, graphics cards, disks and network — which you set up and maintain yourself.",
+    "deeper": "In IaaS the provider gives you \"hardware\" on demand: virtual machines, graphics cards, storage, network. Everything above that — the operating system, programs, models — you install and maintain yourself. It is the most flexible of the cloud options, but also the most labor-intensive.\n\nRenting a pod with a graphics card on Runpod or another GPU platform is typical IaaS. Sometimes this variant is called GPU as a Service. The term HaaS, Hardware as a Service, appears as a synonym of IaaS or in the sense of renting equipment with maintenance.",
+    "core": "**Who is responsible for what.** By the NIST definition, in IaaS the user manages the operating system, storage and their own applications, while the physical servers, network and data center stay with the provider.\n\n**Pros.**\n- Full freedom: you install any programs, drivers and models.\n- You pay by the hour or minute, without buying expensive hardware.\n- You can take a powerful graphics card for a single evening.\n\n**Cons.**\n- You set everything up yourself: environment, dependencies, security.\n- You pay as long as the machine is on, even if you are not working.\n- Data on the disk may disappear if you do not set up persistent storage.\n\n**SaaS, PaaS and IaaS together.** The lower the level, the more control and the more work: SaaS is a ready program, PaaS is a platform for your code, IaaS is bare hardware.\n\n**For you.** When your Mac does not have enough memory for video or a large image model, renting a graphics card with ComfyUI as IaaS is the most flexible way out. Do not forget to stop the pod so you do not pay for idle time.",
+    "example": "You rent a pod with an RTX 5090 for an evening, install ComfyUI and models, make generations and turn the machine off — this is IaaS.",
+    "analogy": "IaaS is like renting an empty workshop: walls, light and electricity are there, and you bring the machines and tools and set them up yourself.",
+    "etymology": "Infrastructure as a Service: infrastructure offered as a service.",
+    "confusedWithNotes": {
+      "paas": "PaaS runs your code in a ready environment itself; in IaaS you get a machine and set everything up yourself."
+    }
+  },
+  "aiaas": {
+    "gist": "AI capabilities sold as a cloud service through an API: ready models, recognition, generation. MaaS means models as a service.",
+    "deeper": "AIaaS is a general name for AI available by subscription or pay-per-use, without your own infrastructure. It can be a ready function such as speech recognition or moderation, or it can be access to the model itself. In the latter case people say MaaS, Model as a Service: a cloud provider holds models from different companies and lets you call them through an API without setting up servers.\n\nFor example, in Microsoft Foundry models can be deployed as a serverless service with pay-per-use billing.",
+    "core": "**Kinds of AIaaS.**\n- **Ready AI functions.** Speech recognition, translation, moderation, background removal — one function through an API.\n- **Models as a service.** Language and media models from different companies under one API: Microsoft Foundry, Amazon Bedrock, Google Vertex AI, as well as fal, Replicate and OpenRouter.\n- **Fine-tuning as a service.** You upload data, and the service trains a version of the model for you.\n\n**How you pay.** Most often for usage: tokens for text, images or seconds for media. Sometimes dedicated capacity at a fixed price.\n\n**Pros and cons.**\n- No need for your own graphics cards and infrastructure engineers.\n- Easy to switch to another model.\n- But the data goes to the provider, and at large volumes the price can exceed your own hardware.\n\n**For you.** Almost all the generators you use through an API are AIaaS. When choosing, look at the price per result, limits, data-processing terms and what happens if the model is withdrawn.",
+    "example": "Instead of running a speech recognition model yourself, you send an audio file to a cloud service and get text back — this is AIaaS.",
+    "analogy": "AIaaS is like a taxi instead of your own car: you ride when you need to and pay only for the trips.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "saas": "SaaS is a ready program for the user; AIaaS is AI functions and models that you build into your own products through an API."
+    }
+  },
+  "api-first": {
+    "gist": "An approach in which a product is designed around an API from the start, and human interfaces are built on top of it.",
+    "deeper": "In API-first, a company first thinks through the programming interface: which requests can be sent and what comes back. The website, the app and the integrations then use the same API. This makes the product easy to build into other systems, automate and connect to agents.\n\nMany AI companies are API-first from the start: their main product is an endpoint that developers call. Even services with a beautiful interface almost always have an API for the same functions. In this approach the API documentation is not an add-on but the main product.",
+    "core": "**Why the approach is popular.**\n- **Integrations.** The product is easy to build into other services, scripts and pipelines.\n- **Automation.** Everything done with a button can be done with code — on a schedule or from an agent.\n- **One source of truth.** The website, the mobile app and partners work through the same interface.\n- **New channels.** The API can be sold separately — it is a self-standing B2B model.\n\n**What this means for the user.**\n- If a service has a good API, it can be connected to ComfyUI, scripts or an AI agent.\n- If there is no API, work comes down to manual clicks in the interface.\n\n**For you.** When choosing a service for regular work, check whether it has an API or MCP. This determines whether you can later automate routine work — for example, batch generation from a spreadsheet.\n\n**Signs of a good API.** Clear documentation, code examples, keys with limited permissions, limits and webhooks for long tasks.",
+    "example": "A video generation service offers the same set of functions on the website and through the API. You write a script that generates videos overnight from a list of prompts.",
+    "analogy": "API-first is like a house where the pipes and wiring were laid first and the furniture was placed afterward: connecting new appliances is easy.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "freemium": {
+    "gist": "A free basic version of a product with limits, and paid plans with additional features.",
+    "deeper": "Freemium is a blend of the words free and premium. A person uses the product for free, gets used to it, and pays for bigger limits, better features or commercial use. The model has been used in software since the 1980s and has become standard for apps and AI services.\n\nThe free tier works as advertising: most users never pay, but a small share of paying users covers the costs of everyone. That is why it matters to the company how many free users move to a paid plan over time.",
+    "core": "**How freemium is usually set up in AI.**\n- Free — a limited number of generations per day, a slow queue, a watermark or lower resolution.\n- Paid — higher limits, priority, new models, commercial rights.\n\n**Why freemium is hard for AI companies.** Every free generation costs money on graphics cards, unlike ordinary software where an extra user costs almost nothing. So free limits in AI are often cut or moved to credits.\n\n**What the user should watch.**\n- **Rights to the result.** On a free plan, commercial use is often forbidden.\n- **Privacy.** Free-tier data is sometimes used to train models — check the settings.\n- **Limits.** The free tier can change at any moment.\n\n**For you.** Freemium is handy for trying a model. For paid client work, take a paid plan with explicit commercial rights. Before sending work to a client, check that the result has no watermark.",
+    "example": "An image generator gives 10 free generations a day with a watermark, and without the watermark and with commercial rights — only by subscription.",
+    "analogy": "Freemium is like a tasting in a shop: try it for free, and for a whole portion go to the checkout.",
+    "etymology": "Free + premium.",
+    "confusedWithNotes": {}
+  },
+  "subscription": {
+    "gist": "A model in which you regularly pay a fixed sum — once a month or a year — for access to a product or service.",
+    "deeper": "The subscription model appeared as early as the 17th century among book and magazine publishers, and today it is especially common in digital products. For a company a subscription gives predictable revenue, for a user — constant access without a large one-time purchase.\n\nIn AI a subscription is often combined with limits or credits: you pay a fixed amount, but the number of generations or messages per month is capped. For the user this is convenient while they use the service regularly; if not, a subscription turns into an extra expense. Sometimes canceling a subscription is made deliberately non-obvious.",
+    "core": "**Kinds of subscriptions.**\n- **Unlimited** — a fixed price for access, sometimes with fair-use clauses.\n- **With limits** — a fixed price and a quota of messages, generations or minutes.\n- **With credits** — each month a pack of credits is granted, spent differently on different models.\n- **Annual** — cheaper per month, but you pay at once.\n\n**What the company counts.** Recurring revenue MRR and ARR, and churn — how many subscribers leave each month.\n\n**How not to overpay.**\n- Count how much you really use: if you need the service once a quarter, pay-per-use may be cheaper.\n- Watch renewal dates and automatic payments.\n- Check whether unused credits expire.\n\n**For you.** It is easy to collect a dozen AI service subscriptions. Every few months, review the list and keep only what you use. Cancel what you do not need right away, not on the day of the charge.",
+    "example": "You pay for Claude monthly and for a music generator once a year at a discount. Both services work by subscription.",
+    "analogy": "A subscription is like a gym membership: you pay regularly and go as often as you can.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "usage-based-pricing": "With pay-per-use you pay for the actual volume; a subscription is a fixed sum for a period."
+    }
+  },
+  "usage-based-pricing": {
+    "gist": "A pricing model in which you pay for the actual volume — tokens, generations, GPU minutes — rather than a fixed sum.",
+    "deeper": "With pay-per-use, the bill grows with consumption. This is the standard for clouds and AI APIs: AWS calls this approach pay-as-you-go for most of its services, language models are priced per million tokens, media models per image or per second of video, and graphics card rental by the hour.\n\nFor the user this is fair and flexible: use a little, pay a little. But the final amount is harder to predict. That is why many providers offer spending limits and prepayment, so the bill does not suddenly balloon.",
+    "core": "**Units of payment in AI.**\n- **Tokens** — for language models, input and output separately; output is usually more expensive.\n- **Images or seconds of video** — for media models, often adjusted for resolution.\n- **GPU time** — for graphics card rental and serverless platforms, by the second or hour.\n- **Credits** — a service's internal currency, used to buy operations of different prices.\n\n**Risks.**\n- **A surprise bill.** A script error or a forgotten pod easily eats a budget.\n- **Hard to compare.** Different services have different units, so count the price per result.\n\n**How to keep control.**\n- Set spending limits and notifications in the provider's dashboard.\n- Test on a small volume before launching a batch of thousands of requests.\n- Use prompt caching and batch APIs where they exist.\n\n**For you.** If you use a service irregularly, pay-per-use is almost always cheaper than a subscription.",
+    "example": "You call a model through an API and at the end of the month pay for the millions of tokens used, not a fixed sum.",
+    "analogy": "Pay-per-use is like a water meter: you pay exactly for what flowed out of the tap.",
+    "etymology": "Pay-as-you-go: pay as you go along.",
+    "confusedWithNotes": {
+      "subscription": "A subscription is a fixed sum for a period; here you pay for the actual volume."
+    }
+  },
+  "white-label": {
+    "gist": "A product made by one company that another company sells under its own brand, as if it made it itself.",
+    "deeper": "The name comes from retail: the packaging has a \"white label\" where the seller puts its own logo. The manufacturer makes the product or service, and the selling brand handles marketing and customers.\n\nIn software and AI, white label is common: an agency sells clients \"its own\" generation platform that actually runs on someone else's engine, or a studio resells generation under its own brand. For the client this is convenient, but it is important to understand who is really responsible for quality and data.",
+    "core": "**Where white label appears.**\n- **Goods** — supermarkets' own brands, made at third-party factories.\n- **Software** — CRMs, chatbots and platforms that agencies resell under their own logo.\n- **AI** — generators, assistants and avatars on someone else's model with an interface in the client's brand.\n\n**Pros for the seller.** A fast launch without development, their own brand, their own prices.\n\n**Cons and risks.**\n- Dependence on the supplier: its failure is your failure.\n- The base model's license may forbid resale or require crediting the author.\n- The client may not know where their data goes.\n\n**For you.** If you are offered an agency's \"own AI platform\", ask what it runs on. It is often cheaper and more reliable to use the original service directly.\n\n**How to recognize it.** Similar interfaces across different brands, identical limits and errors, links to someone else's documentation — signs that the same supplier is inside.",
+    "example": "A marketing agency sells clients \"its own\" banner generator under its own brand, and inside it calls the API of a third-party service.",
+    "analogy": "White label is like a restaurant that serves a bakery's desserts under its own name on the menu.",
+    "etymology": "White label: a blank label on which the seller puts its own name.",
+    "confusedWithNotes": {
+      "ai-wrapper": "A wrapper is a product on top of someone else's model, usually with its own interface and logic; white label is someone else's product under your brand almost unchanged."
+    }
+  },
+  "marketplace": {
+    "gist": "An online platform where many third-party sellers offer goods or services, and the platform connects them with buyers.",
+    "deeper": "A marketplace usually does not make goods itself: it provides a storefront, search, payment, reviews and delivery, and earns from commissions and promotion. Sellers can be both companies and private individuals.\n\nThe AI world has its own marketplaces: platforms for models and LoRAs, stores of GPTs and plugins, graphics card rental markets where capacity is offered by different owners, freelance platforms for generation and 3D orders. The more sellers and buyers on a platform, the more useful it is to each of them — which is why large marketplaces are hard to catch up with.",
+    "core": "**How a marketplace earns.**\n- A commission on the sale.\n- A fee for placement and promotion.\n- Subscriptions for sellers.\n- Financial services: payment, installments, deal insurance.\n\n**Strengths.** A huge choice and price competition for the buyer, ready traffic for the seller.\n\n**Weaknesses.**\n- The seller depends on the platform's rules and algorithms.\n- Commissions eat part of the revenue.\n- Quality differs greatly between sellers.\n\n**Where you meet it in your work.**\n- Models and LoRAs on platforms like Civitai.\n- Renting graphics cards from the community, for example in Runpod's Community Cloud.\n- Freelance platforms for orders.\n\n**For you.** When buying on a marketplace, look at the seller's rating and reviews. When selling, build the commission into the price and read the rules on rights to the works you upload. Keep copies of your work outside the platform. The platform's rules can change at any moment.",
+    "example": "You rent a graphics card not from the platform itself but from a third-party owner through its marketplace section — the price is lower, but reliability depends on the specific host.",
+    "analogy": "A marketplace is a shopping mall: it makes nothing itself, but it rents spaces to dozens of shops and keeps order.",
+    "etymology": "Marketplace: a square where a market is held.",
+    "confusedWithNotes": {
+      "c2c": "C2C is deals only between private people; on a marketplace companies sell too."
+    }
+  },
+  "open-core": {
+    "gist": "A business model in which the basic version of the software is open and free, while advanced features and the cloud version are paid.",
+    "deeper": "In open core a company develops an open project and earns from what surrounds it: closed add-ons, enterprise features, hosting and support. The term was coined by Andrew Lampitt in 2008.\n\nFor AI tools this is a common scheme: the open engine can be run for free at home, while a cloud version with ready graphics cards, teamwork and paid API models is sold. It matters for the user to understand which part will stay open if the company changes its strategy.",
+    "core": null,
+    "example": "An open workflow editor can be downloaded and run for free, while the same company's cloud version with ready graphics cards costs money.",
+    "analogy": "Open core is like a free engine to which the body, servicing and navigator are sold.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "freemium": "Freemium is a free tier of a closed product; in open core the free part is also open."
+    }
+  },
+  "sla": {
+    "gist": "An agreement between a provider and a client on guaranteed service quality: availability, response speed, time to fix problems.",
+    "deeper": "An SLA fixes measurable promises: for example, the service is available 99.9% of the time per month, support responds within an hour, a critical failure is fixed within four hours. If the provider does not keep its promises, the client usually gets compensation — most often a discount or credits, not money.\n\nSLAs are typical in the IT industry and in clouds. Free and cheap plans of AI services often have no guarantees at all: the service works \"as is\".",
+    "core": "**What an SLA usually contains.**\n- **Availability (uptime)** — the percentage of time the service works.\n- **Support response time** — by urgency level.\n- **Recovery time** after a failure.\n- **Compensation** — what the client gets for a breach.\n- **Exclusions** — planned maintenance, force majeure, the client's own errors.\n\n**How to read the percentages.** 99% availability means up to 7 hours of downtime a month, 99.9% — about 43 minutes, 99.99% — about 4 minutes. Each extra nine is noticeably more expensive for the provider.\n\n**Related concepts.** SLO is an internal quality target, SLI is the metric by which the target is measured.\n\n**For you.** If a client asks you to build a service on someone else's AI API, your promise cannot be more reliable than that API's SLA. Do not promise the client what the provider does not guarantee.\n\n**Where to look.** For clouds and APIs the SLA is usually published on a separate page and applies only to paid or enterprise plans.",
+    "example": "A cloud provider promises 99.9% availability. The service was down for two hours in a month, and you get compensation in credits under the SLA terms.",
+    "analogy": "An SLA is like a repair warranty at a car shop: the deadline, the quality, and what you are owed if the deadlines are missed.",
+    "etymology": "Service-Level Agreement: an agreement on the level of service.",
+    "confusedWithNotes": {
+      "terms-of-service": "Terms of service are the general rules of use; an SLA is specific, measurable quality guarantees."
+    }
+  },
+  "terms-of-service": {
+    "gist": "The legal rules for using a service that you agree to when signing up: what is allowed, what is not, and who owns the results.",
+    "deeper": "Terms of Service, also called Terms of Use or Terms and Conditions, are an agreement between the service and the user. To use the service, you have to accept these terms. The texts are often long and tangled, so almost nobody reads them, although important things sometimes hide in them.\n\nFor AI services, the ToS settle key questions: whether you can use the result commercially, whether your data is used for training, and what is forbidden to generate.",
+    "core": "**What to look for in an AI service's ToS.**\n- **Rights to the result.** Who owns the generations, and whether commercial use is allowed on your plan.\n- **Your data.** Whether uploaded files and requests are used to train models, and whether this can be turned off.\n- **Prohibited content.** Real people, brands, adult content, politics.\n- **Liability.** Usually the service refuses responsibility for the result: checking rights and consequences is on you.\n- **Changes.** The terms can change, sometimes with a notice of a few days.\n\n**Related documents.** A privacy policy describes how data is handled, an acceptable use policy lists prohibitions, and a model license sets the terms for weights.\n\n**For you.** Before paid client work, find the ToS clauses on commercial use and rights. Save a copy of the terms as of the project date: they may change.\n\n**If you disagree.** An ordinary user cannot change the ToS for themselves: what is left is to accept the terms or choose another plan or service. Large companies sometimes negotiate a separate enterprise agreement.",
+    "example": "Before handing a client an ad from a video generator, you open the ToS and check that your plan allows commercial use.",
+    "analogy": "ToS are like rental rules: if you signed without reading, you are still responsible if you scratch the car.",
+    "etymology": "Terms of Service: the conditions of service.",
+    "confusedWithNotes": {
+      "model-license": "A model license is the terms for downloaded weights; ToS are the rules for using an online service."
+    }
+  }
+}

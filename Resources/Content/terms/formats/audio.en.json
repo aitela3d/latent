@@ -1,0 +1,101 @@
+{
+  "wav": {
+    "gist": "Uncompressed sound: every value of the wave is recorded as is. Maximum quality and big files; the standard for recording, editing and feeding voice neural networks.",
+    "deeper": "Inside a WAV there is usually PCM: uncompressed samples of the sound wave. A minute of stereo at 48 kHz and 24 bits weighs about 17 MB, several times more than an MP3. But nothing is lost, and any program opens the file instantly.\n\nWAV is a working format: you record voice in it, edit podcasts and music, and prepare samples for voice cloning. Many speech-synthesis and music-generation models also output WAV, and you should compress it to MP3 or AAC only at the final export.",
+    "core": "**Parameters you need to know.**\n- Sample rate: 44.1 kHz for music and CDs, 48 kHz for video. Speech models often work at 16 or 24 kHz.\n- Bit depth: 16 bits is enough for finished audio, 24 bits for recording with headroom.\n- Channels: mono for voice, stereo for music.\n\n**WAV and neural networks.**\n- Voice cloning and TTS training need clean, uncompressed WAV: a model can learn MP3 artifacts together with the voice.\n- Whisper and other recognition models convert audio to the form they need themselves (for Whisper that is 16 kHz mono), so almost any format works for them.\n\n**Limit.** Classic WAV cannot be larger than 4 GB, which is a little over 4 hours of 48 kHz 24-bit stereo. For very long recordings, extended variants like RF64 or BWF are used.\n\n**WAV or FLAC.** If you want to save space without losing anything, use FLAC: it is usually about half the size and restores the same samples.",
+    "example": "You prepare a voice sample for cloning: you record 30 seconds in a quiet room and save it as WAV, 48 kHz, 24 bits, mono, with no noise suppression and no compression.",
+    "analogy": "WAV is sound written on paper in full, word for word. Easy to read, but you need a lot of notebooks.",
+    "etymology": "Waveform: the file stores the sound wave itself. PCM stands for Pulse-Code Modulation.",
+    "confusedWithNotes": {
+      "flac": "Both are lossless, but WAV is not compressed at all, while FLAC compresses and gives back the same samples when unpacked."
+    }
+  },
+  "mp3": {
+    "gist": "The best-known compressed audio format. It throws away what the ear barely hears and makes the file about ten times smaller. It opens absolutely everywhere.",
+    "deeper": "MP3 was invented in the late 1980s at the Fraunhofer Institute in Germany, and it made digital music and players possible. The codec relies on psychoacoustics: people hear quiet sounds next to loud ones, and very high frequencies, poorly, so those can be coarsened or dropped.\n\nMP3 patent licensing ended in 2017, so the format is completely free. AAC and Opus have overtaken it in efficiency, but in compatibility MP3 is still unrivaled.",
+    "core": "**Bitrate and quality.**\n- 128 kbit/s: acceptable for speech and background audio.\n- 192–256 kbit/s: good music quality.\n- 320 kbit/s: the maximum for MP3.\n- VBR is variable bitrate: more data on complex parts, less on silence.\n\n**MP3 in AI work.**\n- Music and voice-over generation services often give MP3 for listening and WAV for work.\n- MP3 does not get in the way of speech recognition.\n- For voice cloning and datasets, MP3 is worse than WAV: a model may pick up compression artifacts, especially at a low bitrate.\n\n**Losses add up.** An MP3 made from an MP3 sounds worse than the original. Edit from WAV or FLAC, and save to MP3 only for the final version.\n\n**What is inside besides sound.** ID3 tags: title, artist, cover art. You edit them in Music or in any audio editor.\n\n**Mono for speech.** For voice, mono and 64–96 kbit/s are enough.",
+    "example": "You generated a track in a music service: for social media you download the MP3 at 320 kbit/s, and for editing the video you take the WAV, so you don't lose quality through repeated compression.",
+    "analogy": "MP3 is lecture notes: everything important is written down, and the extra pauses and repetitions are cut. You can read it anywhere, but you can no longer restore the lecture word for word.",
+    "etymology": "MP3 is short for MPEG-1 Audio Layer III, the \"third layer\" of the audio part of the MPEG-1 standard.",
+    "confusedWithNotes": {
+      "aac": "AAC is a more modern codec: at the same bitrate it usually sounds better than MP3."
+    }
+  },
+  "aac": {
+    "gist": "The audio codec that replaced MP3: at the same bitrate it usually sounds better. The standard audio in MP4 video, Apple Music and YouTube.",
+    "deeper": "AAC is part of the MPEG-2 and MPEG-4 standards. It is more efficient than MP3, especially at low and medium bitrates, so it became the default audio for MP4 video and for music services.\n\nYou will almost never meet a standalone \"AAC file\": usually it is a track inside an MP4 or an .m4a file. On a Mac, AAC has a high-quality built-in Apple encoder (in FFmpeg it is available as aac_at), and on any system the standard aac codec works.",
+    "core": null,
+    "example": "You save a video from ComfyUI with sound for Telegram. In the MP4 you put the audio in AAC at 192 kbit/s, and any device will play it.",
+    "analogy": "If MP3 is the first successful set of lecture notes, AAC is the second-generation set: shorter and yet more accurate.",
+    "etymology": "Advanced Audio Coding.",
+    "confusedWithNotes": {
+      "m4a": "M4A is a container; AAC is the codec inside it."
+    }
+  },
+  "flac": {
+    "gist": "Lossless audio compression: the file is usually one and a half to two times smaller than WAV, and after unpacking you get exactly the same samples. A free, open format.",
+    "deeper": "FLAC works like ZIP for sound: it finds repeats and patterns in the wave and writes them more compactly, throwing nothing away. Since 2024 the format has an official IETF standard, RFC 9639.\n\nPeople choose FLAC for archiving recordings, storing music in studio quality, and sharing source files when WAV is too big. It supports metadata and cover art, and opens in Music on a Mac, in VLC and in most audio editors. The file extension is .flac.",
+    "core": "**When FLAC, and when WAV.**\n- FLAC is for storage and transfer: less space, same quality.\n- WAV is for editing and for programs that cannot read FLAC. Some tools for training voice models expect exactly WAV.\n\n**How much it compresses.** It depends on the material: quiet speech and simple music compress more, dense rock and noise less. On average the saving is about half the size of the WAV.\n\n**Compression level.** The reference flac encoder has levels from 0 to 8. The higher the level, the smaller the file and the longer the encoding, but the quality is the same at any level, because it is lossless anyway.\n\n**FLAC and datasets.** Audio datasets on Hugging Face are often stored in FLAC: it saves space and traffic, and during training the sound is unpacked into the same samples that were in the source.\n\n**Converting FLAC to WAV** is a single ffmpeg command, and the sound comes out identical to the original recording.",
+    "example": "An archive of 50 hours of recordings in WAV (44.1 kHz, 16-bit, stereo) takes about 32 GB. You convert it to FLAC and get roughly half that, and when needed you restore the WAV bit for bit.",
+    "analogy": "FLAC is a ZIP archive for sound: it takes less space, and once unpacked everything is as it was.",
+    "etymology": "Free Lossless Audio Codec.",
+    "confusedWithNotes": {
+      "wav": "WAV is not compressed at all; FLAC is compressed, but also lossless."
+    }
+  },
+  "opus": {
+    "gist": "A modern open audio codec: it sounds great at a low bitrate, from speech at 6 kbit/s to music at 510 kbit/s. Used for voice in video calls, WebM and many messengers.",
+    "deeper": "Opus was standardized by the IETF in 2012 as RFC 6716. It combines two approaches: for speech, a model of the vocal tract; for music, frequency-domain compression; and it switches between them on the fly. That is why one codec is equally good for a call and for a song.\n\nOpus has minimal delay, is free, and is built into browsers. It is used by browser video calls through WebRTC, WebM video and many voice messages. Files are usually in an Ogg container with the .opus extension, or inside WebM.",
+    "core": null,
+    "example": "A voice message from a messenger arrives as an .ogg or .opus file. Whisper recognizes it directly, and for editing, ffmpeg converts it to WAV.",
+    "analogy": "Opus is an interpreter who speaks both the language of speech and the language of music fluently: it switches between them mid-sentence and loses no meaning.",
+    "etymology": "Opus is Latin for \"work\", as in the numbering of musical compositions.",
+    "confusedWithNotes": {
+      "ogg": "Ogg is a container; Opus is the codec that often lives in it.",
+      "claude": "Claude Opus is Anthropic's top model; Opus here is an audio codec. Only the names match."
+    }
+  },
+  "ogg": {
+    "gist": "An open container from the Xiph.Org foundation. Inside there is usually Opus audio or the older Vorbis. You find it in voice messages, games and open-source software.",
+    "deeper": "Ogg is a box, not a codec: inside it can be Opus, Vorbis, FLAC, or even Theora video. When people say \"an OGG file\", they usually mean Vorbis audio, a free alternative to MP3 from the 2000s, or the more modern Opus.\n\nOn a Mac, OGG has a catch: QuickTime and Music do not open it, so you need VLC, IINA or a conversion. For work with neural networks there is no problem: FFmpeg and audio libraries read OGG without questions.",
+    "core": null,
+    "example": "You downloaded sound effects for a video in OGG, and Final Cut does not see them. You convert the batch to WAV with ffmpeg, and they show up in the library.",
+    "analogy": "Ogg is the branded bag of a store for open products: it can hold different purchases, but not every Apple fridge accepts it.",
+    "etymology": "Ogg comes from \"ogging\", slang from the online game Netrek for a kamikaze-style attack. Vorbis is named after a character in Terry Pratchett's novel Small Gods.",
+    "confusedWithNotes": {
+      "opus": "Ogg is the container; Opus is the codec inside."
+    }
+  },
+  "m4a": {
+    "gist": "An audio file in an MPEG-4 container, in other words an MP4 without video. Inside is usually AAC, sometimes lossless ALAC. It is how Voice Memos on iPhone and many Apple apps save audio.",
+    "deeper": "M4A is built like MP4, just with only an audio track. It has its own extension so that programs understand it is music, not video. Most often AAC is inside, but it can also be ALAC, Apple's lossless codec.\n\nRecordings from Voice Memos on iPhone and Mac are saved as M4A. Whisper, FFmpeg and most speech-recognition services accept M4A directly, but for voice cloning it is better to convert the recording to WAV and check that it does not have heavy compression.",
+    "core": null,
+    "example": "You recorded a voice note with prompt ideas on your iPhone. You send the file New Recording.m4a to Whisper and get text back.",
+    "analogy": "M4A is the same box as MP4, only with a single audio cassette in it and no video cassette.",
+    "etymology": "M4A is MPEG-4 Audio: \"sound in the MPEG-4 format\".",
+    "confusedWithNotes": {
+      "aac": "M4A is a container; AAC is the codec inside it."
+    }
+  },
+  "sample-rate": {
+    "gist": "How many times per second the value of the sound wave is recorded. 44.1 kHz is music, 48 kHz is video, 16 kHz is speech recognition. The higher the rate, the more high sounds fit in the file.",
+    "deeper": "Digital sound is frequent measurements of the wave. At 48 kHz that is 48,000 measurements per second. By the Nyquist theorem (in Russia called the Kotelnikov theorem), the sample rate must be twice the highest sound. People hear up to about 20 kHz, so 44.1 and 48 kHz are more than enough.\n\nNeural networks have their own requirements. Whisper works at 16 kHz: for speech that is enough. Speech-synthesis models often output 22.05, 24 or 44.1 kHz, and video editing expects 48 kHz.",
+    "core": "**What matters in practice.**\n- Video: 48 kHz. Programs will convert 44.1 kHz audio in a video project themselves, but it is better to work at 48 from the start.\n- Music: 44.1 kHz, historically, although many services accept 48 too.\n- Speech for recognition: 16 kHz is enough, and models convert the rate themselves.\n\n**Mismatched rates.** If audio recorded at one rate is played back by mistake at another, the voice gets higher or lower and speeds up or slows down: the chipmunk effect. This is a symptom of a wrongly specified rate, not of a damaged file.\n\n**Resampling.** Raising the rate adds no quality: the high frequencies that were not in the recording will not appear. Lowering it cuts off the highest sounds, which for speech is usually fine.\n\n**Rate and datasets.** For training a voice model, all recordings are converted to the one rate the model expects. A mix of 16, 44.1 and 48 kHz in one dataset is a common cause of strange results.",
+    "example": "The voice-over from a TTS model came out at 24 kHz, but your Final Cut project is 48 kHz. Before editing, you resample the file to 48 kHz with ffmpeg to avoid surprises on export.",
+    "analogy": "The sample rate is how many frames per second the sound \"camera\" shoots. The more frequent the frames, the faster vibrations you can catch.",
+    "etymology": "Sample means a single measurement; rate means how often. Sampling is turning a continuous wave into separate points.",
+    "confusedWithNotes": {
+      "bitrate": "Sample rate is how many measurements per second; bitrate is how much data per second after compression.",
+      "bit-depth": "Sample rate is how often the wave is measured; bit depth is how precisely each measurement is recorded."
+    }
+  },
+  "audio-channels": {
+    "gist": "How many independent audio tracks are in a file: mono is one, stereo is two (left and right), 5.1 surround is six. For voice, mono is usually enough.",
+    "deeper": "Stereo creates a sense of space: instruments can be heard on the left, on the right and in the center. A voice recorded with a single microphone is essentially mono, even if it is saved as stereo with two identical channels.\n\nThis matters for neural networks. Whisper mixes audio down to mono itself. Many voice models and datasets expect mono WAV: an extra channel doubles the size and sometimes causes a data-shape error. And if one channel of a recording is empty, mixing down to mono can make the voice noticeably quieter.",
+    "core": null,
+    "example": "You recorded your voice with a lavalier mic, and the sound is only in your left ear. You mix it down to mono with an ffmpeg command, and the voice ends up in the center and in both headphones.",
+    "analogy": "Mono is one loudspeaker in a square. Stereo is two at the edges of the stage: you can tell who is standing where.",
+    "etymology": "Mono comes from the Greek monos, \"one\"; stereo comes from stereos, \"solid\" or \"three-dimensional\".",
+    "confusedWithNotes": {}
+  }
+}

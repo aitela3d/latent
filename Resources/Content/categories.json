@@ -1,0 +1,697 @@
+{
+  "categories": [
+    {
+      "id": "comfyui",
+      "order": 10,
+      "sfSymbol": "point.3.connected.trianglepath.dotted",
+      "name": {
+        "ru": "ComfyUI и генеративные пайплайны",
+        "en": "ComfyUI & Generative Pipelines"
+      },
+      "description": {
+        "ru": "Ноды, сэмплинг, модели, видео и память: всё, чтобы читать и собирать workflow.",
+        "en": "Nodes, sampling, models, video and memory: everything you need to read and build workflows."
+      },
+      "subcategories": [
+        {
+          "id": "basics",
+          "order": 10,
+          "name": {
+            "ru": "Основы",
+            "en": "Basics"
+          },
+          "description": null
+        },
+        {
+          "id": "gen-types",
+          "order": 20,
+          "name": {
+            "ru": "Виды генерации",
+            "en": "Generation types"
+          },
+          "description": null
+        },
+        {
+          "id": "core-nodes",
+          "order": 30,
+          "name": {
+            "ru": "Ключевые ноды",
+            "en": "Core nodes"
+          },
+          "description": null
+        },
+        {
+          "id": "sampling",
+          "order": 40,
+          "name": {
+            "ru": "Сэмплинг",
+            "en": "Sampling"
+          },
+          "description": null
+        },
+        {
+          "id": "components",
+          "order": 50,
+          "name": {
+            "ru": "Модели и компоненты",
+            "en": "Models & components"
+          },
+          "description": null
+        },
+        {
+          "id": "video",
+          "order": 60,
+          "name": {
+            "ru": "Видео",
+            "en": "Video"
+          },
+          "description": null
+        },
+        {
+          "id": "performance",
+          "order": 70,
+          "name": {
+            "ru": "Производительность и память",
+            "en": "Performance & memory"
+          },
+          "description": null
+        },
+        {
+          "id": "sharing",
+          "order": 80,
+          "name": {
+            "ru": "Промпты и обмен",
+            "en": "Prompts & sharing"
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "order": 20,
+      "sfSymbol": "sparkles",
+      "name": {
+        "ru": "Промпт-инжиниринг и агенты",
+        "en": "Prompt Engineering & Agents"
+      },
+      "description": {
+        "ru": "Как говорить с моделями и как устроены агенты: промпты, инструменты, MCP, контекст, оценка.",
+        "en": "How to talk to models and how agents work: prompts, tools, MCP, context, evaluation."
+      },
+      "subcategories": [
+        {
+          "id": "prompting",
+          "order": 10,
+          "name": {
+            "ru": "Промптинг",
+            "en": "Prompting"
+          },
+          "description": null
+        },
+        {
+          "id": "agents-core",
+          "order": 20,
+          "name": {
+            "ru": "Агенты",
+            "en": "Agents"
+          },
+          "description": null
+        },
+        {
+          "id": "ecosystem",
+          "order": 30,
+          "name": {
+            "ru": "Экосистема",
+            "en": "Ecosystem"
+          },
+          "description": null
+        },
+        {
+          "id": "context",
+          "order": 40,
+          "name": {
+            "ru": "Контекст и RAG",
+            "en": "Context & RAG"
+          },
+          "description": null
+        },
+        {
+          "id": "evals",
+          "order": 50,
+          "name": {
+            "ru": "Оценка (evals)",
+            "en": "Evals"
+          },
+          "description": null
+        },
+        {
+          "id": "production",
+          "order": 60,
+          "name": {
+            "ru": "Продакшен",
+            "en": "Production"
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "weights",
+      "order": 30,
+      "sfSymbol": "square.stack.3d.up",
+      "name": {
+        "ru": "Модели, веса и квантование",
+        "en": "Weights & Quantization"
+      },
+      "description": {
+        "ru": "Что лежит в файле модели, как читать её название и как её сжимают без большой потери качества.",
+        "en": "What is inside a model file, how to read its name and how it is compressed without losing much quality."
+      },
+      "subcategories": [
+        {
+          "id": "model-files",
+          "order": 10,
+          "name": {
+            "ru": "Файлы моделей",
+            "en": "Model files"
+          },
+          "description": null
+        },
+        {
+          "id": "precision",
+          "order": 20,
+          "name": {
+            "ru": "Точность чисел",
+            "en": "Numeric precision"
+          },
+          "description": null
+        },
+        {
+          "id": "quantization",
+          "order": 30,
+          "name": {
+            "ru": "Квантование",
+            "en": "Quantization"
+          },
+          "description": null
+        },
+        {
+          "id": "architecture-names",
+          "order": 40,
+          "name": {
+            "ru": "Архитектура в названиях",
+            "en": "Architecture in names"
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "ai-basics",
+      "order": 40,
+      "sfSymbol": "cpu",
+      "name": {
+        "ru": "Как устроен ИИ",
+        "en": "How AI Works"
+      },
+      "description": {
+        "ru": "Нейросети, обучение, трансформеры и диффузия — фундамент под всеми остальными темами.",
+        "en": "Neural networks, training, transformers and diffusion — the foundation under every other topic."
+      },
+      "subcategories": [
+        {
+          "id": "big-picture",
+          "order": 10,
+          "name": {
+            "ru": "Общая картина",
+            "en": "Big picture"
+          },
+          "description": null
+        },
+        {
+          "id": "training",
+          "order": 20,
+          "name": {
+            "ru": "Обучение",
+            "en": "Training"
+          },
+          "description": null
+        },
+        {
+          "id": "llm",
+          "order": 30,
+          "name": {
+            "ru": "Языковые модели",
+            "en": "Language models"
+          },
+          "description": null
+        },
+        {
+          "id": "diffusion",
+          "order": 40,
+          "name": {
+            "ru": "Диффузия",
+            "en": "Diffusion"
+          },
+          "description": null
+        },
+        {
+          "id": "compute",
+          "order": 50,
+          "name": {
+            "ru": "Вычисления",
+            "en": "Compute"
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "order": 50,
+      "sfSymbol": "laptopcomputer",
+      "name": {
+        "ru": "Локальный запуск",
+        "en": "Running Models Locally"
+      },
+      "description": {
+        "ru": "Как запускать модели на своём Mac: инструменты, настройки, скорость и память.",
+        "en": "How to run models on your own Mac: tools, settings, speed and memory."
+      },
+      "subcategories": [
+        {
+          "id": "tools",
+          "order": 10,
+          "name": {
+            "ru": "Инструменты",
+            "en": "Tools"
+          },
+          "description": null
+        },
+        {
+          "id": "running",
+          "order": 20,
+          "name": {
+            "ru": "Настройки и скорость",
+            "en": "Settings & speed"
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "cloud-gpu",
+      "order": 60,
+      "sfSymbol": "server.rack",
+      "name": {
+        "ru": "Облачные GPU",
+        "en": "Cloud GPU"
+      },
+      "description": {
+        "ru": "Видеокарты, аренда серверов и работа на поде: от VRAM до SSH.",
+        "en": "GPUs, renting servers and working on a pod: from VRAM to SSH."
+      },
+      "subcategories": [
+        {
+          "id": "hardware",
+          "order": 10,
+          "name": {
+            "ru": "Железо",
+            "en": "Hardware"
+          },
+          "description": null
+        },
+        {
+          "id": "renting",
+          "order": 20,
+          "name": {
+            "ru": "Аренда",
+            "en": "Renting"
+          },
+          "description": null
+        },
+        {
+          "id": "working",
+          "order": 30,
+          "name": {
+            "ru": "Работа на сервере",
+            "en": "Working on a server"
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "order": 70,
+      "sfSymbol": "globe",
+      "name": {
+        "ru": "Индустрия и сленг",
+        "en": "Industry & Slang"
+      },
+      "description": {
+        "ru": "Язык ИИ-индустрии: от AGI и frontier-лабораторий до сленга X и Reddit.",
+        "en": "The language of the AI industry: from AGI and frontier labs to X and Reddit slang."
+      },
+      "subcategories": [
+        {
+          "id": "concepts",
+          "order": 10,
+          "name": {
+            "ru": "Понятия",
+            "en": "Concepts"
+          },
+          "description": null
+        },
+        {
+          "id": "slang",
+          "order": 20,
+          "name": {
+            "ru": "Сленг",
+            "en": "Slang"
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "landscape",
+      "order": 80,
+      "sfSymbol": "map",
+      "name": {
+        "ru": "Ландшафт моделей",
+        "en": "Model Landscape"
+      },
+      "description": {
+        "ru": "Кто делает модели и какие семейства важны сейчас. Меняется быстро, поэтому у карточек есть дата.",
+        "en": "Who builds models and which families matter now. It changes fast, so every card is dated."
+      },
+      "subcategories": [
+        {
+          "id": "labs",
+          "order": 10,
+          "name": {
+            "ru": "Лаборатории",
+            "en": "Labs"
+          },
+          "description": null
+        },
+        {
+          "id": "llm",
+          "order": 20,
+          "name": {
+            "ru": "Языковые модели",
+            "en": "Language models"
+          },
+          "description": null
+        },
+        {
+          "id": "image",
+          "order": 30,
+          "name": {
+            "ru": "Изображения",
+            "en": "Image"
+          },
+          "description": null
+        },
+        {
+          "id": "video",
+          "order": 40,
+          "name": {
+            "ru": "Видео",
+            "en": "Video"
+          },
+          "description": null
+        },
+        {
+          "id": "audio",
+          "order": 50,
+          "name": {
+            "ru": "Аудио",
+            "en": "Audio"
+          },
+          "description": null
+        },
+        {
+          "id": "3d",
+          "order": 60,
+          "name": {
+            "ru": "3D",
+            "en": "3D"
+          },
+          "description": null
+        },
+        {
+          "id": "platforms",
+          "order": 70,
+          "name": {
+            "ru": "Платформы",
+            "en": "Platforms"
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "order": 90,
+      "sfSymbol": "doc.on.doc",
+      "name": {
+        "ru": "Форматы файлов и медиа",
+        "en": "File & Media Formats"
+      },
+      "description": {
+        "ru": "Данные, картинки, видео, звук и 3D: что внутри файла и чем форматы отличаются.",
+        "en": "Data, images, video, audio and 3D: what is inside a file and how formats differ."
+      },
+      "subcategories": [
+        {
+          "id": "data",
+          "order": 10,
+          "name": {
+            "ru": "Данные",
+            "en": "Data"
+          },
+          "description": null
+        },
+        {
+          "id": "images",
+          "order": 20,
+          "name": {
+            "ru": "Изображения",
+            "en": "Images"
+          },
+          "description": null
+        },
+        {
+          "id": "video",
+          "order": 30,
+          "name": {
+            "ru": "Видео",
+            "en": "Video"
+          },
+          "description": null
+        },
+        {
+          "id": "audio",
+          "order": 40,
+          "name": {
+            "ru": "Аудио",
+            "en": "Audio"
+          },
+          "description": null
+        },
+        {
+          "id": "3d-files",
+          "order": 50,
+          "name": {
+            "ru": "3D-файлы",
+            "en": "3D files"
+          },
+          "description": null
+        },
+        {
+          "id": "system",
+          "order": 60,
+          "name": {
+            "ru": "Системные файлы",
+            "en": "System files"
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "dev",
+      "order": 100,
+      "sfSymbol": "chevron.left.forwardslash.chevron.right",
+      "name": {
+        "ru": "Программирование и инструменты",
+        "en": "Programming & Dev Tools"
+      },
+      "description": {
+        "ru": "Языки, терминал, Git и API — словарь, чтобы понимать README, репозитории и разработчиков.",
+        "en": "Languages, the terminal, Git and APIs — the vocabulary for READMEs, repositories and developers."
+      },
+      "subcategories": [
+        {
+          "id": "languages",
+          "order": 10,
+          "name": {
+            "ru": "Языки",
+            "en": "Languages"
+          },
+          "description": null
+        },
+        {
+          "id": "project-files",
+          "order": 20,
+          "name": {
+            "ru": "Файлы проекта",
+            "en": "Project files"
+          },
+          "description": null
+        },
+        {
+          "id": "tools",
+          "order": 30,
+          "name": {
+            "ru": "Инструменты",
+            "en": "Tools"
+          },
+          "description": null
+        },
+        {
+          "id": "git",
+          "order": 40,
+          "name": {
+            "ru": "Git",
+            "en": "Git"
+          },
+          "description": null
+        },
+        {
+          "id": "web-api",
+          "order": 50,
+          "name": {
+            "ru": "Веб и API",
+            "en": "Web & APIs"
+          },
+          "description": null
+        },
+        {
+          "id": "concepts",
+          "order": 60,
+          "name": {
+            "ru": "Понятия",
+            "en": "Concepts"
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "order": 110,
+      "sfSymbol": "briefcase",
+      "name": {
+        "ru": "Бизнес и стартапы",
+        "en": "Business & Startups"
+      },
+      "description": {
+        "ru": "B2B, SaaS, MRR и другие сокращения из питчей, брифов и новостей о стартапах.",
+        "en": "B2B, SaaS, MRR and other acronyms from pitches, briefs and startup news."
+      },
+      "subcategories": [
+        {
+          "id": "models",
+          "order": 10,
+          "name": {
+            "ru": "Бизнес-модели",
+            "en": "Business models"
+          },
+          "description": null
+        },
+        {
+          "id": "startup",
+          "order": 20,
+          "name": {
+            "ru": "Стартапы и метрики",
+            "en": "Startups & metrics"
+          },
+          "description": null
+        },
+        {
+          "id": "freelance",
+          "order": 30,
+          "name": {
+            "ru": "Фриланс",
+            "en": "Freelance"
+          },
+          "description": null
+        }
+      ]
+    },
+    {
+      "id": "cgi",
+      "order": 120,
+      "sfSymbol": "cube.transparent",
+      "name": {
+        "ru": "3D / CGI",
+        "en": "3D / CGI"
+      },
+      "description": {
+        "ru": "Моделирование, материалы, рендер и продуктовая визуализация — и где в 3D приходит ИИ.",
+        "en": "Modeling, materials, rendering and product visualization — and where AI enters 3D."
+      },
+      "subcategories": [
+        {
+          "id": "modeling",
+          "order": 10,
+          "name": {
+            "ru": "Моделирование",
+            "en": "Modeling"
+          },
+          "description": null
+        },
+        {
+          "id": "materials",
+          "order": 20,
+          "name": {
+            "ru": "Материалы",
+            "en": "Materials"
+          },
+          "description": null
+        },
+        {
+          "id": "render",
+          "order": 30,
+          "name": {
+            "ru": "Рендер и свет",
+            "en": "Render & lighting"
+          },
+          "description": null
+        },
+        {
+          "id": "product-viz",
+          "order": 40,
+          "name": {
+            "ru": "Продуктовая визуализация",
+            "en": "Product visualization"
+          },
+          "description": null
+        },
+        {
+          "id": "ai-3d",
+          "order": 50,
+          "name": {
+            "ru": "ИИ и 3D",
+            "en": "AI & 3D"
+          },
+          "description": null
+        }
+      ]
+    }
+  ]
+}

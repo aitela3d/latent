@@ -1,0 +1,215 @@
+{
+  "container-vs-codec": {
+    "gist": "A container is the \"box\" of a video file: MP4, MOV, MKV, WebM. A codec compresses the picture and sound inside: H.264, H.265, AV1, ProRes, AAC. The extension names only the box.",
+    "deeper": "A video file is a container that holds tracks: video, audio, sometimes subtitles and metadata. Each track is compressed with its own codec. That is why two .mp4 files can turn out to be completely different: one has H.264, which opens everywhere, the other has AV1, which an older device cannot handle.\n\nThis causes a common mix-up. \"Save it as MP4\" is not a complete instruction: the codec matters. And a \"format not supported\" error most often means an unsupported codec inside, not the container itself.",
+    "core": "**How to find out what is inside.**\n- On macOS: select the file in Finder and press Cmd+I. The codecs are shown in the More Info section.\n- In QuickTime Player: Window → Show Movie Inspector.\n- In Terminal: `ffprobe file.mp4` shows the container, codecs, resolution, frame rate and bitrate.\n\n**Which combinations are allowed.**\n- MP4: H.264, H.265, AV1 and AAC audio. This is the most compatible combination.\n- MOV: all of the same, plus ProRes. It is the editing standard on Mac.\n- WebM: VP9 or AV1 with Opus audio. A web format.\n- MKV: almost any codecs, several audio tracks and subtitles.\n\n**Remuxing and transcoding.** You can change the container without touching the codec in seconds and without any loss. This is called remuxing. Changing the codec means re-encoding the video, which is slow and usually lossy.\n\n**In ComfyUI.** The Save Video node lets you choose the format separately (mp4, mkv, webm, mov) and the codec (h264, av1 or prores). That is exactly the split into container and codec.",
+    "example": "A service will not accept your .mp4 clip. `ffprobe` shows H.265 inside, so you re-encode to H.264 in the same MP4, and the upload goes through.",
+    "analogy": "The container is a moving box, and the codec is the way you pack the things inside. Two identical boxes may both say \"Kitchen\", but in one the dishes are wrapped in newspaper and in the other they are vacuum-compressed.",
+    "etymology": "Codec is short for coder-decoder: one program compresses, another decompresses.",
+    "confusedWithNotes": {
+      "file-extension": "The .mp4 extension names only the container; you cannot tell the codec inside from it.",
+      "container": "A Docker container is an isolated environment for software; it has nothing to do with video files."
+    }
+  },
+  "encode-decode": {
+    "gist": "Encoding compresses frames into a compact stream when you save a video. Decoding is the reverse unpacking when you watch or edit it. Both are done by a codec, in software or by a dedicated block of the chip.",
+    "deeper": "Uncompressed video is huge: one minute of 8-bit Full HD is about 10 GB. So when you save, the frames are encoded: the codec looks for repeats between frames and within a frame, throws away details you will not notice and writes a compact stream. When you watch, the player decodes it back into frames.\n\nEncoding is usually much heavier than decoding. Almost any phone can play an H.265 clip, but encoding an hour of video at good quality is real work even for a powerful computer.",
+    "core": "**Software or hardware.**\n- Software encoders such as x264, x265 and SVT-AV1 run on the processor: slower, but they give the best quality per megabyte and fine-grained settings.\n- Hardware encoders (Apple's media engine, NVIDIA's NVENC) run in a separate block of the chip: several times faster and they barely load the processor, but at the same file size the quality is slightly lower.\n\n**Why editing lags.** A timeline with H.264 or H.265 forces the computer to keep decoding a complex stream. That is why editors convert footage to ProRes: the files are bigger, but they are easy to decode.\n\n**Neural networks and encoding.** Video models in ComfyUI output a set of frames. It becomes a video file when the save node encodes those frames. If the output is needed for further processing, it is better to encode losslessly or at high quality and compress only the final result.\n\n**Decoding on input.** Loading a video in ComfyUI first decodes it into frames, and all of them go into memory. A long 4K clip easily eats gigabytes, so people usually limit the number of frames and the size.",
+    "example": "A Mac without hardware AV1 decoding plays such clips in software: the fans get loud and the battery drains. On an M3 or newer, the same clip plays through the media engine with almost no load.",
+    "analogy": "Encoding is packing a wardrobe into flat boxes by an instruction, and decoding is assembling it back. Packing neatly and tightly takes longer than assembling from a ready scheme.",
+    "etymology": "Encode means to put into code; decode means to read the code back.",
+    "confusedWithNotes": {
+      "decoding": "In language models, decoding means choosing the next token; in video, it means unpacking compressed frames."
+    }
+  },
+  "mp4": {
+    "gist": "The most compatible video container: it opens on any phone, in any browser and on any social network. Usually it holds H.264 or H.265 video and AAC audio.",
+    "deeper": "MP4 is an ISO standard that grew out of Apple's QuickTime format. It is a container: it stores the video and audio tracks, metadata, and sometimes subtitles and a cover image. By default, ComfyUI, video services and most generators output clips in MP4.\n\nMP4 by itself does not guarantee that the file will open everywhere. The safe combination is 8-bit H.264 with the yuv420p color scheme and AAC audio. With H.265, AV1 or 10 bits inside, older devices and some services may not cope.",
+    "core": "**The faststart flag.** An MP4 has a service block called moov, the table of contents of the file. If it is at the end, a browser will not start playback until it has downloaded the whole file. The ffmpeg option `-movflags +faststart` moves the table of contents to the beginning. For the web, you should always do this.\n\n**The most compatible recipe.**\n- H.264 video with the yuv420p pixel format; otherwise some players will show a black screen.\n- AAC audio.\n- Even frame width and height, which most H.264 encoders require.\n\n**What MP4 cannot do.** Transparency is not stored in an ordinary MP4 with H.264. For video with alpha, use MOV with ProRes 4444 or WebM with VP9.\n\n**Metadata.** ComfyUI also writes the workflow into video files. But if a service or messenger re-encoded the clip, the graph is usually lost.\n\n**Subtitles and chapters.** MP4 can store a subtitle track and chapter markers, but players support them differently. It is more reliable to burn subtitles into the picture or pass them as a separate file.",
+    "example": "You generated a clip in Wan 2.2 and saved it to MP4 with H.264 and yuv420p, so it plays at once in Telegram, on an iPhone and in a browser.",
+    "analogy": "MP4 is a standard mailbox: every post office accepts it. But if you put an oddly shaped parcel inside, it will be accepted, yet not everyone will be able to open it.",
+    "etymology": "MPEG-4 Part 14 is the fourteenth part of the MPEG-4 standard. MPEG stands for Moving Picture Experts Group.",
+    "confusedWithNotes": {
+      "h264": "MP4 is the container, H.264 is the codec inside. You can have MP4 without H.264 and H.264 without MP4."
+    }
+  },
+  "mov": {
+    "gist": "Apple's QuickTime video container. The editing standard on Mac: MOV holds ProRes, video with transparency and iPhone footage.",
+    "deeper": "MOV is the QuickTime format that MP4 grew out of, so the two are built almost the same way. The difference is that MOV accepts more codecs, first of all ProRes, and more service data: timecode, several audio tracks, camera metadata.\n\nThe iPhone records video to MOV, Final Cut Pro and DaVinci Resolve treat it as native, and ProRes 4444 with transparency is also put in MOV. On the web and social networks MP4 is more convenient, although many services accept MOV too.",
+    "core": "**When to choose MOV.**\n- A ProRes master copy for editing and color grading.\n- Video with an alpha channel: ProRes 4444 in MOV opens in Final Cut Pro, Premiere and After Effects.\n- Moving footage between editing programs without quality loss.\n\n**When MP4 is better.** For publishing, sending and embedding on a website. MOV with ProRes weighs tens of times more than MP4 with H.264.\n\n**MOV ↔ MP4.** If the file holds H.264 or H.265, you can remux it to MP4 without re-encoding using ffmpeg with `-c copy`. ProRes is not normally put into MP4 — it is a non-standard combination — so for MP4 the video gets re-encoded.\n\n**In ComfyUI.** The Save Video node saves ProRes specifically in MOV: when you choose the prores codec, the auto format picks MOV.\n\n**Screen recording.** Screen recordings on a Mac made with Cmd+Shift+5 are also saved as MOV. For sending, it is handy to recompress them to MP4 with H.264: the file usually becomes noticeably smaller.",
+    "example": "You generate a logo animation with a transparent background in ComfyUI and save it as MOV with ProRes 4444, so the editor can lay it over a video in Final Cut.",
+    "analogy": "MOV is a professional equipment case for film gear: it holds more and protects it better, but it will not fit into an ordinary mailbox.",
+    "etymology": "MOV is short for \"movie\".",
+    "confusedWithNotes": {
+      "mp4": "They are built similarly, but MOV is Apple's format for working with ProRes and editing, while MP4 is the universal ISO standard for distribution."
+    }
+  },
+  "mkv": {
+    "gist": "An open video container that holds almost anything: any codecs, several audio tracks, subtitles, chapters. Popular for movies, but it gets along poorly with Apple gear and social networks.",
+    "deeper": "Matroska is an open project: the specification is free and available to everyone. The container imposes nothing: inside there can be H.264, H.265, AV1, audio in several languages and a dozen subtitle tracks. The web format WebM is built on top of it.\n\nOn a Mac there is a catch: QuickTime Player and Photos do not open MKV, so you need a player such as IINA or VLC. Not all editing programs support MKV either. If the file holds H.264 or H.265, it can be remuxed to MP4 without loss.",
+    "core": null,
+    "example": "You downloaded a webinar recording as MKV and QuickTime will not open it. An ffmpeg command with -c copy makes an MP4 in a couple of seconds without re-encoding, and the file opens everywhere.",
+    "analogy": "MKV is a big travel bag with no dividers: anything fits, but not every wardrobe will take it.",
+    "etymology": "Matroska comes from the Russian \"matryoshka\", the nesting doll: a container that nests one thing inside another.",
+    "confusedWithNotes": {}
+  },
+  "webm": {
+    "gist": "An open, free video format for the web: a container based on Matroska with VP8, VP9 or AV1 video and Opus or Vorbis audio. It can carry video with transparency.",
+    "deeper": "WebM is promoted by Google as a royalty-free format. All major browsers play it, and part of YouTube's video relies on it. Inside there are always open codecs: VP8, VP9 or AV1 for video and Vorbis or Opus for audio.\n\nWhat makes WebM interesting for you is transparency: VP9 in WebM stores an alpha channel, so you can lay such an animation over a website with no background. ComfyUI has a Save WEBM node with a choice of the VP9 or AV1 codec; it keeps transparency only with VP9.",
+    "core": "**When to choose WebM.**\n- An animation with a transparent background for a website or an interface.\n- Video for a website when free codecs matter.\n- Short clips on the web where only WebM is supported.\n\n**Limitations.**\n- Editing programs and QuickTime work with WebM worse than with MP4 and MOV.\n- Software encoding of VP9 and AV1 is slower than H.264.\n- In Safari, WebM transparency did not work for a long time, so a separate version of the clip is often prepared for Apple devices. Check on an iPhone and a Mac.\n\n**The crf parameter in Save WEBM.** The node has a crf slider from 0 to 63, 32 by default: the higher the value, the smaller the file and the lower the quality.\n\n**Alpha in ComfyUI.** To keep transparency, you must feed Save WEBM images with an alpha channel, for example by joining the background-removal result with a mask using the Join Image with Alpha node. Ordinary RGB frames give an opaque video.",
+    "example": "You make an animated mascot for a landing page. You save it as WebM with VP9 and transparency, and the character moves right over the page, without a white rectangle.",
+    "analogy": "WebM is open public transport for video: the fare is free and it runs along all the browser streets, but it is reluctant to drive into the private garages of editing programs.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "webp": "WebP is for images and animations; WebM is full video with sound."
+    }
+  },
+  "h264": {
+    "gist": "The most compatible video codec. It plays on any device and in any browser, and has hardware encoding almost everywhere. The default choice when a clip simply has to open.",
+    "deeper": "H.264 was standardized in 2003 by ITU and ISO. Since then it has become the language of video on the internet: phones, TVs, browsers, social networks and messengers all understand it. Hardware encoding and decoding of H.264 exists both in Apple chips and in NVIDIA graphics cards.\n\nThe flip side of its age is efficiency. At the same quality, H.265 and AV1 give a noticeably smaller file. But where compatibility matters, H.264 is still the main choice, and ComfyUI saves video as MP4 with H.264 by default.",
+    "core": "**Main settings when encoding in FFmpeg.**\n- `-crf` is quality: 18 is almost visually lossless, 23 is the default; the higher the value, the smaller the file and the worse the picture.\n- `-preset` is speed versus efficiency: slow compresses better, veryfast is faster.\n- `-pix_fmt yuv420p` is a mandatory compatibility parameter, otherwise some players will show an empty screen.\n\n**Limitations.**\n- Usually 8 bits: banding is possible in gradients and dark scenes.\n- Transparency is not supported.\n- The High 10 and 4:4:4 profiles exist, but many devices cannot play them, so they are useless for compatibility.\n\n**The hardware option on Mac.** The h264_videotoolbox encoder in FFmpeg uses Apple's media engine: several times faster than libx264, but at the same file size the quality is slightly lower.\n\n**Profile and level.** Old TVs and some services require a certain profile, for example High, and a certain level. If a clip will not play somewhere, check these fields in the `ffprobe` output.",
+    "example": "You send a client a preview of a video generation. H.264 in MP4 with crf 20 will open on any phone without the question \"what do I watch this with?\".",
+    "analogy": "H.264 is the English language of video: not the most concise, but everyone understands it everywhere.",
+    "etymology": "H.264 is the number of an ITU recommendation in the H series, which covers audiovisual systems. AVC stands for Advanced Video Coding.",
+    "confusedWithNotes": {
+      "mp4": "H.264 is the codec, MP4 is the container. H.264 can also live in MOV and MKV."
+    }
+  },
+  "h265": {
+    "gist": "The successor to H.264: at the same quality the file is noticeably smaller, and it has 10 bits and HDR. iPhones and cameras record in it, but compatibility in browsers and on older devices is worse.",
+    "deeper": "H.265 came out in 2013. It splits a frame into more flexible blocks and finds repeats better, so at the same quality it gives a noticeably smaller file than H.264, especially in 4K. It supports 10 bits and HDR, which is why the iPhone records video in it by default.\n\nThe problems are licensing and compatibility. Patent pools made H.265 expensive for some manufacturers, so browser support is uneven. On a Mac it is simple: Apple's media engine encodes and decodes HEVC in hardware.",
+    "core": "**When to choose H.265.**\n- Archiving and storage: the same clips take less space.\n- 10-bit video and HDR.\n- Sharing within the Apple ecosystem, where support is complete.\n\n**When H.264 is better.** Sending to people with unknown devices, uploading to websites, embedding in presentations on other people's computers.\n\n**The hvc1 tag for Apple.** HEVC in MP4 can be labeled in two ways. QuickTime and the iPhone reliably open the hvc1 variant, but a file labeled hev1 may refuse to play. In FFmpeg the label is set with the option `-tag:v hvc1`.\n\n**Hardware encoding.** On a Mac it is hevc_videotoolbox, on NVIDIA graphics cards hevc_nvenc. The software encoder libx265 is slower but more efficient; its default crf is 28.\n\n**Browsers.** Safari has played HEVC for a long time, while in Chrome and Edge support depends on the computer's hardware decoder. For a website it is safer to keep a fallback version in H.264.",
+    "example": "You re-encode a two-hour screen recording from H.264 at 12 GB to H.265. The archive becomes noticeably smaller, and on a Mac the clip plays just as easily.",
+    "analogy": "If H.264 is English, then H.265 is shorthand: the same thought takes up less space, but not everyone can read it.",
+    "etymology": "HEVC stands for High Efficiency Video Coding.",
+    "confusedWithNotes": {
+      "heic": "HEIC is photos compressed with the HEVC codec; H.265 is video."
+    }
+  },
+  "av1": {
+    "gist": "An open, royalty-free video codec from an alliance of Google, Netflix, Amazon and others. It compresses more efficiently than H.264 and usually than H.265; Macs have hardware decoding starting with the M3.",
+    "deeper": "AV1 was released by the Alliance for Open Media in 2018 as a free alternative to H.265. YouTube, Netflix and other streaming services use it, and the AVIF image format is built on it.\n\nHere is what matters for your Mac: the M2 Pro media engine works with H.264, HEVC and ProRes in hardware, but not AV1. Hardware AV1 decoding appeared in the M3 chips. On an M2 Pro such clips are decoded in software, so the load is higher. On NVIDIA, hardware AV1 encoding exists in RTX 40 and RTX 50 graphics cards.",
+    "core": "**Strengths.**\n- High compression efficiency, especially at low bitrates.\n- Openness: no patent royalties, so browsers support it willingly.\n- 10 bits and HDR.\n\n**Weaknesses.**\n- Software encoding is slow. The fastest and most practical software encoder right now is SVT-AV1, which is libsvtav1 in FFmpeg.\n- Not all editing programs and devices understand it.\n\n**AV1 in ComfyUI.** The Save Video node can encode to AV1 and save to MP4, MKV or WebM, and Save WEBM can use AV1 or VP9.\n\n**What to choose for yourself.** For a final upload to YouTube, AV1 is good. For work and exchanging files on an M2 Pro, H.264, H.265 or ProRes are safer, since they are encoded and decoded in hardware.\n\n**Checking on your own Mac.** `ffprobe` will show which codec a clip uses. If it is av1 and the chip is older than the M3, the higher load while watching is expected behavior, not a breakdown.",
+    "example": "For an archive of generations on an M2 Pro you choose H.265: the media engine encodes it in minutes, while software AV1 encoding would take several times longer.",
+    "analogy": "AV1 is a free, open shorthand dictionary: it compresses text superbly, but writing with it is still slow, and not every old machine can read it.",
+    "etymology": "AOMedia Video 1 is the first video codec of the Alliance for Open Media.",
+    "confusedWithNotes": {
+      "avif": "AV1 is a video codec; AVIF is an image format built on it."
+    }
+  },
+  "vp9": {
+    "gist": "Google's open video codec, the predecessor of AV1. It works in WebM, is used on YouTube and can store video with transparency.",
+    "deeper": "Google released VP9 as a free alternative to H.265. In efficiency it is close to HEVC, and all major browsers play it. AV1 is gradually displacing it now, but VP9 is still widespread.\n\nThe practical value of VP9 for you is transparency. Browsers show video with an alpha channel in WebM with VP9 on top of a page, and the Save WEBM node in ComfyUI keeps alpha only with this codec. The VP9 encoder in FFmpeg is called libvpx-vp9.",
+    "core": null,
+    "example": "You need an animated icon with a transparent background for a website. You save the frames from ComfyUI as WebM with VP9, and the background stays transparent.",
+    "analogy": "VP9 is AV1's older brother: less efficient, but more experienced and supported almost everywhere.",
+    "etymology": "The name continues the VP series of codecs from On2 Technologies, which Google bought in 2010.",
+    "confusedWithNotes": {}
+  },
+  "prores": {
+    "gist": "Apple's editing video codec: huge files, but easy decoding and high quality. The 4444 versions store an alpha channel. The M2 Pro media engine encodes and decodes ProRes in hardware.",
+    "deeper": "H.264 and H.265 save space through complex compression between frames. ProRes compresses each frame separately and moderately, so the files come out several times bigger, but an editing program scrubs and cuts such video easily, and the quality barely drops across repeated saves.\n\nThere is a range of versions: Proxy and LT for drafts, 422 and 422 HQ for editing, 4444 and 4444 XQ for the highest quality and transparency. In addition, ProRes RAW stores the raw data from the camera sensor.",
+    "core": "**When you need ProRes.**\n- A master copy that will be edited, color graded and re-saved.\n- Video with transparency for editing: ProRes 4444 in MOV.\n- Moving generations from ComfyUI into Final Cut or DaVinci Resolve without extra loss.\n\n**When you do not.** For sending and publishing: a minute of 4K ProRes 422 HQ weighs gigabytes. Export the final result to H.264 or H.265.\n\n**Hardware support.** The M2 Pro encodes and decodes ProRes in a dedicated block of the media engine, which is why ProRes is easier to edit on a Mac than H.265. In FFmpeg the hardware encoder is called prores_videotoolbox and the software one prores_ks.\n\n**ProRes in ComfyUI.** The Save Video node supports the prores codec and saves it to MOV or MKV.\n\n**Which version to pick.** For editing ordinary generations, ProRes 422 or 422 HQ is enough. 4444 is needed for alpha and maximum color quality, and Proxy and LT for light draft copies.",
+    "example": "You are making a promo video from generations. You export all the clips to ProRes 422 HQ, edit and color them in DaVinci Resolve, and give the client the final result in H.264.",
+    "analogy": "H.264 is clothes squeezed into a vacuum bag: compact, but slow to take out. ProRes is clothes neatly laid out on shelves: they take more room, but you grab any item at once.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "lossy-vs-lossless": "ProRes is lossy compression, even if visually lossless: it is not a perfect copy of the source."
+    }
+  },
+  "bitrate": {
+    "gist": "How much data goes into one second of video or audio: megabits per second for video, kilobits for audio. A higher bitrate means higher quality and a bigger file.",
+    "deeper": "Bitrate directly sets the file size: multiply it by the duration. A clip at 8 Mbit/s that is 60 seconds long weighs about 60 MB, because 8 megabits is 1 megabyte. For audio, 128–320 kbit/s is typical in MP3 and AAC.\n\nConstant bitrate, CBR, allocates the same amount of data to every second, which is convenient for broadcasts. Variable bitrate, VBR, gives more data to complex scenes and less to static ones, so at the same size the quality is higher. For files, VBR or the constant-quality mode, CRF, is almost always better.",
+    "core": "**Bitrate depends on the codec.** H.265 and AV1 give the same quality at a lower bitrate than H.264, while ProRes needs several times more. So you can compare clips by bitrate only within one codec.\n\n**Bitrate depends on the picture.** A talking head compresses easily, while rain, foliage, confetti and noise compress badly. Video from neural networks often contains small flickering details, and it needs more bitrate, or you get \"mush\".\n\n**Platform recommendations.** Social networks and services usually publish their own upload bitrate recommendations, and it is worth checking them before you export. For your own archive it is simpler to set quality through CRF rather than bitrate.\n\n**What platforms do.** Almost every platform re-encodes uploaded video to its own settings. So you should upload with a quality margin: a heavily compressed clip degrades even more after being compressed again.",
+    "example": "A clip weighs 450 MB and lasts 1 minute, which means a bitrate of about 60 Mbit/s. That is a lot for sending by email: you re-encode with CRF 23 and get tens of megabytes.",
+    "analogy": "Bitrate is the width of the pipe the video flows through. A narrow pipe means the water comes in a thin stream and details are lost; a wide one lets everything through, but you need a big barrel to store it.",
+    "etymology": "Bit rate is the rate in bits: how many bits are transferred per second.",
+    "confusedWithNotes": {
+      "fps": "FPS is how many frames per second; bitrate is how much data per second. High FPS at a low bitrate gives smooth but blurry video."
+    }
+  },
+  "crf": {
+    "gist": "An encoding mode that says \"hold constant quality\" and lets the bitrate come out however it comes out. A lower number means a better picture and a bigger file.",
+    "deeper": "Instead of a bitrate, you set a quality level, and the encoder hands out the data itself: more to complex scenes, less to simple ones. For files on disk this is the most convenient mode.\n\nEncoders use different scales. libx264 defaults to 23, libx265 to 28, and for AV1 and VP9 the scale goes up to 63. In the Save WEBM node in ComfyUI the default crf is 32. You cannot compare numbers between codecs: crf 23 in H.264 and in AV1 mean different quality.",
+    "core": null,
+    "example": "For an archive of generations in H.264 you set crf 18, and you cannot see the difference from the source. For quick previews for a client you use crf 26, and the files are three times lighter.",
+    "analogy": "CRF is telling the cook \"cook until it is done\", not \"cook for exactly 10 minutes\". A simple dish is ready fast and a complex one takes longer, but the taste is equally good.",
+    "etymology": "Constant Rate Factor: what stays constant is the quality, not the data rate.",
+    "confusedWithNotes": {
+      "bitrate": "Bitrate sets the size directly; CRF sets the quality and the size comes out on its own."
+    }
+  },
+  "keyframe": {
+    "gist": "A keyframe, or I-frame, is stored in full. The other frames record only the differences from their neighbors. The group from one keyframe to the next is called a GOP.",
+    "deeper": "Storing every frame in full is wasteful: neighboring frames are almost identical. So codecs such as H.264 save a full frame only occasionally, and between them put P- and B-frames that record what moved and changed. This is inter-frame compression.\n\nIt has two consequences. Seeking is exact only at keyframes: the player first finds the nearest I-frame and then computes the rest. And you can cut video without re-encoding only at keyframes, otherwise the start of the piece will be broken.",
+    "core": "**Where this shows up.**\n- A quick trim in FFmpeg with `-c copy` starts at the nearest keyframe, so the piece may begin a second or two earlier than the spot you wanted. If you need frame-exact precision, you have to re-encode.\n- A long GOP saves space, but makes seeking worse and makes the video more vulnerable to errors: a damaged keyframe spoils the whole group.\n- ProRes and other editing codecs store every frame as a keyframe, hence the large size and easy editing.\n\n**Setting it.** In FFmpeg the interval between keyframes is set with the option `-g`: for example, `-g 48` at 24 frames per second means a keyframe every 2 seconds. Streaming platforms usually require a keyframe every 2 seconds.\n\n**Do not confuse them.** In animation, keyframes are positions an animator sets, and the in-between frames are computed by the program. In video compression, a keyframe is a technical full frame.",
+    "example": "You cut a segment from a clip starting at 00:12 without re-encoding, but it begins at 00:10. The nearest keyframe was exactly there, and that is normal behavior for -c copy.",
+    "analogy": "A keyframe is a full photograph of a room. The other frames are notes saying \"the chair was moved a meter to the left\". To rebuild the picture, you have to start from the last full photograph.",
+    "etymology": "I-frame is an intra-coded frame, one encoded on its own. P is predicted. B is bidirectional.",
+    "confusedWithNotes": {
+      "flf2v": "The first and last frame in video generation are reference images for the model; a codec's keyframes are a compression technique."
+    }
+  },
+  "transcoding": {
+    "gist": "Transcoding means unpacking video and compressing it again with a different codec or settings: slow and lossy. Remuxing means moving the same tracks into another container: seconds and lossless.",
+    "deeper": "If you need to change the codec, resolution, frame rate or bitrate, the video has to be decoded and encoded again. This takes time and adds compression loss every time.\n\nIf you only need to change the container, for example MKV to MP4 or MOV to MP4, and the codec inside is suitable, no transcoding is needed. The tracks are copied as they are: in FFmpeg this is the option `-c copy`. It works almost instantly and does not touch the quality. This is the main time-saving trick.",
+    "core": "**How to decide what you need.**\n- A service does not accept MKV and there is H.264 inside: remux to MP4.\n- A service does not accept H.265: transcode to H.264.\n- You need a smaller size: transcode with a higher CRF or to a more efficient codec.\n- You need it for editing: transcode to ProRes.\n\n**How not to lose quality.**\n- Transcode from the best source, not from a copy of a copy.\n- Do not transcode without a reason: if the format fits, copy the tracks.\n- You can often leave the audio alone with `-c:a copy`, even if the video is re-encoded.\n\n**Platforms re-encode everything.** YouTube, social networks and messengers recompress any uploaded video. So give them a file with a quality margin: double compression of a heavy source looks worse.\n\n**Time.** Transcoding a clip can take longer than the clip itself, while a remux takes seconds regardless of length. If an operation finished suspiciously fast, it was most likely a remux.",
+    "example": "A video from ComfyUI was saved as MKV and Final Cut will not open it. A remux to MOV with -c copy takes a second, and nothing is lost.",
+    "analogy": "A remux is moving your things from one suitcase to another. Transcoding is taking the things apart and packing them again by a different system: it takes longer, and something may get crumpled.",
+    "etymology": "Trans- means across, code means to encode. Remux comes from re-multiplex, to mix the tracks into a container again.",
+    "confusedWithNotes": {}
+  },
+  "hardware-encoding": {
+    "gist": "Encoding video with a separate block of the chip instead of the processor: Apple's media engine through VideoToolbox, NVENC on NVIDIA graphics cards. Several times faster, but slightly lower quality per megabyte than software encoding.",
+    "deeper": "Apple chips and NVIDIA graphics cards have specialized blocks just for video. They encode and decode a stream with almost no load on the processor and graphics cores. On a Mac you reach them through the VideoToolbox framework; on NVIDIA the blocks are called NVENC and NVDEC.\n\nThe M2 Pro media engine works with H.264, HEVC and ProRes in hardware, and the M2 Max has two such blocks. On NVIDIA, hardware AV1 encoding appeared with the RTX 40 generation, and RTX 50 has it too.",
+    "core": "**Names in FFmpeg.**\n- Mac: h264_videotoolbox, hevc_videotoolbox, prores_videotoolbox.\n- NVIDIA: h264_nvenc, hevc_nvenc, av1_nvenc.\n- Software counterparts: libx264, libx265, libsvtav1, prores_ks.\n\n**When to choose hardware.**\n- Quick previews, draft renders, screen recording, broadcasts.\n- Large batches of clips when speed matters.\n- Work on a cloud pod: NVENC does not take resources away from generation.\n\n**When software.** The final export and the archive, where every megabyte counts: x264 and x265 on slow presets give the best quality at the same size.\n\n**A quality nuance.** Hardware encoders have their own quality parameters: instead of crf, VideoToolbox uses, for example, `-q:v` or a bitrate. Options from libx264 recipes do not apply to them directly.\n\n**On a cloud pod.** FFmpeg in images with ComfyUI is not always built with NVENC support. You can check with the command `ffmpeg -encoders | grep nvenc`: if there are no lines, encoding will run on the processor.",
+    "example": "You need to quickly make 50 previews of generations for a client. With hevc_videotoolbox on an M2 Pro the batch is ready in minutes, the processor stays free, and you encode the final clip later with libx265.",
+    "analogy": "Software encoding is a cook making a sauce by hand; hardware encoding is an automatic sauce machine: fast and consistent, but a little less subtle in taste.",
+    "etymology": "VideoToolbox is Apple's framework, a toolbox for video. NVENC is the NVIDIA Encoder.",
+    "confusedWithNotes": {
+      "cuda": "NVENC is a separate video block of the graphics card; CUDA is the computing platform on its main cores. Encoding with NVENC barely interferes with generation."
+    }
+  },
+  "chroma-subsampling": {
+    "gist": "A saving in video made on the color side: brightness is stored for every pixel, while color is stored for groups of pixels. 4:2:0 is the standard for distribution, 4:4:4 is full color.",
+    "deeper": "The eye is much more sensitive to brightness than to color. So video usually stores brightness for every pixel and color information less often. In 4:2:0, color is recorded once per 2×2 pixel block, and there is half as much data with no noticeable difference on ordinary frames.\n\nProblems show at sharp colored edges: red text on a blue background, thin colored lines, interface graphics. For editing and compositing, people use 4:2:2, which is how ProRes 422 works, or 4:4:4.",
+    "core": null,
+    "example": "You make a clip with bright red text on a blue background, and after exporting to H.264 the letters are surrounded by a dirty fringe. That is 4:2:0: it is better to render the text in ProRes 4444 or overlay it at the editing stage.",
+    "analogy": "Brightness is a pencil drawing and color is watercolor on top. The drawing is made finely, while the watercolor is laid on with a broad brush: you do not notice on a landscape, but you do on small colored type.",
+    "etymology": "Chroma means color information, and subsampling means taking fewer samples. The numbers describe how many color samples fall on a 4×2 pixel block.",
+    "confusedWithNotes": {
+      "bit-depth": "Bit depth is the precision of each value; subsampling is how many pixels share one color value."
+    }
+  },
+  "hdr-video": {
+    "gist": "Video with brighter light, deep shadows and wide color. It needs 10 bits and an HDR display. The main standards are HDR10, Dolby Vision and HLG.",
+    "deeper": "Ordinary video, SDR, is designed for the brightness of old TVs. HDR video stores a much wider range: a glint on a car can be several times brighter than a sheet of white paper. To see it, you need a high-brightness display, for example the Liquid Retina XDR on a MacBook Pro.\n\nThe standards differ in how they describe brightness. HDR10 sets the parameters once for the whole clip. Dolby Vision adds settings for each scene, and the iPhone shoots in this format. HLG was designed for television broadcasting and looks fine on ordinary screens too.",
+    "core": "**Where you will run into this.**\n- iPhone video is recorded in HDR by default. If you drop such a clip into a project with ordinary SDR generations, it looks overexposed or unnaturally bright next to them.\n- Video models usually output 8-bit SDR video. When you mix them with iPhone footage, bring everything to a common mode: either HDR material down to SDR, or the project up to HDR.\n- When uploaded to social networks, HDR is sometimes processed unpredictably: washed-out colors or blown highlights.\n\n**How to turn off HDR on an iPhone.** Settings → Camera → Record Video → turn off HDR Video. Then the clips will be in ordinary SDR.\n\n**Technically.** HDR needs 10 bits, so H.265, AV1 or ProRes will do, but ordinary 8-bit H.264 will not. The Save Video node in ComfyUI can re-encode H.264 and AV1 in SDR, HDR HLG and HDR PQ modes.",
+    "example": "You are editing an ad: some shots from an iPhone, some Wan generations. The iPhone clips glow too brightly, so you turn off HDR when shooting or convert them to SDR before editing.",
+    "analogy": "SDR is a photograph in overcast light, HDR is the same scene on a sunny day: the sun is visible and the shadows are not crushed. But only a bright enough screen can show a sunny day.",
+    "etymology": "High Dynamic Range: the difference between the darkest and the lightest. HLG is Hybrid Log-Gamma, PQ is Perceptual Quantizer.",
+    "confusedWithNotes": {
+      "hdr-image": "An .hdr file is lighting data for 3D; HDR video is a standard for display on bright screens."
+    }
+  },
+  "ffmpeg": {
+    "gist": "A free terminal program that can do almost anything with video and audio: convert, cut, join, extract frames and sound. It works inside many other programs, including ComfyUI nodes.",
+    "deeper": "FFmpeg is an open project and the standard tool for media. Its libraries are built into VLC, OBS, HandBrake, ComfyUI's video nodes and countless services. It ships with the ffprobe utility, which shows what is inside a file.\n\nOn a Mac, FFmpeg is installed through Homebrew with the command brew install ffmpeg. As of December 2026, the latest version is 9.1 \"Gauss\" from November 20, 2026. There is no interface: you write a command, which is unfamiliar, but any recipe is easy to find, and a language model will write the command you need from a description of the task.",
+    "core": "**Everyday commands.**\n- What is inside: `ffprobe file.mp4`.\n- Change the container without loss: `ffmpeg -i in.mkv -c copy out.mp4`.\n- Compress for sending: `ffmpeg -i in.mov -c:v libx264 -crf 23 -pix_fmt yuv420p out.mp4`.\n- Video to frames: `ffmpeg -i in.mp4 frames/%05d.png`.\n- Frames to video: `ffmpeg -framerate 16 -i frames/%05d.png -c:v libx264 -pix_fmt yuv420p out.mp4`.\n- Extract the sound: `ffmpeg -i in.mp4 -vn -c:a copy audio.m4a`.\n\n**How to read a command.** `-i` is the input file. `-c:v` and `-c:a` are the video and audio codecs, and `copy` means copy without re-encoding. `-vf` is video filters: scaling, cropping, frame rate. The last argument is the output file, and FFmpeg picks the container from its extension.\n\n**FFmpeg and neural networks.** ComfyUI's video nodes call FFmpeg or its libraries under the hood. An error like \"ffmpeg not found\" when saving a video means it is not installed or not visible to the program.\n\n**Safety.** FFmpeg overwrites the output file after asking, and with the option `-y` without asking. Do not give the source file as the output.",
+    "example": "You need to turn 81 frames of a generation into video at 16 frames per second. You ask Claude to write the FFmpeg command, and a second later you have an MP4.",
+    "analogy": "FFmpeg is a Swiss army knife for media: dozens of blades, each for its own task, but first you have to learn which one unfolds how.",
+    "etymology": "According to the project's author, FF stands for Fast Forward; MPEG is the name of a group of video standards.",
+    "confusedWithNotes": {}
+  },
+  "image-sequence": {
+    "gist": "Video saved as a folder of numbered images: frame_00001.png, frame_00002.png and so on. Lossless, reliable and convenient for frame-by-frame processing.",
+    "deeper": "In 3D, VFX and work with neural networks, video is often stored not as one file but as frames. Each frame is a separate PNG, EXR or TIFF with lossless compression. If a render crashed at frame 300, the first 299 are already on disk, and you can continue from where it stopped.\n\nA sequence is easy to process frame by frame: upscale it, retouch it, run it through ControlNet. And when everything is ready, FFmpeg assembles the frames into a video at the frame rate you need with a single command.",
+    "core": "**Numbering.** The numbers must have leading zeros: frame_00001, not frame_1. Otherwise sorting puts frame_10 before frame_2, and the frames get shuffled. In FFmpeg the five-digit pattern is written as `%05d`.\n\n**The frame rate is not stored.** A folder of images has no FPS. When assembling, you have to specify it explicitly with the option `-framerate`. Get it wrong and the motion speeds up or slows down.\n\n**When to choose a sequence.**\n- A render from Blender or another 3D program, especially in EXR for compositing.\n- Intermediate results of video generation that will be processed further.\n- Video with transparency: PNG with alpha is the simplest.\n\n**The cost.** Disk space: a minute of Full HD as PNG takes gigabytes. And thousands of files in one folder copy slowly, so for transfer they are archived first.\n\n**In ComfyUI.** Video inside the graph is a batch of IMAGE frames. You can save it with the Save Image node as a sequence, or assemble it into a file with a video-saving node.",
+    "example": "You split a clip into frames, upscale each one in ComfyUI, and then assemble them back at the same 24 frames per second and put the original sound back.",
+    "analogy": "A sequence is a storyboard where each frame is drawn on a separate sheet. A video file is the same sheets glued into a film strip: easier to watch, but harder to fix individual frames.",
+    "etymology": "Sequence means an ordered series: the frames go strictly in the order of their numbers.",
+    "confusedWithNotes": {
+      "frame-count": "The frame count is a generation parameter; a sequence is a way of storing finished frames on disk."
+    }
+  }
+}

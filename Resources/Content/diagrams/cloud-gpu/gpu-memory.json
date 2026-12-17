@@ -1,0 +1,203 @@
+{
+  "id": "gpu-memory",
+  "category": "cloud-gpu",
+  "type": "compare",
+  "title": {
+    "ru": "Сколько видеопамяти у облачных видеокарт",
+    "en": "How much video memory cloud GPUs have"
+  },
+  "caption": {
+    "ru": "Объём VRAM по данным NVIDIA и цена часа на RunPod в декабре 2026 года. Слева игровые карты, дальше — для рабочих станций и серверные.",
+    "en": "VRAM per NVIDIA specs and the hourly price on RunPod in December 2026. Gaming cards come first, then workstation and data-centre cards."
+  },
+  "unit": {
+    "ru": "ГБ",
+    "en": "GB"
+  },
+  "items": [
+    {
+      "id": "3090",
+      "label": {
+        "ru": "RTX 3090 · $0,50/ч",
+        "en": "RTX 3090 · $0.50/h"
+      },
+      "value": 24,
+      "role": "input",
+      "valueLabel": {
+        "ru": "24",
+        "en": "24"
+      },
+      "termId": "rtx-3090"
+    },
+    {
+      "id": "4090",
+      "label": {
+        "ru": "RTX 4090 · $0,89/ч",
+        "en": "RTX 4090 · $0.89/h"
+      },
+      "value": 24,
+      "role": "input",
+      "valueLabel": {
+        "ru": "24",
+        "en": "24"
+      },
+      "termId": "rtx-4090"
+    },
+    {
+      "id": "5090",
+      "label": {
+        "ru": "RTX 5090 · $1,39/ч",
+        "en": "RTX 5090 · $1.39/h"
+      },
+      "value": 32,
+      "role": "input",
+      "valueLabel": {
+        "ru": "32",
+        "en": "32"
+      },
+      "termId": "rtx-5090"
+    },
+    {
+      "id": "a6000",
+      "label": {
+        "ru": "RTX A6000 · $0,69/ч",
+        "en": "RTX A6000 · $0.69/h"
+      },
+      "value": 48,
+      "role": "process",
+      "valueLabel": {
+        "ru": "48",
+        "en": "48"
+      },
+      "termId": "rtx-a6000"
+    },
+    {
+      "id": "l40s",
+      "label": {
+        "ru": "L40S · $1,09/ч",
+        "en": "L40S · $1.09/h"
+      },
+      "value": 48,
+      "role": "model",
+      "valueLabel": {
+        "ru": "48",
+        "en": "48"
+      },
+      "termId": "l40s"
+    },
+    {
+      "id": "a100",
+      "label": {
+        "ru": "A100 PCIe · $2,09/ч",
+        "en": "A100 PCIe · $2.09/h"
+      },
+      "value": 80,
+      "role": "model",
+      "valueLabel": {
+        "ru": "80",
+        "en": "80"
+      },
+      "termId": "a100"
+    },
+    {
+      "id": "h100",
+      "label": {
+        "ru": "H100 PCIe · $2,89/ч",
+        "en": "H100 PCIe · $2.89/h"
+      },
+      "value": 80,
+      "role": "model",
+      "valueLabel": {
+        "ru": "80",
+        "en": "80"
+      },
+      "termId": "h100"
+    },
+    {
+      "id": "pro6000",
+      "label": {
+        "ru": "RTX PRO 6000 · $2,69/ч",
+        "en": "RTX PRO 6000 · $2.69/h"
+      },
+      "value": 96,
+      "role": "process",
+      "valueLabel": {
+        "ru": "96",
+        "en": "96"
+      },
+      "termId": "rtx-pro-6000"
+    },
+    {
+      "id": "h200",
+      "label": {
+        "ru": "H200 · $5,29/ч",
+        "en": "H200 · $5.29/h"
+      },
+      "value": 141,
+      "role": "model",
+      "valueLabel": {
+        "ru": "141",
+        "en": "141"
+      },
+      "termId": "h200"
+    },
+    {
+      "id": "b200",
+      "label": {
+        "ru": "B200 · $8,99/ч",
+        "en": "B200 · $8.99/h"
+      },
+      "value": 180,
+      "role": "model",
+      "valueLabel": {
+        "ru": "180",
+        "en": "180"
+      },
+      "termId": "b200"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "3090",
+        "4090",
+        "5090"
+      ],
+      "text": {
+        "ru": "24–32 ГБ — игровые карты. Хватает для SDXL, FLUX и Qwen-Image в FP8, для LoRA с квантованием базы и для видео с квантованием или выгрузкой блоков.",
+        "en": "24–32 GB: gaming cards. Enough for SDXL, FLUX and Qwen-Image in FP8, for LoRA training with a quantized base model, and for video with quantization or block swap."
+      }
+    },
+    {
+      "highlight": [
+        "a6000",
+        "l40s"
+      ],
+      "text": {
+        "ru": "48 ГБ — видео почти без компромиссов и обучение на больших разрешениях. RTX A6000 дешевле, L40S быстрее и умеет FP8.",
+        "en": "48 GB: video with few compromises and training at high resolutions. The RTX A6000 is cheaper; the L40S is faster and supports FP8."
+      }
+    },
+    {
+      "highlight": [
+        "a100",
+        "h100",
+        "pro6000"
+      ],
+      "text": {
+        "ru": "80–96 ГБ — большие LLM целиком на одной карте и видеомодели в полной точности. У A100 и H100 быстрая память HBM, у RTX PRO 6000 её больше.",
+        "en": "80–96 GB: big LLMs on a single card and video models at full precision. The A100 and H100 have fast HBM memory; the RTX PRO 6000 has more of it."
+      }
+    },
+    {
+      "highlight": [
+        "h200",
+        "b200"
+      ],
+      "text": {
+        "ru": "141–180 ГБ — для огромных моделей и обучения. Для генерации картинок это почти всегда переплата.",
+        "en": "141–180 GB: for huge models and training. For image generation it is almost always overpaying."
+      }
+    }
+  ]
+}

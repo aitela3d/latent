@@ -1,0 +1,287 @@
+{
+  "render-engine": {
+    "gist": "The program that turns a 3D scene (models, materials, lights, camera) into the final image.",
+    "deeper": "A render engine calculates how light interacts with objects and outputs a picture. Engines differ in approach: some trace light paths and give a physically accurate result, but slowly; others rasterize the scene and work in real time. Blender includes Cycles (path tracing) and EEVEE (real time). There are third-party ones too: Octane, Redshift, V-Ray, Arnold, as well as game engines such as Unreal Engine.\n\nThe choice of engine affects speed, quality, hardware requirements and even how materials are set up.",
+    "core": "**The main classes of engines.**\n- **Path tracing (offline)**: Cycles, Arnold, V-Ray, Octane, Redshift. Maximum realism, seconds or minutes per frame.\n- **Real time**: EEVEE, Unreal Engine. A frame in a fraction of a second, but some effects are approximated.\n- **Hybrid**: real time with elements of ray tracing on RTX cards.\n\n**What to look at when choosing.**\n- **The task**: photorealistic packshot, animation, interactive, VR.\n- **Hardware**: some engines require NVIDIA GPUs, others also work on Mac.\n- **Compatibility**: which 3D programs the engine works with.\n- **Price**: Cycles and EEVEE are free, commercial engines are sold by subscription.\n\n**Biased and unbiased.** Unbiased engines aim for a physically accurate result given enough samples. Biased ones use simplifications for speed. In practice the line is blurry.\n\n**For you.** On a Mac with Apple Silicon, Cycles runs through Metal, and EEVEE suits quick previews and stylized graphics. For heavy final renders you can rent a GPU.",
+    "example": "For a product packshot of a bottle you choose Cycles for accurate glass and caustics, and EEVEE for a quick preview animation.",
+    "analogy": "A render engine is like a camera for a virtual world: you build the scene, and it takes the shot.",
+    "etymology": "Render means “to render, to depict”.",
+    "confusedWithNotes": {}
+  },
+  "path-tracing": {
+    "gist": "A rendering method that follows many random light paths with bounces and produces a photorealistic image at the cost of time and noise.",
+    "deeper": "Path tracing is a kind of ray tracing. Rays are fired from the camera through each pixel, and they reflect and refract in the scene until they find a light source. Each path is random, so one is not enough: the render averages many paths, called samples. While there are few, the picture is noisy, and over time the noise goes away.\n\nThis is how Cycles, Arnold, Octane and many other engines work. The method honestly accounts for bounced light, soft shadows, glass and caustics, which is why it is used for photorealistic visualization.",
+    "core": "**How it works.**\n1. A ray leaves the camera through a pixel.\n2. On hitting a surface, it reflects or refracts in a random direction according to the material's properties.\n3. This continues until it reaches a light source or the bounce limit.\n4. Hundreds or thousands of such paths per pixel are averaged.\n\n**Why there's noise.** Each path is a random sample. The fewer samples, the greater the spread between neighboring pixels. Noise is removed with more samples and with denoisers.\n\n**What affects time.**\n- The number of samples.\n- The number of light bounces.\n- Glass, SSS, volumes and caustics are effects that are hard to converge.\n- The graphics card: tracing speeds up well on GPU.\n\n**Path tracing in real time.** Modern GPUs with hardware ray tracing make it possible to use path tracing in games too, but with few samples and aggressive denoisers.\n\n**For you.** When a Cycles render “stays noisy for a long time”, that is path tracing working normally. Adaptive sampling, a denoiser and fewer bounces help cut the time.",
+    "example": "You start a render in Cycles: for the first seconds the picture is grainy, after a minute the noise fades, and after the denoiser it becomes clean.",
+    "analogy": "Path tracing is like asking thousands of random passersby about the weather: each answer is imprecise, but the average gives the right picture.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "ray-tracing": "Ray tracing is a general family of methods; path tracing is its variant with random paths and many bounces."
+    }
+  },
+  "ray-tracing": {
+    "gist": "A family of rendering methods that follow rays of light through a scene for accurate reflections, refractions and shadows.",
+    "deeper": "Ray tracing models light geometrically: rays are emitted from the camera, find intersections with objects and continue on their way: toward light sources, into reflections, through glass. This gives accurate reflections and shadows that are hard to get with rasterization.\n\nThe term is used in two senses. In offline rendering it is the basis of engines such as Cycles. In games, “RT” means separate ray tracing effects layered on top of rasterization (reflections, shadows, lighting) on hardware-accelerated GPUs such as NVIDIA RTX.",
+    "core": "**Kinds of tracing.**\n- **Classic (Whitted)**: reflections, refractions, sharp shadows.\n- **Path tracing**: random paths with many bounces, full global illumination.\n- **Hybrid**: rasterization plus separate real-time tracing effects.\n\n**Hardware acceleration.** NVIDIA RTX cards, modern AMD and Apple Silicon contain units for fast search of ray intersections with geometry. In Cycles, this is used through the OptiX backend on NVIDIA and Metal on Mac.\n\n**What tracing gives you.**\n- Honest reflections, including of objects out of frame.\n- Soft shadows from large sources.\n- Refraction in glass and liquids.\n- Light bounced between objects.\n\n**The cost.** A lot of computation, so real time uses a small number of rays and denoisers.\n\n**For you.** If a GPU or game description says “RT”, it means hardware ray tracing. For Blender it speeds up Cycles.",
+    "example": "In a scene with a chrome kettle, rasterization gives approximate reflections, while ray tracing shows real reflections of the window and table in it.",
+    "analogy": "Ray tracing is like shooting balls out of your eye and watching where they bounce until they hit a lamp.",
+    "etymology": "Ray means “beam”, trace means “to follow”.",
+    "confusedWithNotes": {
+      "rasterization": "Rasterization projects triangles onto the screen; ray tracing searches for paths of light."
+    }
+  },
+  "rasterization": {
+    "gist": "A fast rendering method: the scene's triangles are projected onto the screen and filled in. The basis of games and real time.",
+    "deeper": "Rasterization takes each triangle, works out which screen pixels it covers and fills them with a shader. Graphics cards are built for exactly this and can rasterize millions of triangles in a fraction of a second. That is why games, 3D program viewports, EEVEE and most interfaces run on rasterization.\n\nThe weak spot is global effects: reflections, bounced light, soft shadows. They have to be imitated with tricks (environment maps, screen-space effects, baked light) or ray tracing has to be added.",
+    "core": "**How rasterization works.**\n1. Vertices are converted from 3D space to screen coordinates.\n2. For each triangle it is determined which pixels it covers.\n3. A shader computes the color of each pixel.\n4. The depth buffer decides which triangle is nearer to the camera.\n\n**How complex effects are imitated.**\n- **Reflections**: environment maps, screen-space reflections (SSR), reflection probes.\n- **Global illumination**: baked lightmaps, probes, screen-space and software methods such as Lumen in Unreal Engine 5.\n- **Shadows**: shadow maps.\n- **AO**: screen-space ambient occlusion (SSAO).\n\n**Pros.** Speed, interactivity, predictability.\n\n**Cons.** Complex effects are less accurate than with tracing, and there are many manual settings.\n\n**For you.** EEVEE in Blender is a rasterizing engine with additional methods: it suits quick previews, animation and stylized graphics. For glass, caustics and maximum realism, people more often choose Cycles.\n\n**Rasterization in 3D programs.** The Blender viewport in Solid and Material Preview modes also runs on rasterization, which is why it stays responsive even on heavy scenes.",
+    "example": "When you spin a model in the Blender window in real time, that is rasterization; when you start the final render in Cycles, that is path tracing.",
+    "analogy": "Rasterization is like stencil printing: you quickly lay shapes onto a canvas, but shadows and reflections have to be drawn in afterward.",
+    "etymology": "Raster means a “raster, a grid of pixels”.",
+    "confusedWithNotes": {
+      "ray-tracing": "Tracing searches for paths of light; rasterization projects geometry onto the screen."
+    }
+  },
+  "cycles": {
+    "gist": "Blender's built-in path-tracing render engine. It gives a photorealistic image and runs on CPUs and GPUs, including on Mac.",
+    "deeper": "Cycles is Blender's physically correct engine, based on path tracing. It is used for product visualization, architecture, animation and texture baking. Cycles is free and open along with Blender.\n\nYou can render on the CPU or a GPU. In Blender's settings you choose the backend: CUDA or OptiX for NVIDIA, HIP for AMD, oneAPI for Intel and Metal for Apple. OptiX uses the hardware ray tracing of RTX cards. On a Mac with Apple Silicon, Cycles runs through Metal.",
+    "core": "**Key Cycles settings.**\n- **Samples**: how many paths to compute per pixel.\n- **Noise Threshold**: adaptive sampling: Cycles stops computing pixels that are already clean enough.\n- **Denoise**: the OpenImageDenoise denoiser from Intel or OptiX from NVIDIA.\n- **Light Paths**: the maximum number of light bounces, separately for different types.\n- **Device**: CPU or GPU.\n\n**How to speed up a render.**\n- Turn on adaptive sampling and the denoiser.\n- Reduce bounces where it's unnoticeable.\n- Simplify glass and volumes if they aren't the main thing in the frame.\n- Render on a GPU; for heavy scenes, on a rented one.\n\n**Where else Cycles is used.** For texture baking in Blender and as the basis of material previews.\n\n**As of December 2026.** The current Blender version is 5.3 (November 10, 2026), and 5.2 is the long-term support version.\n\n**For you.** On a MacBook with an M2 Pro, Cycles runs through Metal, but heavy scenes with glass and SSS render for a long time. For final series it is convenient to rent a pod with an NVIDIA GPU and run Blender in the background.",
+    "example": "You render a product scene in Cycles with 512 samples, adaptive sampling and the OpenImageDenoise denoiser: the frame is ready in a couple of minutes instead of twenty.",
+    "analogy": "Cycles is like a professional photo studio inside Blender: slower than a phone snapshot, but light behaves for real.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "eevee": "EEVEE is Blender's real-time engine; Cycles is path tracing for photorealism."
+    }
+  },
+  "eevee": {
+    "gist": "Blender's built-in real-time PBR engine: quick previews, animation and stylized graphics at seconds per frame.",
+    "deeper": "EEVEE appeared in Blender 2.8 as a physically based real-time engine. It uses rasterization and additional methods for shadows, reflections and lighting, so it produces an image very fast, though not as accurately as Cycles. The materials are the same: one shader works in both engines.\n\nIn Blender 4.2 LTS, EEVEE was rewritten from scratch. The name is a nod to the Pokémon Eevee, and the expansion Extra Easy Virtual Environment Engine was invented later.",
+    "core": "**When to choose EEVEE.**\n- Quick previews and client approvals.\n- Animations where speed matters more than perfect physics.\n- Stylized and motion graphics.\n- A real-time viewport with materials.\n\n**When Cycles is better.**\n- Glass, liquids and caustics.\n- High-quality subsurface scattering.\n- Maximum photorealism for packshots.\n- Texture baking: it works only in Cycles.\n\n**Working notes.**\n- Speed depends heavily on the graphics card.\n- Some effects are approximated, so shadow and lighting settings affect the result more than in Cycles.\n- When switching between engines, materials carry over, but light and shadows may look different.\n\n**For you.** A handy technique is to make drafts and storyboards in EEVEE and final frames in Cycles. On Mac, EEVEE runs fast and is good for work without renting GPUs.",
+    "example": "You assemble a 20-second packaging rotation animation for social media in EEVEE: the render takes minutes, not hours.",
+    "analogy": "EEVEE is like shooting video with a good camera, while Cycles is like a studio photo session with a long exposure.",
+    "etymology": "Named after the Pokémon Eevee; Extra Easy Virtual Environment Engine is a later expansion.",
+    "confusedWithNotes": {
+      "cycles": "Cycles is path tracing for photorealism; EEVEE is a fast real-time engine."
+    }
+  },
+  "octane": {
+    "gist": "A commercial GPU path-tracing renderer from OTOY, popular among motion designers.",
+    "deeper": "Octane is an unbiased path-tracing engine that fully uses the graphics card and lets you change the scene while seeing the result right away. It is developed by OTOY. Octane plugs into popular 3D programs as a plugin.\n\nIt is popular in motion design and advertising thanks to its speed and its beautiful glass and light. Historically it is closely tied to NVIDIA GPUs; support for other platforms and licensing terms change, so they should be checked on OTOY's website.",
+    "core": null,
+    "example": "A motion designer builds a commercial with liquid glass and renders it in Octane on an NVIDIA GPU.",
+    "analogy": "Octane is a racing engine for the graphics card: fast, but demanding on “fuel”.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "redshift": {
+    "gist": "A GPU-accelerated render engine owned by Maxon. Oriented toward production speed and tightly integrated with Cinema 4D.",
+    "deeper": "Redshift was developed by Redshift Rendering Technologies and later bought by Maxon, the maker of Cinema 4D. The engine is accelerated by the graphics card and lets you trade some physical accuracy for speed, which studios with large volumes of animation appreciate.\n\nFor Cinema 4D users it became the “native” renderer of the Maxon ecosystem. It is often compared to Octane: both are popular in advertising and motion design. Studios choose it when meeting a deadline matters more than perfect physics in every frame.",
+    "core": null,
+    "example": "A studio makes dozens of videos a month in Cinema 4D and chooses Redshift because it renders heavy animated scenes faster.",
+    "analogy": "Redshift is a studio workhorse: not the most physically “pure”, but reliably fast at large volumes.",
+    "etymology": "Redshift is a term from astronomy.",
+    "confusedWithNotes": {}
+  },
+  "v-ray": {
+    "gist": "A commercial render engine from Chaos, the standard of architectural and interior visualization since the 1990s.",
+    "deeper": "V-Ray has been released by Chaos since 1997. It works as a plugin for 3ds Max, SketchUp, Rhino, Revit, Cinema 4D, Maya and other programs and supports rendering on CPU and GPU.\n\nIn architectural visualization, V-Ray was for a long time almost a synonym for a photorealistic interior. An enormous number of ready-made materials, scenes and tutorials are made specifically for it, which is why it is often required in job listings for interior visualizers. V-Ray is also available for Maya, Houdini, Blender and Unreal Engine.",
+    "core": null,
+    "example": "An architecture firm sends a scene in 3ds Max with V-Ray materials and asks you to make several interior views in the same style.",
+    "analogy": "V-Ray is like a classic professional lens for which thousands of guides have been written.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "arnold": {
+    "gist": "A path-tracing render engine owned by Autodesk. Widely used in film and animation, built into Maya and 3ds Max.",
+    "deeper": "Arnold was originally created by Marcos Fajardo and developed by Solid Angle and Sony Pictures Imageworks, after which Autodesk bought Solid Angle. It is a Monte Carlo path-tracing engine known for predictability and quality on complex scenes with hair, fur and volumes.\n\nArnold ships with Maya and 3ds Max. Film, TV and animation studios use it. It is chosen when you need stability on very heavy scenes and a predictable result from frame to frame.",
+    "core": null,
+    "example": "An animation studio renders a scene with a fluffy character in Arnold: the engine reliably handles millions of hairs and complex lighting.",
+    "analogy": "Arnold is a dependable cinema engine: slower than game ones, but with no surprises on complex shots.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "unreal-engine": {
+    "gist": "Epic Games' game engine, also used for visualization, virtual production and interactive configurators.",
+    "deeper": "Unreal Engine was created for games, but thanks to its real-time graphics quality it is used in film, advertising, architecture, automotive visualization and interactive presentations. UE5 introduced Nanite, a system that automatically adjusts mesh detail, and Lumen, dynamic global illumination.\n\nThe engine lets you make not only images and videos but also interactive applications: product configurators, VR tours, presentations where the client rotates the model themselves. For visualizers it is a way to quickly show a client many variants.",
+    "core": "**What Unreal gives you for visualization.**\n- **Real time**: frames without a long render, convenient edits with the client present.\n- **Nanite**: you can use very detailed models without manual LODs.\n- **Lumen**: dynamic global illumination without baking.\n- **Interactivity**: configurators, VR and AR, applications.\n\n**Learning curve.** Unreal is harder than Blender for visualizers: different logic of scenes, materials and export. Models are usually brought in from DCC programs via FBX, USD or special tools.\n\n**License.** Terms of use and royalties depend on the project type and revenue; check them on Epic Games' website.\n\n**As of December 2026.** The current stable version is Unreal Engine 5.9, released on December 10, 2026.\n\n**For you.** If a client wants an interactive product showcase or many animation variants quickly, Unreal may be a better deal than a classic render. For single photorealistic frames, Blender with Cycles is usually simpler.",
+    "example": "A car dealer orders an online configurator where the buyer changes the color and wheels of a car in real time. It is built in Unreal Engine.",
+    "analogy": "Unreal Engine is like a film set where scenery and lighting can be changed on the fly while the camera is already rolling.",
+    "etymology": "Unreal is the name of the engine's first game, from 1998.",
+    "confusedWithNotes": {}
+  },
+  "render-samples": {
+    "gist": "How many light paths the renderer computes for each pixel. More samples means less noise, but a longer render.",
+    "deeper": "In path tracing, each sample is one random light path through a pixel. The result is the average of all the samples. With few of them the picture is grainy, and as the count grows the noise decreases, but ever more slowly: to remove noise noticeably, you have to multiply the time many times over.\n\nIn Cycles the number of samples is set separately for the viewport and the final render. Adaptive sampling with the Noise Threshold stops computing pixels that are already clean enough and saves time.",
+    "core": "**How to choose the number of samples.**\n- **Preview**: tens of samples plus a denoiser.\n- **Final of a simple scene**: hundreds.\n- **Glass, SSS, volumes, interiors**: you may need more than a thousand.\nThe exact numbers depend on the scene: look at the noise in the darkest and most complex places.\n\n**Related settings.**\n- **Noise Threshold**: the adaptive sampling threshold: the lower, the cleaner and slower.\n- **Time Limit**: a limit on time per frame.\n- **Seed**: the noise seed; for animation it is changed every frame so the noise doesn't “stick”.\n- **Denoiser**: lets you get by with fewer samples.\n\n**Where noise comes from most.** Small bright light sources, caustics, light through glass, scenes lit by bounced light from a window.\n\n**For you.** Don't raise samples blindly: first turn on the denoiser and adaptive sampling, then find which element is noisy and simplify it: enlarge the light source, reduce the number of bounces, replace a complex material.",
+    "example": "An interior lit by window light is noisy even at 1000 samples. You add a light portal to the window, and the scene becomes clean at 300.",
+    "analogy": "Samples are like the number of exposures in averaged shooting: the more shots you stack, the less noise.",
+    "etymology": "Sample means a “sampling, specimen”; SPP stands for samples per pixel.",
+    "confusedWithNotes": {
+      "sampler": "A sampler in diffusion is the denoising-step algorithm; render samples are the number of light paths per pixel."
+    }
+  },
+  "denoising": {
+    "gist": "Removing noise from a render, usually with a neural network. It gives a clean image with fewer samples.",
+    "deeper": "Path tracing produces noise that goes away only with a huge number of samples. A denoiser analyzes the noisy image along with auxiliary data (material color and normals) and reconstructs a clean picture. This saves hours of rendering.\n\nCycles has two AI-based denoisers: OpenImageDenoise from Intel and OptiX from NVIDIA. The first works on the CPU and many GPUs, the second only on NVIDIA cards. Both are chosen in Cycles' render settings.",
+    "core": "**Where to enable it.**\n- **Viewport**: denoise for the interactive preview.\n- **Final render**: denoising the finished frame; in automatic mode Blender prefers OpenImageDenoise.\n- **Compositing**: the Denoise node, if you need to denoise individual passes.\n\n**Auxiliary data.** The denoiser receives not only the noisy image but also albedo and normals. They help avoid blurring fine details and textures.\n\n**Pitfalls.**\n- **Smudging**: at a very low sample count, texture details get blurred.\n- **Blotches and artifacts**: in tricky spots, such as behind glass.\n- **Flicker in animation**: frames are denoised individually, and the noise turns into “boiling”. More samples and special animation modes help.\n\n**Link to AI upscaling.** Denoisers are relatives of neural upscalers: both tasks restore a clean image from incomplete information.\n\n**For you.** Almost always turn on the denoiser for the final render, but give it a reasonable number of samples. Check fine details (text on a label, fabric texture) at 100% zoom.",
+    "example": "A render at 128 samples looks grainy, and after OpenImageDenoise it looks clean, but the lettering on the label has blurred slightly, so you raise the samples to 256.",
+    "analogy": "A denoiser is like an experienced restorer who rebuilds a painting from a blotchy copy, knowing how materials and shapes look.",
+    "etymology": "Denoise means “to remove noise”.",
+    "confusedWithNotes": {
+      "denoise": "Denoise in ComfyUI is the strength with which the sampler changes the source image; render denoising is the removal of tracing noise."
+    }
+  },
+  "global-illumination": {
+    "gist": "Accounting for light bounced off other surfaces, not only direct light from lamps. Without it shadows are black and the scene looks artificial.",
+    "deeper": "In reality, light bounces many times: a red wall tints a white floor, light from a window floods the whole room, and shadows are never absolutely black. Global illumination is the calculation of such bounces, that is, of indirect light.\n\nIn path tracing, GI comes out naturally: rays bounce off surfaces. The number of bounces is set in Cycles' Light Paths settings. In real time, GI is approximated by special methods, for example Lumen in Unreal Engine 5, or baked.",
+    "core": "**How GI shows up in the frame.**\n- **Color bleeding**: colored surfaces tint their neighbors.\n- **Soft fill of shadows**: shadows are lighter and softer.\n- **Lighting of interiors**: light from a window reaches the far corners.\n\n**Light bounces.** In Cycles you can limit the total number of bounces and, separately, for diffuse, glossy, transparent and volume light. Fewer bounces is faster, but darker and less realistic.\n- A product scene on a cyclorama usually looks good even with a small number of bounces.\n- Interiors need more bounces: light travels a long path.\n\n**GI in real time.** Baked lightmaps, light probes, screen-space methods and software systems like Lumen are used. They are faster but less accurate.\n\n**For you.** If a scene looks “flat” with black shadows, check whether the bounces are set too low, and whether the scene has an environment, an HDRI or walls light can bounce off.",
+    "example": "You put an orange object next to a white wall, and in Cycles a warm glow appears on the wall: that is global illumination.",
+    "analogy": "Global illumination is like light in a room with a single lamp that is bright everywhere: it bounces off walls, ceiling and furniture.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "ambient-occlusion": "AO is a simplified shading of crevices; GI is a full calculation of bounced light."
+    }
+  },
+  "hdri": {
+    "gist": "An environment panorama with a wide brightness range, used as a source of light and reflections for a whole 3D scene.",
+    "deeper": "An HDRI for lighting is a spherical panorama shot with several exposures. It stores not only color but real brightness: the sun and lamps are hundreds of times brighter than the sky and walls. If you set such a panorama as a scene's environment, objects get believable light and reflections, as if they were standing in that place.\n\nAn HDRI is the quickest way to get realistic lighting. Free panoramas under the CC0 license, that is, practically without restrictions, are published by Poly Haven, for example.",
+    "core": "**How HDRIs are used.**\n- **Main light**: for outdoor scenes and quick packshots.\n- **Reflections**: metal and glass look dead without an environment.\n- **A complement to studio lighting**: an HDRI for soft fill and reflections, plus lights to shape the form.\n- **Background**: sometimes visible, but more often hidden from the camera.\n\n**Studio HDRIs.** There are panoramas of photo studios with softboxes: they give characteristic product highlights.\n\n**Settings in Blender.**\n- The environment texture in the World settings.\n- Rotating the panorama changes the direction of the light.\n- Strength sets the overall brightness.\n- You can hide the HDRI from the camera while keeping the light and reflections.\n\n**Formats.** HDR and EXR are floating-point; an ordinary JPG does not store real brightness and is not suitable for lighting.\n\n**For you.** If you need a nice product render fast, start with a studio HDRI and rotate it so the highlights follow the form. Then add one or two lights for accents.",
+    "example": "You put a studio HDRI into a watch scene and rotate it, and neat elongated softbox highlights appear on the glass and the metal case.",
+    "analogy": "An HDRI is like moving an object to a real place: it instantly gets that place's light and reflections.",
+    "etymology": "High Dynamic Range Image.",
+    "confusedWithNotes": {
+      "hdr-image": "An HDR image is a general format with a wide brightness range; an HDRI in 3D usually means an environment panorama used for lighting."
+    }
+  },
+  "three-point-lighting": {
+    "gist": "The classic lighting setup with three sources: the key light gives form, the fill light softens shadows, the rim light separates the subject from the background.",
+    "deeper": "The setup came from photography, film and theater and works just as well in 3D. The key light is the main source; it sets the form and the direction of shadows. The fill light shines from the other side, weaker, and softens shadows, keeping them from sinking into blackness. The rim, or back, light stands behind the subject and draws a bright outline, separating it from the background.\n\nThis is a starting point, not a hard rule: in product visualization, accent lights are often added to the three, and an HDRI is sometimes used instead of the fill light.",
+    "core": "**Three roles.**\n- **Key light**: the brightest, usually to the side and slightly above; it defines volume.\n- **Fill light**: from the opposite side, weaker than the key; if too strong, it makes the picture flat and low in contrast.\n- **Rim / back light**: behind the subject; it draws the outline and separates it from the background.\n\n**How to apply it in 3D.**\n1. Place the key light: a large area light, like a softbox.\n2. Add a fill light, or use an HDRI for that.\n3. Place a rim light so a bright edge appears along the silhouette.\n4. Check the highlights on glossy surfaces: in a product render they matter more than lighting on flat surfaces.\n\n**Area lights.** For soft light use Area lights: the larger the source relative to the object, the softer the shadows and the wider the highlights.\n\n**Variations.** A two-point setup with no fill gives drama; high key gives a bright, soft advertising image; low key gives a dark, contrasty one.\n\n**For you.** Three-point lighting is a dependable start for any product scene. Begin with it, then move the lights while watching the highlights and form.",
+    "example": "For a render of a wine bottle you place a large key softbox on the left, a weak fill on the right and a narrow rim light behind: a bright line appears along the edge of the glass.",
+    "analogy": "Three-point lighting is like a photographer's three assistants: one lights the face, the second softens the shadows, the third lights the hair from behind.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "area-light": {
+    "gist": "A light source shaped like a rectangle, disk or ellipse. It gives soft shadows and beautiful elongated highlights, like a studio softbox.",
+    "deeper": "Blender has four lamp types: point, sun, spot and area. An area light emits light from its whole surface, so its shadows are soft, and on glossy objects it reflects as a recognizable rectangular highlight.\n\nIn product visualization this is the main tool: it imitates softboxes, strip boxes and reflectors. The size of the source matters more than its power for the character of the light: a large source near the object gives soft light, a small and distant one gives hard light.",
+    "core": "**Main settings.**\n- **Shape**: square, rectangle, disk, ellipse. A narrow rectangle is a strip box for long highlights.\n- **Size**: the larger, the softer the shadows and the wider the highlights.\n- **Power**: in watts; these are not the watts on a household bulb's packaging, so values are chosen by test render.\n- **Visibility**: you can hide the source from the camera but keep it in reflections.\n\n**Highlights as design.** In advertising packshots, the shape and position of highlights on gloss are thought through as carefully as the light on the object. Long vertical highlights emphasize the form of bottles and flasks.\n\n**Common mistakes.**\n- A source that is too small: hard shadows and pinpoint highlights.\n- The source is visible in frame or reflected where it shouldn't be.\n- Power chosen at the wrong scene scale.\n\n**For you.** Get used to controlling highlights: move area lights and watch the reflection in the object, not just the illumination.",
+    "example": "You place a narrow vertical area light beside a bottle, and a long, neat highlight appears on the glass, emphasizing the shape.",
+    "analogy": "An area light is like a window with a curtain: the light is soft, and a glossy vase reflects a bright rectangle.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "caustics": {
+    "gist": "Bright light patterns formed when light is focused by glass, water or polished metal: highlights on a pool floor, light through a wineglass.",
+    "deeper": "Caustics result from a curved transparent or mirror-like surface gathering rays into bright lines and spots. You see them under a glass of water in the sun, on the bottom of a pool, near chrome objects.\n\nFor path tracing, caustics are one of the hardest effects: it needs paths that pass through glass exactly to the light source, so they stay noisy for a long time. In Cycles, reflective and refractive caustics can be disabled separately, and the Blender manual calls caustics a common source of noise. In product visualization of glass and perfume, caustics often make a frame look truly expensive.",
+    "core": null,
+    "example": "You render a perfume bottle on a table, and through the colored glass a golden pattern of light falls on the surface: a caustic.",
+    "analogy": "A caustic is like a sunbeam bounced off a mirror, but gathered by glass into a pattern.",
+    "etymology": "From the Greek kaustikos, “burning”: lenses focus light so strongly that they can burn paper.",
+    "confusedWithNotes": {}
+  },
+  "depth-of-field": {
+    "gist": "The zone of the frame that looks sharp while the foreground and background are blurred. In 3D it is set with camera settings, as in photography.",
+    "deeper": "With a real camera, only what is near the focus plane is sharp. The wider the aperture is open and the closer the subject, the smaller the zone of sharpness and the more blurred the background. This helps pick out the main thing and makes a render look like a photograph.\n\nIn Blender, depth of field is enabled in the camera settings: you set the focus distance or a focus object and the aperture number, the f-stop. A smaller number gives stronger blur.",
+    "core": "**Main parameters.**\n- **Focus distance**: where the plane of sharpness is; it is convenient to tie it to an object.\n- **F-stop**: the aperture: a smaller number means a narrower zone of sharpness.\n- **Focal length**: long lenses blur the background more.\n- **Scene scale**: DOF depends on real sizes; if a model is at the wrong scale, the blur will be unrealistic.\n\n**How to use it in product visualization.**\n- A light background blur separates the product from its surroundings.\n- Strong blur suits macro shots of details.\n- Too much DOF on a full-size product gives away a “toy” look, as if a miniature had been shot.\n\n**DOF in the render and in compositing.** In Cycles the blur is computed physically accurately. It can also be added in compositing from a depth map: faster, but with artifacts at edges.\n\n**For you.** Check the scene scale before setting up DOF: a bottle 10 meters tall instead of 10 centimeters will give completely unbelievable blur.",
+    "example": "You set an f-stop of 2.8 and focus on a watch's logo: the dial is sharp, while the strap and background are softly blurred.",
+    "analogy": "Depth of field is like looking at your finger in front of your face: the finger is crisp, and the room behind it is blurred.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "motion-blur": {
+    "gist": "The smearing of fast-moving objects in a frame, as in a photo or video with an exposure time. It makes animation look natural.",
+    "deeper": "A real camera exposes a frame not instantaneously but over the exposure time. If an object moves during that time, it comes out smeared. Without such smearing, 3D animation looks jerky and “computer-made”, especially on fast movements.\n\nIn Blender, motion blur is turned on in the render settings, and its strength is set by the shutter duration, Shutter, as a fraction of a frame. The longer the shutter, the stronger the smear; one that is too long makes motion “smudgy”, one that is too short makes it jerky, like in old games.",
+    "core": "**How to tune it.**\n- **Shutter**: the exposure duration as a fraction of a frame: more means a stronger smear.\n- **Shutter position**: at the start, in the middle or at the end of the frame.\n- **Rolling shutter**: an imitation of line-by-line sensor readout, which makes fast objects skew slightly.\n\n**Why it matters.**\n- Animation looks smoother at the usual 24–30 frames per second.\n- Fast objects (wheels, blades, falling drops) look like freeze-frames without a smear.\n- The viewer subconsciously expects the smear, because they are used to real video.\n\n**Blur in the render and in compositing.** In Cycles the blur is computed along with the render and looks the most believable. Vector blur in compositing from a velocity pass is faster and lets you change the strength after rendering, but produces artifacts.\n\n**Link to AI video.** Generative video models draw motion smear themselves, and with upscaling and frame interpolation it sometimes has to be accounted for separately.\n\n**For you.** For product animation with fast rotations, motion blur is mandatory. For a slow turntable rotation you can leave it off.",
+    "example": "In an animation of coffee beans flying apart, you turn on motion blur, and the beans become smeared streaks, as in real high-speed footage.",
+    "analogy": "Motion blur is like the trail of a sparkler in a photo: movement leaves a streak.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "exposure": {
+    "gist": "The overall brightness of an image. In Blender it is adjusted in stops: +1 stop doubles the brightness, −1 halves it.",
+    "deeper": "In photography, exposure depends on shutter speed, aperture and sensitivity. In a 3D render it is simpler: light in the scene is set in physical units, and the final brightness is adjusted with the Exposure parameter in the color settings. It is measured in stops and applied before the view transform.\n\nCorrect exposure matters: blown-out areas lose detail, and ones that are too dark sink into black. The False Color mode in Blender shows a heat map of brightness and helps set the exposure.",
+    "core": "**Stops.** A step of one stop is a doubling or halving of the amount of light. +2 stops is four times brighter.\n\n**Where to adjust.**\n- **Light in the scene**: changes lighting, shadows and ratios.\n- **Exposure in Color Management**: changes overall brightness without rebuilding the lighting.\n- **Compositing and color correction**: after rendering, better on EXR.\n\n**False Color.** A view mode that colors the image by brightness: blues are dark areas, reds and whites are overexposure. Handy for checking that no detail is lost.\n\n**Exposure and the view transform.** AgX and Filmic compress bright values more softly than Standard, so with them you can set a brighter exposure without harsh blowouts.\n\n**Common mistakes.**\n- Compensating for dim light with a huge Exposure value: noise and shadows get amplified too.\n- Setting exposure on an uncalibrated monitor.\n\n**For you.** First get the light ratios right, then fine-tune overall brightness with the Exposure parameter. Check blown highlights with False Color.",
+    "example": "A render of a white bottle looks gray. You raise Exposure by +0.7 stop and check in False Color that the label hasn't blown out.",
+    "analogy": "Exposure is like the master brightness control, while the light in the scene is the arrangement of lamps in a room.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "color-management": {
+    "gist": "The system that makes sure colors are translated correctly between spaces: textures, light calculation, the screen and the file.",
+    "deeper": "Color in 3D passes through many conversions. Textures are stored in sRGB, light is calculated in the linear scene space, and the final picture is shown on a monitor and saved to a file. Color management defines every step of this path so that the result is physically correct and looks the same on different devices.\n\nIn Blender, color management is built on OpenColorIO. In the render settings you choose the display device, the view transform (AgX, Filmic, Standard, ACES, Khronos PBR Neutral), the look, exposure and gamma.",
+    "core": "**The color chain in Blender.**\n1. **Input textures**: each with its own color space: sRGB for color, Non-Color for data.\n2. **Working space**: linear, where light is calculated.\n3. **View transform**: converts the huge range of scene brightness into what a screen can display.\n4. **Output**: display or file.\n\n**Important decisions.**\n- **Which view transform**: it strongly affects how colors and highlights look.\n- **File format**: PNG and JPEG save the already transformed image; EXR stores linear data for compositing and color correction.\n- **Wide gamut and HDR**: newer Blender versions support output to HDR monitors and wide color spaces.\n\n**OpenColorIO.** An open color management standard used in film and many programs; its configurations describe all the spaces and transforms.\n\n**For you.** If a render in Blender looks different from another program or the client's website, first check the view transform and the file format.",
+    "example": "A logo's color in the render differs from the brand book. You switch the view transform from AgX to Khronos PBR Neutral, which is meant for accurate color reproduction, and compare again.",
+    "analogy": "Color management is like a translator who translates color from the language of textures to the language of calculations and then to the language of the screen, without losing the meaning.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "color-space": "A color space is a separate “language” of color; color management is the whole system of translations between them."
+    }
+  },
+  "view-transform": {
+    "gist": "A Blender setting that converts scene brightness into an image for the screen. Since Blender 4.0 the default is AgX, which replaced Filmic.",
+    "deeper": "A scene can contain brightness thousands of times greater than a monitor can show. The view transform decides how to compress that range: how to behave in highlights, how contrasty the midtones are, how to desaturate very bright colors.\n\nIn Blender 4.0, AgX replaced Filmic as the default view transform in new files. AgX gives about 16.5 stops of dynamic range and desaturates heavily overexposed colors, like film. Filmic has been declared deprecated.",
+    "core": "**Options in Blender.**\n- **AgX**: the default; photorealistic handling of highlights, bright colors softly roll off into white.\n- **Filmic**: AgX's predecessor, now deprecated.\n- **Standard**: no additional transform; for non-photorealistic graphics and video where the “look” is already defined.\n- **Khronos PBR Neutral**: for accurate color reproduction of materials; designed for product shooting, where the scene is well exposed and bright values are mostly small highlights.\n- **ACES 1.3 and ACES 2.0**: film and TV standards; ACES 2.0 is a more neutral look with a soft roll-off into highlights.\n- **False Color**: a heat map of brightness for exposure control.\n\n**Why it matters.** The same render looks different in AgX and in Standard: Standard is more vivid but clips highlights harshly, AgX is softer but can mute saturated colors.\n\n**As of December 2026.** This list matches the Blender 5.3 manual.\n\n**For you.** For a catalog where a brand color must match a sample, try Khronos PBR Neutral. For atmospheric scenes with bright sources, AgX.",
+    "example": "A red bottle in AgX looks slightly muted. You switch to Khronos PBR Neutral, and the color matches the sample from the brand book.",
+    "analogy": "A view transform is like choosing a film stock for a camera: the scene is the same, but different stocks render light and color differently.",
+    "etymology": "AgX is the chemical notation for silver halide, the basis of photographic film.",
+    "confusedWithNotes": {
+      "tone-mapping": "Tone mapping is the general principle of compressing brightness; a view transform is the specific Blender setting that performs it."
+    }
+  },
+  "aces": {
+    "gist": "The color management standard of the Academy of Motion Picture Arts and Sciences. Used in film and TV so colors match at all stages of production.",
+    "deeper": "ACES was created by the Academy of Motion Picture Arts and Sciences so that material from different cameras, from 3D and from graphics could be brought into a single color space and processed the same way. ACES 1.0 came out in December 2014, ACES 2.0 on April 4, 2025.\n\nFor computer graphics, the important working space is ACEScg, slightly wider than Rec.2020. Light is calculated and colors are mixed in it, while ACES view transforms are used for display on screen.",
+    "core": "**What ACES consists of.**\n- **Working spaces**: ACEScg for graphics and rendering, ACES2065-1 for archive and interchange.\n- **Input transforms**: convert material from cameras and programs into ACES.\n- **Output transforms**: prepare the image for a specific display: monitor, cinema projector, HDR TV.\n\n**Why a visualizer needs it.**\n- Film and large studios often require working in ACES so that 3D matches the shot footage.\n- A wide working space conveys saturated colors better when calculating light.\n\n**ACES in Blender.** Blender's view transforms include ACES 1.3 and ACES 2.0. Full work in ACEScg requires attention to the color spaces of all textures.\n\n**For small projects.** For advertising, social media and catalogs, Blender's standard color management with AgX or Khronos PBR Neutral is enough. ACES is needed when the client's pipeline requires it.\n\n**For you.** If a studio's brief says “ACEScg, EXR”, it means: work and save in the linear ACEScg space, without applying a view transform to the files.",
+    "example": "A studio asks you to deliver renders as EXR in the ACEScg space so the colorist can combine them with shot footage in a shared grade.",
+    "analogy": "ACES is like a single metric system for color in film: all departments measure in the same units.",
+    "etymology": "Academy Color Encoding System.",
+    "confusedWithNotes": {}
+  },
+  "tone-mapping": {
+    "gist": "Compressing the huge brightness range of a scene into the range a screen can show, while keeping detail in highlights and shadows.",
+    "deeper": "The sun in a scene is thousands of times brighter than shadow, and a monitor shows a limited range. If you simply clip everything brighter than white, highlights turn into flat patches and saturated colors into unnatural ones. Tone mapping compresses brightness smoothly, roughly as film or the eye does.\n\nIn Blender tone mapping is performed by view transforms: AgX, Filmic, ACES, Khronos PBR Neutral. Games and engines have their own tone curves, and in photography a similar task is handled by HDR photo processing.",
+    "core": "**What tone mapping does.**\n- **Compresses highlights**: bright areas roll off into white gradually instead of being clipped.\n- **Preserves midtones**: the main part of the picture looks natural.\n- **Manages saturation**: very bright colors desaturate, as on film, instead of turning into garish patches.\n\n**Why a render looks “computer-made” without it.** Sharply clipped highlights and unnaturally saturated glints are typical signs of incorrect brightness handling.\n\n**HDR monitors.** On high-dynamic-range screens more brightness can be shown, and tone mapping works differently. Blender supports HDR output on compatible displays.\n\n**Link to exposure.** First exposure chooses which range of the scene matters, then tone mapping compresses it for the screen.\n\n**For you.** If a product's colors look dull in the render or, on the contrary, unnaturally loud, the cause is often not the material but tone mapping. Compare AgX, Standard and Khronos PBR Neutral on the same scene.",
+    "example": "In a render with a bright window out of frame, Standard gives a white patch with no detail, while AgX preserves the shades of the sky and the frame.",
+    "analogy": "Tone mapping is like retelling a loud concert in a whisper: the volume is lower, but every instrument can be heard.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "exposure": "Exposure shifts overall brightness; tone mapping compresses the brightness range."
+    }
+  },
+  "render-passes": {
+    "gist": "The separate layers a render is split into: color, light, reflections, shadows, depth, normals. Needed for flexible refinement in compositing.",
+    "deeper": "The final frame is the sum of many components: diffuse light, reflections, transparency, emission. A render engine can save each of them as a separate pass. Then in compositing you can strengthen reflections, soften shadows or adjust the color of one object without re-rendering.\n\nBesides light passes there are utility ones: depth, normals, motion vector, object and material masks. AOVs are custom passes into which you can output any data from a shader. Passes are usually saved in a multilayer EXR.",
+    "core": "**Typical passes in Cycles.**\n- **Combined**: the finished picture.\n- **Diffuse, Glossy, Transmission**: separated light components; each has direct and indirect parts and color.\n- **Emission**: glow.\n- **Shadow catcher**: shadows for insertion into a photo.\n- **Z / Depth**: distance to the camera, for DOF and fog in compositing.\n- **Normal, Vector**: for relighting and motion blur.\n- **Denoising data**: data for the denoiser.\n- **Cryptomatte**: masks of objects and materials.\n\n**How to save.** A multilayer EXR stores all passes in one file with high precision: the standard for compositing.\n\n**When it's useful.**\n- The client asks for “a slightly brighter highlight”: you edit one pass.\n- You need to hand material to a compositor or to Nuke, After Effects, DaVinci Resolve.\n- You need to insert a render into a photo or video.\n\n**For you.** For single packshots you can do without passes. For series and projects with revisions, save at least a multilayer EXR with the main passes: it saves re-renders.",
+    "example": "A client asks for brighter reflections on a bottle. You don't re-render the scene but strengthen the Glossy pass in the compositor.",
+    "analogy": "Render passes are like separate tracks in a music recording: you can make the vocals louder without touching the drums.",
+    "etymology": "AOV stands for Arbitrary Output Variables.",
+    "confusedWithNotes": {}
+  },
+  "compositing": {
+    "gist": "Assembling and refining the final image from several layers: render passes, background, effects. Done after rendering.",
+    "deeper": "Compositing is the stage where a picture is assembled from finished layers: a render is placed on a background, glow, blur and color correction are added, and individual objects are adjusted through masks. Blender has a node-based compositor for this, film uses Nuke, motion design uses After Effects, color grading uses DaVinci Resolve.\n\nGood compositing lets you change the result without re-rendering and combine 3D with live footage or AI generation. Another task of compositing is assembling the final frame from several separately rendered parts.",
+    "core": "**Typical operations.**\n- **Overlaying** a render onto a background or photo.\n- **Color correction**: global and by object masks.\n- **Effects**: glow, flares, vignette, grain.\n- **Depth**: fog and blur from a depth map.\n- **Component adjustment**: strengthen reflections, weaken shadows via passes.\n\n**Why EXR is better.** A multilayer EXR with linear data allows heavy edits without banding or loss of detail, unlike an 8-bit PNG.\n\n**Compositing and AI.** A common hybrid process: a 3D render of the product with exact shape and branding plus AI generation of the environment or background. Masks and passes help join them cleanly, and AI relighting helps match the light.\n\n**Link to ComfyUI.** Blender's node compositor is similar in logic to ComfyUI: layers and masks travel along wires through operations.\n\n**For you.** The habit of saving renders with passes and masks makes client revisions cheap: a lot can be fixed in minutes in compositing instead of hours of rendering.",
+    "example": "You render a soda can with a transparent background and a mask, then in compositing place it on an AI-generated beach background and match the color.",
+    "analogy": "Compositing is like assembling a photo collage from separately shot elements, only with exact masks and light.",
+    "etymology": "Composite means “made up of parts”.",
+    "confusedWithNotes": {}
+  },
+  "cryptomatte": {
+    "gist": "A render pass that automatically creates masks for every object and material. It lets you select any item in compositing with one click.",
+    "deeper": "Previously, for each object you needed to adjust in compositing, you had to set up a separate mask by hand. Cryptomatte, developed by the studio Psyop and published as an open standard, encodes object, material and asset identifiers right into the pass. In the compositor you can pick the object you need with an eyedropper and get its clean mask with correct edges, including blur and semi-transparency.\n\nCryptomatte is supported by Blender, Nuke, After Effects via plugins, and many render engines.",
+    "core": null,
+    "example": "A client asks you to change the color of a bottle cap on a finished render. You pick the cap with the Cryptomatte eyedropper in the compositor and recolor it without re-rendering.",
+    "analogy": "Cryptomatte is like a catalog with barcodes of all the items in the frame: scan the one you need and it is selected.",
+    "etymology": "Crypto means “hidden” + matte, a mask in film production.",
+    "confusedWithNotes": {}
+  },
+  "render-farm": {
+    "gist": "Many computers that render animation frames or heavy images together. They can be your own or in the cloud.",
+    "deeper": "An animation of thousands of frames can take weeks to render on one computer. A render farm distributes frames to many machines at once and collects the result. Studios build their own farms, while freelancers more often use pay-as-you-go cloud services or rent GPUs.\n\nFor Blender there is Flamenco, a free, open-source render farm manager used by Blender Studio. It lets you build a farm from several of your own computers. The finished frames are then assembled into video during editing.",
+    "core": "**Options.**\n- **Your own farm**: several computers in the studio and a queue manager such as Flamenco.\n- **Cloud render farms**: you upload a file, the service renders on its machines and sends a bill.\n- **Renting GPUs**: you set up Blender on a pod yourself and render via the command line.\n\n**What matters before submitting.**\n- All textures and assets are packed into the file or kept at relative paths.\n- The Blender and add-on versions match those on the farm.\n- A test render of a few frames before the full queue.\n- Understanding the price: a heavy animation can cost a lot.\n\n**Rendering from the command line.** Blender can render without an interface, which is handy on remote machines and in scripts.\n\n**For you.** For one or two packshots a farm isn't needed. For animations and large series, compare a cloud farm with pod rental: the latter is cheaper but needs setup, the former is simpler but more expensive.",
+    "example": "A 600-frame product animation would take two days to render on a Mac. You rent several pods with GPUs and split the frames between them: done overnight.",
+    "analogy": "A render farm is like a crew instead of a single craftsman: each draws their own part of the frames, and the work goes in parallel.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  }
+}

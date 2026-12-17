@@ -1,0 +1,102 @@
+name: Latent
+
+options:
+  bundleIdPrefix: app.latent
+  deploymentTarget:
+    macOS: "27.0"
+  developmentLanguage: ru
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "27.0"
+    ARCHS: arm64
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_HARDENED_RUNTIME: NO
+    # Free personal team (the same one Wordwalk uses), not a paid account. A stable signature keeps
+    # Keychain access (OpenRouter key) and the sandbox container working across rebuilds.
+    # See PROGRESS.md log 2026-12-14.
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "Apple Development"
+    DEVELOPMENT_TEAM: 4QPQUUL7W2
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+# The only allowed dependency (CLAUDE.md): the official FSRS package, pinned. See PROGRESS.md log.
+packages:
+  FSRS:
+    url: https://github.com/open-spaced-repetition/swift-fsrs
+    exactVersion: 6.0.0
+
+targets:
+  Latent:
+    type: application
+    platform: macOS
+    sources:
+      - path: Latent
+      - path: Resources/Content
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: FSRS
+        product: FSRS
+    info:
+      path: Latent/Info.plist
+      properties:
+        CFBundleDisplayName: Latent
+        CFBundleDevelopmentRegion: ru
+        CFBundleLocalizations: [ru, en]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.education
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "Personal, non-commercial."
+    entitlements:
+      path: Latent/Latent.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.files.user-selected.read-write: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.latent.Latent
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_NAME: Latent
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
+        ENABLE_USER_SELECTED_FILES: readwrite
+        COMBINE_HIDPI_IMAGES: YES
+
+  LatentTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: LatentTests
+    dependencies:
+      - target: Latent
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.latent.LatentTests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Latent:
+    build:
+      targets:
+        Latent: all
+        LatentTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LatentTests
+    archive:
+      config: Release

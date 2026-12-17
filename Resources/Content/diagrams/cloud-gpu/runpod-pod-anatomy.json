@@ -1,0 +1,208 @@
+{
+  "id": "runpod-pod-anatomy",
+  "category": "cloud-gpu",
+  "type": "stack",
+  "title": {
+    "ru": "Анатомия пода: что живёт, а что стирается",
+    "en": "Anatomy of a pod: what survives and what gets wiped"
+  },
+  "caption": {
+    "ru": "Под RunPod сверху вниз: как ты к нему подключаешься, что в контейнере, где лежат данные и какое железо под всем этим.",
+    "en": "A RunPod pod from top to bottom: how you connect, what is in the container, where your data lives and what hardware sits underneath."
+  },
+  "layers": [
+    {
+      "id": "access",
+      "label": {
+        "ru": "Доступ",
+        "en": "Access"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "меню Connect",
+        "en": "the Connect menu"
+      },
+      "children": [
+        {
+          "id": "proxy",
+          "label": {
+            "ru": "HTTP-прокси",
+            "en": "HTTP proxy"
+          },
+          "role": "input",
+          "sublabel": {
+            "ru": "ComfyUI :8188, JupyterLab :8888",
+            "en": "ComfyUI :8188, JupyterLab :8888"
+          },
+          "termId": "proxy-url"
+        },
+        {
+          "id": "sshport",
+          "label": {
+            "ru": "SSH и TCP-порты",
+            "en": "SSH and TCP ports"
+          },
+          "role": "input",
+          "sublabel": {
+            "ru": "публичный IP, свой номер порта",
+            "en": "public IP, its own port number"
+          },
+          "termId": "tcp-port"
+        }
+      ]
+    },
+    {
+      "id": "container",
+      "label": {
+        "ru": "Контейнер из шаблона",
+        "en": "Container from the template"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "Docker-образ: Linux, CUDA, PyTorch, ComfyUI",
+        "en": "Docker image: Linux, CUDA, PyTorch, ComfyUI"
+      },
+      "termId": "pod-template",
+      "children": [
+        {
+          "id": "cdisk",
+          "label": {
+            "ru": "Container disk",
+            "en": "Container disk"
+          },
+          "role": "note",
+          "sublabel": {
+            "ru": "всё вне /workspace, стирается при Stop",
+            "en": "everything outside /workspace, wiped on Stop"
+          },
+          "termId": "container-disk"
+        }
+      ]
+    },
+    {
+      "id": "workspace",
+      "label": {
+        "ru": "/workspace",
+        "en": "/workspace"
+      },
+      "role": "output",
+      "sublabel": {
+        "ru": "модели, воркфлоу, output",
+        "en": "models, workflows, output"
+      },
+      "children": [
+        {
+          "id": "vdisk",
+          "label": {
+            "ru": "Volume disk",
+            "en": "Volume disk"
+          },
+          "role": "output",
+          "sublabel": {
+            "ru": "живёт до Terminate",
+            "en": "lives until Terminate"
+          },
+          "termId": "volume-disk"
+        },
+        {
+          "id": "nvol",
+          "label": {
+            "ru": "или Network volume",
+            "en": "or Network volume"
+          },
+          "role": "output",
+          "sublabel": {
+            "ru": "живёт отдельно от пода",
+            "en": "lives apart from the pod"
+          },
+          "termId": "network-volume"
+        }
+      ]
+    },
+    {
+      "id": "hw",
+      "label": {
+        "ru": "Железо сервера",
+        "en": "Server hardware"
+      },
+      "role": "model",
+      "sublabel": {
+        "ru": "оплачивается, пока под запущен",
+        "en": "billed while the pod runs"
+      },
+      "children": [
+        {
+          "id": "gpu",
+          "label": {
+            "ru": "GPU целиком",
+            "en": "Whole GPU"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "например RTX 4090",
+            "en": "e.g. RTX 4090"
+          },
+          "termId": "gpu"
+        },
+        {
+          "id": "cpuram",
+          "label": {
+            "ru": "vCPU и RAM",
+            "en": "vCPU and RAM"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "доля сервера",
+            "en": "a share of the server"
+          },
+          "termId": "vcpu"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "access",
+        "proxy",
+        "sshport"
+      ],
+      "text": {
+        "ru": "Снаружи под виден через прокси RunPod — ссылки на ComfyUI и JupyterLab — и через TCP-порты для SSH.",
+        "en": "From outside, the pod is reachable through the RunPod proxy — links to ComfyUI and JupyterLab — and through TCP ports for SSH."
+      }
+    },
+    {
+      "highlight": [
+        "container",
+        "cdisk"
+      ],
+      "text": {
+        "ru": "Внутри — контейнер из Docker-образа шаблона. Всё, что лежит вне /workspace, находится на container disk и пропадает после Stop.",
+        "en": "Inside is a container started from the template's Docker image. Everything outside /workspace sits on the container disk and is gone after Stop."
+      }
+    },
+    {
+      "highlight": [
+        "workspace",
+        "vdisk",
+        "nvol"
+      ],
+      "text": {
+        "ru": "/workspace — постоянное хранилище. Volume disk живёт, пока под не удалён; network volume — даже после удаления пода.",
+        "en": "/workspace is persistent storage. A volume disk lives until the pod is deleted; a network volume survives even that."
+      }
+    },
+    {
+      "highlight": [
+        "hw",
+        "gpu",
+        "cpuram"
+      ],
+      "text": {
+        "ru": "Под всем этим — видеокарта целиком и доля процессора и памяти. За них платишь, только пока под запущен.",
+        "en": "Underneath is a whole GPU plus a share of CPU and memory. You pay for them only while the pod is running."
+      }
+    }
+  ]
+}

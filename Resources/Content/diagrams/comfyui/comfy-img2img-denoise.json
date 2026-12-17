@@ -1,0 +1,169 @@
+{
+  "id": "comfy-img2img-denoise",
+  "category": "comfyui",
+  "type": "sequence",
+  "title": {
+    "ru": "Что делает denoise в img2img",
+    "en": "What denoise does in img2img"
+  },
+  "caption": {
+    "ru": "Denoise решает, насколько глубоко зашумить исходник: от лёгкой ретуши до новой картинки. Пороги примерные и зависят от модели.",
+    "en": "Denoise decides how deeply the source is noised: from a light touch-up to a new picture. The thresholds are approximate and depend on the model."
+  },
+  "frames": [
+    {
+      "id": "d02",
+      "label": {
+        "ru": "denoise 0,2",
+        "en": "denoise 0.2"
+      },
+      "text": {
+        "ru": "Шум лёгкий: остаются композиция, цвета, формы и почти все детали. Модель подтягивает резкость и текстуру.",
+        "en": "Light noise: composition, colours, shapes and almost all details stay. The model sharpens and adds texture."
+      },
+      "progress": 0.2,
+      "items": [
+        {
+          "label": {
+            "ru": "Композиция",
+            "en": "Composition"
+          }
+        },
+        {
+          "label": {
+            "ru": "Цвета",
+            "en": "Colours"
+          }
+        },
+        {
+          "label": {
+            "ru": "Детали",
+            "en": "Details"
+          }
+        },
+        {
+          "label": {
+            "ru": "Текстура",
+            "en": "Texture"
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "d04",
+      "label": {
+        "ru": "denoise 0,4",
+        "en": "denoise 0.4"
+      },
+      "text": {
+        "ru": "Мелкие детали стёрты шумом и рисуются заново, крупные формы и цвета сохраняются.",
+        "en": "Small details are erased by the noise and drawn again; large shapes and colours stay."
+      },
+      "progress": 0.4,
+      "items": [
+        {
+          "label": {
+            "ru": "Композиция",
+            "en": "Composition"
+          }
+        },
+        {
+          "label": {
+            "ru": "Цвета",
+            "en": "Colours"
+          }
+        },
+        {
+          "label": {
+            "ru": "Детали",
+            "en": "Details"
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "d06",
+      "label": {
+        "ru": "denoise 0,6",
+        "en": "denoise 0.6"
+      },
+      "text": {
+        "ru": "Остаются общая композиция и пятна цвета. Модель свободно перерисовывает объекты по промпту.",
+        "en": "The overall composition and colour areas stay. The model freely redraws objects to match the prompt."
+      },
+      "progress": 0.6,
+      "items": [
+        {
+          "label": {
+            "ru": "Композиция",
+            "en": "Composition"
+          }
+        },
+        {
+          "label": {
+            "ru": "Цвета",
+            "en": "Colours"
+          },
+          "highlight": true
+        },
+        {
+          "label": {
+            "ru": "Объекты",
+            "en": "Objects"
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "d08",
+      "label": {
+        "ru": "denoise 0,8",
+        "en": "denoise 0.8"
+      },
+      "text": {
+        "ru": "От исходника — только самые общие пятна и расположение. Это почти новая генерация.",
+        "en": "Only the broadest areas and layout remain. This is almost a new generation."
+      },
+      "progress": 0.8,
+      "items": [
+        {
+          "label": {
+            "ru": "Расположение",
+            "en": "Layout"
+          }
+        },
+        {
+          "label": {
+            "ru": "Всё остальное",
+            "en": "Everything else"
+          },
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "d10",
+      "label": {
+        "ru": "denoise 1,0",
+        "en": "denoise 1.0"
+      },
+      "text": {
+        "ru": "Исходник полностью заменён шумом — результат как при генерации с нуля.",
+        "en": "The source is fully replaced by noise; the result is like generating from scratch."
+      },
+      "progress": 1.0,
+      "items": [
+        {
+          "label": {
+            "ru": "Всё заново",
+            "en": "Everything new"
+          },
+          "highlight": true
+        }
+      ]
+    }
+  ]
+}

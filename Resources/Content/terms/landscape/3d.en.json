@@ -1,0 +1,29 @@
+{
+  "meshy": {
+    "gist": "A service that generates 3D models with textures from text and images. As of December 2026: Meshy 7.5 and the Meshy T3 preview with quad topology.",
+    "deeper": "Meshy turns a picture or a description into a textured 3D model. You can download it in common formats for games, rendering and 3D printing. Game developers, 3D artists and anyone who needs rough assets fast use the service.\n\nThe main problem of AI 3D is topology: a mesh of chaotic triangles is hard to animate and edit. So Meshy develops a separate \"smart topology\" line that produces a clean mesh of quadrilaterals. You can then refine the result in Blender or another 3D editor.",
+    "core": "**What Meshy can do.**\n- A 3D model from an image or text.\n- Texturing of ready-made models.\n- Export to common 3D formats.\n- An API for automation.\n\n**As of December 2026.**\n- **Meshy 7.5** is the main generator, rolled out to all users on November 27, 2026.\n- **Meshy T3 Preview** came on December 9, 2026, with \"smart topology\" and a native quad mesh.\n- Earlier versions are Meshy 7 and 7.1.\n\n**Limits of AI 3D.**\n- Small details and thin parts often come out rough.\n- To animate a character you still need to check the mesh and add a rig.\n- The back of the model may not match your expectations if the input is a single image.\n\n**For you.** Meshy is handy for background objects, prototypes and concepts. For the hero objects of a scene, the result is usually refined in Blender: retopology, UV, textures. Before commercial use, check the terms of your plan.",
+    "example": "For a Blender scene you need ten decorative vases. You generate them in Meshy from pictures, import them as GLB and place them around the scene in one evening.",
+    "analogy": "Meshy is a draft sculptor: it quickly shapes the form, and you do the final polish.",
+    "etymology": "From mesh, a polygonal model made of a net of faces.",
+    "confusedWithNotes": {}
+  },
+  "trellis": {
+    "gist": "Microsoft's open model for generating 3D objects from images. TRELLIS.2 with 4 billion parameters came out in December 2025 under the MIT license.",
+    "deeper": "TRELLIS is a Microsoft research model that creates textured 3D objects from an image. The first version came out in late 2024, and TRELLIS.2 with 4 billion parameters followed in December 2025 under the permissive MIT license.\n\nComfy-Org prepared a packaged version for ComfyUI, and the community made compressed GGUF variants. This makes TRELLIS one of the main open options for local 3D, next to Hunyuan3D. To run it you need an NVIDIA graphics card with at least 24 GB of memory and Linux, so on a Mac people run it on a rented pod.",
+    "core": null,
+    "example": "You feed a photo of a sneaker into ComfyUI and run TRELLIS.2. You get a textured 3D model to refine further in Blender.",
+    "analogy": "TRELLIS is an open 3D scanner that needs just one photo.",
+    "etymology": "A trellis is a lattice or frame, usually for climbing plants.",
+    "confusedWithNotes": {}
+  },
+  "rodin": {
+    "gist": "Hyper3D Rodin is a service that generates 3D models from a single image or text, with an API and MCP connection. The current generation is Gen-2.5.",
+    "deeper": "Rodin is the 3D model generator of the Hyper3D platform. From a single image it creates most objects, and extra viewpoints improve the result. Besides image-to-3D and text-to-3D, the platform offers generation of avatars, worlds and HDRIs, a mesh editor and a format converter.\n\nAs of December 2026 the Rodin interface offers the Gen-2.5 generation, with a choice of the generation \"effort\" level. The service has an API and MCP connection, so AI agents can call it.",
+    "core": null,
+    "example": "Through MCP you connect Rodin to your agent and ask it to generate a chair model from a sketch, right from the chat.",
+    "analogy": "Rodin is a sculptor working from a photo: one picture is enough to shape the object.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  }
+}

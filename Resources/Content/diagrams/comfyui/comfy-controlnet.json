@@ -1,0 +1,188 @@
+{
+  "id": "comfy-controlnet",
+  "category": "comfyui",
+  "type": "flow",
+  "title": {
+    "ru": "ControlNet: структура из референса",
+    "en": "ControlNet: structure from a reference"
+  },
+  "caption": {
+    "ru": "Препроцессор извлекает структуру, ControlNet подмешивает её в условие, сэмплер рисует по ней.",
+    "en": "A preprocessor extracts the structure, ControlNet mixes it into the conditioning, and the sampler draws along it."
+  },
+  "nodes": [
+    {
+      "id": "photo",
+      "label": {
+        "ru": "Референс",
+        "en": "Reference"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 0,
+      "sublabel": {
+        "ru": "фото или эскиз",
+        "en": "photo or sketch"
+      },
+      "termId": "load-image"
+    },
+    {
+      "id": "pre",
+      "label": {
+        "ru": "Препроцессор",
+        "en": "Preprocessor"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "Canny · Depth · Pose",
+        "en": "Canny · Depth · Pose"
+      },
+      "termId": "controlnet-preprocessors"
+    },
+    {
+      "id": "cnm",
+      "label": {
+        "ru": "Модель ControlNet",
+        "en": "ControlNet model"
+      },
+      "role": "input",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "под семейство модели",
+        "en": "for the model family"
+      },
+      "termId": "controlnet"
+    },
+    {
+      "id": "prompt",
+      "label": {
+        "ru": "Промпт",
+        "en": "Prompt"
+      },
+      "role": "input",
+      "x": 1,
+      "y": 2,
+      "termId": "clip-text-encode"
+    },
+    {
+      "id": "apply",
+      "label": {
+        "ru": "Apply ControlNet",
+        "en": "Apply ControlNet"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "strength · start · end",
+        "en": "strength · start · end"
+      },
+      "termId": "apply-controlnet"
+    },
+    {
+      "id": "samp",
+      "label": {
+        "ru": "KSampler",
+        "en": "KSampler"
+      },
+      "role": "model",
+      "x": 3,
+      "y": 1,
+      "termId": "ksampler"
+    },
+    {
+      "id": "out",
+      "label": {
+        "ru": "Картинка",
+        "en": "Image"
+      },
+      "role": "output",
+      "x": 4,
+      "y": 1,
+      "sublabel": {
+        "ru": "форма из референса",
+        "en": "shape from the reference"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "photo",
+      "to": "pre",
+      "animated": true
+    },
+    {
+      "from": "pre",
+      "to": "apply",
+      "animated": true,
+      "label": {
+        "ru": "карта",
+        "en": "map"
+      }
+    },
+    {
+      "from": "cnm",
+      "to": "apply",
+      "animated": true
+    },
+    {
+      "from": "prompt",
+      "to": "apply",
+      "animated": true,
+      "label": {
+        "ru": "conditioning",
+        "en": "conditioning"
+      }
+    },
+    {
+      "from": "apply",
+      "to": "samp",
+      "animated": true,
+      "label": {
+        "ru": "positive / negative",
+        "en": "positive / negative"
+      }
+    },
+    {
+      "from": "samp",
+      "to": "out",
+      "animated": true
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "photo",
+        "pre"
+      ],
+      "text": {
+        "ru": "Препроцессор превращает фото в управляющую картинку: контуры, карту глубины или скелет позы.",
+        "en": "The preprocessor turns the photo into a control image: edges, a depth map or a pose skeleton."
+      }
+    },
+    {
+      "highlight": [
+        "cnm",
+        "prompt",
+        "apply"
+      ],
+      "text": {
+        "ru": "Apply ControlNet прикрепляет карту и модель ControlNet к условию промпта. strength и диапазон шагов задают, насколько жёстко.",
+        "en": "Apply ControlNet attaches the map and the ControlNet model to the prompt conditioning. Strength and the step range set how strict it is."
+      }
+    },
+    {
+      "highlight": [
+        "samp",
+        "out"
+      ],
+      "text": {
+        "ru": "На каждом шаге ControlNet подсказывает модели «здесь край, здесь ближе», а стиль и детали задаёт промпт.",
+        "en": "At every step ControlNet tells the model \"an edge is here, this is closer\", while the prompt sets style and details."
+      }
+    }
+  ]
+}

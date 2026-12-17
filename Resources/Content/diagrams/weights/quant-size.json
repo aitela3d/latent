@@ -1,0 +1,40 @@
+{
+  "id": "quant-size",
+  "category": "weights",
+  "type": "compare",
+  "title": { "ru": "Сколько весит модель на 8B параметров", "en": "How much an 8B model weighs" },
+  "caption": {
+    "ru": "Размер ≈ параметры × бит на вес ÷ 8. Реальные файлы немного больше: часть слоёв хранят точнее.",
+    "en": "Size ≈ parameters × bits per weight ÷ 8. Real files are a little larger because some layers are stored at higher precision."
+  },
+  "unit": { "ru": "ГБ", "en": "GB" },
+  "items": [
+    { "id": "fp32", "label": { "ru": "FP32", "en": "FP32" }, "value": 32, "role": "input" },
+    { "id": "fp16", "label": { "ru": "FP16 / BF16", "en": "FP16 / BF16" }, "value": 16, "role": "input" },
+    { "id": "q8", "label": { "ru": "Q8_0", "en": "Q8_0" }, "value": 8.5, "valueLabel": { "ru": "≈ 8,5", "en": "≈ 8.5" }, "role": "model", "termId": "q8-0" },
+    { "id": "q4", "label": { "ru": "Q4_0", "en": "Q4_0" }, "value": 4.5, "valueLabel": { "ru": "≈ 4,5", "en": "≈ 4.5" }, "role": "output" }
+  ],
+  "steps": [
+    {
+      "highlight": ["fp32", "fp16"],
+      "text": {
+        "ru": "FP32 — 4 байта на вес, 32 ГБ. FP16 и BF16 — 2 байта, 16 ГБ. В таком виде модели обычно публикуют.",
+        "en": "FP32 takes 4 bytes per weight: 32 GB. FP16 and BF16 take 2 bytes: 16 GB. Models are usually published like this."
+      }
+    },
+    {
+      "highlight": ["q8"],
+      "text": {
+        "ru": "Q8_0 — 8,5 бита на вес, около 8,5 ГБ. По качеству почти не отличается от FP16.",
+        "en": "Q8_0 uses 8.5 bits per weight: about 8.5 GB. Quality is almost the same as FP16."
+      }
+    },
+    {
+      "highlight": ["q4"],
+      "text": {
+        "ru": "Q4_0 — 4,5 бита на вес, около 4,5 ГБ: примерно в 3,5 раза меньше FP16. Качество уже немного ниже — это плата за размер.",
+        "en": "Q4_0 uses 4.5 bits per weight: about 4.5 GB, roughly 3.5 times smaller than FP16. Quality is a little lower — that is the price of the size."
+      }
+    }
+  ]
+}

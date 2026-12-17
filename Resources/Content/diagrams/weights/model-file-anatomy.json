@@ -1,0 +1,186 @@
+{
+  "id": "model-file-anatomy",
+  "category": "weights",
+  "type": "stack",
+  "title": {
+    "ru": "Что лежит в репозитории модели",
+    "en": "What's inside a model repository"
+  },
+  "caption": {
+    "ru": "Репозиторий Qwen/Qwen3-8B на Hugging Face: веса разбиты на 5 шардов, рядом — архитектура, токенизатор, карточка и лицензия.",
+    "en": "The Qwen/Qwen3-8B repository on Hugging Face: the weights are split into 5 shards, next to the architecture, tokenizer, model card and licence."
+  },
+  "layers": [
+    {
+      "id": "weights",
+      "label": {
+        "ru": "Веса",
+        "en": "Weights"
+      },
+      "role": "model",
+      "sublabel": {
+        "ru": "safetensors, около 16 ГБ в BF16",
+        "en": "safetensors, about 16 GB in BF16"
+      },
+      "termId": "safetensors",
+      "children": [
+        {
+          "id": "shard1",
+          "label": {
+            "ru": "00001-of-00005",
+            "en": "00001-of-00005"
+          },
+          "role": "model",
+          "termId": "sharded-files"
+        },
+        {
+          "id": "shardn",
+          "label": {
+            "ru": "… 00005",
+            "en": "… 00005"
+          },
+          "role": "model",
+          "termId": "sharded-files"
+        },
+        {
+          "id": "index",
+          "label": {
+            "ru": "index.json",
+            "en": "index.json"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "какой тензор где",
+            "en": "which tensor is where"
+          },
+          "termId": "sharded-files"
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "label": {
+        "ru": "config.json",
+        "en": "config.json"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "слои, головы, словарь, контекст",
+        "en": "layers, heads, vocabulary, context"
+      },
+      "termId": "config-json"
+    },
+    {
+      "id": "gen",
+      "label": {
+        "ru": "generation_config.json",
+        "en": "generation_config.json"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "настройки генерации по умолчанию",
+        "en": "default generation settings"
+      },
+      "termId": "config-json"
+    },
+    {
+      "id": "tok",
+      "label": {
+        "ru": "Токенизатор",
+        "en": "Tokenizer"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "tokenizer.json, vocab.json, merges.txt",
+        "en": "tokenizer.json, vocab.json, merges.txt"
+      },
+      "termId": "config-json"
+    },
+    {
+      "id": "readme",
+      "label": {
+        "ru": "README.md",
+        "en": "README.md"
+      },
+      "role": "output",
+      "sublabel": {
+        "ru": "карточка модели",
+        "en": "the model card"
+      },
+      "termId": "model-card"
+    },
+    {
+      "id": "license",
+      "label": {
+        "ru": "LICENSE",
+        "en": "LICENSE"
+      },
+      "role": "note",
+      "sublabel": {
+        "ru": "что можно делать с моделью",
+        "en": "what you may do with the model"
+      },
+      "termId": "model-license"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "weights",
+        "shard1",
+        "shardn"
+      ],
+      "text": {
+        "ru": "Главное — веса. Большие модели режут на шарды по несколько гигабайт: у Qwen3-8B их пять.",
+        "en": "The main part is the weights. Large models are cut into shards of a few gigabytes each: Qwen3-8B has five."
+      }
+    },
+    {
+      "highlight": [
+        "index"
+      ],
+      "text": {
+        "ru": "model.safetensors.index.json — оглавление: в каком шарде лежит каждый тензор. Программа читает его первым.",
+        "en": "model.safetensors.index.json is the table of contents: which shard holds each tensor. Software reads it first."
+      }
+    },
+    {
+      "highlight": [
+        "config",
+        "gen"
+      ],
+      "text": {
+        "ru": "config.json описывает архитектуру: сколько слоёв и голов внимания, размер словаря, длину контекста. Без него веса — просто набор чисел. generation_config.json хранит настройки генерации по умолчанию.",
+        "en": "config.json describes the architecture: how many layers and attention heads, the vocabulary size, the context length. Without it the weights are just a pile of numbers. generation_config.json holds the default generation settings."
+      }
+    },
+    {
+      "highlight": [
+        "tok"
+      ],
+      "text": {
+        "ru": "Токенизатор превращает текст в номера токенов и обратно. В tokenizer_config.json обычно лежит и шаблон чата.",
+        "en": "The tokenizer turns text into token numbers and back. tokenizer_config.json usually also holds the chat template."
+      }
+    },
+    {
+      "highlight": [
+        "readme",
+        "license"
+      ],
+      "text": {
+        "ru": "README.md — карточка модели: для чего она, как запускать, результаты тестов. LICENSE — условия: можно ли, например, использовать модель в коммерческом проекте.",
+        "en": "README.md is the model card: what the model is for, how to run it, benchmark results. LICENSE sets the terms, for example whether you may use the model commercially."
+      }
+    },
+    {
+      "highlight": [
+        "weights"
+      ],
+      "text": {
+        "ru": "GGUF устроен иначе: веса, архитектура и токенизатор упакованы в один файл. Поэтому для llama.cpp и Ollama хватает одного .gguf.",
+        "en": "GGUF works differently: the weights, architecture and tokenizer are packed into one file. That is why llama.cpp and Ollama need just a single .gguf."
+      }
+    }
+  ]
+}

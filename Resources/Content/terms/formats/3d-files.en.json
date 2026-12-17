@@ -1,0 +1,86 @@
+{
+  "obj": {
+    "gist": "A simple text format for 3D models: vertices, polygons, UV maps and normals. Materials live in a separate .mtl file. Almost any 3D program can open it.",
+    "deeper": "Wavefront invented OBJ in the 1980s for its own rendering system, and the format has since become a common language of 3D. Inside it is plain text: `v` lines hold vertex coordinates, `vt` lines hold UV coordinates, and `f` lines hold faces. Colors and textures are described next to it in a .mtl file, and the texture images are stored separately.\n\nOBJ stores only static geometry: no animation, no skeleton, no cameras, no lights. In return, it almost never fails when you move a model between programs.",
+    "core": "**When to choose OBJ.**\n- Moving a static model between programs: from a 3D generator into Blender, or from Blender into a printing or rendering program.\n- Simple objects without animation, when predictability matters.\n\n**Pitfalls.**\n- A forgotten .mtl and textures. If you send only the .obj, the recipient sees a gray model. Send the whole folder or an archive.\n- Absolute texture paths inside the .mtl: they do not exist on someone else's computer. It is better to keep the textures next to the file and use relative paths.\n- Scale and axes. OBJ does not store units of measurement, and programs disagree about which axis points up. A model can arrive 100 times larger or lying on its side.\n- PBR materials are described poorly in .mtl: roughness and metalness are often lost. glTF is better for those.\n\n**OBJ and neural networks.** Image-to-3D generators often give you both OBJ and GLB. If you need textures and materials in one file, take GLB; if you only need geometry to refine, OBJ will do.",
+    "example": "You generated a sneaker model from a photo and downloaded the OBJ with its texture. In Blender you import the file via File → Import → Wavefront, and the model appears together with its texture image.",
+    "analogy": "OBJ is a drawing of points and lines on tracing paper, with the colors in a separate note. Any craftsman can read it, but the note is easy to lose.",
+    "etymology": "OBJ is short for \"object\".",
+    "confusedWithNotes": {
+      "fbx": "OBJ is static geometry only; FBX also stores animation, skeletons, cameras and lights."
+    }
+  },
+  "fbx": {
+    "gist": "Autodesk's proprietary format for exchanging 3D scenes together with animation, skeletons, cameras and lights. The de facto standard for game engines and character animation.",
+    "deeper": "FBX can do what OBJ cannot: it stores animation, a character's bones, the binding of a model to its skeleton, morph targets for facial expressions, cameras and light sources. That is why characters are moved between Maya, 3ds Max, Blender, Unity and Unreal Engine through FBX.\n\nThe format belongs to Autodesk and is not officially documented: you are expected to work with it through the FBX SDK. Other programs had to figure it out on their own, so importing and exporting FBX in Blender sometimes brings surprises with scale, materials and bone orientation.",
+    "core": "**When to choose FBX.**\n- Animated characters and rigs for Unity or Unreal Engine.\n- Exchange with Autodesk programs: Maya, 3ds Max, MotionBuilder.\n- Animation from motion-capture services and libraries such as Mixamo.\n\n**When something else is better.**\n- A static model for the web, AR or a neural-network pipeline: glTF or GLB.\n- Large scenes and exchange between studios: USD.\n- Baked simulation animation: Alembic.\n\n**Typical problems.**\n- The model is 100 times larger or smaller: programs understand units differently. Check the scale when you export.\n- Lost textures: use the embed-media option on export, or hand over the texture folder yourself.\n- You almost always have to tweak the materials afterward, because FBX handles modern PBR shaders poorly.\n\n**FBX and neural networks.** 3D generators usually give you GLB or OBJ, while automatic rigging and character animation services often output FBX, which you then import into Blender or a game engine.",
+    "example": "You downloaded a running animation from Mixamo as FBX, applied it to your character in Blender, and then exported to FBX again for Unreal Engine.",
+    "analogy": "FBX is a branded shipping container for a whole film set: the scenery and the actors with their movements. But one manufacturer holds the key to it.",
+    "etymology": "The name comes from Filmbox, a program by Kaydara that Autodesk later bought.",
+    "confusedWithNotes": {
+      "obj": "OBJ is simple static geometry; FBX is a scene with animation and a skeleton."
+    }
+  },
+  "gltf": {
+    "gist": "An open 3D model format for the web, AR and apps, often called the \"JPEG of 3D\". GLB packs the model, PBR materials and textures into one file. 3D-generating neural networks often output it.",
+    "deeper": "glTF was created by the Khronos Group, the consortium that is also behind OpenGL and Vulkan. The format is designed for delivering finished models: it loads fast, it is compact, and it is understood the same way in a browser, a game engine and a 3D program.\n\nThere are two variants. .gltf is a scene description in JSON plus separate files for geometry and textures. .glb is the same thing packed into a single binary file, which is easier to pass around. Image-to-3D generators usually give you the result as GLB.",
+    "core": "**What glTF stores well.**\n- Geometry, UVs and PBR materials in the metallic-roughness scheme, so the model looks the same in different programs.\n- Animation, skeletons and morph targets.\n- Extensions: for example, KHR_gaussian_splatting, an extension for Gaussian splats ratified by Khronos.\n\n**What glTF does not do.** It is a delivery format, not a working file: Blender's complex procedural shaders, modifiers and render settings are baked or lost on export.\n\n**Where you will meet it.**\n- Results from image-to-3D models.\n- 3D models on websites, in product configurators and on model marketplaces.\n- Moving models into Blender: File → Import → glTF 2.0.\n\n**glTF and Apple.** iPhone and Mac use USDZ for AR. A GLB model has to be converted to USDZ first to show it in AR Quick Look, for example by importing it into Blender and exporting it as USDZ.\n\n**To check a model**, use an online glTF viewer or Blender itself.",
+    "example": "In ComfyUI you generate a 3D model of a mug from a photo and get mug.glb. You import it into Blender, place it in a lit scene and render your packaging.",
+    "analogy": "glTF is the PDF of 3D: it opens everywhere and looks the same, but it is a finished, ready-to-show result, not a working file with all its layers.",
+    "etymology": "GL Transmission Format. GL refers to graphics APIs such as OpenGL and WebGL. GLB stands for binary glTF, the binary variant.",
+    "confusedWithNotes": {
+      "usd": "glTF is a compact format for delivering finished models; USD is a system for assembling large scenes from layers."
+    }
+  },
+  "usd": {
+    "gist": "Pixar's open system for describing 3D scenes: a scene is assembled from layers that different people edit independently. USDZ is its packed variant for AR on iPhone, iPad and Vision Pro.",
+    "deeper": "Pixar created USD so that hundreds of artists could work on one scene of an animated film at the same time: the modeler edits their layer, the animator theirs, the lighting artist theirs, and the result is assembled automatically. In 2023, Pixar, Adobe, Apple, Autodesk and NVIDIA founded the AOUSD alliance to develop the OpenUSD standard.\n\nUSDZ is a single uncompressed ZIP archive containing a USD scene and its textures. On Apple devices AR Quick Look displays it: in Safari, Messages and Mail you can place the model on your table through the camera.",
+    "core": "**File variants.**\n- .usd is the generic extension, with text or binary data inside.\n- .usda is the text variant, which you can read with your own eyes.\n- .usdc is the compact binary variant.\n- .usdz is the packed archive for sharing and AR.\n\n**The main idea is composition.** A scene references other files and layers changes on top of them without touching the originals. Change the model of a chair and it updates in every scene that uses that chair.\n\n**Where you will meet USD.**\n- Blender, Houdini, Maya and NVIDIA Omniverse can import and export USD.\n- Product visualization for websites and AR on Apple devices, through USDZ.\n- Studio pipelines and robotics simulations.\n\n**USD or glTF.** For a single model on a website or in AR, use glTF or USDZ. For a complex scene that different programs and people work on, use USD.\n\n**How to open USDZ on a Mac.** Just select the file and press Space: Quick Look shows the model in 3D and lets you rotate it.",
+    "example": "You make a 3D model of a sneaker for an online store: you export USDZ, and a customer on an iPhone places the sneaker on the floor of their room straight from Safari.",
+    "analogy": "USD is transparent sheets of tracing paper laid on top of each other: furniture on one, lighting on another, the director's changes on a third. Change one sheet and the others are unaffected.",
+    "etymology": "Universal Scene Description. The Z in USDZ comes from zip, the archive.",
+    "confusedWithNotes": {
+      "gltf": "glTF is for delivering a finished model; USD is for assembling scenes and collaborating on them."
+    }
+  },
+  "stl": {
+    "gist": "A format for 3D printing: only the model's surface made of triangles, with no color, textures or units of measurement. All slicer programs accept it.",
+    "deeper": "3D Systems defined STL in 1988 for the first 3D printers. A model in it is a set of triangles covering the surface. Nothing more: no color, no materials, and no information on whether the units are millimeters or inches.\n\nThat is why STL is ideal for single-color printing and poor for everything else. For multicolor printing, people use 3MF. Before printing, the model must be closed, with no holes, or the slicer will not know where the inside is.",
+    "core": null,
+    "example": "You generated a character figurine from an image, exported it from Blender to STL and loaded it into a slicer to print on a 3D printer.",
+    "analogy": "STL is a plaster cast: the shape is conveyed exactly, but there is no color or labeling on it.",
+    "etymology": "From stereolithography, one of the first 3D printing technologies.",
+    "confusedWithNotes": {}
+  },
+  "blend-file": {
+    "gist": "Blender's working file: the whole scene with models, materials, modifiers, animation, cameras and render settings. External textures are stored separately by default.",
+    "deeper": "A .blend stores the whole project exactly as you left it: modifiers not applied, material nodes in place, and every setting can be revisited. It is a working file, not an exchange format: other programs barely read it, so you export glTF, FBX, OBJ or USD for them.\n\nTextures and HDRIs are usually linked as files on disk. If you move a .blend to another computer without them, the materials turn pink: that is how Blender shows missing images.",
+    "core": "**How not to lose textures.**\n- File → External Data → Pack Resources: the images are embedded right into the .blend. The file grows, but it becomes self-contained.\n- Or keep the textures in the project folder and use relative paths: File → External Data → Make Paths Relative.\n- To find lost ones: File → External Data → Find Missing Files.\n\n**Backups.** When you save, Blender keeps the previous version next to it with the extension .blend1. If a save ruined the scene, rename .blend1 to .blend.\n\n**Versions.** New versions of Blender open old files. Backward compatibility is worse: a file from a recent version may open in an older one without the new features or with errors.\n\n**Security.** A .blend can embed Python scripts. That is why Blender does not run them automatically by default; do not enable auto-run for files from unfamiliar sources.\n\n**Exchange with other programs.** For Unreal, Unity, websites and neural-network pipelines, export the scene to glTF, FBX or USD, and keep the .blend as the source.",
+    "example": "You are sending a packaging scene to a colleague. Before that you pack the resources, and all the textures are in place on their side, with no pink materials.",
+    "analogy": ".blend is the artist's whole workshop, with the tools on the table and the drafts. An export to glTF is the finished sculpture you can take to an exhibition.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "gltf": ".blend is a working project with the full history of its settings; glTF is an export of the finished result."
+    }
+  },
+  "alembic": {
+    "gist": "A baked-animation format: the geometry is saved for every frame. It is how simulations of cloth and liquids, and complex animations, are passed between programs without rigs or settings.",
+    "deeper": "Alembic was created by Sony Pictures Imageworks and Industrial Light & Magic for film production. Instead of a skeleton and animation rules, it stores the finished result: the position of every vertex in every frame. This is called a geometry cache.\n\nThat gives it strengths and weaknesses. Any complex animation, such as cloth, hair or destruction, can be moved to another program and it will look exactly the same. But you can no longer adjust the motion: there are no control rigs in the file, and the files can be very heavy.",
+    "core": null,
+    "example": "You simulate a silk scarf falling onto a perfume bottle in Blender and export to Alembic, to render the scene in another program with the same cloth motion.",
+    "analogy": "Alembic is frame-by-frame filming of a clay animation: every position is captured, but the puppeteer with the strings is not in the box.",
+    "etymology": "An alembic is a still, a distilling vessel used by alchemists.",
+    "confusedWithNotes": {
+      "fbx": "FBX passes animation through a skeleton and keys that you can edit; Alembic passes the finished geometry of every frame."
+    }
+  },
+  "ply": {
+    "gist": "A format for point clouds and scans: it stores vertices with color and any extra properties. Gaussian splats, realistic 3D scenes made from photos, are usually distributed in it.",
+    "deeper": "PLY was created at Stanford, which is why it is also called the Stanford Triangle Format. It stores vertices and faces, but most importantly it lets you attach any properties to each point: color, normal, transparency, size.\n\nThat is exactly what made PLY the format of Gaussian splats: each point of the scene is a small colored blurry blob with its own parameters. Trained splats are often published as .ply, and for the web, compact formats such as SPZ and a glTF extension for splats have appeared.",
+    "core": null,
+    "example": "You filmed a product from all sides on your phone, trained a Gaussian splat and got a scene.ply of hundreds of megabytes. Special splat viewers open it.",
+    "analogy": "An ordinary model is a frame covered with fabric. A point cloud in PLY is a sculpture made of thousands of colored beads hanging in the air.",
+    "etymology": "Polygon File Format. Stanford is for where it was created, Stanford University.",
+    "confusedWithNotes": {}
+  }
+}

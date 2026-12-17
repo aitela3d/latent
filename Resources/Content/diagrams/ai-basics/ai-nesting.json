@@ -1,0 +1,171 @@
+{
+  "id": "ai-nesting",
+  "category": "ai-basics",
+  "type": "stack",
+  "title": {
+    "ru": "ИИ, ML, глубокое обучение: что во что вложено",
+    "en": "AI, ML, deep learning: what sits inside what"
+  },
+  "caption": {
+    "ru": "Знак ⊂ значит «входит в»: каждый следующий уровень — частный случай предыдущего.",
+    "en": "The ⊂ sign means \"is part of\": each level is a special case of the one above it."
+  },
+  "layers": [
+    {
+      "id": "ai",
+      "label": {
+        "ru": "Искусственный интеллект",
+        "en": "Artificial intelligence"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "любые системы для «умных» задач",
+        "en": "any system for \"smart\" tasks"
+      },
+      "termId": "ai",
+      "children": [
+        {
+          "id": "rules",
+          "label": {
+            "ru": "Правила и перебор",
+            "en": "Rules and search"
+          },
+          "role": "note",
+          "sublabel": {
+            "ru": "написаны людьми",
+            "en": "written by people"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "label": {
+        "ru": "⊂ Машинное обучение",
+        "en": "⊂ Machine learning"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "часть ИИ: правила из данных",
+        "en": "part of AI: rules learned from data"
+      },
+      "termId": "machine-learning",
+      "children": [
+        {
+          "id": "classic",
+          "label": {
+            "ru": "Классическое ML",
+            "en": "Classic ML"
+          },
+          "role": "note",
+          "sublabel": {
+            "ru": "деревья решений, регрессия",
+            "en": "decision trees, regression"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dl",
+      "label": {
+        "ru": "⊂ Глубокое обучение",
+        "en": "⊂ Deep learning"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "часть ML: многослойные нейросети",
+        "en": "part of ML: multi-layer neural networks"
+      },
+      "termId": "deep-learning"
+    },
+    {
+      "id": "gen",
+      "label": {
+        "ru": "⊂ Генеративные модели",
+        "en": "⊂ Generative models"
+      },
+      "role": "model",
+      "sublabel": {
+        "ru": "часть глубокого обучения",
+        "en": "part of deep learning"
+      },
+      "children": [
+        {
+          "id": "llm",
+          "label": {
+            "ru": "LLM",
+            "en": "LLMs"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "Claude, Qwen",
+            "en": "Claude, Qwen"
+          },
+          "termId": "llm"
+        },
+        {
+          "id": "diff",
+          "label": {
+            "ru": "Диффузия",
+            "en": "Diffusion"
+          },
+          "role": "model",
+          "sublabel": {
+            "ru": "FLUX, Wan",
+            "en": "FLUX, Wan"
+          },
+          "termId": "diffusion-model"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "ai"
+      ],
+      "text": {
+        "ru": "ИИ — самое широкое понятие: любая программа, которая решает задачи, требующие «ума».",
+        "en": "AI is the broadest idea: any program that solves tasks that seem to need \"intelligence\"."
+      }
+    },
+    {
+      "highlight": [
+        "rules"
+      ],
+      "text": {
+        "ru": "Ранний ИИ — правила и перебор вариантов, написанные людьми. Такая система ничему не учится сама.",
+        "en": "Early AI meant rules and search written by people. Such a system learns nothing by itself."
+      }
+    },
+    {
+      "highlight": [
+        "ml"
+      ],
+      "text": {
+        "ru": "Машинное обучение — ИИ, который выводит правила из данных, а не получает их от программиста.",
+        "en": "Machine learning is AI that derives its rules from data instead of getting them from a programmer."
+      }
+    },
+    {
+      "highlight": [
+        "dl"
+      ],
+      "text": {
+        "ru": "Глубокое обучение — машинное обучение на многослойных нейросетях. Именно оно дало прорыв в картинках, речи и тексте.",
+        "en": "Deep learning is machine learning with multi-layer neural networks. It is what brought the breakthroughs in images, speech and text."
+      }
+    },
+    {
+      "highlight": [
+        "gen",
+        "llm",
+        "diff"
+      ],
+      "text": {
+        "ru": "LLM и диффузионные модели — это глубокое обучение. Поэтому всё про обучение нейросетей относится и к ним.",
+        "en": "LLMs and diffusion models are deep learning. So everything about training neural networks applies to them too."
+      }
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "id": "gen-types-map",
+  "category": "comfyui",
+  "type": "matrix",
+  "title": {
+    "ru": "Карта видов генерации",
+    "en": "Map of generation types"
+  },
+  "caption": {
+    "ru": "Строка — что подаёшь на вход, столбец — что получаешь. Названия задач складываются из первых букв: T2V = text-to-video.",
+    "en": "The row is what you put in, the column is what you get. Task names are built from the first letters: T2V = text-to-video."
+  },
+  "rows": [
+    {
+      "id": "text",
+      "label": {
+        "ru": "Текст",
+        "en": "Text"
+      }
+    },
+    {
+      "id": "image",
+      "label": {
+        "ru": "Картинка",
+        "en": "Image"
+      }
+    },
+    {
+      "id": "video",
+      "label": {
+        "ru": "Видео",
+        "en": "Video"
+      }
+    },
+    {
+      "id": "audio",
+      "label": {
+        "ru": "Звук",
+        "en": "Audio"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "id": "c-image",
+      "label": {
+        "ru": "Картинка",
+        "en": "Image"
+      }
+    },
+    {
+      "id": "c-video",
+      "label": {
+        "ru": "Видео",
+        "en": "Video"
+      }
+    },
+    {
+      "id": "c-audio",
+      "label": {
+        "ru": "Звук / речь",
+        "en": "Audio / speech"
+      }
+    },
+    {
+      "id": "c-3d",
+      "label": {
+        "ru": "3D",
+        "en": "3D"
+      }
+    },
+    {
+      "id": "c-text",
+      "label": {
+        "ru": "Текст",
+        "en": "Text"
+      }
+    }
+  ],
+  "cells": [
+    {
+      "row": "text",
+      "column": "c-image",
+      "mark": "yes",
+      "termId": "t2i",
+      "label": {
+        "ru": "T2I",
+        "en": "T2I"
+      }
+    },
+    {
+      "row": "text",
+      "column": "c-video",
+      "mark": "yes",
+      "termId": "t2v",
+      "label": {
+        "ru": "T2V",
+        "en": "T2V"
+      }
+    },
+    {
+      "row": "text",
+      "column": "c-audio",
+      "mark": "yes",
+      "termId": "tts",
+      "label": {
+        "ru": "TTS · музыка",
+        "en": "TTS · music"
+      }
+    },
+    {
+      "row": "image",
+      "column": "c-image",
+      "mark": "yes",
+      "termId": "i2i",
+      "label": {
+        "ru": "I2I · edit",
+        "en": "I2I · edit"
+      }
+    },
+    {
+      "row": "image",
+      "column": "c-video",
+      "mark": "yes",
+      "termId": "i2v",
+      "label": {
+        "ru": "I2V",
+        "en": "I2V"
+      }
+    },
+    {
+      "row": "image",
+      "column": "c-3d",
+      "mark": "yes",
+      "termId": "image-to-3d",
+      "label": {
+        "ru": "Image→3D",
+        "en": "Image→3D"
+      }
+    },
+    {
+      "row": "video",
+      "column": "c-video",
+      "mark": "yes",
+      "termId": "v2v",
+      "label": {
+        "ru": "V2V",
+        "en": "V2V"
+      }
+    },
+    {
+      "row": "video",
+      "column": "c-audio",
+      "mark": "yes",
+      "termId": "v2a",
+      "label": {
+        "ru": "V2A",
+        "en": "V2A"
+      }
+    },
+    {
+      "row": "audio",
+      "column": "c-video",
+      "mark": "yes",
+      "termId": "s2v",
+      "label": {
+        "ru": "S2V · lip-sync",
+        "en": "S2V · lip-sync"
+      }
+    },
+    {
+      "row": "audio",
+      "column": "c-text",
+      "mark": "yes",
+      "termId": "stt",
+      "label": {
+        "ru": "STT",
+        "en": "STT"
+      }
+    },
+    {
+      "row": "audio",
+      "column": "c-audio",
+      "mark": "yes",
+      "termId": "voice-cloning",
+      "label": {
+        "ru": "Клон голоса",
+        "en": "Voice clone"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "text"
+      ],
+      "text": {
+        "ru": "Из текста делают картинки, видео, речь и музыку — это самые известные задачи.",
+        "en": "Text becomes images, video, speech and music: the best-known tasks."
+      }
+    },
+    {
+      "highlight": [
+        "image"
+      ],
+      "text": {
+        "ru": "Картинка на входе: редактирование, оживление в видео, превращение в 3D-модель.",
+        "en": "An image as input: editing, bringing it to life as video, turning it into a 3D model."
+      }
+    },
+    {
+      "highlight": [
+        "video",
+        "audio"
+      ],
+      "text": {
+        "ru": "Видео и звук на входе: перерисовка ролика, озвучка, синхронизация губ, распознавание речи.",
+        "en": "Video and audio as input: restyling a clip, adding sound, lip-sync, speech recognition."
+      }
+    }
+  ]
+}

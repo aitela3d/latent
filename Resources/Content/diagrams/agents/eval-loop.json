@@ -1,0 +1,182 @@
+{
+  "id": "eval-loop",
+  "category": "agents",
+  "type": "flow",
+  "title": {
+    "ru": "Цикл evals",
+    "en": "The eval loop"
+  },
+  "caption": {
+    "ru": "Измерить, изменить одну вещь, измерить снова — и сравнить с точкой отсчёта.",
+    "en": "Measure, change one thing, measure again, and compare with the baseline."
+  },
+  "nodes": [
+    {
+      "id": "set",
+      "label": {
+        "ru": "Эталонный набор",
+        "en": "Golden set"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 1,
+      "sublabel": {
+        "ru": "реальные задачи и ответы",
+        "en": "real tasks and answers"
+      },
+      "termId": "golden-set"
+    },
+    {
+      "id": "run",
+      "label": {
+        "ru": "Прогон",
+        "en": "Run"
+      },
+      "role": "model",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "система отвечает на каждую задачу",
+        "en": "the system answers each task"
+      },
+      "termId": "eval"
+    },
+    {
+      "id": "grade",
+      "label": {
+        "ru": "Оценка",
+        "en": "Grading"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "тесты, судья, люди",
+        "en": "tests, a judge, people"
+      },
+      "termId": "llm-as-judge"
+    },
+    {
+      "id": "metric",
+      "label": {
+        "ru": "Метрики",
+        "en": "Metrics"
+      },
+      "role": "output",
+      "x": 3,
+      "y": 1,
+      "sublabel": {
+        "ru": "pass rate, баллы, цена",
+        "en": "pass rate, scores, cost"
+      },
+      "termId": "pass-rate"
+    },
+    {
+      "id": "base",
+      "label": {
+        "ru": "Сравнение с baseline",
+        "en": "Compare with baseline"
+      },
+      "role": "note",
+      "x": 3,
+      "y": 0,
+      "termId": "baseline"
+    },
+    {
+      "id": "change",
+      "label": {
+        "ru": "Изменение",
+        "en": "Change"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 2,
+      "sublabel": {
+        "ru": "промпт, модель, инструменты",
+        "en": "prompt, model, tools"
+      },
+      "termId": "eval-regression"
+    }
+  ],
+  "edges": [
+    {
+      "from": "set",
+      "to": "run",
+      "animated": true
+    },
+    {
+      "from": "run",
+      "to": "grade",
+      "animated": true
+    },
+    {
+      "from": "grade",
+      "to": "metric",
+      "animated": true
+    },
+    {
+      "from": "metric",
+      "to": "base",
+      "animated": false
+    },
+    {
+      "from": "metric",
+      "to": "change",
+      "animated": true,
+      "label": {
+        "ru": "что улучшить",
+        "en": "what to improve"
+      }
+    },
+    {
+      "from": "change",
+      "to": "run",
+      "animated": true,
+      "label": {
+        "ru": "снова",
+        "en": "again"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "set"
+      ],
+      "text": {
+        "ru": "Всё начинается с набора реальных задач с правильными ответами или критериями.",
+        "en": "It all starts with a set of real tasks with correct answers or criteria."
+      }
+    },
+    {
+      "highlight": [
+        "run",
+        "grade"
+      ],
+      "text": {
+        "ru": "Система отвечает на каждую задачу, а проверка превращает ответы в оценки: тесты, модель-судья по рубрике или люди.",
+        "en": "The system answers every task, and grading turns the answers into scores: tests, a model judge with a rubric, or people."
+      }
+    },
+    {
+      "highlight": [
+        "metric",
+        "base"
+      ],
+      "text": {
+        "ru": "Метрики сравнивают с точкой отсчёта: без baseline непонятно, хорош ли результат.",
+        "en": "The metrics are compared with the baseline: without one you cannot tell whether a result is good."
+      }
+    },
+    {
+      "highlight": [
+        "change",
+        "run"
+      ],
+      "text": {
+        "ru": "Меняют одну вещь — промпт, модель или инструменты — и прогоняют снова, следя, чтобы старое не сломалось.",
+        "en": "Change one thing (the prompt, the model or the tools) and run again, making sure nothing old breaks."
+      }
+    }
+  ]
+}

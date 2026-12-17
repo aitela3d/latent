@@ -1,0 +1,33 @@
+{
+  "elevenlabs": {
+    "gist": "A company and service for speech synthesis: text-to-speech, voice cloning, dubbing, sound effects and music. Its flagship speech model as of December 2026 is Eleven v4.",
+    "deeper": "ElevenLabs is one of the leaders in speech synthesis. The service turns text into expressive speech in many languages, clones voices from a sample, translates video while keeping the voice and intonation, and generates sound effects and music. All of this is available on the website and through the API, and voice agents work in real time.\n\nThe models are closed. You can only clone a voice you have the rights to. People use the service for audiobooks, podcasts, ads and voice assistants.",
+    "core": "**Speech models as of December 2026.**\n- **Eleven v4** is the most emotional and highest-quality one.\n- **Eleven v4 Turbo** gives emotional speech in real time.\n- **Eleven v3** and **v3 Conversational** give expressive speech and dialogues.\n- **Multilingual v2** gives stable multilingual speech.\n- **Flash v2.5** is fast and inexpensive.\n- **Eleven Realtime** is for voice agents.\n\n**Other tools.**\n- Voice cloning and voice design.\n- Dubbing video into other languages, with the new Dubbing v2.\n- Isolating a voice from noise.\n- Sound effects and Eleven Music.\n\n**For you.** ElevenLabs covers the voice-over for clips made in video models: narration, a character's voice, sounds. For open and local alternatives, look at the open TTS models in ComfyUI.\n\n**Ethics.** Do not clone other people's voices without written consent. That is both the service's rules and the law in many countries. Before publishing, check whether your plan allows commercial use.",
+    "example": "For a silent ad clip, you generate the narration in Eleven v4, pick the timbre and add sound effects from the same service.",
+    "analogy": "ElevenLabs is a recording studio with an endless catalog of voice actors, ready to work at any time.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "suno": {
+    "gist": "A service that generates songs with vocals from a text description. As of December 2026: models v6 and v6.1 and the browser-based Suno Studio.",
+    "deeper": "Suno generates whole songs: music, vocals and lyrics from a short description of the style, or from your own poems. The service became the best-known example of AI music and one of the reasons for copyright disputes in the music industry.\n\nIn September 2025 Suno launched Suno Studio, a browser-based generative audio workstation for arranging, editing and mixing. In August 2026 it launched an updated version, Studio 2.0. The v6 model came out on September 9, 2026, and the website already lists v6.1 as the newest.",
+    "core": "**What Suno can do.**\n- A song from a description of the style and theme.\n- A song from your own lyrics.\n- Arranging, editing and mixing song parts in Suno Studio.\n\n**Models as of December 2026.**\n- **v6** is the flagship since September 2026, with the variants v6-wild and v6-mini.\n- **v6.1** is the newest model according to the website.\n\n**Rights and commercial use.** The rights to generated music depend on your plan and the service's terms. Read them before using the music in commercial projects. The legal status of AI music keeps changing.\n\n**For you.** Suno is useful for background music and jingles for clips. For professional projects, keep the generation history and check the license terms on the date the track was created.\n\n**How to write a prompt.** Describe the genre, tempo, mood and instruments, and give the song lyrics separately. You can mark the structure with tags like [Verse] and [Chorus].",
+    "example": "You need a cheerful 30-second jingle for a coffee shop ad. You describe the style in Suno, get several variants and trim the best one in Suno Studio.",
+    "analogy": "Suno is a band on call that records a song in a minute from your description.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "udio": "Udio is another AI music service, which moved to a licensed model with Universal Music. Suno is a separate company."
+    }
+  },
+  "udio": {
+    "gist": "An AI music service that, after an agreement with Universal Music Group in October 2025, turned off track downloads and began a move to a licensed platform.",
+    "deeper": "Udio was one of Suno's main competitors. On October 29, 2025 the company announced a partnership with Universal Music Group: the two sides were to build a new platform on licensed music. Downloading generated tracks became unavailable, and Udio announced a transition period of several months. An agreement with Warner Music Group followed in November 2025.\n\nAs of December 2026, no official confirmation of the launch of the new platform has been found in the Udio blog. The story of Udio is an example of how legal disputes change access to content that already exists.",
+    "core": null,
+    "example": "A user made a jingle for a channel in Udio but did not download it in time. After the rules changed, the track stayed only inside the platform.",
+    "analogy": "Udio is like a shop that closed for stocktaking after a court case with its suppliers and promises to reopen in a new format.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "suno": "Suno is a separate AI music service with its own models and its own studio."
+    }
+  }
+}

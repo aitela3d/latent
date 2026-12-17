@@ -1,0 +1,202 @@
+{
+  "id": "harness-layers",
+  "category": "agents",
+  "type": "stack",
+  "title": {
+    "ru": "Слои harness вокруг модели",
+    "en": "Harness layers around the model"
+  },
+  "caption": {
+    "ru": "Одна и та же модель работает по-разному в разных программах, потому что обёртка вокруг неё разная.",
+    "en": "The same model behaves differently in different programs because the wrapper around it differs."
+  },
+  "layers": [
+    {
+      "id": "ui",
+      "label": {
+        "ru": "Интерфейс",
+        "en": "Interface"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "терминал, IDE, приложение, веб",
+        "en": "terminal, IDE, app, web"
+      }
+    },
+    {
+      "id": "safety",
+      "label": {
+        "ru": "Безопасность",
+        "en": "Safety"
+      },
+      "role": "note",
+      "sublabel": {
+        "ru": "режимы разрешений, песочница, хуки",
+        "en": "permission modes, sandbox, hooks"
+      },
+      "termId": "permission-modes",
+      "children": [
+        {
+          "id": "perm",
+          "label": {
+            "ru": "Разрешения",
+            "en": "Permissions"
+          },
+          "role": "note",
+          "sublabel": {
+            "ru": "что можно без спроса",
+            "en": "what runs without asking"
+          },
+          "termId": "permission-modes"
+        },
+        {
+          "id": "sbx",
+          "label": {
+            "ru": "Песочница",
+            "en": "Sandbox"
+          },
+          "role": "note",
+          "sublabel": {
+            "ru": "изоляция команд",
+            "en": "isolated commands"
+          },
+          "termId": "sandbox"
+        }
+      ]
+    },
+    {
+      "id": "ctxm",
+      "label": {
+        "ru": "Управление контекстом",
+        "en": "Context management"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "CLAUDE.md, память, сжатие, навыки",
+        "en": "CLAUDE.md, memory, compaction, skills"
+      },
+      "termId": "context-engineering",
+      "children": [
+        {
+          "id": "cmd",
+          "label": {
+            "ru": "CLAUDE.md и правила",
+            "en": "CLAUDE.md and rules"
+          },
+          "role": "process",
+          "termId": "claude-md"
+        },
+        {
+          "id": "cmp",
+          "label": {
+            "ru": "Сжатие истории",
+            "en": "History compaction"
+          },
+          "role": "process",
+          "termId": "compaction"
+        },
+        {
+          "id": "skl",
+          "label": {
+            "ru": "Навыки по требованию",
+            "en": "Skills on demand"
+          },
+          "role": "process",
+          "termId": "skills"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "label": {
+        "ru": "Инструменты",
+        "en": "Tools"
+      },
+      "role": "process",
+      "sublabel": {
+        "ru": "файлы, bash, веб, MCP, сабагенты",
+        "en": "files, bash, web, MCP, subagents"
+      },
+      "termId": "tool-use"
+    },
+    {
+      "id": "sys",
+      "label": {
+        "ru": "Системный промпт",
+        "en": "System prompt"
+      },
+      "role": "input",
+      "sublabel": {
+        "ru": "роль, правила, описание инструментов",
+        "en": "role, rules, tool descriptions"
+      },
+      "termId": "system-prompt"
+    },
+    {
+      "id": "model",
+      "label": {
+        "ru": "Модель",
+        "en": "Model"
+      },
+      "role": "model",
+      "sublabel": {
+        "ru": "Claude, GPT, Gemini…",
+        "en": "Claude, GPT, Gemini…"
+      },
+      "termId": "harness"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "model",
+        "sys"
+      ],
+      "text": {
+        "ru": "В основе — модель. Harness задаёт ей системный промпт: роль, правила, как пользоваться инструментами.",
+        "en": "At the base is the model. The harness gives it a system prompt: a role, rules, how to use tools."
+      }
+    },
+    {
+      "highlight": [
+        "tools"
+      ],
+      "text": {
+        "ru": "Инструменты превращают модель в агента: она может читать и править файлы, запускать команды, искать.",
+        "en": "Tools turn the model into an agent: it can read and edit files, run commands, search."
+      }
+    },
+    {
+      "highlight": [
+        "ctxm",
+        "cmd",
+        "cmp",
+        "skl"
+      ],
+      "text": {
+        "ru": "Управление контекстом решает, что модель видит: инструкции проекта, сжатую историю, навыки по мере надобности.",
+        "en": "Context management decides what the model sees: project instructions, compacted history, skills when needed."
+      }
+    },
+    {
+      "highlight": [
+        "safety",
+        "perm",
+        "sbx"
+      ],
+      "text": {
+        "ru": "Слой безопасности ограничивает действия: что спросить у человека, что выполнять в песочнице, что запретить хуком.",
+        "en": "The safety layer limits actions: what to ask a person about, what to run in a sandbox, what a hook blocks."
+      }
+    },
+    {
+      "highlight": [
+        "ui"
+      ],
+      "text": {
+        "ru": "Сверху — интерфейс. Терминал, IDE и чат дают разный опыт, даже если модель внутри одна.",
+        "en": "On top is the interface. A terminal, an IDE and a chat feel different even with the same model inside."
+      }
+    }
+  ]
+}

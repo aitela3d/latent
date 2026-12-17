@@ -1,0 +1,300 @@
+{
+  "cpu": {
+    "gist": "The computer's main processor: a few powerful cores for any kind of sequential task. In AI it prepares data, unpacks files and manages the graphics card, while the GPU does the heavy math.",
+    "deeper": "A CPU usually has anywhere from a few to a hundred cores, and each can run complex logic very fast, one operation after another. A GPU is the opposite: thousands of simple cores that compute at the same time.\n\nIn generation and training the CPU isn't the star, but nothing works without it. It runs Python and ComfyUI, reads models from disk, decodes images and video, unpacks archives, encodes tokens. If the processor is weak, the graphics card can sit idle waiting for data.\n\nWhen you rent a pod, the number of CPU cores is listed next to the graphics card, in vCPUs.",
+    "core": "**What the CPU does in AI tasks.**\n- Loading models: reading from disk, unpacking, moving them into video memory.\n- Preparing data: decoding images and video, resizing, tokenization.\n- Program logic: Python, ComfyUI, queues, the web interface.\n- Running models without a graphics card: llama.cpp can run on a CPU, but slowly.\n\n**When the CPU becomes the bottleneck.**\n- Training a LoRA with heavy augmentation or on video: the data loader can't keep up with the GPU.\n- Unpacking big archives and downloading tens of gigabytes of models.\n- Encoding output video when there is no hardware codec.\n\n**How to tell.** If GPU utilization in nvidia-smi is low while the cores in the CPU monitor are at 100%, the CPU is the limit.\n\n**On your Mac.** In the M2 Pro the CPU, GPU and Neural Engine are parts of one chip with shared memory. That's convenient for local models, but it doesn't work that way in the cloud: there the CPU and GPU are separate devices, each with its own memory.",
+    "example": "A pod with an RTX 4090 on RunPod in December 2026 came with 6 vCPUs and 41 GB of RAM. That is enough for generating in ComfyUI, but for training on video the processor can become the bottleneck.",
+    "analogy": "The CPU is the foreman on a building site: he doesn't lay bricks himself, but he brings in materials, hands out tasks and keeps order. If the foreman can't keep up, the crew (the GPU) stands around doing nothing.",
+    "etymology": "Central Processing Unit.",
+    "confusedWithNotes": {
+      "gpu": "A GPU has thousands of simple cores for parallel math; a CPU has a few powerful cores for logic and control."
+    }
+  },
+  "vcpu": {
+    "gist": "A unit of processor power in the cloud. Usually one vCPU is one thread of a physical processor, not a whole core. It is listed next to the graphics card in the pod description.",
+    "deeper": "A cloud server with several graphics cards is shared between customers. Each pod gets a slice of the processor: a few vCPUs. As a rule, a vCPU corresponds to one hardware thread: with Hyper-Threading a physical core has two threads, which means two vCPUs.\n\nSo 8 vCPUs is roughly 4 physical cores, not 8.\n\nFor image generation, what you get by default with the graphics card is usually enough. You need more vCPUs for training with heavy data preparation, video processing and unpacking archives.",
+    "core": "**How to read cloud offers.** A pod card lists the graphics card, VRAM, RAM and vCPUs. The provider usually ties RAM and vCPUs to the graphics card. For example, on RunPod in December 2026 an RTX 4090 came with 6 vCPUs and an H100 SXM with 20.\n\n**When vCPUs run short.**\n- The data loader falls behind during training, and the GPU sits idle.\n- Unpacking and copying large files is slow.\n- Video encoding on the processor takes longer than the generation itself.\n\n**What you can do.** Pick an offer with more vCPUs for the same graphics card, reduce the number of parallel loader workers, or prepare data in advance, for example by saving latents instead of recomputing them at every step.\n\n**Why the numbers differ for the same graphics card.** The servers differ: one has 8 graphics cards and 64 cores, another has 4 graphics cards and 32 cores. So the same GPU can come with a different amount of processor power and memory.",
+    "example": "If GPU utilization during LoRA training jumps between 30 and 100% while all the vCPUs are busy, the processor can't prepare batches fast enough. An offer with more vCPUs or caching the latents will help.",
+    "analogy": "A physical core is a cook, and two vCPUs are his two hands. Two hands work faster than one, but it's still one cook, not two.",
+    "etymology": "vCPU stands for virtual CPU: a share of a real processor allocated to a virtual machine or container.",
+    "confusedWithNotes": {
+      "cpu": "A CPU is the physical processor; a vCPU is the share of it allocated to you in the cloud, usually one thread."
+    }
+  },
+  "ram": {
+    "gist": "The computer's ordinary memory, separate from video memory. Models travel through it from disk to the graphics card, and whatever doesn't fit in VRAM is offloaded into it.",
+    "deeper": "A server with a graphics card has two kinds of memory. VRAM sits on the graphics card itself: fast, and where the computation happens. RAM belongs to the processor: there is more of it and it is cheaper, but for the GPU it is far away.\n\nA model is first read from disk into RAM, then moved to VRAM. If there isn't enough video memory, ComfyUI and llama.cpp offload part of the weights to RAM and pull them back as needed. That is called offloading. It works, but more slowly.\n\nSo when you rent, look not only at VRAM but also at RAM: big video models with offloading need a lot of it.",
+    "core": "**When RAM matters.**\n- Loading large models: a 20-40 GB file passes through RAM, whole or in pieces, first.\n- Offloading and block swap: parts of the model live in RAM and are pulled in at every step.\n- Several models in one workflow: ComfyUI keeps whatever it unloaded from VRAM in RAM, so it doesn't have to read it from disk again.\n- Training: the data loader keeps batches in memory.\n\n**What happens when it runs out.** In a cloud container the process is simply killed: ComfyUI \"disappears\" with no clear error, and the log shows \"Killed\". That means you ran out of RAM, not VRAM.\n\n**Speed.** The graphics card reaches RAM over the PCIe bus, which is an order of magnitude slower than its own VRAM. So offloading saves you from an out-of-memory error but slows generation down.\n\n**It's different on a Mac.** Apple Silicon has shared memory: the same RAM serves both the processor and the GPU. So a model on a Mac just takes up \"memory\", with no split into RAM and VRAM.",
+    "example": "Wan 2.2 with block swap on an RTX 4090 keeps some blocks in RAM. A pod with 41 GB of RAM may not cope with a big model and crash with \"Killed\" even though VRAM is still free.",
+    "analogy": "VRAM is the craftsman's workbench, RAM is the storeroom next door. While everything is on the bench, work goes fast; if you have to walk to the storeroom for every part, it slows down but doesn't stop.",
+    "etymology": "Random Access Memory: any cell can be reached directly, in any order.",
+    "confusedWithNotes": {
+      "vram": "VRAM is memory on the graphics card where the computation happens; RAM is the processor's memory, which models are loaded through and offloaded into."
+    }
+  },
+  "nvidia": {
+    "gist": "The American company that is the main maker of graphics cards for AI. Its GPUs and the CUDA software platform are the industry standard: almost all training and most inference runs on its hardware.",
+    "deeper": "NVIDIA makes three product lines, and all of them turn up in the cloud:\n- GeForce RTX: gaming cards such as the RTX 3090, 4090, 5090.\n- RTX PRO and the RTX A-series: professional workstation cards such as the RTX A6000, RTX 6000 Ada, RTX PRO 6000.\n- Server accelerators: A100, H100, H200, B200, L40S, L4.\n\nA new architecture generation comes out every couple of years: Ampere, Ada Lovelace and Hopper, Blackwell. The generation's name tells you which number formats the card can compute quickly.\n\nNVIDIA's main advantage is not just the hardware but CUDA: PyTorch, ComfyUI, custom nodes and accelerated libraries are all written for it.",
+    "core": "**How to read the names.**\n- GeForce RTX 4090: 40 is the generation (Ada Lovelace), 90 is the top of the line.\n- RTX 5090: 50 is Blackwell.\n- Server cards: the letter is the generation. A is Ampere, H is Hopper, B is Blackwell, L is Ada Lovelace.\n\n**Why NVIDIA has almost a monopoly.** About twenty years of the CUDA ecosystem, optimized libraries, tensor cores in every generation, and fast NVLink connections between cards. Competitors such as AMD with ROCm, Google with TPUs and the cloud companies' own chips are catching up, but a lot of software is written for NVIDIA first.\n\n**What this means for you.**\n- In the cloud, almost every offer is NVIDIA.\n- ComfyUI custom nodes and acceleration libraries such as SageAttention are built for CUDA.\n- New formats (FP8, FP4) only get faster on recent generations.\n\n**The driver.** For the card to work you need an NVIDIA driver, and its version limits which CUDA you can use. On cloud servers the provider installs the driver.",
+    "example": "RunPod's list for December 2026 includes the RTX 3090, 4090, 5090, RTX A6000, RTX 6000 Ada, RTX PRO 6000, L4, L40S, A40, A100, H100, H200 and B200. All of them are NVIDIA.",
+    "analogy": "In AI, NVIDIA is like the standard track gauge on a railway: trains from other makers exist, but almost all the rails are laid for it.",
+    "etymology": "The name is linked to the Latin invidia, \"envy\". The company was founded in 1993.",
+    "confusedWithNotes": {}
+  },
+  "rtx-4090": {
+    "gist": "NVIDIA's flagship gaming graphics card of the Ada Lovelace generation: 24 GB of GDDR6X. One of the most popular cards for image and video generation in the cloud: fast and relatively cheap.",
+    "deeper": "The RTX 4090 came out in 2022. It has 16,384 CUDA cores, 24 GB of GDDR6X memory on a 384-bit bus, and fourth-generation tensor cores with FP8 support.\n\nFor ComfyUI it is the sweet spot. 24 GB is enough for SDXL and FLUX in FP8, and for Wan video with quantization or block offloading. Server cards are faster but cost several times more, so for image generation the 4090 often works out cheaper per result.\n\nOn RunPod in December 2026 the RTX 4090 cost $0.89 an hour in Secure Cloud, with 6 vCPUs and 41 GB of RAM.",
+    "core": "**Where it's good.**\n- Image generation: SDXL, FLUX, Qwen-Image in FP8 or GGUF.\n- Training LoRAs for FLUX and SDXL: 24 GB is enough with the base model quantized.\n- Wan 2.x video at 480-720p with quantization, block swap or GGUF.\n- Small LLMs up to 30B in a 4-bit quant.\n\n**Where it hits its limits.**\n- 24 GB is little for big video models at full precision and for 70B LLMs.\n- No NVLink: several 4090s don't combine into one big pool of memory.\n- In the cloud it usually comes with little RAM and few vCPUs, which is a limit for heavy pipelines with offloading.\n\n**FP8.** Ada Lovelace can compute in FP8 on its tensor cores. That is why `fp8_e4m3fn_fast` in ComfyUI on a 4090 speeds up generation instead of only saving memory.\n\n**What to compare it with.** The RTX 5090 offers 32 GB and is faster, but costs more. The RTX A6000 and L40S offer 48 GB: more memory at a similar or lower speed.",
+    "example": "A typical session: a pod with an RTX 4090, the ComfyUI template, FLUX.1 dev in FP8. A 1024x1024 image at 20 steps generates in seconds, and an hour of work costs less than a dollar.",
+    "analogy": "The RTX 4090 is like a powerful SUV from a rental company: not a truck, but it handles almost everything and costs a sensible amount.",
+    "etymology": "RTX is NVIDIA's line with hardware ray tracing. 40 is the Ada Lovelace generation, 90 is the top model.",
+    "confusedWithNotes": {
+      "rtx-5090": "The RTX 5090 is the next generation (Blackwell) with 32 GB of GDDR7; the RTX 4090 is Ada Lovelace with 24 GB."
+    }
+  },
+  "rtx-5090": {
+    "gist": "NVIDIA's flagship gaming card of the Blackwell generation: 32 GB of GDDR7, FP4 support. Faster than the RTX 4090 and with more memory, but it needs recent software: CUDA 12.8 or newer.",
+    "deeper": "The RTX 5090 came out in 2025. It has 32 GB of GDDR7 memory on a 512-bit bus, draws up to 575 W, and has fifth-generation tensor cores with FP4 support.\n\nThe extra 8 GB over the 4090 is noticeable: more room for video models, a longer LLM context and training. But Blackwell requires a PyTorch built for CUDA 12.8 or newer. Old templates and some custom nodes won't run on it.\n\nOn RunPod in December 2026 the RTX 5090 cost $1.39 an hour.",
+    "core": "**When to take a 5090 instead of a 4090.**\n- The model or workflow doesn't fit in 24 GB, but you don't need 48 GB.\n- Wan video at 720p without aggressive quantization.\n- Training a LoRA with larger resolutions or batches.\n- Models in FP4 and NVFP4 formats, which only Blackwell speeds up.\n\n**Pitfalls.**\n- The pod template must be built for CUDA 12.8+. Otherwise PyTorch will tell you the architecture is not supported.\n- Not all custom nodes and Python wheels are built for Blackwell; sometimes you have to build from source.\n- No NVLink.\n\n**FP4.** Blackwell can compute in 4-bit formats on its tensor cores. For models released in NVFP4 that means a noticeable speedup and memory savings. On older cards such models either won't run or get unpacked to a higher precision.\n\n**Price vs. speed.** The 5090 costs about one and a half times as much as the 4090, and the speed gain depends on the task. For light tasks the 4090 is often the better deal.",
+    "example": "A pod with an RTX 5090 and the ComfyUI template on PyTorch cu128: Wan 2.2 at 720p fits with less quantization than on a 4090, and NVFP4 models run faster.",
+    "analogy": "The RTX 5090 is the new model of the same SUV: more powerful and roomier, but not all the old spare parts fit it.",
+    "etymology": "50 is the Blackwell generation in the gaming line, 90 is the top model.",
+    "confusedWithNotes": {
+      "rtx-pro-6000": "The RTX PRO 6000 Blackwell is a professional card of the same generation with 96 GB; the RTX 5090 is a gaming card with 32 GB."
+    }
+  },
+  "rtx-3090": {
+    "gist": "The flagship gaming card of the Ampere generation: 24 GB of GDDR6X like the 4090, but slower and without FP8. A cheap way to get 24 GB of video memory.",
+    "deeper": "The RTX 3090 came out in 2020. It has 10,496 CUDA cores and 24 GB of GDDR6X on a 384-bit bus. It has as much memory as the RTX 4090, so the same models fit in it.\n\nThe differences are speed and formats. Ampere can't compute in FP8 on its tensor cores: FP8 weights on a 3090 save memory, but are converted to 16 bits before computing. Generation is noticeably slower than on a 4090.\n\nOn RunPod in December 2026 the RTX 3090 cost $0.50 an hour in Secure Cloud. On marketplaces like Vast.ai you can often find it cheaper.",
+    "core": null,
+    "example": "For a long batch of SDXL generations where speed isn't critical, a 3090 at half the price of a 4090 can come out cheaper per image. For FLUX in FP8 the 4090 is the better deal.",
+    "analogy": "The RTX 3090 is last year's model of the same SUV: same trunk, weaker engine, cheaper rental.",
+    "etymology": "30 is the Ampere generation in the gaming line, 90 is the top model.",
+    "confusedWithNotes": {}
+  },
+  "rtx-a6000": {
+    "gist": "A professional graphics card of the Ampere generation with 48 GB of memory. In the cloud it is one of the cheapest ways to get 48 GB, though it is slower than the RTX 4090.",
+    "deeper": "The RTX A6000 is a workstation card: 48 GB of GDDR6 with error correction (ECC), 300 W, Ampere architecture. It was made for 3D, visualization and scientific computing, and in the cloud people often pick it for AI because of the amount of memory.\n\n48 GB is twice as much as the 4090. It fits video models with almost no quantization, LoRA training at large resolutions, and 70B LLMs in 4 bits.\n\nOn RunPod in December 2026 the RTX A6000 cost $0.69 an hour, cheaper than the RTX 4090.",
+    "core": "**When to take an A6000.**\n- 24 GB isn't enough, and speed matters less than being able to run the model at all.\n- Long training runs where stability and memory capacity matter.\n- An LLM that doesn't fit in 24 GB, for example a 70B model in a 4-bit quant.\n\n**Limitations.**\n- Ampere: no FP8 on the tensor cores, so FP8 models only save memory.\n- Slower than the 4090 in diffusion.\n- GDDR6 bandwidth is lower than on HBM cards, so LLM token generation isn't the fastest.\n\n**NVLink.** Two A6000s can be joined with an NVLink bridge. That is rare in the cloud, but useful for training on two cards.\n\n**What to compare it with.**\n- RTX 6000 Ada: the same 48 GB, Ada generation, faster and with FP8, but costs more.\n- L40S: 48 GB, Ada, a server card similar to the RTX 6000 Ada.\n- A40: the A6000's server relative, also 48 GB.",
+    "example": "Video in Wan 2.2 doesn't fit on a 4090 without heavy quantization. On an A6000 at $0.69 an hour it will run with fewer compromises: slower, but with no out-of-memory errors.",
+    "analogy": "The A6000 is a cargo van: not the fastest, but twice as much cargo fits in it, and renting it is cheaper than a sports car.",
+    "etymology": "A is the Ampere generation in the professional line, 6000 is the top model.",
+    "confusedWithNotes": {
+      "rtx-6000-ada": "The RTX 6000 Ada is the next generation with the same 48 GB, but faster and with FP8."
+    }
+  },
+  "rtx-6000-ada": {
+    "gist": "A professional graphics card of the Ada Lovelace generation with 48 GB of GDDR6. Essentially an \"RTX 4090 with double the memory\" for workstations, with FP8 support.",
+    "deeper": "The RTX 6000 Ada Generation is the successor to the RTX A6000. It has the same amount of memory, 48 GB of GDDR6 with ECC, and the same 300 W, but the Ada Lovelace architecture: fourth-generation tensor cores with FP8.\n\nDon't confuse it with the RTX 6000 of earlier years or with the RTX PRO 6000 Blackwell. The names are similar, the cards are different.\n\nOn RunPod in December 2026 the RTX 6000 Ada cost $1.09 an hour, the same as the L40S, which uses the same architecture.",
+    "core": null,
+    "example": "If you need 48 GB and FP8 acceleration in ComfyUI, the choice between the RTX 6000 Ada and the L40S is almost a toss-up: look at the price and the amount of RAM and vCPUs in the specific offer.",
+    "analogy": "The same cargo van as the A6000, but with a new-generation engine.",
+    "etymology": "\"Ada Generation\" points to the Ada Lovelace architecture, to tell it apart from older cards with a similar name.",
+    "confusedWithNotes": {
+      "rtx-a6000": "The RTX A6000 is the previous generation (Ampere), without FP8."
+    }
+  },
+  "rtx-pro-6000": {
+    "gist": "A professional graphics card of the Blackwell generation with 96 GB of GDDR7. Twice the memory of the RTX 6000 Ada, with FP4 support: a card for big video models and LLMs on a single GPU.",
+    "deeper": "The RTX PRO 6000 Blackwell has 96 GB of GDDR7 with ECC, 1,792 GB/s of bandwidth, and up to 600 W in the workstation version. It uses the Blackwell architecture like the RTX 5090, but with three times the memory.\n\n96 GB is the level of server cards like the H100 NVL. Video models fit at full precision, along with big LLMs and training without tricks.\n\nOn RunPod in December 2026 the RTX PRO 6000 cost $2.69 an hour, cheaper than the H100 SXM. They also offer slices of it through MIG: \"Pro 6000 MIG\" with 24 and 48 GB.",
+    "core": "**When to take it.**\n- Wan video at full precision, or long clips that feel cramped in 48 GB.\n- A 70B LLM in 8 bits, or bigger in 4 bits, on a single card.\n- Training a LoRA for big models without quantizing the base.\n- Models in FP4 and NVFP4, which Blackwell speeds up.\n\n**Where the H100 beats it.**\n- GDDR7 is slower than HBM3: LLM token generation is faster on the H100.\n- NVLink is not listed in the specs: several cards talk over PCIe, so scaling is worse.\n\n**Where it wins.**\n- More memory: 96 GB against 80 on the H100 SXM.\n- A new generation with FP4.\n- A lower rental price.\n\n**MIG.** Multi-Instance GPU splits one physical card into isolated parts, up to four on the RTX PRO 6000. \"Pro 6000 MIG 24GB\" on RunPod is a quarter of such a card with its own memory.\n\n**Software.** As with the RTX 5090, you need PyTorch for CUDA 12.8 and newer.",
+    "example": "Wan 2.2 14B at 720p in BF16 with no quantization and no block swap is a comfortable job for the RTX PRO 6000, but not for a 4090.",
+    "analogy": "A next-generation truck: it carries three times as much as the sports car and is fairly fast itself, though on the highway it falls behind the H100 racing car.",
+    "etymology": "PRO is the professional line, 6000 is the top model, Blackwell is the architecture.",
+    "confusedWithNotes": {
+      "rtx-6000-ada": "The RTX 6000 Ada is the previous generation with 48 GB; the RTX PRO 6000 is Blackwell with 96 GB."
+    }
+  },
+  "a100": {
+    "gist": "An NVIDIA server accelerator of the Ampere generation: 80 GB of HBM2e memory; there was also a 40 GB version. The AI workhorse of the early 2020s, and now a relatively affordable way to get 80 GB.",
+    "deeper": "The A100 came out in 2020 and became the standard for AI training until the H100 arrived. The 80 GB version has HBM2e, about 2 TB/s, and 312 TFLOPS in BF16 without sparsity. There are PCIe (300 W) and SXM (400 W) variants.\n\nToday the A100 is a way to get 80 GB of fast memory more cheaply than an H100. On RunPod in December 2026 the A100 PCIe cost $2.09 an hour and the A100 SXM $2.19.\n\nThe main downside is no FP8: FP8 models run, but without a speedup.",
+    "core": "**Where it's good.**\n- LLMs that need 80 GB: a 70B model in 8 bits.\n- Training with stable, fast HBM memory.\n- Inference through vLLM, where memory bandwidth matters.\n\n**Where it falls short.**\n- In diffusion on a single card, an RTX 4090 is often no slower and costs less than half as much.\n- No FP8 or FP4, so newer optimizations are out of reach.\n- The H100 is noticeably faster on typical tasks.\n\n**Memory matters more than it seems.** The A100 has about 2 TB/s against roughly 1 TB/s on gaming cards. For text generation that is almost twice as fast with the same model.\n\n**MIG.** The A100 was the first to get Multi-Instance GPU: splitting into up to 7 isolated parts of 10 GB each. Clouds sometimes sell such slices separately.\n\n**How to read the variants.** A100 40GB and A100 80GB differ in memory size. PCIe and SXM differ in form factor and power.",
+    "example": "To run a 70B Llama in an 8-bit quant (about 75 GB) on a single card, an A100 80GB at $2.09 an hour is the cheapest option with HBM memory.",
+    "analogy": "The A100 is a reliable truck from the previous generation: not the fastest, but with a big bed and a proven engine, and the rental has already gotten cheaper.",
+    "etymology": "A is for Ampere, 100 is the generation's flagship server accelerator.",
+    "confusedWithNotes": {
+      "h100": "The H100 is the next generation (Hopper): faster, with FP8, and more expensive."
+    }
+  },
+  "h100": {
+    "gist": "An NVIDIA server accelerator of the Hopper generation: 80 GB of HBM3, 3.35 TB/s, FP8. The standard for training and running large models; Llama 3 was trained on these cards.",
+    "deeper": "The H100 came out in 2022. The SXM version has 80 GB of HBM3, 3.35 TB/s, about 990 TFLOPS in BF16 without sparsity, up to 700 W, and NVLink at 900 GB/s. There is also a PCIe variant, the H100 NVL, with 94 GB and up to 400 W.\n\nMost of the big models of 2023-2025 were trained on cards like these: Llama 3 405B on 16 thousand H100s.\n\nOn RunPod in December 2026 the H100 PCIe cost $2.89 an hour, the H100 NVL $3.19, and the H100 SXM $4.39.",
+    "core": "**Where the H100 wins.**\n- LLM token generation: HBM3 gives 3.35 TB/s, three times faster than the RTX 4090.\n- FP8 on the tensor cores, for both LLMs and diffusion.\n- Training on several cards: the SXM versions are linked by NVLink.\n- Big models in 80 GB without splitting.\n\n**Where you overpay.**\n- Image generation on a single card: the H100 is faster, but an RTX 4090 or L40S can work out cheaper per image — test it on your own workflow.\n- Small LLMs: a 4090 handles them at a third of the price.\n\n**Variants.**\n- H100 SXM: maximum power and NVLink, in servers of 8 cards.\n- H100 PCIe: an ordinary card, weaker and cheaper.\n- H100 NVL: a PCIe card with 94 GB that is joined in pairs with a bridge.\n\n**\"With sparsity\" figures.** NVIDIA quotes 1979 TFLOPS in BF16, but that is a mode with structured sparsity. For ordinary models, use about 990 as your guide.",
+    "example": "Running Qwen3 32B inference through vLLM on an H100: the model in BF16 takes about 65 GB, there is still room left for the KV cache, and thanks to HBM3 generation speed is many times higher than on gaming cards.",
+    "analogy": "The H100 is a racing car for servers: expensive to rent, but on the track of big models it is faster than almost anything.",
+    "etymology": "H is for Hopper, after Grace Hopper, a pioneer of programming. 100 is the generation's flagship.",
+    "confusedWithNotes": {
+      "h200": "The H200 is the same Hopper architecture, but with 141 GB of HBM3e and 4.8 TB/s."
+    }
+  },
+  "h200": {
+    "gist": "A server accelerator of the Hopper generation with extra memory: 141 GB of HBM3e and 4.8 TB/s. The same chip as the H100, but with almost twice the memory.",
+    "deeper": "The H200 is an improved version of the H100. The compute power is the same, but the memory is different: 141 GB of HBM3e against 80 GB of HBM3, and 4.8 TB/s against 3.35.\n\nFor LLMs that means bigger models on a single card, more KV cache for long contexts, and faster token generation. For diffusion the difference is smaller: there the limit is compute.\n\nOn RunPod in December 2026 the H200 cost $5.29 an hour.",
+    "core": null,
+    "example": "A 70B model in 8 bits (about 75 GB) on an H200 leaves more than 60 GB for the KV cache, enough for a long context and many users at once. On an H100, after loading the same weights almost no room is left.",
+    "analogy": "The H200 is the same racing car as the H100, but with a fuel tank almost twice as big.",
+    "etymology": "H is for Hopper, 200 is the updated version of the flagship.",
+    "confusedWithNotes": {
+      "h100": "The H100 has 80 GB of HBM3; the H200 is the same chip with 141 GB of HBM3e."
+    }
+  },
+  "b200": {
+    "gist": "A server accelerator of the Blackwell generation: about 180 GB of HBM3e per card in DGX systems, FP4 support. The next step after the H100 and H200 for training and running huge models.",
+    "deeper": "The B200 is the server Blackwell. A DGX B200 system has eight cards with a combined 1,440 GB of memory and 64 TB/s of bandwidth, which is about 180 GB and 8 TB/s per card. The tensor cores compute in FP4, which is twice as fast as FP8 for models that support it.\n\nThe B300 is the next version of the Blackwell generation, with even more memory.\n\nOn RunPod in December 2026 the B200 cost $8.99 an hour and the B300 $9.29. For single generations this is almost always overkill: such cards are for big LLMs and training.",
+    "core": null,
+    "example": "A model with hundreds of billions of parameters in FP4 may fit on a single B200, whereas on H100s it would take several cards.",
+    "analogy": "The B200 is not a racing car but a whole train: enormous power and capacity, but hiring it for a single trip to the shop makes no sense.",
+    "etymology": "B is for Blackwell, after the statistician David Blackwell. 200 is the generation's flagship, 300 is its update.",
+    "confusedWithNotes": {}
+  },
+  "l40s": {
+    "gist": "A server graphics card of the Ada Lovelace generation: 48 GB of GDDR6 and FP8. A good balance for image and video generation: more memory than a 4090 at a moderate price.",
+    "deeper": "The L40S is a server card on the same architecture as the RTX 4090 and RTX 6000 Ada. It has 48 GB of GDDR6 with ECC, 864 GB/s, 18,176 CUDA cores, and connects only through PCIe Gen4, with no NVLink.\n\nFor diffusion it is one of the best cards in terms of price and capability: speed close to the 4090, with twice the memory. For LLMs it falls behind HBM cards in token generation speed.\n\nOn RunPod in December 2026 the L40S cost $1.09 an hour.",
+    "core": "**Where it's good.**\n- Video in Wan and other models: 48 GB without heavy quantization.\n- Generating images in large batches.\n- Training LoRAs with larger resolutions.\n- FP8 acceleration in ComfyUI, as on the 4090.\n\n**Where it falls short.**\n- LLM token generation: 864 GB/s against 3.35 TB/s on the H100.\n- No NVLink for several cards working together.\n\n**L40S, L40 and RTX 6000 Ada.** All three are Ada Lovelace with 48 GB. The L40S is the version beefed up for AI; the L40 is its predecessor for graphics and visualization; the RTX 6000 Ada is the workstation variant. In the cloud you choose by price and by how much RAM and how many vCPUs come in the bundle.\n\n**Bottom line.** If 24 GB is too little for your task and the H100 is overkill, the L40S is often the sweet spot.\n\n**Price.** On RunPod in December 2026 the L40S cost the same as the RTX 6000 Ada and about half as much as the A100.",
+    "example": "Wan 2.2 video at 720p on an L40S for $1.09 an hour: there is enough memory without block swap, and FP8 speeds up the computation.",
+    "analogy": "The L40S is like a van built on a sports car chassis: speed almost like the 4090, with a body twice as big.",
+    "etymology": "L is the line of server cards on the Ada Lovelace architecture, S is the beefed-up version.",
+    "confusedWithNotes": {
+      "l4": "The L4 is a small, economical card with 24 GB and 72 W; the L40S is a powerful one with 48 GB."
+    }
+  },
+  "l4": {
+    "gist": "A small, economical server card of the Ada Lovelace generation: 24 GB, only 72 W, single slot. Made for cheap inference and video processing, not for speed.",
+    "deeper": "The L4 is a low-profile 72 W card. It has 24 GB of memory, but its bandwidth is only 300 GB/s, three times less than the RTX 4090. FP8 is supported.\n\nClouds use the L4 where density and savings matter: many cards in one server, inference for small models, video transcoding.\n\nOn RunPod in December 2026 the L4 cost $0.69 an hour, more than the RTX 3090 for lower speed. For generating in ComfyUI it is rarely the best choice.",
+    "core": null,
+    "example": "If you need 24 GB for generation, an RTX 3090 or 4090 is usually the better deal than the L4: the same memory, but noticeably higher speed.",
+    "analogy": "The L4 is an economical city van: a body like an SUV's, but a small, quiet engine.",
+    "etymology": "L is the line of Ada Lovelace cards for servers, 4 is the entry-level model.",
+    "confusedWithNotes": {
+      "l40s": "The L40S is a powerful card with 48 GB; the L4 is an economical one with 24 GB and 72 W."
+    }
+  },
+  "a40": {
+    "gist": "A server graphics card of the Ampere generation with 48 GB of GDDR6. The server relative of the RTX A6000, and one of the cheapest ways to rent 48 GB.",
+    "deeper": "The A40 has 48 GB of GDDR6 with ECC, 696 GB/s, 300 W, and the Ampere architecture. Two A40s can be joined with an NVLink bridge.\n\nIn capability it is close to the RTX A6000: the same 48 GB, no FP8, and lower speed than the 4090 and the Ada cards.\n\nOn RunPod in December 2026 the A40 cost $0.59 an hour, the cheapest 48 GB option on the list.",
+    "core": null,
+    "example": "For a long LoRA training run that needs more than 24 GB and where speed is secondary, an A40 at $0.59 an hour is an economical choice.",
+    "analogy": "The A40 is the same cargo van as the A6000, just in a server build and a bit cheaper.",
+    "etymology": "A is for Ampere, 40 is a mid-range server card.",
+    "confusedWithNotes": {
+      "rtx-a6000": "The RTX A6000 is the workstation variant; the A40 is the server variant with similar capabilities."
+    }
+  },
+  "ampere": {
+    "gist": "The 2020 generation of NVIDIA graphics cards: RTX 30, RTX A6000, A40, A100. Third-generation tensor cores compute BF16 and TF32, but can't do FP8.",
+    "deeper": "Ampere was introduced in May 2020. It underlies the gaming RTX 30, the professional RTX A-series, and the server A100 and A40.\n\nAmpere introduced hardware support for BF16 and TF32, the formats models are trained in today. But it has no FP8 or FP4: models in those formats run on Ampere without a speedup, simply saving memory.\n\nIn the cloud, Ampere is the cheap option: the 3090, A6000, A40 and A100 cost less than cards of newer generations.",
+    "core": null,
+    "example": "FLUX in FP8 on an RTX 3090 takes as much memory as on a 4090, but the computation runs in BF16, which is why it is slower.",
+    "analogy": "Ampere is the previous engine model: reliable and cheap, but it can't run on the new economical fuel.",
+    "etymology": "Named after the French physicist Andre-Marie Ampere.",
+    "confusedWithNotes": {}
+  },
+  "ada-lovelace": {
+    "gist": "The 2022 generation of NVIDIA graphics cards: RTX 40, RTX 6000 Ada, L40S, L4. Fourth-generation tensor cores with FP8, the main difference from Ampere for AI.",
+    "deeper": "Ada Lovelace was introduced in September 2022. It underlies the gaming RTX 40, the workstation RTX 6000 Ada, and the server L40S, L40 and L4.\n\nFor AI the key thing is FP8 on the tensor cores. That is why FP8 models in ComfyUI can run faster than in BF16 on an RTX 4090, but not on an RTX 3090.\n\nAda's server \"brother\" is Hopper (the H100): the same release period and also FP8, but with HBM memory and NVLink.",
+    "core": null,
+    "example": "The `fp8_e4m3fn_fast` mode and the `--fast fp8_matrix_mult` flag in ComfyUI speed things up only on cards that compute in FP8: Ada, Hopper, Blackwell. There is a gain on the RTX 4090, but not on the RTX 3090.",
+    "analogy": "Ada is an engine that has learned to run on the new economical FP8 fuel.",
+    "etymology": "Named after Ada Lovelace, the author of the first program for a computing machine.",
+    "confusedWithNotes": {
+      "hopper": "Hopper is the server generation of the same period, with HBM and NVLink; Ada covers the gaming, workstation and some server cards."
+    }
+  },
+  "hopper": {
+    "gist": "NVIDIA's server generation of 2022: the H100 and H200. HBM3 memory, FP8, fast NVLink: the architecture on which most of the big models of 2023-2025 were trained.",
+    "deeper": "Hopper was announced in March 2022. It consists only of server accelerators: the H100 and H200.\n\nThe main innovations for AI are FP8 on the tensor cores and the Transformer Engine, which switches precision on its own when training transformers. Plus HBM3 memory and NVLink at 900 GB/s.\n\nBecause of US export restrictions, NVIDIA made cut-down versions for China, such as the H800.\n\nIn the cloud, Hopper appears as the H100 in SXM, PCIe and NVL variants, and as the H200.",
+    "core": null,
+    "example": "Llama 3 405B was trained on 16 thousand H100s, which is Hopper.",
+    "analogy": "Hopper is a racing series of engines made only for professional tracks.",
+    "etymology": "Named after Grace Hopper, the creator of one of the first compilers.",
+    "confusedWithNotes": {
+      "ada-lovelace": "Ada is the gaming and workstation generation of the same period; Hopper is the server one with HBM and NVLink."
+    }
+  },
+  "blackwell": {
+    "gist": "The NVIDIA graphics card generation introduced in 2024: RTX 50, RTX PRO 6000, B200, B300. The key thing for AI is FP4 on the tensor cores. Requires CUDA 12.8 and newer.",
+    "deeper": "Blackwell was announced in March 2024. Unlike past generations, a single architecture covers everything: the gaming RTX 50, the professional RTX PRO 6000, and the server B200 and B300.\n\nFor AI the key thing is the fifth-generation tensor cores with FP4 and NVFP4. 4-bit models on Blackwell are computed in hardware, which is twice as fast as FP8.\n\nThe flip side is software. You need a PyTorch built for CUDA 12.8 or newer: Blackwell support appeared in PyTorch 2.7. Old templates and Python wheels crash on these cards with an architecture error.",
+    "core": "**What Blackwell gives you.**\n- FP4 and NVFP4: 4-bit models are computed on the tensor cores rather than unpacked.\n- More memory: 32 GB on the RTX 5090, 96 GB on the RTX PRO 6000, about 180 GB on the B200.\n- GDDR7 on the gaming and workstation cards, which is faster than GDDR6X.\n\n**What to check before renting.**\n- A pod template with PyTorch for CUDA 12.8+ (cu128 or newer in the build name).\n- A host driver that is recent enough.\n- ComfyUI custom nodes that compile their own CUDA kernels support Blackwell. Otherwise the node won't load.\n\n**When it's worth it.** If your model came out in NVFP4, or you need 32 or 96 GB of memory. For ordinary generation in FP8, the top Ada cards are often the better deal on price.\n\n**What's next.** NVIDIA's next generation is called Rubin.",
+    "example": "A custom node with its own CUDA kernels, built before 2025, throws a \"no kernel image is available\" error on an RTX 5090. The fix is an updated version of the node or a build from source for CUDA 12.8.",
+    "analogy": "Blackwell is a new platform that runs on the new super-economical FP4 fuel. But old spare parts don't always fit it.",
+    "etymology": "Named after the American mathematician and statistician David Blackwell.",
+    "confusedWithNotes": {}
+  },
+  "gpu-driver": {
+    "gist": "The program through which the system works with an NVIDIA graphics card. Its version determines the maximum CUDA version you can use, which is a frequent cause of errors on cloud servers.",
+    "deeper": "A server has three layers: the NVIDIA driver (installed by the provider), CUDA, which the libraries are built for, and PyTorch with ComfyUI. A new PyTorch is built for a new CUDA, and a new CUDA requires a new driver.\n\nThe nvidia-smi command shows \"CUDA Version\" in the top right corner. That is not the installed CUDA but the maximum version the driver supports.\n\nFor example, CUDA 12.8 requires a Linux driver of at least 570.26. Blackwell graphics cards (RTX 50 and B200) need CUDA 12.8 or newer: PyTorch added support for them in version 2.7.",
+    "core": "**How it breaks.**\n- The pod template is built for a recent CUDA, but the host has an old driver: PyTorch says the driver is too old, or can't see the graphics card.\n- An old PyTorch build on an RTX 5090: an error about an unsupported architecture, because the build has no code for Blackwell.\n\n**How to read the situation.**\n- `nvidia-smi`: the driver version and the maximum CUDA.\n- `python -c \"import torch; print(torch.__version__, torch.version.cuda)\"`: which CUDA PyTorch was built for, for example 2.x+cu128.\n- If PyTorch's CUDA is higher than what nvidia-smi shows, you need a different host or a different build.\n\n**Compatibility in general.** A new driver supports old CUDA versions. So a server with a newer driver is the safer bet. For the whole CUDA 12.x line NVIDIA lists driver 525 as the minimum, but not every feature works with it: a driver released alongside the CUDA version you need, or later, is the safer choice.\n\n**In practice on RunPod.** If a pod won't start with the error \"OCI runtime create failed\", RunPod's documentation advises choosing hosts with a suitable CUDA version under Additional filters → CUDA Versions.",
+    "example": "A pod with an RTX 5090 and the ComfyUI template on PyTorch cu124 gives an incompatible architecture error. The fix is a template with PyTorch for CUDA 12.8 and a host with a driver of at least 570.",
+    "analogy": "The driver is an interpreter between programs and the graphics card. New programs speak a new dialect; if the interpreter doesn't know it, the conversation fails even though both sides are working fine.",
+    "etymology": "A driver is the program that \"drives\" a device. The CUDA Version in nvidia-smi is the version the driver is able to serve.",
+    "confusedWithNotes": {
+      "cuda": "CUDA is the platform and libraries; the driver is the system program that determines which CUDA version you can run."
+    }
+  },
+  "hbm": {
+    "gist": "Two types of video memory. GDDR is in gaming and workstation cards, HBM in server accelerators. HBM is several times faster, which is why the H100 generates tokens faster than the RTX 4090 with similar compute.",
+    "deeper": "GDDR is separate memory chips around the processor chip on the board. It is cheaper and is used in the RTX 4090 (GDDR6X), RTX 5090 and RTX PRO 6000 (GDDR7), and L40S and A6000 (GDDR6).\n\nHBM is stacks of memory right next to the chip on the same substrate, with a very wide bus. It is expensive, but the bandwidth is huge: 3.35 TB/s on the H100 SXM (HBM3), 4.8 TB/s on the H200 (HBM3e), and about 2 TB/s on the A100 (HBM2e).\n\nFor comparison, the L40S with GDDR6 has 864 GB/s, and the RTX PRO 6000 with GDDR7 has 1,792 GB/s.",
+    "core": "**Why this matters for LLMs.** Token generation is limited by memory bandwidth: for every token all the weights have to be read. So a card with HBM answers faster than a card with GDDR even at similar compute power.\n\n**Why the difference is smaller for images.** Diffusion is limited more by compute: each step has many patch tokens, and the weights are reused. Here the memory type matters less, and compute power decides.\n\n**Generations.**\n- HBM2e: A100.\n- HBM3: H100.\n- HBM3e: H200, B200.\n- GDDR6: RTX A6000, L40S, A40, RTX 6000 Ada.\n- GDDR6X: RTX 3090, RTX 4090.\n- GDDR7: RTX 5090, RTX PRO 6000.\n\n**The downside of HBM.** Little of it is produced and it is expensive, which is one reason for the high price and scarcity of server GPUs.\n\n**How to find the memory type.** In a card's specifications, the GPU Memory or Memory Type line names HBM3, HBM3e, GDDR6 or GDDR7, and Memory Bandwidth gives the bandwidth.",
+    "example": "L40S (48 GB GDDR6, 864 GB/s) and A100 (80 GB HBM2e, about 2 TB/s): for text generation with a big LLM the A100 is noticeably faster, though for image generation the L40S competes with it just fine.",
+    "analogy": "GDDR is a warehouse across the road that a few trucks drive to. HBM is a warehouse built right onto the workshop, with dozens of wide gates.",
+    "etymology": "High Bandwidth Memory. GDDR is Graphics Double Data Rate, graphics memory that transfers data twice per clock cycle.",
+    "confusedWithNotes": {
+      "vram": "VRAM is any graphics card memory; HBM and GDDR are two types of it."
+    }
+  },
+  "nvlink": {
+    "gist": "A direct high-speed connection between NVIDIA graphics cards, many times faster than the ordinary PCIe bus. Needed when several GPUs work on one model and constantly exchange data.",
+    "deeper": "Normally a graphics card talks to the rest of the system over PCIe. On the H100 that is PCIe Gen5 at 128 GB/s. When a model is split between several cards, they have to keep sending each other data, and PCIe becomes the bottleneck.\n\nNVLink connects the cards directly. On the H100 SXM it is 900 GB/s, on the H100 NVL variant 600 GB/s. Inside DGX and HGX servers all 8 graphics cards are connected through NVSwitch switches.\n\nYou don't need NVLink for a single graphics card. It matters when training big models and when running models that don't fit on one GPU.",
+    "core": "**When NVLink matters.**\n- Tensor parallelism: the model's layers are split between cards, and data is exchanged at every layer.\n- Training on several GPUs: gradients are synchronized at every step.\n- Inference of big LLMs spread over 2-8 cards.\n\n**When it doesn't.**\n- One model on one card.\n- Several independent tasks on different cards: each generates its own thing.\n- Generating in ComfyUI, which usually runs on one GPU.\n\n**Where you find it.** Server cards in the SXM format are linked by NVLink inside the server. Some PCIe cards have NVLink bridges for 2 cards: the A100 PCIe, A40 and RTX A6000. The gaming RTX 40 and 50 don't support NVLink.\n\n**What to look for when renting.** If you take several GPUs for training, look for \"SXM\" or a mention of NVLink. Several PCIe cards without NVLink also work together, but scale worse.",
+    "example": "8x H100 SXM in one server exchange data over NVLink at 900 GB/s. Eight RTX 4090s in one machine talk only over PCIe: fine for independent generations, slow for jointly training a big model.",
+    "analogy": "PCIe is a shared city road that everyone drives on. NVLink is a dedicated expressway directly between neighboring factories.",
+    "etymology": "NV is from NVIDIA, link means a connection.",
+    "confusedWithNotes": {
+      "sxm": "SXM is the form factor in which a card is mounted on a server board; NVLink is the high-speed connection itself, which that form factor usually provides."
+    }
+  },
+  "sxm": {
+    "gist": "Two form factors of NVIDIA server cards. PCIe is an ordinary card in a slot; SXM is a module on the server board with NVLink and more power, so it is faster than the PCIe version of the same chip.",
+    "deeper": "Server GPUs come in two variants. A PCIe card looks like an ordinary graphics card and goes into a slot. An SXM module is mounted directly on the system board of an NVIDIA HGX or DGX server, with 3-7 more just like it alongside.\n\nSXM gets more power and better cooling, so it runs at higher clock speeds. It is also connected to its neighbors through NVLink.\n\nThe difference shows in the specs: the A100 80 GB in PCIe is 1,935 GB/s and 300 W, in SXM 2,039 GB/s and 400 W. The H100 SXM is 80 GB, 3.35 TB/s, up to 700 W; the PCIe variant, the H100 NVL, is 94 GB and up to 400 W.",
+    "core": "**What to choose when renting.**\n- A single card for generation or inference: the PCIe version is usually cheaper and barely slower.\n- Training or inference on several cards: SXM gives you NVLink and scales better.\n\n**The prices differ noticeably.** On RunPod in December 2026 the H100 PCIe cost $2.89 an hour and the H100 SXM $4.39. For the difference you pay for power, NVLink and a place in an 8-card server.\n\n**How not to mix them up.** Clouds say it outright: \"H100 SXM\", \"H100 PCIe\", \"A100 SXM\". The H100 NVL is a PCIe card with 94 GB that can be joined in pairs with an NVLink bridge.\n\n**Why PCIe has less power.** The slot and chassis of an ordinary server aren't designed for 700 W of heat from one card. So PCIe versions are limited in power, and the same chip runs slower.",
+    "example": "For generating video in Wan on a single card, an H100 PCIe at $2.89 an hour is a better deal than an SXM at $4.39: NVLink isn't needed there, and the speed difference is smaller than the price difference.",
+    "analogy": "A PCIe card is a powerful engine in an ordinary sedan. SXM is the same engine in a racing car with reinforced cooling and a direct line to the team: it runs at the limit, but costs more too.",
+    "etymology": "SXM is usually expanded as Server PCI Express Module, a module for a server. PCIe is PCI Express, the standard bus for expansion cards.",
+    "confusedWithNotes": {
+      "nvlink": "NVLink is the connection between cards; SXM is the module form factor in which that connection is usually present."
+    }
+  },
+  "multi-gpu": {
+    "gist": "Working on several graphics cards at once. It helps train big models and run ones that don't fit on a single GPU. But for ordinary generation in ComfyUI, two cards don't make one image twice as fast.",
+    "deeper": "There are three fundamentally different ways to use several GPUs.\n\n1. Independent tasks: each card generates its own thing. Simple and effective: two cards give twice as many images.\n2. Splitting the model: a model that is too big is spread over several cards. This is how big LLMs run in vLLM or llama.cpp.\n3. Joint training: the cards train one model, exchanging gradients.\n\nBy default ComfyUI uses one graphics card. To use a second one, you usually launch a second instance of ComfyUI on it.",
+    "core": "**What speeds up and what doesn't.**\n- A batch of images: yes, split the tasks between instances.\n- A single image: almost not at all, since diffusion steps run sequentially.\n- An LLM that doesn't fit on one card: yes, and it is the only way to run it at all.\n- LoRA training: yes, if the trainer supports multiple GPUs, but the gain is less than linear.\n\n**The connection between cards.** When a model is split, the cards constantly exchange data. Over NVLink that is fast, over PCIe slower. The gaming RTX 40 and 50 have no NVLink.\n\n**Typical tricks in tools.**\n- vLLM: the tensor parallel parameter, how many cards share the model.\n- llama.cpp: the model is spread across the cards by layers.\n- Training: distributed launches through accelerate or torchrun.\n\n**Economics.** Sometimes one big card beats two small ones: an H100 80 GB is simpler and often faster than 4x RTX 4090 with 24 GB each, if the model fits entirely in 80 GB.",
+    "example": "To generate 200 images faster, you can rent a pod with two RTX 4090s and run two ComfyUIs, on ports 8188 and 8189, each on its own card.",
+    "analogy": "Two kitchens can cook twice as many lunches, but one lunch won't get ready faster: the soup still takes as long to cook as it takes.",
+    "etymology": "Multi-GPU means several GPUs.",
+    "confusedWithNotes": {
+      "gpu-cluster": "A cluster is thousands of GPUs across many servers; multi-GPU is usually several cards in one machine."
+    }
+  },
+  "amd-instinct": {
+    "gist": "AMD's server accelerators, the main alternative to NVIDIA. The MI300X, for example, carries 192 GB of HBM3. Instead of CUDA, AMD has the ROCm platform, and software support for it is weaker.",
+    "deeper": "AMD makes server GPUs in its Instinct line. The MI300X has 192 GB of HBM3 memory with 5.3 TB/s of bandwidth: more than the H100. That is convenient for big LLMs, since the model fits on one card.\n\nAMD's software platform is ROCm. PyTorch supports it, with official builds. vLLM officially supports ROCm.\n\nBut the ecosystem is narrower than CUDA's: many ComfyUI custom nodes, accelerators like SageAttention and fresh optimizations are written first or only for NVIDIA.",
+    "core": "**Where AMD wins.**\n- Memory per card: big models fit without splitting.\n- HBM bandwidth: token generation is fast.\n- Price and availability at some providers.\n\n**Where it loses.**\n- Compatibility: some libraries don't build or run slower.\n- Image and video generation: the ComfyUI ecosystem is oriented toward CUDA, and custom nodes may not run.\n- Fewer ready-made templates and guides.\n\n**When to consider it.** Inference of big LLMs through vLLM: support there is mature, and 192 GB lets you keep the model whole. For ComfyUI and experiments with custom nodes, NVIDIA is the safer bet.\n\n**How to check.** In Python on a ROCm build of PyTorch the graphics card also shows up as `cuda`; this is done for compatibility. You can tell them apart by `torch.version.hip`: on ROCm it holds a version, on CUDA it is None.\n\n**In the cloud.** Not every provider offers Instinct: RunPod's GPU list for December 2026 didn't have them. Before renting, check whether there is a ready image with ROCm for your task.",
+    "example": "A 70B model in FP16 (about 140 GB) fits entirely on one MI300X with 192 GB, whereas on NVIDIA it takes two H100s of 80 GB each.",
+    "analogy": "AMD Instinct is a powerful car of another make: the engine is excellent and the trunk is bigger, but the spare parts and service shops are mostly set up for the market leader's cars.",
+    "etymology": "Instinct is the name of AMD's server line. ROCm is Radeon Open Compute, AMD's open software platform for computing on GPUs.",
+    "confusedWithNotes": {
+      "cuda": "CUDA is NVIDIA's platform; ROCm is AMD's counterpart to it."
+    }
+  },
+  "mig": {
+    "gist": "An NVIDIA technology that splits one large server GPU into several isolated parts, each with its own memory and compute units. Clouds rent these parts for less than a whole card.",
+    "deeper": "MIG first appeared in the A100: up to 7 parts of 10 GB. The H100 also splits into up to 7 parts, the RTX PRO 6000 Blackwell into up to 4. Each part behaves like a separate GPU: neighbours can't take its memory or slow it down.\n\nIn December 2026 RunPod offered \"Pro 6000 MIG 24GB\" at $0.69 an hour and \"Pro 6000 MIG 48GB\" at $1.39 — a quarter and a half of an RTX PRO 6000.\n\nFor a job that fits in 24 GB, such a slice can cost less than a whole gaming card.",
+    "core": null,
+    "example": "In nvidia-smi a MIG slice shows up as a GPU with 24 GB of memory, even though physically it is a quarter of a 96 GB RTX PRO 6000.",
+    "analogy": "MIG is like dividing a big apartment into several separate studios, each with its own door and kitchen: different people live there without getting in each other's way.",
+    "etymology": "Multi-Instance GPU — a GPU with several instances.",
+    "confusedWithNotes": {
+      "multi-gpu": "Multi-GPU is several GPUs working on one task; MIG is one GPU split into several."
+    }
+  }
+}

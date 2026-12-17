@@ -1,0 +1,179 @@
+{
+  "pbr": {
+    "gist": "An approach to materials and lighting based on the physics of light. PBR materials look believable under any lighting and in any program.",
+    "deeper": "Before PBR, materials were often tuned “by eye” for a particular light, and when the lighting changed they looked wrong. PBR describes a surface with physically meaningful parameters: color, metalness, roughness, normals. The renderer itself calculates how such a surface reflects and transmits light.\n\nThanks to a single set of parameters, PBR materials carry over between Blender, game engines, Substance and other programs. Scanned and AI-generated materials are also usually delivered as a set of PBR maps.",
+    "core": "**The main PBR maps (metallic-roughness).**\n- **Base color / albedo**: the surface's own color, without shadows and highlights.\n- **Metallic**: metal or dielectric.\n- **Roughness**: how matte or glossy the surface is.\n- **Normal**: fine relief.\n- **Height / displacement**: height for real or imitated relief.\n- **Ambient occlusion**: shading in crevices, sometimes used separately.\n\n**Two PBR variants.** Metallic-roughness is the most common: Blender, glTF and game engines understand it. There is also specular-glossiness, where instead of metalness you set a reflection color, and instead of roughness, glossiness.\n\n**Principles PBR follows.**\n- A surface never reflects more light than it receives.\n- Reflections strengthen at a grazing angle: the Fresnel effect.\n- Metals and dielectrics behave differently.\n\n**For you.** PBR is the common language of materials. Whether you download textures, generate them with AI or bake them from a high-poly model, you end up with a set of maps that you plug into Principled BSDF in Blender.",
+    "example": "You download a PBR wood texture set: base color, roughness, normal and height. You plug them into Principled BSDF, and the table looks believable both by day and in the evening.",
+    "analogy": "PBR is like describing paint not with the words “shines nicely” but with technical specifications from which any craftsman gets the same result.",
+    "etymology": "Physically Based Rendering.",
+    "confusedWithNotes": {}
+  },
+  "shader": {
+    "gist": "A program or set of nodes that defines how a surface looks under light: color, gloss, transparency, relief.",
+    "deeper": "Originally a shader is a small program for the graphics card that computes the color of a pixel. In 3D editors the concept has become almost a synonym for a material: in Blender materials are built in the Shader Editor from nodes: textures, math, BSDF shaders.\n\nShaders come as surface shaders, volume shaders (for smoke and fog) and displacement shaders. Simple materials are built from a single Principled BSDF node, complex ones from dozens of nodes with masks and procedural textures. Shaders work in any render engine, but the set of nodes and their capabilities differ.",
+    "core": "**What a shader in Blender is built from.**\n- **Textures**: images or procedural patterns.\n- **BSDF shaders**: describe reflection and transmission of light: Principled, Glass, Diffuse and others.\n- **Utilities**: math, mixing, color curves, masks.\n- **Material output**: surface, volume and displacement.\n\n**Shader vs. material.** A material is what's assigned to an object; a shader is the logic inside it. In conversation they are often used as synonyms.\n\n**Compatibility.** Blender's shader graphs don't transfer directly to other programs. For exchange, standard PBR maps, glTF or USD with MaterialX are used, or the material is baked into textures.\n\n**Shaders in games.** In engines such as Unreal, shaders are compiled for the GPU, and their complexity directly affects speed.\n\n**For you.** The node-based Shader Editor resembles ComfyUI: data flows along wires between nodes. If you're used to ComfyUI, Blender's material logic will come quickly.",
+    "example": "You build a label shader: an image with a logo is mixed with a background color by a mask and connected to Principled BSDF.",
+    "analogy": "A shader is a recipe for a surface: which ingredients to mix and how to get velvet, metal or glass.",
+    "etymology": "Shader comes from shade: the first shaders computed shading.",
+    "confusedWithNotes": {}
+  },
+  "bsdf": {
+    "gist": "A mathematical description of how a surface reflects and transmits light. In Blender the main all-purpose shader is Principled BSDF.",
+    "deeper": "A BSDF answers the question: if light hits a surface at one angle, how much of it goes out in each other direction? In rendering it is the basis of any material.\n\nPrincipled BSDF is Blender's universal node that combines many layers in one shader: diffuse reflection, metal, highlights, transparency, subsurface scattering, clear coat, fabric sheen, thin film and emission. It is based on the OpenPBR Surface model and is compatible with similar PBR shaders in other programs.",
+    "core": "**The main Principled BSDF parameters.**\n- **Base Color**: the surface color.\n- **Metallic**: transition from dielectric to metal.\n- **Roughness**: from mirror to matte surface.\n- **IOR**: index of refraction: for most materials from 1.0 to 4.0, default 1.5, roughly like glass.\n- **Normal**: connecting a normal or bump map.\n- **Subsurface**: subsurface scattering for skin, wax, soap.\n- **Coat**: a clear coat layer on top.\n- **Sheen**: the soft glint of fabric.\n- **Transmission**: light transmission for glass and liquids.\n- **Emission**: the surface's own glow.\n- **Alpha**: transparency, for example for cutout leaves.\n\n**Why it's convenient.** Almost any real material can be built with one node, and the parameters match familiar PBR maps.\n\n**For you.** Start any material with Principled BSDF and change a few parameters: roughness for plastic, metallic for metal, transmission for glass. Separate specialized shaders are rarely needed.",
+    "example": "To make matte aluminum, you set Metallic to 1 in Principled BSDF, Roughness to about 0.4 and a light gray Base Color.",
+    "analogy": "Principled BSDF is like a universal remote with sliders: by moving a few controls you get plastic, metal, glass or leather.",
+    "etymology": "Bidirectional Scattering Distribution Function.",
+    "confusedWithNotes": {}
+  },
+  "albedo": {
+    "gist": "The surface's own color without shadows, highlights or lighting. The first and most important map of a PBR material.",
+    "deeper": "Base color, or albedo, is the color a material is “by itself”. In a good PBR texture this map has no shadows from relief, reflections or highlights: the renderer will calculate all of that. If shadows are already “painted” into the color, the material will look fake under different lighting.\n\nFor metals, base color sets the color of the reflection: gold is yellow, copper is orange. For dielectrics it is the color of the scattered light: paint, plastic, wood.",
+    "core": "**Requirements for a good base color map.**\n- No baked-in shadows or highlights.\n- No values that are too dark or too bright: real materials are almost never absolutely black or perfectly white.\n- sRGB color space: it is a color image, unlike data maps.\n\n**Albedo and photos.** An ordinary photo of a surface contains shadows and highlights, so for PBR it is cleaned up: lighting is evened out, reflections removed. Material scans are shot under diffuse light or with polarization.\n\n**Albedo and AI.** Texture generators and AI tools can do “delighting”: removing lighting from a photo to get a clean base color. Check the quality under different lighting.\n\n**Link to product visualization.** For catalogs the accuracy of brand color matters: base color is matched to a sample, and to check it you use neutral light and a suitable view transform, for example Khronos PBR Neutral in Blender.\n\n**For you.** If a material looks dirty under any lighting, check whether there are baked-in shadows in the base color.",
+    "example": "You use a photo of a brick wall as base color, but it shows shadows from the sun. Under side light the wall looks unnatural in the render, so you take a scan with even lighting.",
+    "analogy": "Base color is like the color of paint in the can, not how it looks on a wall at sunset.",
+    "etymology": "Albedo comes from the Latin albus, “white”; in physics it is the fraction of reflected light.",
+    "confusedWithNotes": {}
+  },
+  "roughness": {
+    "gist": "A PBR material parameter: how matte the surface is. 0 is mirror gloss, 1 is fully matte.",
+    "deeper": "Roughness describes the microrelief of a surface, invisible to the eye. The stronger it is, the more light scatters in different directions and the blurrier the reflections become. Smooth lacquer gives sharp highlights; rubber and concrete give soft, wide ones.\n\nA roughness map is a grayscale texture where each pixel sets the roughness of its patch. It is what makes a material “alive”: fingerprints on glass, wear on metal, glossier areas at the edge of plastic.",
+    "core": "**Value guidelines.**\n- **0–0.1**: mirror, polished chrome, lacquer.\n- **0.2–0.4**: glossy plastic, ceramic, varnished wood.\n- **0.5–0.7**: matte plastic, leather, painted metal.\n- **0.8–1**: fabric, concrete, rubber, paper.\nThese are approximate guidelines, not physical constants.\n\n**Roughness and glossiness.** In the specular-glossiness PBR variant, glossiness is used instead of roughness: the same map, just inverted. When moving materials between programs, the map sometimes has to be flipped.\n\n**A data map, not a color.** A roughness texture must be loaded as Non-Color: otherwise Blender applies gamma to it and the values get distorted.\n\n**Why uniform roughness looks artificial.** Real surfaces are non-uniform: worn in some places, dusty in others. Slight variations in a roughness map often give more realism than complex geometry.\n\n**For you.** In product visualization, roughness is the main parameter that separates a cheap “plastic” render from an expensive one. Add subtle variations instead of a single number across the whole object.",
+    "example": "You add a faint fingerprint roughness texture to a glossy headphone housing, and the render starts to look like a photo.",
+    "analogy": "Roughness is like the difference between a mirror and frosted glass in a bathroom: the material is the same, but the reflection is entirely different.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "specular": "Specular sets the strength of a dielectric's reflection; roughness sets how blurred that reflection is."
+    }
+  },
+  "metallic": {
+    "gist": "A PBR material parameter: whether it is metal or not. 1 is metal, 0 is dielectric: plastic, wood, fabric, leather.",
+    "deeper": "Metals and non-metals reflect light differently. Metals have no diffuse color: all of their color is a tinted reflection. Dielectrics have their own scattered color and a colorless highlight on top. The metallic parameter switches a material between these two behavior models.\n\nIn reality a material is almost always either metal or not, so a metallic map is usually black and white with no midtones. Intermediate values appear at boundaries: for example, metal partly covered with paint or rust.",
+    "core": "**How to use it.**\n- **1**: bare metal: steel, aluminum, gold, chrome. Color is set by base color.\n- **0**: everything else, including painted metal: paint is a dielectric.\n- **Intermediate values**: only at transitions, such as chipped paint or dirt.\n\n**Common mistakes.**\n- Setting 0.5 to get “a bit of metal”: no such material exists in nature, and it looks unbelievable.\n- Making metal with a dark base color: dark metal looks like plastic. Metals are usually light, and it is the environment that makes them look darker.\n- Forgetting the environment: metal has nothing to reflect in an empty scene and looks black. Use an HDRI.\n\n**A data map.** A metallic texture is loaded as Non-Color.\n\n**For you.** If a metal part looks dark and flat in the render, the cause is usually the lighting, not the material: metal needs something to reflect.",
+    "example": "You set Metallic to 1 for the steel handle of a kettle, and leave it at 0 for the enameled body: enamel behaves like paint.",
+    "analogy": "Metallic is like a “metal / not metal” switch: in life almost everything sits in one of the two positions.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "normal-map": {
+    "gist": "A texture that imitates fine relief (seams, scratches, pores) by changing the surface normals used for lighting, without adding geometry.",
+    "deeper": "A normal map stores in each pixel the direction of a normal, encoded as color. That is why such maps are usually blue-violet. The renderer swaps the surface's real normals for these, and light falls as if the flat face had relief.\n\nThe object's silhouette does not change: a normal map fools only the lighting. So it is used for small details, while large forms need geometry or true displacement. Another use is baking sculpt details into a simple model for games and the web.",
+    "core": "**Where normal maps come from.**\n- **Baking**: from a high-poly model onto a low-poly one.\n- **PBR texture sets**: for wood, fabric, stone.\n- **Generation from photos**: with special programs or AI tools.\n- **Procedurally**: from a height map via the Bump node.\n\n**How to connect it in Blender.** The texture is loaded as Non-Color, passes through the Normal Map node and is connected to the shader's Normal input.\n\n**Two standards.** Normal maps come in two conventions, OpenGL and DirectX, which differ in the direction of the Y axis, that is, the green channel. If relief looks “pressed in” instead of raised, the green channel needs to be inverted.\n\n**Limitations.**\n- It doesn't change the silhouette: at the object's edges you can see the surface is flat.\n- At grazing angles the illusion weakens.\n\n**For you.** A normal map is the cheapest way to add realism: stitching on leather, plastic texture, tiny scratches. The strength of the effect is adjusted with the Strength parameter.",
+    "example": "You apply a normal map with stitching and leather grain to a leather wallet model: the mesh stays simple, but the render looks detailed.",
+    "analogy": "A normal map is like shadows painted by a trompe-l'oeil artist on a flat wall: from afar it looks three-dimensional, but from the side you can see the wall is flat.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "normals": "Normals are a property of the geometry; a normal map replaces them at pixel level.",
+      "displacement": "Displacement actually moves geometry and changes the silhouette; a normal map only imitates relief for the light."
+    }
+  },
+  "bump-height-map": {
+    "gist": "A black-and-white height texture: light is higher, dark is lower. Used to imitate relief (bump) or to truly displace geometry.",
+    "deeper": "A height map stores one number per pixel: the height of the surface. It can be used in two ways. As bump, it only changes lighting, imitating relief, like a normal map. As displacement, it actually shifts vertices and changes the shape.\n\nA height map is easier to draw or generate than a normal map: it is an ordinary grayscale image. In Blender you connect it through the Bump node to the shader's normal input, or through the Displacement node to the material's displacement output.",
+    "core": "**Bump vs. normal map: what's the difference.**\n- **Bump**: a single black-and-white height map; normals are computed from it on the fly. Easy to make, but detail is limited.\n- **Normal map**: a color map with ready-made normal directions. It conveys relief more accurately, especially when baked from a high-poly.\n\n**Ways to use a height map.**\n- **Bump**: small details: pores, embossing, scratches.\n- **Displacement**: large relief that changes the silhouette: brickwork, stones, folds.\n- **Masks**: materials can be blended by height: dirt in recesses, dust on protrusions.\n\n**Technically.** A height map is data, so it is loaded as Non-Color. For true displacement, 16-bit or EXR maps are better: at 8 bits you can see stair-stepping.\n\n**For you.** If you need a quick texture (logo embossing, plastic grain), a height map through Bump is enough. If relief must stick out on the silhouette, use displacement. Tune the strength and distance of the relief on a test render.",
+    "example": "To make a logo on a box look embossed, you draw it in white on a black background and connect the image through the Bump node.",
+    "analogy": "A height map is like a topographic map in shades of gray: the lighter, the higher.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "normal-map": "A normal map stores directions in color; a height map stores only height in grayscale."
+    }
+  },
+  "displacement": {
+    "gist": "True displacement of surface vertices by a height map: relief becomes geometry and changes the object's silhouette.",
+    "deeper": "Unlike a normal map and bump, displacement doesn't fool the light but moves the vertices themselves. Stones stand out above the surface, brickwork casts real shadows, the object's edge becomes uneven. The price is that you need a lot of geometry: only existing vertices can be displaced.\n\nIn Cycles a material has three modes: bump only, which is the least accurate and cheapest on memory; displacement only, the most accurate and demanding; and a combination of the two, with displacement for large relief and bump for fine detail.",
+    "core": "**Ways to displace in Blender.**\n- **Displace modifier**: displaces the mesh by a texture at the modeling stage.\n- **Displacement in the material**: the material's Displacement output, which works when rendering in Cycles.\n\n**Material modes in Cycles.**\n- **Bump Only**: only an imitation of relief.\n- **Displacement Only**: only real displacement.\n- **Displacement and Bump**: large displacement plus fine bump.\n\n**Pitfalls.**\n- Without enough mesh density, displacement looks coarse.\n- High density puts heavy load on memory.\n- 8-bit maps give stair-stepping; 16-bit or EXR is better.\n- You need to set the scale and the midpoint, or the object “inflates”.\n\n**For you.** For close-ups of stone, soil, embossing on leather, displacement gives realism that a normal map can't achieve. For objects in the distance, bump or a normal map is enough. Check the result on a test render with the camera close.",
+    "example": "For a close-up of cobblestones you enable displacement in a Cycles material: the stones really stick out, and real shadows are visible between them.",
+    "analogy": "Displacement is like real embossing on metal, while a normal map is like a photograph of it pasted onto a smooth surface.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "normal-map": "A normal map doesn't change the shape; displacement moves vertices and changes the silhouette."
+    }
+  },
+  "ambient-occlusion": {
+    "gist": "Shading in crevices, corners and contact points between objects, where diffuse light reaches less well. It adds depth to a scene.",
+    "deeper": "Ambient occlusion shows how much each point on a surface is blocked from ambient light by neighboring geometry. It gets darker in room corners, in fabric folds and under objects standing on a table.\n\nIn a path-traced render such as Cycles, this shading comes out by itself in the course of the global illumination calculation. AO as a separate map is needed in real time and games, for baking into textures and as a mask: for example, to add dirt into recesses.",
+    "core": "**Where AO is used.**\n- **Baked map**: darkens crevices in game model textures.\n- **Screen-space AO (SSAO)**: a fast approximate real-time version.\n- **Render pass**: a separate layer for compositing, to strengthen the contact of objects with a surface.\n- **Mask**: dirt, dust and wear in recesses and on edges.\n\n**AO and physics.** AO is a simplification: it ignores the direction and color of the light. So in a physically correct render it is not added on top, or the shadows become too heavy.\n\n**A common mistake.** Multiplying base color by AO in a PBR material for rendering in Cycles. This darkens the texture twice: through the map and through the light calculation itself.\n\n**For you.** In product visualization, an AO pass is useful in compositing: slightly strengthen the contact shadow under an object so it “stands” on the surface instead of hovering above it. Lightly, without overdoing it.",
+    "example": "You use a baked AO map as a mask to add dust into the recesses of a carved wooden box.",
+    "analogy": "AO is like dust collecting in corners: where it is harder to reach, it is darker.",
+    "etymology": "Ambient occlusion means “blocking of ambient light”.",
+    "confusedWithNotes": {
+      "global-illumination": "GI honestly calculates bounced light; AO is a simplified estimate of shading that ignores the color and direction of light."
+    }
+  },
+  "specular": {
+    "gist": "The mirror-like component of reflection: highlights and reflections on a surface. In PBR it sets the reflection strength of non-metals.",
+    "deeper": "Light falling on a surface is partly reflected like a mirror (that is specular) and partly scattered (that is the diffuse component). On glossy plastic you see both: its own color and a white highlight from a lamp. The blurriness of the highlight is set by roughness, and its strength on dielectrics by specular or IOR.\n\nIn modern PBR shaders, specular is usually left alone: for most non-metals the reflection is close to the standard value. It is changed for special materials and artistic tuning.",
+    "core": "**Specular in Principled BSDF.** The reflection strength of non-metals is tied to the index of refraction, IOR. The IOR Level parameter lets you strengthen or weaken the highlight separately from IOR, and Specular Tint tints it, for example for an artistic effect.\n\n**Specular workflow.** In the specular-glossiness PBR variant, a color specular map is used instead of metalness: it sets the color and strength of reflection for each area. This variant appears in older texture sets and some engines.\n\n**The Fresnel effect.** Any surface reflects more strongly at a grazing angle: a table barely reflects when viewed from above and shines when viewed along its surface. PBR shaders account for this automatically.\n\n**Common mistakes.**\n- Cranking specular to the maximum to get “shiny”: the right move is to lower roughness.\n- Confusing specular with metallic: metals reflect differently, and their highlight is tinted.\n\n**For you.** If a material looks “plasticky”, most often the cause is uniform roughness and weak environment reflections, not specular.",
+    "example": "You make a glossy ceramic cup: leave specular at default, lower roughness and add an HDRI so realistic window reflections appear on it.",
+    "analogy": "Specular is the glint of the sun on wet asphalt: the asphalt is dark, while the reflection is bright and white.",
+    "etymology": "From the Latin speculum, “mirror”.",
+    "confusedWithNotes": {
+      "roughness": "Roughness sets how blurred the reflection is; specular sets its strength."
+    }
+  },
+  "ior": {
+    "gist": "A number describing how much a material refracts light. It affects distortion in glass and liquids and the strength of reflections.",
+    "deeper": "The index of refraction is a physical quantity: how many times slower light moves in a material than in a vacuum. The higher it is, the more strongly rays bend and the brighter the reflections. In Blender, for most materials it lies between 1.0 (vacuum and air) and 4.0 (germanium), and the default of 1.5 suits glass well.\n\nIOR affects how glass, water, gemstones and clear plastic look, as well as the strength of highlights on opaque non-metals.",
+    "core": null,
+    "example": "To make a glass of water look believable, you set the glass to an IOR of about 1.5 and the water inside to a lower value.",
+    "analogy": "IOR is like a material's “density” for light: the higher it is, the more strongly a ray veers off its path.",
+    "etymology": "Index of Refraction.",
+    "confusedWithNotes": {}
+  },
+  "subsurface-scattering": {
+    "gist": "An effect where light penetrates under the surface, scatters inside and exits nearby. It brings skin, wax, soap, marble and fruit to life.",
+    "deeper": "Many materials are not fully opaque: light goes in a few millimeters, scatters and exits at another point. This is the source of the softness of human skin, ears that glow when backlit, the translucency of grapes and candles. Without this effect such materials look like plastic or stone.\n\nIn Principled BSDF this is handled by the Subsurface parameter: its weight, its radius (how far light travels inside for red, green and blue) and its scale, tied to the object's size.",
+    "core": "**Where SSS is needed.**\n- Skin and characters.\n- Wax, candles, soap, cosmetics.\n- Food: fruit, cheese, milk, chocolate.\n- Marble, jade, some plastics.\n- Leaves when backlit.\n\n**How to tune it.**\n- **Weight**: how much the material uses subsurface scattering.\n- **Radius**: the distance light penetrates for each color channel; in skin, red travels farthest.\n- **Scale**: the object's real size matters: on a small item the effect is stronger than on a large one.\n\n**The cost.** SSS noticeably increases render time and noise. Real time uses simplified methods.\n\n**A common mistake.** Too much SSS makes an object look like jelly candy. Start with small values and compare with a photo.\n\n**For you.** In product visualization of cosmetics and food, SSS often decides whether a product looks appetizing and expensive or like a dummy. Compare with a real sample.",
+    "example": "You render a bar of soap: you add Subsurface with a small radius, and the soap's edges start to glow softly, as in a photograph.",
+    "analogy": "SSS is like your palm with a flashlight held behind it: light passes under the skin, and the fingers glow red.",
+    "etymology": "Subsurface scattering means “scattering beneath the surface”.",
+    "confusedWithNotes": {}
+  },
+  "texture-baking": {
+    "gist": "Transferring material, lighting or detailed geometry information into ordinary textures so they can be used in another program or a fast engine.",
+    "deeper": "Baking “photographs” the result of complex calculations into an image. You can bake the details of a high-poly model into a normal map for a low-poly, a Blender procedural material into a set of PBR textures, or a scene's lighting into a texture for a game or the web.\n\nIn Blender, baking is done with the Cycles renderer. The Selected to Active mode transfers information from one object to another, and a cage (a slightly inflated copy of the model) helps avoid errors in the transfer. This is indispensable for exporting to game engines, the web and AR, which don't understand Blender's nodes.",
+    "core": "**What gets baked.**\n- **Normal**: high-poly detail onto a low-poly.\n- **Ambient occlusion**: shading in crevices.\n- **Base color, roughness, metallic**: from a procedural material into PBR maps.\n- **Combined / lightmap**: ready-made lighting for static real-time scenes.\n\n**What baking requires.**\n1. A UV unwrap with no overlaps on the target model.\n2. An image of the right size as the target.\n3. For a transfer from high-poly, both models side by side and margin or cage settings.\n\n**Common problems.**\n- Artifacts at the edges of islands: increase the margin.\n- Missed areas in the transfer: adjust the ray distance or the cage.\n- Data maps saved in the wrong color space.\n\n**Baking and export.** glTF, game engines and AR don't understand Blender's nodes, so materials are baked into standard maps before export.\n\n**For you.** If you need to hand a model to a client for the web, AR or a game, baking is a mandatory step. And AI 3D generators output models with the texture already baked.",
+    "example": "You built a complex procedural wood material in Blender. For export to glTF you bake it into base color, roughness and normal maps.",
+    "analogy": "Baking is like taking a photograph of a complex set so you can hang it on the wall instead of the set itself.",
+    "etymology": "Bake: the result of the calculations is “baked” into an image.",
+    "confusedWithNotes": {}
+  },
+  "procedural-texture": {
+    "gist": "A texture computed by a formula (noise, cells, waves, gradients) rather than stored as an image. It has no resolution and no seams.",
+    "deeper": "Procedural textures are generated on the fly: Noise, Voronoi, Wave, Gradient and other nodes in Blender. They can be enlarged infinitely without pixelation, changed with parameters and combined to get wood, marble, scratches, stains, fabric. They don't even always need a UV unwrap: you can use object coordinates.\n\nThe professional tool for procedural materials is Substance Designer, where materials are built from graphs and exported as a set of PBR maps. Procedural textures combine well with photos: the photo gives realism, the procedure gives variation.",
+    "core": "**Pros.**\n- No limit on resolution.\n- No repeats or seams, if set up right.\n- Everything is adjustable by parameters: non-destructive.\n- They take almost no disk space.\n\n**Cons.**\n- Hard to reproduce a specific real material down to the smallest detail.\n- Heavier to render than an ordinary image.\n- They don't transfer directly to other programs: they are baked into textures.\n\n**Typical techniques.**\n- **Noise** for variation in color and roughness.\n- **Voronoi** for cells, stones, stains.\n- **Masks by curvature and AO** for wear on edges and dirt in recesses.\n- **Blending** a procedural texture with a photo for realism.\n\n**For you.** Even if the main texture is a photo or AI-generated, light procedural noise in roughness removes “plasticky” looks and repeats.\n\n**Where to find ready-made ones.** Free and paid sets of procedural materials for Blender are available in asset libraries and add-on stores.",
+    "example": "You make a marble material in Blender from Noise and Wave nodes: the veins can be made thinner or more frequent with one slider, without repainting the texture.",
+    "analogy": "A procedural texture is like a recipe for a pattern rather than a photograph of it: from the recipe you can print any size.",
+    "etymology": "Procedural means created by a procedure, that is, an algorithm.",
+    "confusedWithNotes": {}
+  },
+  "tileable-texture": {
+    "gist": "A texture that can be repeated edge to edge with no visible seams: brick, wood, fabric, asphalt. It lets you cover large areas.",
+    "deeper": "A tileable texture has a left edge that matches its right and a top edge that matches its bottom, so it can be laid like tiles any number of times. This is how walls, floors, fabrics and ground are covered without creating gigantic images.\n\nThe main problem is visible repetition: the eye quickly spots identical patches. It is solved with variation: blending several textures, procedural noise, random rotation and offset of the tiles. AI generators and special tools can make seamless textures from a photo or a prompt.",
+    "core": null,
+    "example": "You generate a seamless linen fabric texture and lay it on a tablecloth, hiding the repetition with light procedural noise in the color.",
+    "analogy": "A tileable texture is like patterned wallpaper whose design matches up at the join between strips.",
+    "etymology": "Tile means a “tile”: the texture is laid like tiles.",
+    "confusedWithNotes": {}
+  },
+  "trim-sheet": {
+    "gist": "One texture that gathers strips of different details (moldings, seams, panels). Models are “cut” onto it with UV islands to save memory.",
+    "deeper": "A trim sheet is a technique from game and architectural visualization. Instead of a unique texture for each object, the artist makes one sheet with horizontal strips: a metal edge, a rubber seal, a wooden baseboard, panels with bolts. Then the UV islands of many models are laid onto the right strips.\n\nThis way dozens of objects use one high-detail texture. The approach saves memory and time but requires a careful unwrap and a well-thought-out set of strips. It is used in architectural visualization and interiors as well.",
+    "core": null,
+    "example": "For a space station scene you make one trim sheet with strips of panels and wires and lay out the unwraps of twenty different modules on it.",
+    "analogy": "A trim sheet is like a sheet of stickers of different kinds: many objects are decorated from one sheet.",
+    "etymology": "Trim means “finish, edging”; sheet means a “sheet”.",
+    "confusedWithNotes": {}
+  },
+  "non-color-data": {
+    "gist": "A color space setting for data textures: roughness, metallic, normal, height. Without it, Blender will distort the values with gamma correction.",
+    "deeper": "A picture with color is stored in sRGB: its values are nonlinear, which suits the eye and the screen. When loading it, Blender converts it to the linear space in which it calculates light. But a roughness or normal map is not color, it is numbers. If the same conversion is applied to them, the values get distorted: the material becomes too glossy or the relief wrong.\n\nThat is why for such textures you choose the Non-Color color space in the Image Texture node. It is one of the most common beginner mistakes in Blender.",
+    "core": "**Which textures in which space.**\n- **sRGB**: base color, emission and anything that is truly color.\n- **Non-Color**: roughness, metallic, normal, height, AO, masks, ID maps.\n- **Linear HDR files**: EXR and HDR are usually stored in linear space and are read as such.\n\n**How to tell there is an error.**\n- The material is noticeably glossier or more matte than expected.\n- Relief from a normal map looks strange or “swims”.\n- Blend masks trigger at the wrong values.\n\n**Why it matters in a linear workflow.** Rendering and compositing in Blender work in linear scene space, which is closer to physics. Color images are converted into it, while data must stay as it is.\n\n**In other programs.** In Substance, Unreal and other editors the same idea goes by other names: “not sRGB”, “Raw”, “Linear”. The meaning is the same.\n\n**For you.** When you connect any texture other than color, switch it to Non-Color right away. It takes a second and saves hours of hunting for the cause of a “weird” material.",
+    "example": "A metal part looks too matte. You notice the roughness map was loaded as sRGB, switch it to Non-Color, and the gloss becomes correct.",
+    "analogy": "Non-Color is like a note on a file saying “this is not a photo, it's a table of numbers”, so the program doesn't try to “improve” it.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "color-space": "Color space is a general concept; Non-Color is a specific setting for data textures."
+    }
+  }
+}

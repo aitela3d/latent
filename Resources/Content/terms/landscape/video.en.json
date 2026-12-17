@@ -1,0 +1,89 @@
+{
+  "veo": {
+    "gist": "Google DeepMind's video models. Veo 3 added generation of sound, dialogue and noises together with the video. The current version is Veo 3.1.",
+    "deeper": "Veo is Google's video generation line. With Veo 3 the model began to create sound together with the picture: effects, background noises and even dialogue. This changed what people expect from video models: a clip comes out with a sound track right away.\n\nVeo is available in the Gemini app, in Google's video tools, through Google's cloud and at partners. In the Gemini API Google also offers Gemini Omni Flash, a model for fast generation and editing of video in a dialogue.",
+    "core": "**What Veo can do.**\n- Video from text and from an image.\n- Sound in sync with the picture: effects, background, speech.\n- Following the prompt and realistic motion physics.\n\n**As of December 2026.**\n- On the DeepMind website the current version is Veo 3.1.\n- The preview versions of Veo 3.1 in the Gemini API have been shut down.\n- Gemini Omni Flash appeared in the Gemini API: generation and editing of video up to 15 seconds in a dialogue format.\n\n**Where to use it.**\n- The Gemini app for quick tests.\n- Google's cloud and aggregators for work through the API.\n- Partner API nodes in ComfyUI, if the model is available there.\n\n**Limits.** A closed model, payment per second of video, Google's content rules and SynthID watermarks.\n\n**For you.** Veo is one of the main candidates for clips with sound. Compare it with Kling, Seedance and MiniMax H3 on your own scenes: the models handle people, camera movement and stylization differently.",
+    "example": "You generate an eight-second shot in Veo, \"a barista pours milk into a cappuccino\", and get a video right away with the sound of the coffee machine and the noise of the cafe.",
+    "analogy": "Veo is a film crew with a sound engineer: it shoots the scene right away with live sound.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "sora": {
+    "gist": "OpenAI's video model and app that caused a sensation in 2024. Shut down in 2026: the app and website on April 26, the API on September 24.",
+    "deeper": "Sora was first shown in February 2024, and its demos became a symbol of the leap in video generation. A public service, a second version of the model and a social app came later.\n\nIn 2026 OpenAI shut Sora down: the web version and the app stopped working on April 26, 2026, and the Sora API on September 24, 2026. Users were offered to export their clips. This is a good example of the risk of closed services: a tool your workflow is built on can disappear.",
+    "core": null,
+    "example": "A studio had projects made in Sora in its archive. After the shutdown announcement, staff urgently download the clips while export still works.",
+    "analogy": "Sora is like a popular camera that has been discontinued: what it shot remains, but new shots will have to be taken with something else.",
+    "etymology": "Sora means \"sky\" in Japanese.",
+    "confusedWithNotes": {}
+  },
+  "kling": {
+    "gist": "The video models and service Kling from the Chinese company Kuaishou. One of the most popular closed video generators. As of December 2026, Kling 4.5 Preview is available.",
+    "deeper": "Kling AI is a video generation platform from Kuaishou, a large Chinese video platform. Kling models are popular for scenes with people and camera movement, and the service has tools like motion control from a reference and digital avatars.\n\nVersions come out often. In February 2026 Kling 3.0 came out, a series that combined text, images, sound and video in one process. In October 2026 Kling 4.0 became the stable release, and as of December 2026 Kling 4.5 Preview is available on the Kling website.",
+    "core": "**What Kling can do.**\n- Video from text and an image.\n- Sound together with the video in the newer versions.\n- Motion control: transferring motion from a video reference.\n- Avatars and lip sync.\n- Image generation with Kling Image.\n\n**Where to use it.**\n- The Kling AI website and app.\n- The Kling API.\n- Aggregators: fal, Replicate, Krea, Higgsfield and others.\n- Partner API nodes in ComfyUI.\n\n**How to choose a version.** Preview versions are newer, but can change and work unstably. For production people often take the latest stable version and move to the new one after tests.\n\n**For you.** Kling is one of the main candidates for clips with people and complex motion. Compare it with Veo, Seedance and Hailuo on your own scenes: the leader changes from task to task.\n\n**Price.** Generation is paid: in the Kling service by credits on a subscription, at aggregators by seconds of video or per clip.",
+    "example": "You need a character to repeat a dance from a reference video. You use Motion Control in Kling and get a clip with the same movement.",
+    "analogy": "Kling is a director of photography who is especially sure in scenes with people and camera movement.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "seedance": {
+    "gist": "A closed video model from ByteDance Seed. As of December 2026 the official version is Seedance 2.5. \"Seedance 3.0\" is so far only a rumor.",
+    "deeper": "Seedance is the video generation line from the Seed team. Even the first version could make multi-shot clips from text and an image, and the next generations improved the quality and the features. The model is available through the ByteDance API and many aggregators.\n\nIn December 2026 the Seed website lists Seedance 2.5. Some sites offer access to \"Seedance 3.0\", but there has been no official release, so treat such offers with suspicion.",
+    "core": "**What Seedance can do.**\n- Video from text and an image.\n- Several shots in one clip.\n- Stylization by prompt.\n\n**Where to use it.**\n- Aggregators: Krea, Higgsfield, fal and others.\n- The ByteDance API.\n- Partner API nodes in ComfyUI, if the model is available there.\n\n**How not to run into a fake.**\n- Check versions against the official Seed website.\n- Use well-known aggregators, not random sites with \"exclusive access\".\n\n**For you.** Seedance is a strong candidate for ad clips and multi-shot scenes. Compare it with Kling, Veo and MiniMax H3 on your own tasks.\n\n**As of December 2026.** The current version is Seedance 2.5. There are rumors about Seedance 3.0, but the Seed website has no such model.\n\n**Price and access.** The model is closed and paid: you cannot run it locally, and the price depends on the service, the length and the resolution of the clip.",
+    "example": "You make a 15-second clip of three shots with one character. Seedance puts them together in one request, keeping the hero's look.",
+    "analogy": "Seedance is an editor and a camera operator in one: it shoots several joined shots at once.",
+    "etymology": "Seed plus dance: a seed and a dance.",
+    "confusedWithNotes": {
+      "seedream": "Seedream is ByteDance's image model. Seedance is a video model."
+    }
+  },
+  "wan": {
+    "gist": "Alibaba's video models. The open Wan 2.1 and 2.2 under Apache 2.0 became the main video models of ComfyUI. Alibaba offers newer versions in the cloud.",
+    "deeper": "Wan is Alibaba's video generation line, related to Qwen. Versions 2.1 and 2.2 came out with open weights under the Apache 2.0 license and quickly became the standard of local video generation in ComfyUI: LoRAs, accelerators and dozens of workflows appeared for them.\n\nWan 2.2 uses a two-expert scheme: one expert handles the early, very noisy steps, and the other handles details at the late steps. Alibaba develops the newer versions in its Model Studio cloud, while the open line keeps growing with specialized models.",
+    "core": "**Open Wan 2.2 models.**\n- **T2V-A14B and I2V-A14B** make video from text and from an image, with 14 billion active parameters per step.\n- **TI2V-5B** is a compact model for text and image.\n- **S2V-14B** makes video from sound and an image, for example a talking character.\n- **Animate-14B and Animate-2-14B** do motion transfer and character replacement. The second version came in July 2026.\n- **Wan-Dancer-14B** is a specialized model for dances.\n\n**Cloud versions.** Alibaba Cloud Model Studio has models of newer generations, for example wan2.7-image-pro for images and the HappyWan video models. They are closed.\n\n**Why Wan matters so much.** Apache 2.0, work in ComfyUI, a huge community and LoRAs for styles and motion.\n\n**For you.** On a Mac with 16 GB, Wan 14B runs very slowly even in compressed form, so it makes sense to rent a graphics card for it. TI2V-5B is lighter, but the quality is lower.",
+    "example": "You rent a pod with an RTX 5090, run ComfyUI with Wan 2.2 I2V and bring twenty storyboard frames to life for a client.",
+    "analogy": "Wan is an open film studio: you can take the equipment home and shoot as much as you like, if you have the power.",
+    "etymology": "The full Chinese name is Tongyi Wanxiang. \"Wanxiang\" means \"myriad images\".",
+    "confusedWithNotes": {}
+  },
+  "hailuo": {
+    "gist": "MiniMax's video service and its models. As of December 2026, Hailuo runs MiniMax H3, video with sound, whose weights are published on Hugging Face.",
+    "deeper": "Hailuo AI is MiniMax's app and website for generating video and images. The name became a synonym for the company's video models: in everyday speech they are often called that. The latest generation, MiniMax H3, generates video together with sound and accepts text, images, video and audio as input.\n\nUnusually for a model of this level, the H3 weights are published on Hugging Face under the MiniMax H3 community license. So you can run it on rented graphics cards, and platforms like fal make their own fine-tuned versions.",
+    "core": "**What MiniMax H3 can do.**\n- Video from text, an image or another video.\n- Synchronized sound: generated together with the video or from audio.\n- Video from references.\n- A separate model, H3 Image, for pictures.\n\n**Where to use it.**\n- Hailuo AI, the app and website.\n- The MiniMax API and aggregators such as fal and Krea. fal has its own fine-tuned version, H3 Max.\n- Open weights on powerful graphics cards. NVIDIA released an FP8 version.\n\n**License.** MiniMax's own H3 community license. Before commercial use, read its terms.\n\n**For you.** H3 is a rare chance to work with a leader-level model both in the cloud and on your own rented hardware. It is too large for a Mac with 16 GB.\n\n**How H3 differs from many competitors.** Most video models of this level are closed, but H3 can be downloaded. This gives control over data and cost at large volumes.",
+    "example": "You generate a short scene of rain on a street in Hailuo, and the model immediately adds the sound of drops and passing cars.",
+    "analogy": "Hailuo is the shop window, and MiniMax H3 is the engine inside it.",
+    "etymology": "Hailuo is Chinese for \"sea snail\".",
+    "confusedWithNotes": {
+      "minimax": "MiniMax is a company with language and media models. Hailuo is its video service and video brand."
+    }
+  },
+  "runway": {
+    "gist": "A company and service for AI video production: Gen-4.5 generation, Aleph 2.0 video editing, Act-Two motion capture and world models.",
+    "deeper": "Runway was one of the first to make generative video a tool for creators and studios. Besides generation, the service has many features for editing and VFX: changing finished clips by text, transferring an actor's performance to a character, export in professional formats.\n\nGen-4.5 came out on December 1, 2025. Runway called it the highest-rated video model in the world at the time of release. Later came sound, generation from a first frame and integrations with editing programs.",
+    "core": "**Runway tools.**\n- **Gen-4.5** generates video from text and an image.\n- **Aleph 2.0** changes finished video with a text command.\n- **Act-Two** transfers an actor's facial expressions and movements to a character.\n- **World models** are interactive worlds generated in real time.\n- **Export** is ProRes 4444 with PCM sound or a PNG sequence.\n\n**What is different.** Runway is closer to editing and post-production: its tools are meant to fit into a professional workflow, not only to generate separate clips.\n\n**As of December 2026.** The main video model is Gen-4.5, and the editing model is Aleph 2.0.\n\n**For you.** Runway is useful when you need to fix video that is already shot or generated, such as replacing a background or changing the time of day, or to pass an actor's performance to a character.\n\n**Payment model.** A subscription with credits, and the cost per second differs between models. There is an API for developers. Before a big project, count the budget on test generations.",
+    "example": "A client asks to turn a day scene into a night one. Instead of reshooting, you run the clip through Aleph and export the result in ProRes for editing.",
+    "analogy": "Runway is an editing suite with a built-in special effects department.",
+    "etymology": "A runway is the strip an aircraft takes off from, or a catwalk in a fashion show.",
+    "confusedWithNotes": {
+      "cash-runway": "In startup talk, runway is how many months the money will last; Runway is the company that makes video models."
+    }
+  },
+  "ltx": {
+    "gist": "Open video models from the Israeli company Lightricks. LTX-2 and LTX-2.5 generate video together with sound and work in ComfyUI. Known for speed.",
+    "deeper": "Lightricks, the maker of mobile editors, releases the open LTX video models. From the very first versions they stood out for generation speed, and LTX-2 added synchronized sound. The models are available on Hugging Face under its own license and are supported in ComfyUI.\n\nAn important feature is IC-LoRA: small fine-tunes for specific video operations, which Lightricks releases together with the model. Lightricks stresses speed, so the models are handy for quick iterations on your own or a rented graphics card.",
+    "core": "**Generations.**\n- **LTX-Video** is the first fast open versions.\n- **LTX-2** is video with sound.\n- **LTX-2.3** is an intermediate version, with a video relighting demo.\n- **LTX-2.5** came in July 2026.\n\n**IC-LoRA for LTX-2.5.**\n- Day to night.\n- Clean plate: removing objects.\n- Water simulation.\n- Upscale.\n- SDR to HDR.\n- Alpha channel generation.\n- Restoring and refining details.\n\n**License.** Lightricks' own license. When you download from Hugging Face, you need to accept the terms. Before commercial use, check whether they suit you.\n\n**For you.** LTX is a good choice for quick iterations in ComfyUI on a rented graphics card, and the IC-LoRAs cover typical VFX tasks without separate models.\n\n**Where to get it.** The weights and IC-LoRAs are on Hugging Face in the Lightricks organization. Note that LoRAs are trained for a specific model version: a fine-tune for LTX-2.3 will not necessarily fit LTX-2.5.",
+    "example": "You need to remove a passer-by from a shot. In ComfyUI you apply LTX-2.5 with the clean-plate IC-LoRA and get a shot without the extra person.",
+    "analogy": "LTX is a fast open video engine with a set of interchangeable attachments for specific tasks.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "luma-ai": {
+    "gist": "The company Luma AI and its Ray video models for the Dream Machine service. The latest as of December 2026 is Ray3.2, with a focus on frame control and editing continuity.",
+    "deeper": "Luma AI is known for the Dream Machine service and the Ray series of video models. Ray3 came out in October 2025, and Ray3.2 together with an API in May 2026. The company stresses director-level control: managing every frame and keeping continuity between cuts.\n\nBesides video, Luma has the image model Uni-1, which the company positions as \"brand intelligence\", an understanding of a brand's style. The models are closed and available through the service and the API.",
+    "core": null,
+    "example": "You build a teaser from several shots in Dream Machine and use the Ray3.2 tools so that the character and the light stay the same from frame to frame.",
+    "analogy": "Luma is a director's console: less of a \"magic button\", more control over every frame.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  }
+}

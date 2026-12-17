@@ -1,0 +1,243 @@
+{
+  "id": "comfy-graph-txt2img",
+  "category": "comfyui",
+  "type": "flow",
+  "title": {
+    "ru": "Базовый граф text-to-image",
+    "en": "The basic text-to-image graph"
+  },
+  "caption": {
+    "ru": "Семь нод, из которых состоит почти любой workflow генерации картинки.",
+    "en": "The seven nodes behind almost every image-generation workflow."
+  },
+  "nodes": [
+    {
+      "id": "ckpt",
+      "label": {
+        "ru": "Load Checkpoint",
+        "en": "Load Checkpoint"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 1,
+      "sublabel": {
+        "ru": "модель · CLIP · VAE",
+        "en": "model · CLIP · VAE"
+      },
+      "termId": "load-checkpoint"
+    },
+    {
+      "id": "pos",
+      "label": {
+        "ru": "Промпт +",
+        "en": "Prompt +"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "что рисовать",
+        "en": "what to draw"
+      },
+      "termId": "clip-text-encode"
+    },
+    {
+      "id": "latent",
+      "label": {
+        "ru": "Empty Latent",
+        "en": "Empty Latent"
+      },
+      "role": "input",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "размер и батч",
+        "en": "size and batch"
+      },
+      "termId": "empty-latent-image"
+    },
+    {
+      "id": "neg",
+      "label": {
+        "ru": "Промпт −",
+        "en": "Prompt −"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 2,
+      "sublabel": {
+        "ru": "чего избегать",
+        "en": "what to avoid"
+      },
+      "termId": "negative-prompt"
+    },
+    {
+      "id": "sampler",
+      "label": {
+        "ru": "KSampler",
+        "en": "KSampler"
+      },
+      "role": "model",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "шаги расшумления",
+        "en": "denoising steps"
+      },
+      "termId": "ksampler"
+    },
+    {
+      "id": "decode",
+      "label": {
+        "ru": "VAE Decode",
+        "en": "VAE Decode"
+      },
+      "role": "process",
+      "x": 3,
+      "y": 1,
+      "sublabel": {
+        "ru": "латент → пиксели",
+        "en": "latent → pixels"
+      },
+      "termId": "vae-decode"
+    },
+    {
+      "id": "save",
+      "label": {
+        "ru": "Save Image",
+        "en": "Save Image"
+      },
+      "role": "output",
+      "x": 4,
+      "y": 1,
+      "sublabel": {
+        "ru": "PNG + workflow",
+        "en": "PNG + workflow"
+      },
+      "termId": "save-image"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ckpt",
+      "to": "pos",
+      "animated": true,
+      "label": {
+        "ru": "CLIP",
+        "en": "CLIP"
+      }
+    },
+    {
+      "from": "ckpt",
+      "to": "neg",
+      "animated": true,
+      "label": {
+        "ru": "CLIP",
+        "en": "CLIP"
+      }
+    },
+    {
+      "from": "ckpt",
+      "to": "sampler",
+      "animated": true,
+      "label": {
+        "ru": "MODEL",
+        "en": "MODEL"
+      }
+    },
+    {
+      "from": "pos",
+      "to": "sampler",
+      "animated": true,
+      "label": {
+        "ru": "positive",
+        "en": "positive"
+      }
+    },
+    {
+      "from": "neg",
+      "to": "sampler",
+      "animated": true,
+      "label": {
+        "ru": "negative",
+        "en": "negative"
+      }
+    },
+    {
+      "from": "latent",
+      "to": "sampler",
+      "animated": true,
+      "label": {
+        "ru": "LATENT",
+        "en": "LATENT"
+      }
+    },
+    {
+      "from": "sampler",
+      "to": "decode",
+      "animated": true,
+      "label": {
+        "ru": "LATENT",
+        "en": "LATENT"
+      }
+    },
+    {
+      "from": "decode",
+      "to": "save",
+      "animated": true,
+      "label": {
+        "ru": "IMAGE",
+        "en": "IMAGE"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "ckpt"
+      ],
+      "text": {
+        "ru": "Load Checkpoint открывает файл модели и выдаёт три части: диффузионную модель, текстовый энкодер (CLIP) и VAE.",
+        "en": "Load Checkpoint opens the model file and outputs three parts: the diffusion model, the text encoder (CLIP) and the VAE."
+      }
+    },
+    {
+      "highlight": [
+        "pos",
+        "neg"
+      ],
+      "text": {
+        "ru": "Две ноды CLIP Text Encode превращают позитивный и негативный промпты в числа — conditioning.",
+        "en": "Two CLIP Text Encode nodes turn the positive and negative prompts into numbers: conditioning."
+      }
+    },
+    {
+      "highlight": [
+        "latent"
+      ],
+      "text": {
+        "ru": "Empty Latent Image создаёт пустой латент нужного размера — холст, который заполнится шумом.",
+        "en": "Empty Latent Image creates an empty latent of the right size: the canvas that will be filled with noise."
+      }
+    },
+    {
+      "highlight": [
+        "sampler"
+      ],
+      "text": {
+        "ru": "KSampler заполняет латент шумом из seed и за N шагов превращает его в картинку, следуя промптам.",
+        "en": "KSampler fills the latent with noise from the seed and, over N steps, turns it into an image that follows the prompts."
+      }
+    },
+    {
+      "highlight": [
+        "decode",
+        "save"
+      ],
+      "text": {
+        "ru": "VAE Decode переводит латент в пиксели, Save Image сохраняет PNG вместе с workflow в метаданных.",
+        "en": "VAE Decode turns the latent into pixels, and Save Image saves a PNG with the workflow in its metadata."
+      }
+    }
+  ]
+}

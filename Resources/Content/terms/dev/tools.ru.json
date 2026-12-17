@@ -1,0 +1,1043 @@
+[
+  {
+    "id": "terminal",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 10,
+    "level": 1,
+    "names": [
+      "Terminal",
+      "Терминал",
+      "Командная строка"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Окно, где ты управляешь компьютером текстовыми командами вместо кнопок. На Mac — приложение «Терминал»; на облачных подах — веб-терминал или SSH.",
+    "deeper": "Терминал показывает строку приглашения и ждёт команду. Ты пишешь, например, `cd ComfyUI`, нажимаешь Enter — оболочка выполняет команду и выводит результат текстом. Так можно делать всё то же, что в Finder, и намного больше: ставить программы, запускать серверы, смотреть загрузку видеокарты.\n\nВ мире ИИ без терминала почти не обойтись: установка Python-пакетов, запуск ComfyUI с параметрами, работа на облачных подах, агенты для программирования вроде Claude Code — всё это команды.",
+    "core": "**Базовые команды, которые стоит узнавать.**\n- `pwd` — где я сейчас.\n- `ls` — что в этой папке; `ls -la` — подробно, со скрытыми файлами.\n- `cd папка` — перейти; `cd ..` — на уровень выше; `cd ~` — в домашнюю папку.\n- `mkdir`, `cp`, `mv` — создать папку, скопировать, переместить.\n- `cat файл` — показать содержимое.\n- `open .` — открыть текущую папку в Finder.\n\n**Полезные привычки.**\n- Tab дополняет имена файлов и папок — меньше опечаток.\n- Стрелка вверх возвращает прошлые команды.\n- Ctrl+C останавливает работающую программу, например сервер ComfyUI.\n- Путь к файлу можно получить, перетащив файл из Finder в окно Терминала.\n\n**Осторожно.** `rm` удаляет файлы сразу, без Корзины. Команды из интернета, особенно с `sudo` или `rm -rf`, сначала читай или проверяй.\n\n**Терминал и оболочка.** Терминал — это окно. Команды внутри выполняет оболочка, на Mac — Zsh. Приложения вроде iTerm2 или Ghostty — другие окна для той же оболочки.",
+    "example": "Чтобы запустить ComfyUI вручную, открываешь Терминал, переходишь в папку командой cd ~/ComfyUI и запускаешь python main.py — в окне побегут строки лога.",
+    "code": "cd ~/ComfyUI\nls\npython3 main.py",
+    "analogy": "Терминал — разговор с компьютером по рации короткими командами вместо прогулки по зданию с кнопками и табличками.",
+    "etymology": "Terminal — «конечный пункт»: когда-то так называли устройство с клавиатурой и экраном, подключённое к большому компьютеру.",
+    "confusedWith": [
+      {
+        "id": "shell",
+        "note": "Терминал — окно для ввода и вывода текста; оболочка — программа внутри, которая понимает и выполняет команды."
+      }
+    ],
+    "related": [
+      "shell",
+      "bash-zsh",
+      "cli",
+      "command-flags",
+      "path-variable",
+      "web-terminal",
+      "ssh",
+      "claude-code"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://support.apple.com/guide/terminal/welcome/mac",
+      "https://support.apple.com/en-us/102360"
+    ]
+  },
+  {
+    "id": "shell",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 20,
+    "level": 2,
+    "names": [
+      "Shell",
+      "Оболочка",
+      "Командная оболочка"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Программа, которая читает твои команды в терминале и выполняет их: Zsh, Bash, fish. Она же хранит переменные окружения, историю и настройки в файлах вроде ~/.zshrc.",
+    "deeper": "Когда ты вводишь команду, её разбирает оболочка: находит программу, передаёт ей аргументы, перенаправляет вывод в файл, соединяет команды через `|`. У оболочки есть свой язык — на нём пишут скрипты .sh.\n\nНа Mac по умолчанию стоит Zsh, на большинстве Linux-серверов и в контейнерах — Bash. При запуске оболочка читает файлы настроек, и установщики часто дописывают туда строки: путь к Homebrew, активацию conda, переменные окружения.",
+    "core": "**Файлы настроек.**\n- `~/.zshrc` — выполняется при каждом новом окне Zsh. Сюда пишут алиасы, переменные и пути.\n- `~/.zprofile` — при входе в систему. Установщик Homebrew на Apple Silicon предлагает добавить сюда строку, которая подключает /opt/homebrew.\n- На Linux с Bash: `~/.bashrc` и `~/.bash_profile`.\n\n**Почему «после установки перезапусти Терминал».** Оболочка читает настройки только при старте. Новая строка в .zshrc начнёт работать в новом окне или после команды `source ~/.zshrc`.\n\n**Полезные возможности оболочки.**\n- Алиасы: `alias comfy=\"cd ~/ComfyUI && python3 main.py\"` — короткое имя для длинной команды.\n- Перенаправление: `> log.txt` записывает вывод в файл.\n- Подстановка: `$HOME` заменяется на путь к домашней папке.\n\n**Как узнать свою оболочку.** Команда `echo $SHELL` покажет путь, например /bin/zsh.\n\n**Подсказка из практики.** Если после установки чего-то в Терминале всё сломалось, причина часто в строке, которую установщик дописал в .zshrc. Файл можно открыть командой `open ~/.zshrc` и посмотреть последние строки.",
+    "example": "После установки Miniforge каждое новое окно Терминала начинается с (base). Это conda дописала в ~/.zshrc строки автоактивации своего окружения.",
+    "code": "echo $SHELL\nopen ~/.zshrc\nsource ~/.zshrc",
+    "analogy": "Если терминал — телефонная трубка, то оболочка — оператор на том конце, который понимает просьбы и соединяет с нужным отделом.",
+    "etymology": "Shell — «раковина, оболочка»: слой вокруг ядра системы, через который с ним общается человек.",
+    "confusedWith": [
+      {
+        "id": "terminal",
+        "note": "Терминал — окно; оболочка — программа, которая в этом окне выполняет команды."
+      }
+    ],
+    "related": [
+      "terminal",
+      "bash-zsh",
+      "environment-variable",
+      "path-variable",
+      "homebrew",
+      "conda"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://support.apple.com/en-us/102360",
+      "https://docs.brew.sh/Installation",
+      "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
+  },
+  {
+    "id": "cli",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 30,
+    "level": 1,
+    "names": [
+      "CLI",
+      "Command-line interface",
+      "Консольная утилита"
+    ],
+    "mono": false,
+    "expansion": "Command-Line Interface",
+    "translation": "интерфейс командной строки",
+    "gist": "Программа, которой управляют командами в терминале, а не кнопками. Claude Code, runpodctl, hf, ffmpeg, git — всё это CLI.",
+    "deeper": "У программы может быть графический интерфейс — окна и кнопки — или интерфейс командной строки. CLI-программу запускают командой с параметрами, а результат она выводит текстом. Многие инструменты имеют оба варианта: у Ollama есть приложение и команда ollama, у Hugging Face — сайт и команда hf.\n\nCLI удобны для повторяемых действий и автоматизации: команду можно сохранить в скрипт, запустить на сервере без экрана или поручить агенту. Поэтому агенты для программирования так хорошо работают именно через терминал.",
+    "core": "**Как устроена команда.** `программа подкоманда аргументы --флаги`. Например: `hf download Qwen/Qwen3-8B --local-dir models` — программа hf, подкоманда download, аргумент — имя модели, флаг — куда скачать.\n\n**Как разобраться с незнакомым CLI.**\n- `программа --help` или `программа -h` — краткая справка.\n- `программа подкоманда --help` — справка по подкоманде.\n- `man программа` — подробное руководство для системных утилит; выход — клавиша q.\n- `программа --version` — проверить, установлена ли и какой версии.\n\n**CLI, которые ты встретишь.**\n- ffmpeg — видео и звук.\n- git и gh — код и GitHub.\n- hf — модели с Hugging Face.\n- runpodctl — облачные поды.\n- ollama — локальные модели.\n- Claude Code и другие агенты для программирования.\n\n**Почему агенты любят CLI.** Текстовые команды легко сгенерировать, а текстовый вывод — прочитать. Агент запускает команду, видит ошибку и пробует снова — тот же цикл, что у человека, только быстрее.",
+    "example": "Вместо того чтобы скачивать модель через браузер, вводишь hf download с именем репозитория — файлы ложатся прямо в нужную папку ComfyUI, и это можно повторить на поде.",
+    "code": "ffmpeg -version\nhf download Qwen/Qwen3-8B --local-dir models/llm",
+    "analogy": "CLI — заказ по телефону точной фразой; графический интерфейс — поход в магазин с витринами. По телефону быстрее, если знаешь, что сказать.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "api",
+        "note": "API — интерфейс для программ, обычно через HTTP или код; CLI — интерфейс для человека или скрипта через команды в терминале."
+      }
+    ],
+    "related": [
+      "terminal",
+      "command-flags",
+      "claude-code",
+      "runpodctl",
+      "ffmpeg",
+      "hf-download"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://huggingface.co/docs/huggingface_hub/guides/cli",
+      "https://ffmpeg.org/ffmpeg.html"
+    ]
+  },
+  {
+    "id": "command-flags",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 40,
+    "level": 1,
+    "names": [
+      "Flags / arguments",
+      "Флаги",
+      "Ключи и аргументы"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Параметры команды в терминале: `-v`, `--port 8188`, `--help`. Одинарный дефис — короткий флаг из буквы, двойной — длинный из слова.",
+    "deeper": "Флаги меняют поведение программы. `ls -l` показывает подробный список, `python main.py --listen 0.0.0.0 --port 8188` запускает ComfyUI, доступный по сети, на порту 8188. У одних флагов есть значение после пробела или знака `=`, другие работают как выключатель.\n\nКороткие флаги часто можно склеивать: `ls -la` — то же, что `ls -l -a`. Аргументы без дефиса — обычно то, с чем работать: имя файла, модели, папки.",
+    "core": "**Соглашения.**\n- `-h` или `--help` — справка почти у любой программы.\n- `-v` — подробный вывод или версия; у разных программ по-разному, проверяй в справке.\n- `--flag=value` и `--flag value` — обычно одно и то же.\n- `--` — дальше не флаги, а аргументы.\n- Флаги, начинающиеся с `--no-`, выключают поведение: `--no-cache`.\n\n**Флаги в мире ИИ.**\n- ComfyUI: `--listen` — принимать подключения не только с этого компьютера, `--port` — порт.\n- llama-server: `-m` — путь к модели, `-c` — размер контекста, `-ngl` — сколько слоёв отправить на видеокарту.\n- ffmpeg: `-i` — входной файл, `-c copy` — копировать потоки без перекодирования.\n\n**Где они хранятся надолго.** Чтобы не набирать флаги каждый раз, их записывают в скрипт запуска, ярлык или шаблон пода — поле Start command в RunPod.\n\n**Флаги меняются.** От версии к версии программы флаги добавляют, переименовывают и делают бесполезными. Поэтому сверяйся с `--help` установленной версии, а не со старым видео на YouTube.",
+    "example": "В шаблоне пода ComfyUI стоит --listen. Без этого флага сервер слушал бы только 127.0.0.1 внутри контейнера, и открыть интерфейс через прокси RunPod не получилось бы.",
+    "code": "python main.py --listen 0.0.0.0 --port 8188\nllama-server -m model.gguf -c 8192 -ngl 99",
+    "analogy": "Флаги — пожелания к заказу: «кофе, большой, без сахара, с собой». Сам кофе — команда, остальное меняет то, как её выполнят.",
+    "etymology": "Flag — «флажок»: поднятый флажок включает режим.",
+    "confusedWith": [],
+    "related": [
+      "cli",
+      "terminal",
+      "llama-server",
+      "tcp-port",
+      "pod-template",
+      "ffmpeg"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy/cli_args.py",
+      "https://github.com/ggml-org/llama.cpp/tree/master/tools/server",
+      "https://ffmpeg.org/ffmpeg.html"
+    ]
+  },
+  {
+    "id": "path-variable",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 50,
+    "level": 2,
+    "names": [
+      "PATH",
+      "Переменная PATH"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Список папок, где оболочка ищет программы. Ошибка «command not found» почти всегда значит, что программа не установлена или её папки нет в PATH.",
+    "deeper": "Когда ты вводишь `python3` или `brew`, оболочка не ищет по всему диску. Она проходит по папкам из переменной PATH по порядку и запускает первую найденную программу с таким именем. Поэтому порядок важен: если в двух папках лежат разные Python, сработает тот, чья папка раньше.\n\nУстановщики добавляют свои папки в PATH через файлы настроек оболочки. На Mac с Apple Silicon Homebrew живёт в /opt/homebrew, и его папка bin должна быть в PATH, иначе команды brew не найдутся.",
+    "core": "**Как посмотреть.**\n- `echo $PATH` — папки через двоеточие.\n- `which python3` — какая именно программа запустится.\n- `which -a python3` — все найденные варианты по порядку.\n\n**Типичные ситуации.**\n- **command not found после установки.** Установщик написал, что нужно добавить строку в ~/.zprofile или ~/.zshrc. Сделай это и открой новое окно Терминала.\n- **Не тот Python.** `python3 --version` показывает одну версию, а проект требует другую. Причина — порядок в PATH или активированное окружение. Виртуальное окружение при активации ставит свою папку bin в начало PATH.\n- **Работает в Терминале, но не в приложении.** Программы, запущенные не из оболочки, не видят изменений из .zshrc. Поэтому у Ollama на Mac переменные задают через launchctl.\n\n**Как добавить папку.** Строка `export PATH=\"$HOME/.local/bin:$PATH\"` в ~/.zshrc ставит папку в начало списка. Добавлять стоит только то, что просит официальная инструкция.",
+    "example": "Поставил uv, но Терминал пишет command not found: uv. Установщик положил программу в ~/.local/bin, а этой папки нет в PATH — помогает строка из его подсказки и новое окно.",
+    "code": "echo $PATH | tr ':' '\\n'\nwhich -a python3",
+    "analogy": "PATH — список комнат, где вахтёр ищет сотрудника по фамилии. Если комнаты нет в списке, вахтёр скажет «такого нет», даже если человек сидит в здании.",
+    "etymology": "Path — «путь».",
+    "confusedWith": [],
+    "related": [
+      "environment-variable",
+      "shell",
+      "homebrew",
+      "venv",
+      "terminal"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.brew.sh/FAQ",
+      "https://docs.python.org/3/library/venv.html",
+      "https://docs.ollama.com/faq"
+    ]
+  },
+  {
+    "id": "environment-variable",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 60,
+    "level": 1,
+    "names": [
+      "Environment variable",
+      "Переменная окружения",
+      "env var"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Именованная настройка, которую программа читает из окружения при запуске: HF_TOKEN, OPENAI_API_KEY, CUDA_VISIBLE_DEVICES. Так передают ключи и параметры, не вписывая их в код.",
+    "deeper": "У каждой запущенной программы есть набор переменных окружения — пары «имя=значение». Программа может прочитать, например, HF_TOKEN и использовать его для скачивания закрытых моделей. Задают переменные в терминале командой export, в файле .env, в настройках шаблона пода или в compose.yaml.\n\nГлавная польза — разделить код и секреты. Скрипт можно выложить на GitHub, а ключ останется в переменной на твоём компьютере или в секретах облака.",
+    "core": "**Как работать.**\n- `export HF_TOKEN=…` — задать для текущего окна терминала и программ, запущенных из него.\n- `echo $HF_TOKEN` — посмотреть значение. С секретами так лучше не делать при демонстрации экрана.\n- `printenv` — список всех переменных.\n- Строка `HF_TOKEN=… python script.py` — задать только для одной команды.\n\n**Переменные, которые встретятся в ИИ.**\n- `HF_TOKEN` — токен Hugging Face; `HF_HOME` — где хранить кэш моделей, по умолчанию ~/.cache/huggingface.\n- `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` и похожие — ключи API.\n- `CUDA_VISIBLE_DEVICES` — какие видеокарты видит программа.\n- `OLLAMA_HOST` — адрес, на котором слушает Ollama.\n\n**Где задать надолго.**\n- Для терминала — в ~/.zshrc.\n- Для проекта — в файле .env, который не попадает в Git.\n- На RunPod — в Environment Variables шаблона или в секретах.\n- Для приложения Ollama на Mac — через `launchctl setenv`, потому что оно не читает .zshrc.\n\n**Безопасность.** Переменные видны программам, которые ты запускаешь. Не храни ключи в общих скриптах и не печатай их в логах.",
+    "example": "Скрипт скачивания с Hugging Face падает с ошибкой 401 на закрытой модели. Задаёшь export HF_TOKEN с токеном из настроек аккаунта — и скачивание идёт.",
+    "code": "export HF_HOME=/workspace/hf-cache\nCUDA_VISIBLE_DEVICES=0 python main.py",
+    "analogy": "Переменные окружения — записка, которую кладут в карман сотруднику перед сменой: код пропуска, номер склада. Сам регламент работы при этом один для всех.",
+    "etymology": "Environment — «окружение, среда»: условия, в которых запущена программа.",
+    "confusedWith": [
+      {
+        "id": "env-file",
+        "note": ".env — файл, из которого переменные загружают; переменная окружения — сама настройка в окружении процесса."
+      }
+    ],
+    "related": [
+      "env-file",
+      "hf-token",
+      "path-variable",
+      "pod-template",
+      "shell",
+      "api-key"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables",
+      "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/environment-variables.html",
+      "https://docs.ollama.com/faq"
+    ]
+  },
+  {
+    "id": "homebrew",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 70,
+    "level": 1,
+    "names": [
+      "Homebrew",
+      "brew"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Менеджер пакетов для Mac: ставит программы командой brew install — ffmpeg, git, uv, llama.cpp, XcodeGen. Работает на macOS 15 и новее, а также на Linux.",
+    "deeper": "Homebrew скачивает и устанавливает программы, которых нет в App Store, и следит за их обновлениями. Команда `brew install ffmpeg` ставит программу вместе со всем нужным. Обычные консольные утилиты называются формулами, а графические приложения ставятся как casks: `brew install --cask` устанавливает их в «Программы».\n\nНа Mac с Apple Silicon Homebrew живёт в папке /opt/homebrew. Ставится одной командой с сайта brew.sh; для сборки из исходников ему нужны Command Line Tools от Apple.",
+    "core": "**Главные команды.**\n- `brew install имя` — установить.\n- `brew upgrade` — обновить всё установленное; `brew upgrade имя` — одну программу.\n- `brew list` — что стоит.\n- `brew search слово` — найти пакет.\n- `brew info имя` — описание и версия.\n- `brew uninstall имя` — удалить.\n- `brew doctor` — проверить установку на проблемы.\n\n**Что полезно поставить через brew для работы с ИИ.** ffmpeg, git, gh, uv, wget, llama.cpp, а приложения вроде Ollama и LM Studio — как casks.\n\n**Почему без sudo.** Homebrew специально устроен так, чтобы работать без прав администратора, и в FAQ прямо объясняет, почему sudo с ним — плохая идея.\n\n**Подводные камни.**\n- `brew upgrade` обновляет всё сразу, включая Python, от которого может зависеть твоё окружение. Перед важной работой лучше обновлять выборочно.\n- После установки Homebrew нужно добавить его в PATH: установщик выводит нужные строки в конце.\n\n**Обновления.** Homebrew сам обновляет свой каталог при установке пакетов, поэтому команды иногда начинаются с паузы.",
+    "example": "Нужно склеить кадры из ComfyUI в видео. brew install ffmpeg — и через минуту в Терминале работает команда ffmpeg.",
+    "code": "brew install ffmpeg uv\nbrew install --cask ollama\nbrew upgrade uv",
+    "analogy": "Homebrew — домашний завхоз: говоришь, что нужно, он сам находит, приносит, ставит на место и потом приносит обновления.",
+    "etymology": "Home brew — «домашнее пивоварение»: самодельное, сваренное дома. Отсюда пивная терминология: формулы, бочки-casks, краны-taps.",
+    "confusedWith": [],
+    "related": [
+      "package-manager",
+      "path-variable",
+      "cli",
+      "terminal",
+      "sudo",
+      "ffmpeg",
+      "apple-silicon",
+      "llama-cpp"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://brew.sh/",
+      "https://docs.brew.sh/Installation",
+      "https://docs.brew.sh/FAQ"
+    ]
+  },
+  {
+    "id": "pip",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 80,
+    "level": 1,
+    "names": [
+      "pip",
+      "pip install"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Стандартный установщик Python-пакетов: pip install имя скачивает библиотеку из каталога PyPI. Ставь пакеты в виртуальное окружение, а не в системный Python.",
+    "deeper": "pip идёт вместе с Python и умеет ставить, обновлять и удалять пакеты. Пакеты берутся из PyPI — общего каталога Python-библиотек — или по ссылке, из папки, из Git-репозитория. Команда `pip install -r requirements.txt` ставит всё по списку.\n\nСамая частая проблема — установка не туда. Если окружение не активировано, пакет уйдёт в другой Python, и программа его не увидит. Поэтому вызывают `python -m pip`, чтобы pip точно относился к нужному Python.",
+    "core": "**Главные команды.**\n- `pip install пакет` — установить; `pip install пакет==1.2.3` — конкретную версию.\n- `pip install -U пакет` — обновить.\n- `pip uninstall пакет` — удалить.\n- `pip list` — что стоит; `pip show пакет` — версия и зависимости.\n- `pip freeze > requirements.txt` — записать окружение со всеми версиями.\n\n**Ошибки, которые ты увидишь.**\n- **externally-managed-environment.** Python, установленный системным менеджером пакетов, например Homebrew, по стандарту PEP 668 может запрещать ставить пакеты в себя напрямую. Решение — создать виртуальное окружение.\n- **No matching distribution found.** Для твоей версии Python или процессора нет такой сборки пакета. Часто помогает другая версия Python.\n- **Building wheel failed.** Готовой сборки нет, и pip пытается скомпилировать пакет из исходников. Нужен компилятор или другая версия пакета.\n- **Конфликты зависимостей.** pip пишет, что версия одного пакета несовместима с другим. Не игнорируй это — так ломаются ноды ComfyUI.\n\n**PyTorch с CUDA.** Сборки PyTorch под разные версии CUDA лежат на отдельном индексе. Поэтому в инструкциях встречается `--index-url https://download.pytorch.org/whl/…`.\n\n**pip и uv.** uv понимает те же команды через `uv pip install` и работает в разы быстрее.",
+    "example": "Портативный ComfyUI на Windows ставит пакеты своим Python: python_embeded\\python.exe -m pip install. Обычный pip поставил бы пакет в другой Python, и нода бы его не увидела.",
+    "code": "python -m pip install -U pip\npython -m pip install -r requirements.txt",
+    "analogy": "pip — курьер из большого склада PyPI: доставит что угодно, но привезёт по тому адресу, который ты указал, даже если адрес не тот.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "uv",
+        "note": "uv — более быстрый и современный менеджер, умеет делать то же, что pip, и ещё управлять версиями Python и проектами."
+      }
+    ],
+    "related": [
+      "venv",
+      "uv",
+      "requirements-txt",
+      "python",
+      "dependency",
+      "package-manager",
+      "npm"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://pip.pypa.io/en/stable/",
+      "https://pip.pypa.io/en/stable/reference/requirements-file-format/",
+      "https://pytorch.org/get-started/locally/",
+      "https://peps.python.org/pep-0668/"
+    ]
+  },
+  {
+    "id": "uv",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 90,
+    "level": 2,
+    "names": [
+      "uv"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Очень быстрый менеджер Python от Astral, написанный на Rust: ставит пакеты в 10–100 раз быстрее pip, сам скачивает нужный Python и управляет проектами.",
+    "deeper": "uv объединяет в одной программе то, для чего раньше нужны были pip, virtualenv, pyenv, pipx и poetry. Он создаёт виртуальные окружения, ставит пакеты, скачивает нужные версии Python и ведёт lock-файл uv.lock для точного повторения окружения.\n\nМногие инструменты для ИИ сейчас предлагают установку через uv, а на облачных подах он экономит минуты на каждой установке тяжёлых зависимостей вроде PyTorch. Поставить его можно через Homebrew.",
+    "core": "**Главные команды.**\n- `uv venv` — создать окружение .venv в текущей папке.\n- `uv pip install -r requirements.txt` — то же, что pip, только быстрее.\n- `uv python install 3.12` — скачать нужную версию Python.\n- `uv init`, `uv add пакет` — создать проект и добавить зависимость в pyproject.toml.\n- `uv sync` — привести окружение в точное соответствие с uv.lock.\n- `uv run script.py` — запустить в окружении проекта, не активируя его.\n- `uvx инструмент` — запустить CLI-инструмент без установки, например `uvx hf download`.\n\n**Почему так быстро.** Параллельная загрузка, глобальный кэш пакетов и ссылки на него вместо копирования. Повторная установка того же PyTorch занимает секунды.\n\n**Как поставить.** `brew install uv` или официальный скрипт с сайта astral.sh.\n\n**Подводный камень.** `uv pip install` по умолчанию ставит в окружение .venv в текущей папке или в активированное окружение, а не в системный Python. Если нужен другой Python, его указывают явно флагом `--python`.\n\n**uv и ComfyUI.** ComfyUI Manager умеет ставить зависимости нод через uv: это включается настройкой use_uv.",
+    "example": "На свежем поде ставишь зависимости ComfyUI через uv pip install вместо pip — то, что раньше занимало несколько минут, проходит заметно быстрее.",
+    "code": "uv venv --python 3.12\nsource .venv/bin/activate\nuv pip install -r requirements.txt",
+    "analogy": "Если pip — курьер на велосипеде, то uv — служба доставки с собственным складом рядом с домом: многое уже лежит у тебя под рукой.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "pip",
+        "note": "pip — стандартный установщик пакетов; uv — отдельный инструмент, совместимый с командами pip, но быстрее и с управлением версиями Python и проектами."
+      }
+    ],
+    "related": [
+      "pip",
+      "venv",
+      "pyproject-toml",
+      "lockfile",
+      "python",
+      "rust"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://docs.astral.sh/uv/",
+      "https://docs.astral.sh/uv/getting-started/installation/",
+      "https://docs.astral.sh/uv/concepts/projects/layout/",
+      "https://github.com/Comfy-Org/ComfyUI-Manager"
+    ]
+  },
+  {
+    "id": "conda",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 100,
+    "level": 2,
+    "names": [
+      "conda",
+      "Anaconda",
+      "Miniforge"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Менеджер окружений и пакетов для любых языков, популярный в науке и ИИ. Ставит не только Python-библиотеки, но и системные зависимости вроде CUDA-библиотек.",
+    "deeper": "conda создаёт изолированные окружения со своей версией Python и набором пакетов: `conda create -n comfy python=3.12`. В отличие от pip, она умеет ставить и не-Python части: компиляторы, библиотеки C, некоторые компоненты CUDA.\n\nЕсть несколько дистрибутивов: Anaconda с большим набором предустановленного, Miniconda и Miniforge — минимальные. Miniforge по умолчанию берёт пакеты из открытого канала conda-forge. У Anaconda свои условия: бесплатно для личного использования и небольших организаций до 200 сотрудников.",
+    "core": "**Главные команды.**\n- `conda create -n имя python=3.12` — создать окружение.\n- `conda activate имя` — включить; `conda deactivate` — выключить.\n- `conda install пакет` — поставить из канала conda.\n- `conda env list` — список окружений.\n- `conda env remove -n имя` — удалить.\n\n**conda и pip вместе.** Внутри conda-окружения часто ставят пакеты через pip. Это работает, но смешивание может запутать зависимости: сначала ставят всё, что можно, через conda, потом остальное через pip.\n\n**Признак conda в Терминале.** Строка приглашения начинается с `(base)` — активировано базовое окружение. Автоактивацию можно отключить командой `conda config --set auto_activate_base false`.\n\n**Нужна ли тебе conda.** Для ComfyUI на Mac обычно хватает venv или uv. conda полезна, если проект требует её прямо в README или нужны системные библиотеки, которые сложно поставить иначе.\n\n**Лицензия.** Условия Anaconda касаются её каналов и дистрибутива. Miniforge и канал conda-forge — открытые и бесплатные для всех.",
+    "example": "README инструмента для 3D-реконструкции требует conda create -n recon python=3.10 и conda install с каналом conda-forge — значит, проект рассчитан на conda, и лучше не заменять её на venv.",
+    "code": "conda create -n comfy python=3.12\nconda activate comfy\npip install -r requirements.txt",
+    "analogy": "conda — переезд с собственной мебелью и бытовой техникой: в новой квартире всё своё, включая проводку. pip ставит только мебель.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "venv",
+        "note": "venv — встроенный в Python способ изолировать библиотеки; conda-окружение изолирует ещё и версию Python и системные пакеты."
+      }
+    ],
+    "related": [
+      "venv",
+      "pip",
+      "uv",
+      "package-manager",
+      "python",
+      "shell"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://docs.conda.io/en/latest/",
+      "https://github.com/conda-forge/miniforge",
+      "https://www.anaconda.com/legal/terms/terms-of-service"
+    ]
+  },
+  {
+    "id": "venv",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 110,
+    "level": 1,
+    "names": [
+      "venv",
+      "Virtual environment",
+      "Виртуальное окружение"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": "виртуальное окружение",
+    "gist": "Изолированная папка с отдельным набором Python-библиотек для одного проекта. Проекты не ломают друг друга разными версиями пакетов.",
+    "deeper": "Без виртуального окружения все пакеты ставятся в общий Python, и проекту A нужна numpy 1.x, а проекту B — 2.x. Окружение решает это: у каждого проекта своя папка, обычно .venv, со своими библиотеками.\n\nОкружение создают командой `python3 -m venv .venv` и активируют `source .venv/bin/activate`. После активации команды python и pip относятся именно к нему, а в начале строки Терминала появляется имя окружения.",
+    "core": "**Жизненный цикл.**\n1. `python3 -m venv .venv` — создать.\n2. `source .venv/bin/activate` — включить.\n3. `pip install …` — ставить пакеты внутрь.\n4. `deactivate` — выключить.\n\n**Что внутри.** Папка .venv содержит ссылки на Python, папку bin с командами и lib/pythonX.Y/site-packages с библиотеками. Её не коммитят в Git и не переносят на другой компьютер: окружение пересоздают по requirements.txt.\n\n**ComfyUI и окружения.** Приложение ComfyUI Desktop готовит окружение для каждой сборки само. Если ты ставишь ComfyUI вручную, создай окружение в его папке, иначе зависимости смешаются с другими проектами.\n\n**Частые проблемы.**\n- Забыл активировать — пакеты ушли в другой Python.\n- Переместил или переименовал папку проекта — окружение могло сломаться, проще пересоздать.\n- Обновил Python через Homebrew — старые окружения иногда перестают запускаться; лечится пересозданием.\n\n**Без активации.** Можно запускать напрямую: `.venv/bin/python main.py`. А `uv run` сам находит окружение проекта.",
+    "example": "Ставишь две версии ComfyUI для экспериментов: каждая со своим .venv. Обновление torch в одной не трогает другую.",
+    "code": "python3 -m venv .venv\nsource .venv/bin/activate\nwhich python",
+    "analogy": "Виртуальное окружение — отдельный ящик с инструментами для каждого проекта: в одном набор для дерева, в другом для металла, и ничего не путается.",
+    "etymology": "venv — virtual environment, «виртуальное окружение».",
+    "confusedWith": [
+      {
+        "id": "conda",
+        "note": "conda-окружение изолирует ещё и версию Python и системные библиотеки; venv изолирует только Python-пакеты поверх уже установленного Python."
+      }
+    ],
+    "related": [
+      "pip",
+      "uv",
+      "conda",
+      "python",
+      "requirements-txt",
+      "path-variable",
+      "comfyui-desktop"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.python.org/3/library/venv.html",
+      "https://docs.comfy.org/installation/desktop/macos"
+    ]
+  },
+  {
+    "id": "nodejs",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 120,
+    "level": 2,
+    "names": [
+      "Node.js",
+      "Node"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Среда для запуска JavaScript вне браузера: серверы, утилиты, сборка сайтов, многие ИИ-агенты и MCP-серверы. Вместе с ней ставится npm.",
+    "deeper": "Node.js взяла движок JavaScript из браузера Chrome и позволила запускать код прямо в системе. С тех пор на JavaScript пишут серверы, инструменты командной строки и сборщики сайтов. Устанавливаешь Node.js — получаешь команды node, npm и npx.\n\nВерсии с чётными номерами становятся долгосрочными LTS и годятся для повседневной работы. На декабрь 2026 года актуальная LTS-линия — Node.js 26, а с версии 27 проект переходит на ежегодный выпуск, где каждая версия становится LTS.",
+    "core": "**Где ты встретишь Node.js.**\n- MCP-серверы и агенты, которые запускаются через `npx`.\n- Веб-проекты: `npm run dev` поднимает локальный сервер на Node.js.\n- Сборка фронтенда ComfyUI и других веб-интерфейсов.\n\n**Как поставить.** Официальный установщик с nodejs.org, `brew install node` или менеджер версий вроде nvm и fnm, если нужно держать несколько версий.\n\n**Версии.**\n- `node --version` покажет установленную.\n- Поле engines в package.json говорит, какая нужна проекту.\n- Нечётные версии живут недолго и подходят для пробы нового, чётные LTS — для работы.\n\n**TypeScript без сборки.** Современные версии Node.js умеют запускать .ts-файлы сами: они просто отбрасывают пометки типов перед выполнением.\n\n**Альтернативы.** Bun и Deno — другие среды для JavaScript и TypeScript. Bun быстрее ставит пакеты и запускает скрипты; в декабре 2025 года его разработчиков купила Anthropic.",
+    "example": "Инструкция MCP-сервера для файловой системы говорит запустить его через npx. Без Node.js команда npx не найдётся — сначала ставишь Node.js LTS.",
+    "code": "node --version\nnpx -y @modelcontextprotocol/server-filesystem ~/Documents",
+    "analogy": "Node.js — переносной двигатель от браузерной машины: его вынули из браузера и поставили куда угодно — на сервер, в утилиту, в робота.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "javascript",
+        "note": "JavaScript — язык; Node.js — программа, которая выполняет этот язык вне браузера."
+      },
+      {
+        "id": "node",
+        "note": "Нода в ComfyUI — блок графа генерации, к Node.js отношения не имеет."
+      }
+    ],
+    "related": [
+      "javascript",
+      "npm",
+      "runtime",
+      "typescript",
+      "package-json",
+      "mcp"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://nodejs.org/en/about/previous-releases",
+      "https://nodejs.org/api/typescript.html",
+      "https://bun.com/blog/bun-joins-anthropic",
+      "https://github.com/modelcontextprotocol/servers"
+    ]
+  },
+  {
+    "id": "npm",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 130,
+    "level": 2,
+    "names": [
+      "npm",
+      "npx"
+    ],
+    "mono": true,
+    "expansion": null,
+    "translation": null,
+    "gist": "Менеджер пакетов JavaScript и крупнейший в мире реестр программ. npm install ставит зависимости проекта, а npx скачивает и сразу запускает пакет.",
+    "deeper": "npm приходит вместе с Node.js. Он читает package.json, скачивает нужные библиотеки в node_modules и запускает скрипты проекта: `npm run dev`, `npm test`. Реестр npm хранит миллионы пакетов — от маленьких утилит до целых фреймворков и ИИ-инструментов.\n\nnpx — способ запустить пакет без установки: он скачивает его во временный кэш и выполняет. Так подключают многие MCP-серверы и пробуют консольные инструменты, ничего не устанавливая навсегда.",
+    "core": "**Главные команды.**\n- `npm install` — поставить зависимости проекта.\n- `npm install пакет` — добавить новую зависимость.\n- `npm install -g пакет` — поставить глобально как команду в терминале.\n- `npm run имя` — запустить скрипт из package.json.\n- `npm ci` — чистая установка строго по lock-файлу.\n- `npm outdated` и `npm update` — проверить и обновить версии.\n\n**npx.** `npx пакет` скачивает и выполняет код пакета. Флаг `-y` пропускает вопрос о подтверждении. Удобно, но это запуск чужого кода с доступом к твоим файлам — запускай только известные пакеты.\n\n**Безопасность реестра.** В npm случались атаки через поддельные и взломанные пакеты, похожие по имени на популярные. Проверяй точное имя пакета по официальной документации, а не по памяти или подсказке модели.\n\n**Альтернативы.** pnpm экономит место на диске, Bun ставит пакеты очень быстро. Они читают тот же package.json, но ведут свои lock-файлы.",
+    "example": "Чтобы попробовать консольного агента, ставишь его глобально через npm install -g и запускаешь короткой командой из любой папки.",
+    "code": "npm install\nnpm run dev\nnpm create vite@latest my-app",
+    "analogy": "npm — огромный супермаркет деталей для JavaScript, а npx — пробник: взял, попробовал на месте и не потащил домой.",
+    "etymology": null,
+    "confusedWith": [
+      {
+        "id": "pip",
+        "note": "pip ставит пакеты Python из PyPI; npm — пакеты JavaScript из реестра npm."
+      }
+    ],
+    "related": [
+      "nodejs",
+      "package-json",
+      "node-modules",
+      "lockfile",
+      "package-manager",
+      "javascript"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.npmjs.com/about-npm",
+      "https://docs.npmjs.com/cli/v11/commands/npx",
+      "https://pnpm.io/",
+      "https://vite.dev/guide/"
+    ]
+  },
+  {
+    "id": "package-manager",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 140,
+    "level": 1,
+    "names": [
+      "Package manager",
+      "Менеджер пакетов"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Программа, которая ставит, обновляет и удаляет программы и библиотеки вместе с их зависимостями: Homebrew, pip, uv, npm, conda, apt.",
+    "deeper": "Вручную ставить программу с десятком зависимостей мучительно: найти каждую, выбрать версию, положить в нужную папку. Менеджер пакетов делает это одной командой: знает, где лежат пакеты, какие версии совместимы и что нужно поставить вместе.\n\nМенеджеры бывают системные — Homebrew на Mac, apt на Ubuntu, который ты встретишь на облачных подах, — и языковые: pip и uv для Python, npm для JavaScript, cargo для Rust. У каждого свой каталог пакетов.",
+    "core": "**Какой для чего.**\n- **Homebrew** — программы для Mac: ffmpeg, git, uv, llama.cpp.\n- **apt** — системные пакеты на Ubuntu и Debian: `apt-get install` на поде RunPod. Обычно нужен sudo или root.\n- **pip и uv** — Python-библиотеки из PyPI.\n- **conda** — окружения и пакеты для науки, включая системные библиотеки.\n- **npm, pnpm, Bun** — пакеты JavaScript.\n- **cargo** — Rust, **Swift Package Manager** — Swift.\n\n**Что делает менеджер.**\n- Разрешает зависимости: подбирает версии, которые подходят друг другу.\n- Скачивает готовые сборки или собирает из исходников.\n- Помнит, что установлено, и умеет обновлять и удалять.\n\n**Частая путаница.** Python можно поставить через Homebrew, а пакеты для него — через pip. Это разные уровни: Homebrew отвечает за сам Python, pip — за библиотеки внутри окружения.\n\n**Правило безопасности.** Ставь из официальных каталогов и проверяй точное имя пакета: злоумышленники публикуют пакеты с похожими названиями.",
+    "example": "На свежем поде RunPod сначала apt-get install ставит системную утилиту, потом pip или uv — Python-библиотеки. Два менеджера, два уровня.",
+    "code": "brew install git\napt-get install -y aria2\nuv pip install diffusers",
+    "analogy": "Менеджер пакетов — магазин с доставкой и сборкой: заказал шкаф — привезут вместе с фурнитурой нужного размера и соберут.",
+    "etymology": "Package — «пакет, посылка»: программа вместе с описанием и зависимостями.",
+    "confusedWith": [],
+    "related": [
+      "homebrew",
+      "pip",
+      "uv",
+      "npm",
+      "conda",
+      "dependency"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://brew.sh/",
+      "https://pip.pypa.io/en/stable/",
+      "https://docs.npmjs.com/about-npm",
+      "https://docs.conda.io/en/latest/"
+    ]
+  },
+  {
+    "id": "dependency",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 150,
+    "level": 1,
+    "names": [
+      "Dependency",
+      "Зависимость",
+      "Dependency hell"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Чужая библиотека или программа, без которой проект не работает. Конфликт версий зависимостей — главная причина того, что ноды ComfyUI ломают друг друга.",
+    "deeper": "Проект редко пишут с нуля: он опирается на готовые библиотеки — это его зависимости. У каждой библиотеки есть свои, транзитивные зависимости, и в итоге даже простой инструмент тянет десятки пакетов.\n\nПроблемы начинаются, когда двум частям системы нужны несовместимые версии одной библиотеки. Это называют dependency hell — «ад зависимостей». В ComfyUI он особенно заметен: сотни кастомных нод ставят свои требования в одно общее окружение.",
+    "core": "**Виды зависимостей.**\n- **Прямые** — указаны в requirements.txt или package.json.\n- **Транзитивные** — зависимости зависимостей; их не видно в описании, но они попадают в lock-файл.\n- **Для разработки** — тесты, линтеры; не нужны для работы.\n- **Системные** — CUDA, ffmpeg, компилятор; ставятся не через pip.\n\n**Как избегать ада зависимостей.**\n- Отдельные окружения для отдельных проектов.\n- Точные версии в lock-файле для того, что уже работает.\n- Перед установкой новой ноды — посмотреть её requirements.txt и прочитать предупреждения ComfyUI Manager.\n- Обновлять по одной вещи и проверять, а не всё сразу.\n\n**Самые конфликтные пакеты в ИИ.** torch и его сборка под CUDA, numpy 1 против 2, transformers, xformers, opencv. Если нода просит свою версию одного из них — это повод насторожиться.\n\n**Что делать, если всё сломалось.** Посмотреть, какой пакет менялся последним, откатить его версию или пересоздать окружение по рабочему списку. Поэтому полезно держать файл с версиями рабочей сборки.",
+    "example": "Новая нода для видео требует transformers последней версии, а нода для подписей — старой. После установки первой вторая падает с ImportError.",
+    "code": "pip show torch\npip check",
+    "analogy": "Зависимости — поставщики ресторана. Если один поставщик сменил размер упаковки, а рецепт у другого рассчитан на старый, кухня встаёт.",
+    "etymology": "Dependency — «зависимость»: проект зависит от этих библиотек.",
+    "confusedWith": [],
+    "related": [
+      "package-manager",
+      "requirements-txt",
+      "lockfile",
+      "venv",
+      "custom-nodes",
+      "semver"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://pip.pypa.io/en/stable/topics/dependency-resolution/",
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json"
+    ]
+  },
+  {
+    "id": "library-vs-framework",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 160,
+    "level": 2,
+    "names": [
+      "Library vs framework",
+      "Библиотека и фреймворк"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Библиотеку вызывает твой код, когда ему нужно. Фреймворк сам задаёт структуру и вызывает твой код в нужные моменты. NumPy — библиотека, SwiftUI и Django — фреймворки.",
+    "deeper": "Библиотека — набор готовых функций: взял `resize` из Pillow, когда понадобилось уменьшить картинку, и пошёл дальше. Ты управляешь программой, библиотека помогает.\n\nФреймворк — каркас приложения. Ты пишешь куски по его правилам, а он решает, когда их вызывать: обработать запрос, перерисовать экран, запустить урок. Граница размыта, и сами проекты называют себя по-разному: React называет себя библиотекой для интерфейсов, PyTorch — библиотекой тензорных вычислений, хотя оба задают немало правил.",
+    "core": "**Примеры из твоего мира.**\n- **Библиотеки:** NumPy, Pillow, OpenCV, Transformers, Diffusers, requests.\n- **Фреймворки:** SwiftUI для интерфейсов Apple, Django и FastAPI для веб-серверов, Next.js для сайтов.\n- **Пограничные:** PyTorch — его называют и библиотекой, и фреймворком для глубокого обучения.\n\n**Почему различие полезно.** Заменить библиотеку обычно несложно: поменял вызовы. Сменить фреймворк — почти переписать приложение, потому что он определил всю структуру.\n\n**ComfyUI как фреймворк.** Кастомная нода — это класс, написанный по правилам ComfyUI: какие входы, какие выходы, какая функция выполняется. Ты не решаешь, когда она запустится, — это делает ComfyUI. Значит, для нод ComfyUI ведёт себя как фреймворк.\n\n**SDK.** Набор библиотек и инструментов для работы с конкретной платформой или сервисом — отдельная карточка.\n\n**Когда модель предлагает «добавить фреймворк».** Для маленького скрипта лишний фреймворк — это лишние зависимости и правила. Часто хватает пары библиотек.",
+    "example": "Pillow ты вызываешь сам, когда нужно уменьшить картинку. А кастомную ноду пишешь по шаблону ComfyUI, и он сам вызывает её функцию, когда до ноды доходит очередь в графе.",
+    "code": "from PIL import Image  # библиотека: вызываешь сам\nimg = Image.open(\"a.png\").resize((512, 512))",
+    "analogy": "Библиотека — ящик инструментов: берёшь нужный, когда сам решишь. Фреймворк — конвейер завода: ты стоишь на своём участке, а деталь приходит тогда, когда решит конвейер.",
+    "etymology": "Library — «библиотека»: собрание готового. Framework — «каркас, рама».",
+    "confusedWith": [
+      {
+        "id": "sdk",
+        "note": "SDK — комплект для работы с конкретной платформой или сервисом; он может включать и библиотеки, и инструменты."
+      }
+    ],
+    "related": [
+      "sdk",
+      "dependency",
+      "python",
+      "swift",
+      "custom-nodes",
+      "api"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://react.dev/",
+      "https://docs.pytorch.org/docs/stable/index.html",
+      "https://docs.comfy.org/custom-nodes/overview"
+    ]
+  },
+  {
+    "id": "sdk",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 170,
+    "level": 2,
+    "names": [
+      "SDK",
+      "Software Development Kit"
+    ],
+    "mono": false,
+    "expansion": "Software Development Kit",
+    "translation": "набор средств разработки",
+    "gist": "Готовый набор библиотек, инструментов и документации для работы с платформой или сервисом: SDK OpenAI и Anthropic для API, macOS SDK в Xcode, Android SDK.",
+    "deeper": "Чтобы обратиться к API нейросети, можно вручную собирать HTTP-запросы. SDK делает это за тебя: ставишь пакет, пишешь `client.messages.create(…)`, и он сам подставляет ключ, формирует запрос, разбирает ответ, повторяет при ошибке сети.\n\nSDK бывают для сервисов — например, официальные пакеты на Python и TypeScript для API языковых моделей — и для платформ: macOS SDK внутри Xcode содержит всё нужное, чтобы собрать приложение под конкретную версию системы.",
+    "core": "**Что обычно входит в SDK сервиса.**\n- Клиентская библиотека с удобными функциями вместо сырых запросов.\n- Типы данных: что принимает и что возвращает каждый метод.\n- Обработка ошибок, повторы, потоковый вывод.\n- Примеры и документация.\n\n**Официальные и совместимые.** Многие сервисы реализуют API, совместимый с OpenAI. Поэтому SDK OpenAI можно направить на OpenRouter, Ollama или LM Studio, просто поменяв базовый адрес. Но особые возможности конкретного провайдера лучше использовать через его собственный SDK.\n\n**Платформенные SDK.** Xcode включает SDK для macOS и iOS. Если проект требует более новый SDK, чем в твоём Xcode, сборка не пройдёт, пока не обновишь Xcode.\n\n**Версии.** SDK быстро развиваются вместе с API. Код из старой статьи может не работать с новой версией пакета: имена методов меняются. Сверяйся с документацией той версии, что установлена.\n\n**Когда SDK не нужен.** Для разового запроса хватит curl или простого HTTP-клиента — например, чтобы проверить ключ.",
+    "example": "Скрипт пакетной генерации описаний использует Python SDK Anthropic: ключ берётся из переменной окружения, запросы повторяются при перегрузке сервера, а ответ приходит готовым объектом.",
+    "code": "pip install anthropic\npip install openai",
+    "analogy": "SDK — набор «собери сам» от производителя: детали, инструменты и инструкция подобраны под конкретную модель, не нужно точить свои.",
+    "etymology": "Software Development Kit — «набор для разработки программ».",
+    "confusedWith": [
+      {
+        "id": "api",
+        "note": "API — сам интерфейс сервиса: адреса, запросы, ответы; SDK — удобная обёртка над ним для конкретного языка."
+      }
+    ],
+    "related": [
+      "api",
+      "library-vs-framework",
+      "openai-compatible-api",
+      "xcodeproj",
+      "api-key"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.anthropic.com/en/api/client-sdks",
+      "https://platform.openai.com/docs/libraries",
+      "https://developer.apple.com/xcode/"
+    ]
+  },
+  {
+    "id": "ide",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 180,
+    "level": 1,
+    "names": [
+      "IDE",
+      "Редактор кода"
+    ],
+    "mono": false,
+    "expansion": "Integrated Development Environment",
+    "translation": "интегрированная среда разработки",
+    "gist": "Программа для работы с кодом: редактор с подсветкой и подсказками, терминал, отладчик, Git и ИИ-помощник в одном окне. VS Code, Xcode, PyCharm, Cursor.",
+    "deeper": "Обычный текстовый редактор просто показывает текст. IDE понимает код: подсвечивает синтаксис, подчёркивает ошибки, подсказывает имена функций, переходит к определению, запускает и отлаживает программу. Встроенные Git-инструменты показывают изменения, а встроенный терминал избавляет от переключения окон.\n\nСейчас почти в каждом редакторе есть ИИ: автодополнение, чат по проекту, агент, который правит файлы. VS Code — самый распространённый бесплатный редактор; Xcode обязателен для приложений Apple. Многие расширения бесплатны.",
+    "core": "**Популярные варианты.**\n- **VS Code** — бесплатный редактор Microsoft с огромным каталогом расширений. Открывает любые проекты, ноутбуки Jupyter и файлы на удалённых серверах.\n- **Xcode** — среда Apple для Swift и приложений под Mac и iPhone.\n- **PyCharm** — IDE для Python от JetBrains.\n- **Cursor, переименованный в Grok Build**, и другие редакторы с ИИ, построенные на основе VS Code.\n\n**Что полезно даже не программисту.**\n- Открыть папку проекта и быстро найти по всем файлам: Cmd+Shift+F.\n- Смотреть JSON, YAML и Markdown с подсветкой и проверкой ошибок.\n- Видеть изменения от агента в виде diff: что удалено, что добавлено.\n- Подключаться к облачному поду через Remote SSH и править файлы как локальные.\n\n**IDE и агенты в терминале.** Агенты вроде Claude Code работают в терминале, но хорошо дополняют IDE: агент меняет файлы, а ты в редакторе смотришь изменения и правишь мелочи.\n\n**Расширения.** Ставь их из официального каталога: расширение получает доступ к твоим файлам.",
+    "example": "Открываешь workflow ComfyUI в VS Code: JSON подсвечен, а поиск по файлу сразу находит ноду с нужным seed.",
+    "code": "code .        # открыть текущую папку в VS Code\nxed .         # открыть в Xcode",
+    "analogy": "IDE — мастерская со всем оборудованием под одной крышей, а обычный редактор — один верстак: работать можно, но за каждым станком придётся ходить в другое здание.",
+    "etymology": "Integrated Development Environment — «интегрированная среда разработки».",
+    "confusedWith": [
+      {
+        "id": "cursor",
+        "note": "Cursor — конкретный редактор с ИИ; IDE — общее название класса программ."
+      }
+    ],
+    "related": [
+      "cursor",
+      "claude-code",
+      "debugger",
+      "linter-formatter",
+      "swift",
+      "git",
+      "copilot"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://code.visualstudio.com/",
+      "https://code.visualstudio.com/updates",
+      "https://developer.apple.com/xcode/",
+      "https://cursor.com/"
+    ]
+  },
+  {
+    "id": "compiler",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 190,
+    "level": 2,
+    "names": [
+      "Compiler",
+      "Компилятор"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Программа, которая переводит исходный код в машинные команды или промежуточный формат: clang для C и C++, swiftc для Swift, rustc для Rust, nvcc для CUDA.",
+    "deeper": "Компилятор читает весь исходный код, проверяет его по правилам языка и выдаёт исполняемую программу или библиотеку. Попутно он оптимизирует: выбрасывает лишнее, переставляет операции так, чтобы процессор работал быстрее.\n\nНа Mac основной компилятор — clang от Apple. Он ставится вместе с Xcode или отдельно с Command Line Tools командой `xcode-select --install`. Без него не соберутся llama.cpp из исходников и Python-пакеты с нативным кодом.",
+    "core": "**Где ты столкнёшься с компилятором.**\n- `pip install` пакета, для которого нет готовой сборки: pip запускает компиляцию, и без компилятора установка падает.\n- Сборка llama.cpp, whisper.cpp и других C++-проектов через cmake.\n- Сборка приложения в Xcode — это компиляция Swift.\n- torch.compile — тоже компилятор, но для вычислительного графа модели, а не для исходного кода.\n\n**Как читать ошибки компиляции.** Компилятор пишет файл, строку и причину: `main.cpp:42: error: …`. Обычно первая ошибка — настоящая, а остальные — её последствия. Предупреждения, warnings, сборку не останавливают, но могут указывать на проблему.\n\n**Если не хватает компилятора на Mac.** Сообщение вроде «xcrun: error: invalid active developer path» или «clang: command not found» лечится установкой Command Line Tools: `xcode-select --install`.\n\n**Кросс-компиляция.** Компилятор может собрать программу для другой системы или процессора. Так из Mac делают сборки для Linux-серверов.",
+    "example": "pip install insightface на Mac падает с ошибкой сборки. Для этого пакета нет готового колеса под твою конфигурацию, и pip пытается скомпилировать C++ — нужен clang из Command Line Tools.",
+    "code": "xcode-select --install\nclang --version",
+    "analogy": "Компилятор — переводчик, который берёт рукопись целиком, исправляет опечатки и выпускает готовую книгу на языке процессора.",
+    "etymology": "Compile — «составлять, собирать воедино».",
+    "confusedWith": [
+      {
+        "id": "torch-compile",
+        "note": "torch.compile оптимизирует граф вычислений модели во время работы; обычный компилятор переводит исходный код в программу."
+      }
+    ],
+    "related": [
+      "compiled-vs-interpreted",
+      "build",
+      "c-cpp",
+      "swift",
+      "torch-compile",
+      "pip"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.brew.sh/Installation",
+      "https://clang.llvm.org/",
+      "https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html"
+    ]
+  },
+  {
+    "id": "build",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 200,
+    "level": 2,
+    "names": [
+      "Build",
+      "Сборка",
+      "Билд"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Процесс превращения исходников в готовую к запуску программу — и сам результат. «Собрать проект», «свежий билд», «сборка упала».",
+    "deeper": "Сборка — это компиляция плюс всё вокруг: скачать зависимости, сгенерировать файлы, упаковать ресурсы, подписать приложение. Её описывают в инструкциях и запускают одной командой: `xcodebuild`, `cmake --build`, `npm run build`, `docker build`.\n\nСловом «билд» называют и результат: «вышел новый билд» — новая собранная версия программы. Бывают отладочные сборки с проверками и подробными сообщениями и релизные — быстрые и оптимизированные. Отладочную собирают для проверки, релизную — для работы.",
+    "core": "**Виды сборок.**\n- **Debug** — для разработки: медленнее, зато с проверками и понятными ошибками.\n- **Release** — для работы: оптимизирована, без лишнего.\n- **Nightly** — автоматическая ночная сборка из свежего кода; нестабильна, но с новыми функциями.\n\n**Системы сборки.** CMake и Make — для C и C++, Xcode и Swift Package Manager — для Swift, Vite и webpack — для веба, Docker — для образов.\n\n**«Сборка упала».** Ищи первую ошибку в логе. Частые причины: нет нужного инструмента, не та версия зависимости, опечатка в коде, нехватка места на диске.\n\n**Воспроизводимая сборка.** Та же сборка на другом компьютере должна дать тот же результат. Поэтому версии фиксируют lock-файлами, а для сложных сред используют Docker.\n\n**CI.** Непрерывная интеграция автоматически собирает и тестирует проект после каждого изменения — например, через GitHub Actions. Зелёная галочка у коммита на GitHub значит, что сборка и тесты прошли.",
+    "example": "Агент закончил правку, но перед тем как сказать «готово», запускает сборку. Она падает с ошибкой типов — агент исправляет и собирает снова, пока не станет чисто.",
+    "code": "cmake -B build && cmake --build build --config Release\ndocker build -t my-comfy .",
+    "analogy": "Сборка — путь от чертежей и деталей к готовому автомобилю на конвейере. Билд — сам автомобиль с номером партии.",
+    "etymology": "Build — «строить».",
+    "confusedWith": [],
+    "related": [
+      "compiler",
+      "makefile",
+      "dockerfile",
+      "lockfile",
+      "github-actions",
+      "release-tag"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://cmake.org/cmake/help/latest/manual/cmake.1.html",
+      "https://docs.docker.com/reference/cli/docker/buildx/build/",
+      "https://docs.github.com/en/actions/about-github-actions/about-continuous-integration-with-github-actions"
+    ]
+  },
+  {
+    "id": "linter-formatter",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 210,
+    "level": 3,
+    "names": [
+      "Linter / formatter",
+      "Линтер",
+      "Форматтер"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Линтер ищет в коде ошибки и подозрительные места без запуска, форматтер приводит оформление к единому стилю. Для Python — Ruff, для JavaScript — ESLint и Prettier.",
+    "deeper": "Линтер читает код и предупреждает: неиспользуемая переменная, импорт, которого нет, сравнение, которое всегда ложно. Форматтер расставляет отступы, кавычки и переносы строк одинаково во всём проекте, чтобы не спорить о стиле.\n\nОба инструмента запускают в редакторе при сохранении и в CI перед слиянием изменений. Агенты для программирования тоже их запускают, чтобы проверить свою работу. Так ошибки находятся ещё до запуска, а код читается одинаково.",
+    "core": null,
+    "example": "Агент запускает ruff check после правок и видит, что оставил неиспользуемый импорт, — убирает его до того, как показать результат.",
+    "code": "ruff check .\nruff format .",
+    "analogy": "Линтер — корректор, который подчёркивает ошибки на полях. Форматтер — верстальщик, который выравнивает текст по единым правилам.",
+    "etymology": "Lint — «ворсинки, катышки»: инструмент вычищает из кода мелкий мусор.",
+    "confusedWith": [],
+    "related": [
+      "ide",
+      "build",
+      "python",
+      "unit-test",
+      "github-actions"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.astral.sh/ruff/",
+      "https://prettier.io/",
+      "https://eslint.org/"
+    ]
+  },
+  {
+    "id": "debugger",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 220,
+    "level": 3,
+    "names": [
+      "Debugger",
+      "Отладчик",
+      "Breakpoint"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Инструмент, который останавливает программу в нужном месте и показывает её состояние: значения переменных, цепочку вызовов. pdb для Python, LLDB в Xcode, отладчик в VS Code.",
+    "deeper": "Точка остановки, breakpoint, ставится на строку кода. Когда выполнение доходит до неё, программа замирает, и можно посмотреть, что лежит в переменных, выполнить код по шагу и понять, где расчёт пошёл не так.\n\nВ Python достаточно вставить `breakpoint()`, чтобы попасть в отладчик pdb. Для повседневных задач многие обходятся выводом значений через print и логи, а отладчик берут для сложных случаев. В Xcode встроен отладчик LLDB.",
+    "core": null,
+    "example": "Кастомная нода выдаёт чёрную картинку. Ставишь breakpoint() перед сохранением и видишь, что тензор весь из NaN, — значит, проблема раньше, в расчёте.",
+    "code": "def process(img):\n    breakpoint()  # остановка здесь\n    return img * 2",
+    "analogy": "Отладчик — стоп-кадр и замедленная съёмка: остановил фильм в нужный момент и рассмотрел каждую деталь кадра.",
+    "etymology": "Debug — «убрать жуков»: bug, «жук», давно означает ошибку в технике.",
+    "confusedWith": [],
+    "related": [
+      "stack-trace",
+      "logs",
+      "ide",
+      "python",
+      "bug"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.python.org/3/library/pdb.html",
+      "https://lldb.llvm.org/",
+      "https://code.visualstudio.com/docs/debugtest/debugging"
+    ]
+  },
+  {
+    "id": "stack-trace",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 230,
+    "level": 1,
+    "names": [
+      "Stack trace",
+      "Traceback",
+      "Трейсбек"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": "трассировка стека",
+    "gist": "Длинное сообщение об ошибке со списком вызовов, которые к ней привели. В Python называется Traceback и читается с конца: последняя строка говорит, что случилось.",
+    "deeper": "Когда программа падает, она печатает путь: функция A вызвала B, B вызвала C, и в C на такой-то строке случилась ошибка. Это и есть трассировка стека. В Python она начинается словами `Traceback (most recent call last)` — самые свежие вызовы внизу.\n\nПоследняя строка содержит тип ошибки и сообщение: `ModuleNotFoundError: No module named 'cv2'`, `torch.OutOfMemoryError`. Строки выше показывают, из какого файла и какой ноды всё пришло.",
+    "core": "**Как читать.**\n1. **Последняя строка** — тип ошибки и сообщение. Это главное.\n2. **Строки над ней** — где именно случилось. Ищи файлы из custom_nodes — так видно, какая нода виновата.\n3. **Верх** — откуда начался вызов; обычно это код самого ComfyUI или библиотеки.\n\n**Частые ошибки и что они значат.**\n- `ModuleNotFoundError` — не установлена библиотека или установлена в другое окружение.\n- `ImportError` — библиотека есть, но не той версии.\n- `OutOfMemoryError` — не хватило видеопамяти.\n- `FileNotFoundError` — неверный путь или модель не скачана.\n- `RuntimeError: shapes … cannot be multiplied` — несовместимые модели, например LoRA от другой архитектуры.\n- `KeyError` — ожидалось поле, которого нет, часто из-за разных версий.\n\n**Как просить помощи.** Копируй трейсбек целиком, а не только последнюю строку, и добавляй, что делал перед ошибкой. Языковая модель по полному трейсбеку часто сразу находит причину.\n\n**Осторожно с секретами.** Иногда в трейсбек попадают пути с именем пользователя или токены из адресов. Перед публикацией в открытом чате просмотри текст.",
+    "example": "ComfyUI падает, в консоли трейсбек. Последняя строка — ModuleNotFoundError: No module named 'onnxruntime', выше — путь в custom_nodes/comfyui-reactor. Значит, этой ноде не хватает пакета.",
+    "code": "Traceback (most recent call last):\n  File \"custom_nodes/my_node/nodes.py\", line 12, in run\n    import cv2\nModuleNotFoundError: No module named 'cv2'",
+    "analogy": "Трейсбек — цепочка «кто кому передал посылку», а последняя строка — запись о том, что посылка разбилась. Начинай с неё, потом иди по цепочке назад.",
+    "etymology": "Stack — «стопка»: вызовы функций складываются друг на друга. Trace back — «отследить назад».",
+    "confusedWith": [],
+    "related": [
+      "logs",
+      "debugger",
+      "custom-nodes",
+      "oom",
+      "python",
+      "bug"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.python.org/3/tutorial/errors.html",
+      "https://docs.python.org/3/library/exceptions.html"
+    ]
+  },
+  {
+    "id": "logs",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 240,
+    "level": 1,
+    "names": [
+      "Logs",
+      "Логи",
+      "Лог-файл"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": "журнал событий",
+    "gist": "Записи программы о том, что она делает: запуск, загрузка моделей, предупреждения, ошибки. Первое место, куда смотреть, когда что-то пошло не так.",
+    "deeper": "Программы пишут логи в консоль, в файл или в системный журнал. ComfyUI печатает в окно терминала, какие ноды загрузились, сколько памяти занято и сколько шагов прошло. Облачные сервисы показывают логи пода на отдельной вкладке.\n\nУ записей есть уровни: DEBUG — подробности для разработчиков, INFO — обычные события, WARNING — подозрительное, ERROR — ошибка. Когда что-то сломалось, ищи первую строку ERROR или трейсбек и то, что было прямо перед ним.",
+    "core": "**Где искать логи.**\n- **ComfyUI** — окно терминала, где он запущен; в Desktop-версии — меню логов или файл в папке приложения.\n- **Облачный под** — вкладка Logs в RunPod: там видно, как стартовал контейнер.\n- **Docker** — `docker logs имя` или `docker compose logs -f`.\n- **Ollama на Mac** — файлы в ~/.ollama/logs.\n- **macOS** — приложение «Консоль» показывает системные журналы и отчёты о сбоях.\n\n**Как читать длинный лог.**\n- Ищи по словам error, failed, exception, traceback.\n- Смотри на время: что случилось прямо перед ошибкой.\n- WARNING не всегда проблема: многие предупреждения об устаревших функциях безобидны.\n\n**Полезные команды.**\n- `tail -f файл.log` — следить за новыми строками в реальном времени.\n- `grep -i error файл.log` — найти строки с ошибками.\n- `команда > log.txt 2>&1` — сохранить весь вывод, включая ошибки, в файл.\n\n**Логи и приватность.** В логах бывают промпты, пути к файлам и иногда ключи. Перед отправкой кому-то просмотри и убери лишнее.",
+    "example": "Под RunPod запустился, но интерфейс ComfyUI не открывается. Во вкладке Logs видно, что скрипт старта всё ещё скачивает модель на 20 ГБ, — нужно просто подождать.",
+    "code": "tail -f comfyui.log\ngrep -i \"error\" comfyui.log",
+    "analogy": "Логи — бортовой журнал корабля: что происходило и когда. После шторма по нему восстанавливают, где именно пошло не так.",
+    "etymology": "Log — «бревно»: моряки измеряли скорость бревном на верёвке и записывали результаты в журнал — logbook.",
+    "confusedWith": [],
+    "related": [
+      "stack-trace",
+      "debugger",
+      "terminal",
+      "observability",
+      "docker",
+      "container"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://docs.python.org/3/library/logging.html",
+      "https://docs.ollama.com/troubleshooting",
+      "https://support.apple.com/guide/console/welcome/mac"
+    ]
+  },
+  {
+    "id": "sudo",
+    "category": "dev",
+    "subcategory": "tools",
+    "order": 250,
+    "level": 2,
+    "names": [
+      "sudo",
+      "root",
+      "Права администратора"
+    ],
+    "mono": true,
+    "expansion": "superuser do",
+    "translation": null,
+    "gist": "Команда, которая выполняет следующую команду с правами администратора после ввода пароля. Мощно и опасно: ошибка с sudo может сломать систему.",
+    "deeper": "Обычный пользователь не может менять системные файлы — это защита. `sudo команда` временно даёт права суперпользователя root. На Mac для этого спросят пароль от учётной записи.\n\nНа облачных подах ты часто уже работаешь как root, поэтому sudo там не нужен или вовсе не установлен. На Mac sudo требуется редко: Homebrew и Python-окружения специально устроены так, чтобы работать без него. Если инструкция просит sudo, стоит понять зачем.",
+    "core": "**Когда sudo уместен.**\n- Системные настройки и утилиты, которые прямо этого требуют по официальной инструкции.\n- `apt-get install` на Linux, если ты не root.\n- Изменение лимита видеопамяти на Apple Silicon через `sudo sysctl` — делается осознанно и сбрасывается после перезагрузки.\n\n**Когда sudo — плохой знак.**\n- `sudo pip install` — ставит пакеты в системный Python и может сломать его. Используй виртуальное окружение.\n- `sudo brew` — Homebrew прямо предупреждает, что так делать нельзя.\n- `sudo npm install -g` — лучше настроить npm или поставить Node.js через менеджер версий.\n- Скрипт из интернета, который просит sudo без объяснений.\n\n**Самая опасная команда.** `sudo rm -rf` с неверным путём удаляет файлы без Корзины и без вопросов. Перед такой командой перепроверь путь.\n\n**Если после sudo что-то сломалось.** Частая причина — файлы теперь принадлежат root, и обычная программа не может их менять. Ошибка «Permission denied» в папке Homebrew или кэша pip — как раз такой след.\n\n**Пароль.** При вводе пароля в Терминале символы не отображаются — это нормально.",
+    "example": "Инструкция в интернете советует sudo pip install для ноды. Вместо этого активируешь виртуальное окружение ComfyUI и ставишь пакет туда — без прав администратора и без риска для системы.",
+    "code": "sudo sysctl iogpu.wired_limit_mb=12288\nwhoami",
+    "analogy": "sudo — ключ от серверной: открывает всё, но и уронить можно всё. Брать его стоит только по делу и вернуть сразу.",
+    "etymology": "sudo — superuser do, «выполнить как суперпользователь».",
+    "confusedWith": [],
+    "related": [
+      "terminal",
+      "homebrew",
+      "pip",
+      "venv",
+      "gpu-wired-limit",
+      "package-manager"
+    ],
+    "diagramIds": [],
+    "volatility": "evergreen",
+    "asOf": null,
+    "sources": [
+      "https://www.sudo.ws/",
+      "https://docs.brew.sh/FAQ",
+      "https://docs.python.org/3/library/venv.html"
+    ]
+  }
+]

@@ -1,0 +1,324 @@
+[
+  {
+    "id": "anthropic",
+    "category": "landscape",
+    "subcategory": "labs",
+    "order": 10,
+    "level": 1,
+    "names": [
+      "Anthropic"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Американская ИИ-компания, создатель моделей Claude и Claude Code. Основана в 2021 году выходцами из OpenAI с упором на безопасность ИИ.",
+    "deeper": "Anthropic основали в январе 2021 года бывшие сотрудники OpenAI, в том числе Дарио и Даниэла Амодеи, из-за разногласий о безопасности ИИ. Компания зарегистрирована как public benefit corporation и базируется в Сан-Франциско. Её главный продукт — закрытые модели Claude, доступные в приложениях и через API.\n\nAnthropic известна исследованиями интерпретируемости, политикой ответственного масштабирования и протоколом MCP, который стал общим стандартом подключения инструментов к ИИ. Для разработчиков важен Claude Code — агент для программирования в терминале.",
+    "core": "**Что делает Anthropic.**\n- **Claude** — семейство языковых моделей разных размеров: от быстрых и дешёвых до самых способных.\n- **Приложения Claude** — веб, Mac, Windows, мобильные.\n- **Claude Code** — агент для программирования.\n- **API** — доступ для разработчиков, в том числе через облака партнёров и агрегаторы вроде OpenRouter.\n\n**Чем выделяется.**\n- Рамка ответственного масштабирования с уровнями AI Safety Level: чем способнее модель, тем строже защита.\n- Публикации об интерпретируемости — например, работа о поиске понятий внутри Claude Sonnet в 2024 году.\n- MCP — открытый протокол для подключения инструментов и данных к ИИ.\n\n**Открытые веса.** Anthropic не публикует веса своих моделей: Claude доступен только через сервисы.\n\n**На декабрь 2026.** Актуальная линейка — Claude Fable 5.2, Opus 5.5, Sonnet 5.5 и Haiku 5.5, а Claude Mythos 5.2 доступна только проверенным организациям. В ноябре 2026 года компания провела IPO.\n\n**Для тебя.** Если ты пользуешься Claude Code или Claude в работе с кодом и текстами — это модели Anthropic. Через OpenRouter их можно вызывать тем же API, что и модели других компаний.",
+    "example": "Ты пишешь скрипт для пакетного переименования генераций и запускаешь Claude Code в папке проекта. Агент и модель внутри — продукты Anthropic.",
+    "code": null,
+    "analogy": "Anthropic в мире ИИ — как производитель автомобилей, который рекламирует не только скорость, но и краш-тесты.",
+    "etymology": "От греческого anthropos — «человек».",
+    "confusedWith": [
+      {
+        "id": "openai",
+        "note": "OpenAI делает GPT и ChatGPT; Anthropic — отдельная компания, основанная выходцами из OpenAI, делает Claude."
+      }
+    ],
+    "related": [
+      "claude",
+      "claude-code",
+      "mcp",
+      "responsible-scaling",
+      "frontier-lab",
+      "openai",
+      "ai-safety"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Anthropic",
+      "https://www.anthropic.com/news",
+      "https://platform.claude.com/docs/en/about-claude/models/overview"
+    ]
+  },
+  {
+    "id": "openai",
+    "category": "landscape",
+    "subcategory": "labs",
+    "order": 20,
+    "level": 1,
+    "names": [
+      "OpenAI"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Американская компания, создатель ChatGPT, моделей GPT, GPT Image и Codex. Основана в декабре 2015 года; ChatGPT в 2022 году запустил нынешний бум ИИ.",
+    "deeper": "OpenAI основали в декабре 2015 года как некоммерческую организацию. Мировую известность ей принёс ChatGPT, запущенный в конце 2022 года: после него генеративный ИИ стал массовым продуктом. Сегодня OpenAI выпускает языковые модели GPT, модель генерации изображений GPT Image, агента для программирования Codex и голосовые модели.\n\nВ основном модели закрытые и доступны через ChatGPT и API. Исключения — открытые веса gpt-oss, выпущенные в августе 2025 года под Apache 2.0, и распознавание речи Whisper.",
+    "core": "**Главные продукты.**\n- **ChatGPT** — ассистент в браузере и приложениях.\n- **GPT** — языковые модели для API.\n- **GPT Image** — генерация и редактирование изображений.\n- **Codex** — агент для программирования.\n- **gpt-oss** — открытые модели на 20 и 120 миллиардов параметров.\n\n**Что поменялось в 2026 году.** Видеосервис Sora закрыт: приложение и сайт — 26 апреля 2026 года, API — 24 сентября 2026 года. GPT Image 1 и 1.5 тоже выведены из работы.\n\n**На декабрь 2026.** Флагман в API — GPT-6.3 Astra для самых сложных задач. GPT-6.2 Sol — рабочая лошадка для кода и агентов, GPT-6.1 Terra — быстрая модель для визуального анализа и управления компьютером, GPT-6 Luna — самая экономичная. Для картинок — GPT Image 2.\n\n**Для тебя.** Модели OpenAI доступны напрямую и через OpenRouter. Формат их API стал образцом: многие сервисы называют свой интерфейс OpenAI-совместимым.",
+    "example": "Локальный сервер llama.cpp отвечает в формате API OpenAI, поэтому скрипт, написанный для GPT, работает с локальной моделью после замены адреса.",
+    "code": null,
+    "analogy": "OpenAI для генеративного ИИ — как Apple для смартфонов: не первые, но именно их продукт сделал технологию массовой.",
+    "etymology": "Open — «открытый»: в начале компания обещала открытые исследования, сейчас большинство её моделей закрыты.",
+    "confusedWith": [
+      {
+        "id": "anthropic",
+        "note": "Anthropic — отдельная компания, создатель Claude; OpenAI делает GPT и ChatGPT."
+      }
+    ],
+    "related": [
+      "gpt",
+      "gpt-image",
+      "sora",
+      "openai-compatible-api",
+      "open-weights",
+      "frontier-lab"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://en.wikipedia.org/wiki/OpenAI",
+      "https://developers.openai.com/api/docs/models",
+      "https://help.openai.com/en/articles/20001152",
+      "https://huggingface.co/openai/gpt-oss-120b"
+    ]
+  },
+  {
+    "id": "google-deepmind",
+    "category": "landscape",
+    "subcategory": "labs",
+    "order": 30,
+    "level": 1,
+    "names": [
+      "Google DeepMind",
+      "DeepMind"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "ИИ-подразделение Google: делает Gemini, Gemma, Nano Banana, Veo, Lyria и научные модели вроде AlphaFold. Образовано в 2023 году слиянием DeepMind и Google Brain.",
+    "deeper": "В апреле 2023 года лаборатория DeepMind объединилась с Google Brain в Google DeepMind. Подразделение делает почти все генеративные модели Google: Gemini для текста и рассуждений, Nano Banana и Imagen для изображений, Veo и Gemini Omni для видео, Lyria для музыки. Открытая линейка Gemma позволяет запускать модели Google локально.\n\nDeepMind известна и научными работами: за AlphaFold, предсказывающую структуру белков, её руководители получили Нобелевскую премию по химии 2024 года.",
+    "core": "**Где ты встретишь модели Google.**\n- **Приложение Gemini** и сервисы Google — поиск, почта, документы.\n- **Gemini API и Google AI Studio** — для разработчиков.\n- **Vertex AI** — облачная платформа для компаний.\n- **Hugging Face** — открытые модели Gemma.\n\n**Особенность.** Google сама делает свои ускорители TPU, поэтому меньше зависит от видеокарт других компаний.\n\n**На декабрь 2026.**\n- Текст и рассуждения — семейство Gemini 4: Carbon, Neon, Hydrogen, а также голосовые Gemini 4 Live.\n- Изображения — Nano Banana 3.\n- Видео — Veo 3.1 и Gemini Omni Flash для генерации и редактирования видео до 15 секунд в API.\n- Музыка — Lyria 4.\n- Открытые модели — Gemma 4.\n\n**Для тебя.** Nano Banana и Veo доступны в приложении Gemini, через API и в партнёрских нодах ComfyUI и сервисах вроде Krea.",
+    "example": "Ты редактируешь фото товара через Nano Banana в приложении Gemini, а затем оживляешь кадр в Veo — оба инструмента от Google DeepMind.",
+    "code": null,
+    "analogy": "Google DeepMind — большой исследовательский институт внутри корпорации: и фундаментальная наука, и продукты для миллиардов пользователей.",
+    "etymology": null,
+    "confusedWith": [],
+    "related": [
+      "gemini",
+      "gemma",
+      "nano-banana",
+      "veo",
+      "tpu",
+      "frontier-lab"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Google_DeepMind",
+      "https://ai.google.dev/gemini-api/docs/models",
+      "https://deepmind.google/models/veo/",
+      "https://deepmind.google/models/gemini-image/"
+    ]
+  },
+  {
+    "id": "meta-ai",
+    "category": "landscape",
+    "subcategory": "labs",
+    "order": 40,
+    "level": 2,
+    "names": [
+      "Meta AI",
+      "Meta Superintelligence Labs",
+      "MSL"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "ИИ-направление Meta: открытые модели Llama 2023–2025 годов, а с 2026 года — закрытые модели Muse от Meta Superintelligence Labs.",
+    "deeper": "Meta долго была главным поставщиком открытых весов: модели Llama стали основой для тысяч дообучений и запусков на домашних компьютерах. Последние открытые Llama 4 вышли в апреле 2025 года.\n\nЗатем компания перестроила ИИ-направление и создала Meta Superintelligence Labs. Её первая модель, Muse Spark, вышла 8 апреля 2026 года с закрытыми весами и работает в приложении Meta AI и умных очках. Meta пишет, что готовит более крупные модели, и обещает в будущем открытые версии в семействе Muse, без конкретных сроков.",
+    "core": "**Почему Meta важна для экосистемы.**\n- Llama показала, что сильные модели можно раздавать открыто, и задала моду на открытые веса у других компаний.\n- Многие инструменты — форматы, лаунчеры, рецепты дообучения — выросли вокруг Llama.\n- Лицензия Llama — не open source в строгом смысле: у неё есть условие для компаний с более чем 700 миллионами активных пользователей в месяц.\n\n**Что изменилось.**\n- Muse Spark — закрытая мультимодальная модель: принимает и выдаёт текст и изображения, имеет режим глубоких рассуждений.\n- Новых открытых Llama после Llama 4 на Hugging Face нет.\n\n**На декабрь 2026.** Флагман Meta — Muse Spark; открытые веса — по-прежнему Llama 4 Scout и Maverick.\n\n**Для тебя.** Llama 4 можно запускать через llama.cpp, Ollama или LM Studio, но для 16 ГБ памяти они велики: Scout и Maverick — большие MoE-модели. Для Mac удобнее модели поменьше вроде Gemma или Qwen.",
+    "example": "Ты ищешь открытую модель от Meta для локального запуска и видишь, что свежее Llama 4 ничего нет, а новые модели Muse доступны только в приложениях Meta.",
+    "code": null,
+    "analogy": "Meta сначала раздавала рецепты всем желающим, а потом открыла ресторан, где рецепт держат в секрете.",
+    "etymology": null,
+    "confusedWith": [],
+    "related": [
+      "llama",
+      "open-weights",
+      "closed-model",
+      "model-license",
+      "frontier-lab"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/",
+      "https://huggingface.co/meta-llama",
+      "https://www.llama.com/llama4/license/"
+    ]
+  },
+  {
+    "id": "xai",
+    "category": "landscape",
+    "subcategory": "labs",
+    "order": 50,
+    "level": 2,
+    "names": [
+      "xAI",
+      "SpaceXSI",
+      "SpaceXAI"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "ИИ-компания Илона Маска, создатель Grok. С февраля 2026 года — дочерняя компания SpaceX, переименованная и управляющая также X и Cursor.",
+    "deeper": "xAI основал Илон Маск, а главный продукт компании — семейство моделей Grok для текста, изображений и видео, встроенное в соцсеть X и отдельные приложения. В феврале 2026 года компания стала дочерней структурой SpaceX и сменила название: в источниках встречаются SpaceXAI и SpaceXSI. Через дочерние компании она управляет X и редактором кода Cursor.\n\nВеса старых моделей Grok-1 и Grok-2 компания выложила на Hugging Face, а актуальные модели закрыты и доступны через API.",
+    "core": "**Что делает компания.**\n- **Grok** — ассистент в X и отдельных приложениях.\n- **API** — языковые модели Grok, генерация изображений и видео Grok Imagine.\n- **Cursor** — редактор кода с ИИ, теперь под той же крышей.\n\n**Особенности.**\n- Огромные собственные вычислительные кластеры.\n- Тесная связь с соцсетью X: доступ к свежим постам и аудитории.\n\n**На декабрь 2026.** Флагман — Grok 4.7, «самая способная модель компании». Для медиа в API есть grok-imagine-image-2.0 и grok-imagine-video-1.5.\n\n**Для тебя.** Grok доступен через API и OpenRouter. Название компании недавно менялось, поэтому в статьях и документации встречаются и xAI, и новые варианты.\n\n**Открытые веса.** На Hugging Face компания опубликовала Grok-1 (2024) и Grok-2 (2025). Это уже устаревшие модели: интересны скорее исследователям, чем для практической работы. Для работы бери актуальные модели через API.",
+    "example": "В документации API ты видишь модель grok-4.7, а в новостях — название SpaceXSI. Это одна и та же компания, просто после переименования.",
+    "code": null,
+    "analogy": "xAI — как студия внутри большого холдинга: свои продукты, но общие ресурсы и владелец.",
+    "etymology": null,
+    "confusedWith": [],
+    "related": [
+      "grok",
+      "cursor",
+      "frontier-lab",
+      "compute",
+      "open-weights"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://en.wikipedia.org/wiki/XAI_(company)",
+      "https://docs.x.ai/docs/models",
+      "https://docs.x.ai/docs/guides/video-generation",
+      "https://huggingface.co/xai-org"
+    ]
+  },
+  {
+    "id": "mistral-ai",
+    "category": "landscape",
+    "subcategory": "labs",
+    "order": 60,
+    "level": 2,
+    "names": [
+      "Mistral AI",
+      "Mistral"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Французская ИИ-компания из Парижа, основана в 2023 году. Делает языковые модели Mistral, в том числе с открытыми весами, и делает ставку на «суверенный» европейский ИИ.",
+    "deeper": "Mistral AI — главная европейская лаборатория языковых моделей. Её модели бывают закрытыми и открытыми: часть весов публикуется на Hugging Face. Компания продвигает идею суверенного ИИ — моделей и облака, которые европейские компании и государства могут контролировать сами.\n\nВ линейке есть большие и малые универсальные модели, рассуждающие Magistral, компактные Ministral, голосовые Voxtral и модели для распознавания документов. Mistral также предоставляет на своей платформе модели других компаний.",
+    "core": "**Линейка моделей.**\n- **Mistral Large** — самая способная модель.\n- **Mistral Small** — универсальная средняя.\n- **Ministral** — компактные модели на 3, 8 и 14 миллиардов параметров.\n- **Magistral** — рассуждающие модели.\n- **Voxtral** — распознавание и синтез речи.\n- **OCR** — разбор документов.\n\n**Открытость.** Многие модели Mistral выходят с открытыми весами. Лицензии различаются от модели к модели — проверяй карточку на Hugging Face.\n\n**На декабрь 2026.** Флагман — Mistral Large 4: вышла осенью 2026 года, веса опубликованы на Hugging Face, это MoE-модель с триллионом параметров, из которых активны 52 миллиарда. На платформе Mistral также доступна GLM-5.4 от Z.ai.\n\n**Для тебя.** Ministral и другие малые модели Mistral удобно запускать на Mac. Если важно, где обрабатываются данные клиента, европейский провайдер — аргумент в разговоре с заказчиками из ЕС.",
+    "example": "Европейский клиент просит, чтобы тексты обрабатывались у европейского провайдера. Ты подключаешь модель Mistral через её API вместо американского сервиса.",
+    "code": null,
+    "analogy": "Mistral — европейский ответ американским гигантам, как Airbus в авиации.",
+    "etymology": "Мистраль — сильный холодный ветер на юге Франции.",
+    "confusedWith": [],
+    "related": [
+      "open-weights",
+      "moe",
+      "local-inference",
+      "frontier-lab",
+      "glm",
+      "eu-ai-act"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mistral_AI",
+      "https://docs.mistral.ai/getting-started/models/models_overview/",
+      "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+      "https://mistral.ai/news"
+    ]
+  },
+  {
+    "id": "bytedance-seed",
+    "category": "landscape",
+    "subcategory": "labs",
+    "order": 70,
+    "level": 2,
+    "names": [
+      "ByteDance Seed",
+      "Seed"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Исследовательская команда ByteDance, владельца TikTok. Делает модели Seedream для изображений, Seedance для видео, языковые модели Seed и 3D-модели Seed3D.",
+    "deeper": "Seed — ИИ-подразделение ByteDance. Его модели обычно закрытые и доступны через API ByteDance и многочисленные сервисы-агрегаторы: fal, Krea, Higgsfield и другие. Самые известные — модели для медиа: Seedream для картинок и Seedance для видео, которые есть во многих сервисах генерации, например в Krea и Higgsfield.\n\nЧасть работ команда публикует открыто — например, языковую модель Seed-OSS-36B и исследовательские модели на Hugging Face. Но флагманские медиамодели закрыты.",
+    "core": "**Семейства Seed.**\n- **Seedream** — генерация и редактирование изображений.\n- **Seedance** — генерация видео, в том числе со звуком.\n- **Seed** — языковые модели.\n- **Seed3D** — генерация 3D-объектов.\n- **Seed Audio** — звук.\n\n**Где использовать.** Через API и агрегаторы; в ComfyUI — через партнёрские API-ноды, если модель там доступна. Локально флагманские модели Seed не запустить.\n\n**На декабрь 2026.** На сайте Seed указаны Seed2.1, Seedance 2.5, Seedream 5.5 (вышла 9 ноября 2026 года) и Seed3D 3.0 (14 декабря 2026 года). «Seedance 3.0», о которой пишут некоторые сайты, официально не выпущена — осторожно с сервисами, которые её продают.\n\n**Для тебя.** Если ищешь сильную закрытую модель для рекламных картинок или роликов, Seedream и Seedance — среди первых кандидатов для сравнения.\n\n**Осторожно с подделками.** Популярные названия моделей часто используют сомнительные сайты — пользуйся официальными API или известными агрегаторами.",
+    "example": "Сервис предлагает «эксклюзивный доступ к Seedance 3.0». Ты проверяешь сайт Seed и видишь, что последняя официальная версия — Seedance 2.5, значит, предложение сомнительное.",
+    "code": null,
+    "analogy": "Seed — мастерская при огромной медиакомпании: делает инструменты, которые сама же использует в своих видеоплатформах.",
+    "etymology": "Seed — «семя».",
+    "confusedWith": [
+      {
+        "id": "seed",
+        "note": "Seed в генерации — число, задающее начальный шум; с командой ByteDance оно не связано."
+      }
+    ],
+    "related": [
+      "seedream",
+      "seedance",
+      "t2v",
+      "t2i",
+      "closed-model"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://seed.bytedance.com/en/",
+      "https://seed.bytedance.com/en/seedance",
+      "https://huggingface.co/ByteDance-Seed"
+    ]
+  },
+  {
+    "id": "tencent-hunyuan",
+    "category": "landscape",
+    "subcategory": "labs",
+    "order": 80,
+    "level": 3,
+    "names": [
+      "Tencent Hunyuan",
+      "Hunyuan"
+    ],
+    "mono": false,
+    "expansion": null,
+    "translation": null,
+    "gist": "Семейство моделей Tencent: HunyuanVideo, HunyuanImage, Hunyuan3D и языковые Hunyuan. Многие выходили с открытыми весами и популярны в ComfyUI.",
+    "deeper": "Hunyuan — бренд ИИ-моделей китайской компании Tencent. Для генерации медиа важны HunyuanVideo для видео, HunyuanImage для картинок и Hunyuan3D для 3D-объектов по изображению. Многие из них выходили с открытыми весами под собственной лицензией Tencent, и Comfy-Org готовит их упакованные версии для ComfyUI.\n\nНа декабрь 2026 года самые новые открытые медиамодели Tencent на Hugging Face — HunyuanImage 3.0 (2025, с дистиллированной версией в январе 2026), HunyuanVideo 1.5 (ноябрь 2025) и Hunyuan3D 2.1 с вариантами Omni и Part. Перед коммерческим использованием проверяй лицензию.",
+    "core": null,
+    "example": "Тебе нужна 3D-модель кружки по фотографии. Ты запускаешь в ComfyUI workflow с Hunyuan3D 2.1 и получаешь меш с текстурой.",
+    "code": null,
+    "analogy": "Hunyuan — набор инструментов от одной мастерской: видео, картинки и 3D под общим брендом.",
+    "etymology": null,
+    "confusedWith": [],
+    "related": [
+      "image-to-3d",
+      "t2v",
+      "open-weights",
+      "comfyui",
+      "model-license",
+      "text-to-3d",
+      "ai-texturing"
+    ],
+    "diagramIds": [],
+    "volatility": "volatile",
+    "asOf": "2026-12",
+    "sources": [
+      "https://huggingface.co/tencent/HunyuanVideo-1.5",
+      "https://huggingface.co/tencent/HunyuanImage-3.0",
+      "https://huggingface.co/tencent/Hunyuan3D-2.1"
+    ]
+  }
+]

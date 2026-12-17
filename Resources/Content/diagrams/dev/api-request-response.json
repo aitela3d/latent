@@ -1,0 +1,177 @@
+{
+  "id": "api-request-response",
+  "category": "dev",
+  "type": "flow",
+  "title": {
+    "ru": "Запрос и ответ API",
+    "en": "API request and response"
+  },
+  "caption": {
+    "ru": "Любой вызов веб-API — цикл «запрос → обработка → ответ» по HTTPS. Ключ едет в заголовке, данные — в JSON.",
+    "en": "Every web API call is a loop over HTTPS: request → processing → response. The key travels in a header, the data in JSON."
+  },
+  "nodes": [
+    {
+      "id": "client",
+      "label": {
+        "ru": "Программа",
+        "en": "Your program"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 1,
+      "sublabel": {
+        "ru": "клиент: скрипт, приложение, агент",
+        "en": "the client: a script, an app, an agent"
+      },
+      "termId": "client-server"
+    },
+    {
+      "id": "key",
+      "label": {
+        "ru": "Ключ API",
+        "en": "API key"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 0,
+      "sublabel": {
+        "ru": "из переменной окружения",
+        "en": "from an environment variable"
+      },
+      "termId": "api-key"
+    },
+    {
+      "id": "request",
+      "label": {
+        "ru": "Запрос",
+        "en": "Request"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "POST на endpoint, JSON в теле",
+        "en": "POST to an endpoint, JSON in the body"
+      },
+      "termId": "endpoint"
+    },
+    {
+      "id": "server",
+      "label": {
+        "ru": "Сервер API",
+        "en": "API server"
+      },
+      "role": "model",
+      "x": 2,
+      "y": 0,
+      "sublabel": {
+        "ru": "проверяет ключ и лимиты, выполняет",
+        "en": "checks the key and limits, does the work"
+      },
+      "termId": "api"
+    },
+    {
+      "id": "response",
+      "label": {
+        "ru": "Ответ",
+        "en": "Response"
+      },
+      "role": "output",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "код статуса + JSON",
+        "en": "status code + JSON"
+      },
+      "termId": "status-codes"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "request",
+      "animated": true
+    },
+    {
+      "from": "key",
+      "to": "request",
+      "animated": true,
+      "label": {
+        "ru": "Authorization",
+        "en": "Authorization"
+      }
+    },
+    {
+      "from": "request",
+      "to": "server",
+      "animated": true,
+      "label": {
+        "ru": "HTTPS",
+        "en": "HTTPS"
+      }
+    },
+    {
+      "from": "server",
+      "to": "response",
+      "animated": true
+    },
+    {
+      "from": "response",
+      "to": "client",
+      "animated": true
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "client",
+        "request"
+      ],
+      "text": {
+        "ru": "Программа собирает запрос: метод POST, адрес endpoint и JSON с параметрами — модель, сообщения, настройки.",
+        "en": "The program builds a request: the POST method, the endpoint URL and JSON with the parameters — model, messages, settings."
+      }
+    },
+    {
+      "highlight": [
+        "key",
+        "request"
+      ],
+      "text": {
+        "ru": "Ключ API кладётся в заголовок Authorization. Программа берёт его из переменной окружения или Связки ключей, а не из кода.",
+        "en": "The API key goes into the Authorization header. The program takes it from an environment variable or the Keychain, not from the code."
+      }
+    },
+    {
+      "highlight": [
+        "request",
+        "server"
+      ],
+      "text": {
+        "ru": "Запрос идёт по HTTPS. Сервер проверяет ключ, баланс и лимиты: неверный ключ — 401, превышен лимит — 429.",
+        "en": "The request travels over HTTPS. The server checks the key, the balance and the limits: a wrong key gets 401, too many requests 429."
+      }
+    },
+    {
+      "highlight": [
+        "server",
+        "response"
+      ],
+      "text": {
+        "ru": "Если всё в порядке, сервер выполняет работу — например, запускает модель — и возвращает код 200 и JSON с результатом.",
+        "en": "If everything is fine, the server does the work — for example, runs a model — and returns code 200 and JSON with the result."
+      }
+    },
+    {
+      "highlight": [
+        "response",
+        "client"
+      ],
+      "text": {
+        "ru": "Программа разбирает JSON и показывает результат. При потоковом ответе текст приходит кусочками через SSE.",
+        "en": "The program reads the JSON and shows the result. With a streaming response, text arrives in pieces over SSE."
+      }
+    }
+  ]
+}

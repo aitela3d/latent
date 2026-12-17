@@ -1,0 +1,205 @@
+{
+  "id": "comfy-video-pipeline",
+  "category": "comfyui",
+  "type": "flow",
+  "title": {
+    "ru": "Пайплайн видео на Wan 2.2",
+    "en": "A video pipeline with Wan 2.2"
+  },
+  "caption": {
+    "ru": "Wan 2.2 14B в классической настройке, без ускоряющих LoRA: два эксперта, декодирование и сборка ролика.",
+    "en": "Wan 2.2 14B in the classic setup, without speed-up LoRAs: two experts, decoding and assembling the clip."
+  },
+  "nodes": [
+    {
+      "id": "prompt",
+      "label": {
+        "ru": "Промпт",
+        "en": "Prompt"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 0,
+      "sublabel": {
+        "ru": "umT5-XXL",
+        "en": "umT5-XXL"
+      },
+      "termId": "text-encoder"
+    },
+    {
+      "id": "latent",
+      "label": {
+        "ru": "Пустой видео-латент",
+        "en": "Empty video latent"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 1,
+      "sublabel": {
+        "ru": "81 кадр",
+        "en": "81 frames"
+      },
+      "termId": "frame-count"
+    },
+    {
+      "id": "high",
+      "label": {
+        "ru": "Эксперт high noise",
+        "en": "High-noise expert"
+      },
+      "role": "model",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "шаги 0–10: движение",
+        "en": "steps 0–10: motion"
+      },
+      "termId": "high-low-noise"
+    },
+    {
+      "id": "low",
+      "label": {
+        "ru": "Эксперт low noise",
+        "en": "Low-noise expert"
+      },
+      "role": "model",
+      "x": 2,
+      "y": 0,
+      "sublabel": {
+        "ru": "шаги 10–20: детали",
+        "en": "steps 10–20: details"
+      },
+      "termId": "high-low-noise"
+    },
+    {
+      "id": "decode",
+      "label": {
+        "ru": "VAE Decode",
+        "en": "VAE Decode"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "21 латентный кадр → 81",
+        "en": "21 latent frames → 81"
+      },
+      "termId": "vae-decode"
+    },
+    {
+      "id": "interp",
+      "label": {
+        "ru": "Интерполяция",
+        "en": "Interpolation"
+      },
+      "role": "process",
+      "x": 3,
+      "y": 1,
+      "sublabel": {
+        "ru": "необязательно",
+        "en": "optional"
+      },
+      "termId": "frame-interpolation"
+    },
+    {
+      "id": "save",
+      "label": {
+        "ru": "Create / Save Video",
+        "en": "Create / Save Video"
+      },
+      "role": "output",
+      "x": 4,
+      "y": 1,
+      "sublabel": {
+        "ru": "16 fps → MP4",
+        "en": "16 fps → MP4"
+      },
+      "termId": "video-nodes"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prompt",
+      "to": "high",
+      "animated": true
+    },
+    {
+      "from": "latent",
+      "to": "high",
+      "animated": true
+    },
+    {
+      "from": "high",
+      "to": "low",
+      "animated": true,
+      "label": {
+        "ru": "латент с остаточным шумом",
+        "en": "latent with leftover noise"
+      }
+    },
+    {
+      "from": "low",
+      "to": "decode",
+      "animated": true,
+      "label": {
+        "ru": "LATENT",
+        "en": "LATENT"
+      }
+    },
+    {
+      "from": "decode",
+      "to": "interp",
+      "animated": true,
+      "label": {
+        "ru": "кадры",
+        "en": "frames"
+      }
+    },
+    {
+      "from": "interp",
+      "to": "save",
+      "animated": true
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "prompt",
+        "latent"
+      ],
+      "text": {
+        "ru": "Промпт кодирует umT5-XXL, а пустой латент задаёт размер и длину: 81 кадр — около 5 секунд при 16 fps.",
+        "en": "umT5-XXL encodes the prompt, and the empty latent sets size and length: 81 frames is about 5 seconds at 16 fps."
+      }
+    },
+    {
+      "highlight": [
+        "high"
+      ],
+      "text": {
+        "ru": "Первый эксперт работает на высоком шуме: строит композицию и движение. В классической настройке — шаги 0–10 из 20; с LoRA Lightx2v — 0–2 из 4.",
+        "en": "The first expert works at high noise and builds composition and motion. In the classic setup it runs steps 0–10 of 20; with the Lightx2v LoRA, steps 0–2 of 4."
+      }
+    },
+    {
+      "highlight": [
+        "low"
+      ],
+      "text": {
+        "ru": "Второй эксперт продолжает тот же латент без нового шума и дорисовывает детали.",
+        "en": "The second expert continues the same latent without new noise and adds details."
+      }
+    },
+    {
+      "highlight": [
+        "decode",
+        "interp",
+        "save"
+      ],
+      "text": {
+        "ru": "VAE разворачивает латент в кадры, интерполяция при желании удваивает плавность, Save Video собирает MP4 с нужным fps.",
+        "en": "The VAE expands the latent into frames, optional interpolation doubles smoothness, and Save Video builds an MP4 at the right fps."
+      }
+    }
+  ]
+}

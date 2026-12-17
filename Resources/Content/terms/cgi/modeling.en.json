@@ -1,0 +1,179 @@
+{
+  "mesh": {
+    "gist": "A 3D object described by a net of vertices, edges and faces. The main way models are stored in games, rendering and 3D printing.",
+    "deeper": "A mesh is a surface assembled from many flat pieces, called faces. Each face rests on vertices (points in space), and the vertices are connected by edges. The more faces, the more accurate the shape and the heavier the model.\n\nAlmost everything you see in 3D is a mesh: characters, furniture, packaging, landscapes. Generators such as Meshy, TRELLIS or Hunyuan3D also output meshes, which you then open in Blender. Alternatives to meshes exist (curves, NURBS, point clouds, Gaussian splats), but for rendering and games they are usually converted to a mesh.",
+    "core": "**What a mesh consists of.**\n- **Vertices**: points with coordinates.\n- **Edges**: segments between two vertices.\n- **Faces**: flat polygons stretched across edges.\n\n**What else is stored with a mesh.**\n- **Normals**: the “outward” direction for each face and vertex; lighting depends on them.\n- **UV coordinates**: how a texture is applied to the surface.\n- **Materials**: which areas are painted with what.\n- **Extra attributes**: vertex colors, weights for animation, groups.\n\n**Mesh characteristics people talk about.**\n- **Polycount**: how many faces: low-poly or high-poly.\n- **Topology**: how the mesh is laid out, and whether it is convenient to edit and animate.\n- **Watertightness**: no holes; important for 3D printing and boolean operations.\n\n**Formats.** Meshes are stored in OBJ, FBX, glTF/GLB, USD and in programs' own formats, such as .blend.\n\n**For you.** When an AI generator outputs a 3D model, the first thing to do is look at the mesh in wireframe mode: how many faces it has and how tidy the mesh is. That determines whether you will have to redo it.",
+    "example": "You import a sneaker model from a generator into Blender, switch on wireframe mode and see hundreds of thousands of tiny triangles: the mesh is heavy and messy.",
+    "analogy": "A mesh is like a wire frame covered with fabric: the wire sets the shape, the fabric makes the surface.",
+    "etymology": "Mesh means a “net” or “cell of a net”.",
+    "confusedWithNotes": {}
+  },
+  "vertex-edge-face": {
+    "gist": "The three basic elements of a mesh: a vertex is a point, an edge is a segment between two vertices, a face is a plane stretched across edges.",
+    "deeper": "All polygonal modeling is work with these three elements. Blender and other editors have selection modes for each of them: you can move individual points, select chains of edges or whole faces.\n\nA face is described by the vertices around its perimeter: three vertices make a triangle, four a quadrilateral, more an n-gon. Edges connect neighboring vertices and form the contours of the shape. Understanding these elements is needed to follow modeling tutorials and to clean up generated models correctly.",
+    "core": "**What you do with each element.**\n- **Vertices**: move, merge duplicates, connect, delete extras.\n- **Edges**: split, bevel, add loops, mark seams for unwrapping.\n- **Faces**: extrude, inset, delete, assign materials.\n\n**Common operations.**\n- **Extrude**: pulls new faces out of the selected ones.\n- **Merge by Distance**: removes duplicate vertices, which often remain after import.\n- **Loop Cut**: adds a ring of edges around a shape.\n\n**Connections to other concepts.**\n- Edges make up edge loops and UV seams.\n- Faces determine the polygon type: triangles, quads, n-gons.\n- Every face and vertex has a normal.\n\n**For you.** Models from AI generators often contain extra and duplicate vertices. Simple cleanup, merging by distance and deleting junk, makes further work noticeably easier.\n\n**Selection modes.** In Blender you switch between vertex, edge and face modes with the 1, 2 and 3 keys in Edit Mode.",
+    "example": "To give a box a beveled edge, you select the needed edges in Blender and apply a bevel to them.",
+    "analogy": "Vertices are nails, edges are threads stretched between them, faces are pieces of cloth between the threads.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "polygon-types": {
+    "gist": "Mesh face types by vertex count: a triangle has three, a quad four, an n-gon five or more. They determine mesh quality.",
+    "deeper": "A face can have three vertices (a triangle), four (a quadrilateral) or more (an n-gon). Modeling uses the shorthand tris, quads and n-gons.\n\nFor models that will be smoothed, animated or edited, the standard is quads: they give clean edge loops and predictable smoothing. Triangles are what engines need: before drawing to the screen the GPU splits every face into triangles anyway. N-gons are handy in rough modeling, but in a final model they often cause artifacts.",
+    "core": "**When to use what.**\n- **Quads**: models for smoothing and animation, anything that will be edited.\n- **Triangles**: final models for games and real time, low-poly assets.\n- **N-gons**: flat areas that won't bend or be smoothed; intermediate stages.\n\n**Why n-gons are dangerous.**\n- Smoothing produces dents and creases around them.\n- Different programs triangulate them differently on export.\n- Edge loops are harder to run through them.\n\n**AI generators and polygons.** Most 3D generators output solid triangles, which are awkward to edit. That is why services are starting to offer “smart topology” with quads, for example Meshy T3 Preview.\n\n**For you.** If the model is only for a static render, triangles are tolerable. If you need to edit, smooth or animate it, retopologize into quads.\n\n**How to find problems.** In Blender you can select all faces by vertex count and see at once where the model has triangles and n-gons.",
+    "example": "After export to a game engine, a model with n-gons shows dark patches on flat areas, while the quad version displays cleanly.",
+    "analogy": "Quads are like even bathroom tiles: easy to lay in rows; triangles are mosaic; n-gons are a piece of broken tile wedged in however it fit.",
+    "etymology": "Quad comes from quadrilateral; tri from triangle; n-gon means a “polygon with n sides”.",
+    "confusedWithNotes": {}
+  },
+  "topology": {
+    "gist": "How a mesh is laid out: the arrangement and flow of its faces and edges. Good topology makes a model easy to edit, smooth and animate.",
+    "deeper": "Two models can look the same but have different topology. In one, edges run in clean loops along the form, and faces are tidy quads of the right density. In the other, it is a chaos of small triangles. The first is easy to edit, smooth and animate; the second brings problems at every step.\n\nWhen modelers say “bad topology”, they usually mean extra triangles and n-gons, uneven density, loops that don't follow the form, and poles in awkward places.",
+    "core": "**Signs of good topology.**\n- Mostly quads.\n- Edge loops follow the form: around eyes, mouth, joints, along bends.\n- Mesh density is higher where there is a lot of detail or where deformation will happen, and lower on flat areas.\n- No extra vertices or intersections.\n\n**Why it matters.**\n- **Smoothing**: an even mesh gives a smooth surface without creases.\n- **Animation**: joints bend correctly if loops run around them.\n- **UV unwrapping and textures**: easier to cut and less distortion.\n- **Performance**: fewer unnecessary faces.\n\n**Topology and AI.** 3D generators produce a shape but almost never good topology. This is the main reason their models are reworked before production.\n\n**For you.** For a static product render, topology matters less: what counts is clean form and normals. For characters and animation you can't do without good topology.",
+    "example": "A character model from a generator looks fine in its default pose, but when the arm bends the elbow crumples into creases: the mesh has no loops around the joint.",
+    "analogy": "Topology is like the cut of clothing: the fabric is the same, but how the seams run determines whether a garment fits and moves well.",
+    "etymology": "Topology is a branch of mathematics about the properties of shape; in 3D the word means the structure of the mesh.",
+    "confusedWithNotes": {
+      "retopology": "Topology is a property of the mesh; retopology is the process of building a new, tidy mesh over the old one."
+    }
+  },
+  "edge-loop": {
+    "gist": "A chain of edges that runs through a mesh and either closes on itself or ends at a border. The foundation of tidy topology.",
+    "deeper": "An edge loop arises when edges run in sequence through quads: at each vertex with four edges the loop continues “straight across”. Examples are a ring around a cylinder or a line around a character's mouth. If a triangle, an n-gon or a vertex with a different number of edges lies in the way, the loop breaks off.\n\nIn Blender and other programs, loops are selected in one action and added with the Loop Cut tool. This makes a model convenient to edit.",
+    "core": "**Why loops matter.**\n- **Selecting a shape**: one loop selects a whole band of the model.\n- **Adding detail**: a loop cut gives a new row of faces exactly where needed.\n- **Controlling smoothing**: support loops near edges make corners crisper under Subdivision Surface.\n- **Deformation**: loops around joints let them bend without creases.\n\n**Related concepts.**\n- **Edge ring**: edges running parallel, across the loop.\n- **Pole**: a vertex with three, or five or more, edges, where loops diverge. Poles are unavoidable, but they are placed in inconspicuous spots.\n\n**For you.** If a model's loops select cleanly and run along the form, it is easy to edit. If loop selection “stumbles” every couple of faces, the mesh is chaotic and it is easier to retopologize.\n\n**Typical places for loops.** Around a character's eyes and mouth, along the edges of caps and buttons, along fabric folds and around the perimeter of holes.",
+    "example": "To make the edge of a bottle cap crisp after smoothing, you add two support edge loops near the edge.",
+    "analogy": "Edge loops are like hoops on a barrel: they run along the form and hold it.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "subd": {
+    "gist": "A way to get a smooth model from a coarse mesh: each face is repeatedly divided and the surface is smoothed.",
+    "deeper": "In subdivision modeling you work with a simple cage mesh, and a modifier builds a smooth surface from it. In Blender this is the Subdivision Surface modifier: Catmull-Clark mode divides and smooths faces, Simple mode only divides without smoothing.\n\nThis is how most “smooth” objects are made: bottles, appliance housings, furniture, characters. You control the shape with the coarse mesh and support loops near the edges, while the final density is set by the subdivision level. The simpler the base mesh, the easier it is to control.",
+    "core": "**How it works.**\n- Each face is divided into several, and vertices are shifted to their smoothed positions.\n- Each next level multiplies the face count by roughly four.\n- The viewport level and the render level can be set separately.\n\n**How to control the shape.**\n- **Support loops** near an edge make it crisper.\n- **Crease weights** are an alternative to loops: the edge stays sharp.\n- **A bevel** before smoothing gives a realistic rounded edge.\n\n**Mesh requirements.** Subdivision works best on quads. Triangles and n-gons cause dents and creases on the smoothed surface.\n\n**Where else it appears.** ZBrush and other programs use a similar principle for multi-level detail in sculpting; in Blender the Multiresolution modifier serves this purpose.\n\n**For you.** In product visualization, subdivision is the main way to get clean glossy forms with beautiful highlights. Keep the mesh simple and trust the modifier with smoothness.",
+    "example": "You model a perfume bottle from a simple cylinder of a few dozen faces, add Subdivision Surface, and get a smooth glass shape.",
+    "analogy": "Subdivision is like a sculptor who takes a rough wire frame and fills in the smooth form on their own.",
+    "etymology": "Subdivision means “dividing into parts”; Catmull-Clark is named after the algorithm's authors.",
+    "confusedWithNotes": {}
+  },
+  "high-low-poly": {
+    "gist": "Two opposites in mesh detail: high-poly has millions of faces and every detail, low-poly has the minimum faces for fast work.",
+    "deeper": "A high-poly model contains a great many faces and conveys every small detail with geometry: seams, scratches, engraving. It is made by sculpting, subdivision or scanning. Such a model is heavy for games, animation and real time.\n\nA low-poly model is a lightweight mesh with the minimum number of faces. In game production, details from the high-poly are transferred onto the low-poly by baking normal maps: the geometry is simple but looks detailed. Separately, low-poly is also an artistic style with visible facets.",
+    "core": "**The classic pipeline for games and real time.**\n1. Sculpt the high-poly with all details.\n2. Retopology: build the low-poly over it.\n3. UV-unwrap the low-poly.\n4. Bake maps (normals, ambient occlusion and others) from the high-poly onto the low-poly.\n5. Texturing and export to the engine.\n\n**When one version is enough.**\n- **High-poly only**: a static render in Cycles, where detail matters and speed isn't critical.\n- **Low-poly only**: stylized games, mobile apps, backgrounds.\n\n**Numbers are relative.** For a mobile game, low-poly may mean hundreds of faces; for a modern engine with Nanite, hundreds of thousands. What matters is the budget of the specific project.\n\n**AI generators.** Models from generators are usually dense and sloppy: formally high-poly, but without tidy detail. Many services offer a polygon-count setting on export.\n\n**For you.** For a product render you can work with a dense model. For web, AR and games you need a lightweight version.",
+    "example": "For an AR try-on of a sneaker you make a low-poly model of 20 thousand faces and bake details onto it from a two-million-face high-poly version.",
+    "analogy": "High-poly is the original sculpture in the workshop; low-poly is a light copy for the exhibition, with a photograph of the original's details applied to it.",
+    "etymology": "Poly comes from polygon.",
+    "confusedWithNotes": {}
+  },
+  "retopology": {
+    "gist": "Building a new, tidy mesh over a dense or chaotic model: a sculpt, a scan or the output of an AI generator.",
+    "deeper": "Retopology is needed when the shape is finished but its mesh is unusable for work: too dense, made of triangles, with no loops. Over it you build a new lightweight mesh of quads with proper edge flow, and details are transferred by baking.\n\nIt is done manually, with surface-snapping tools, semi-automatically or automatically: Remesh in Blender, standalone programs and add-ons. “Smart topology” features are appearing in AI generators, but for animation manual cleanup is usually still needed.",
+    "core": "**Retopology methods.**\n- **Manual**: you draw a new mesh over the model with surface snapping. Slow, but the best result for animation.\n- **Automatic**: an algorithm rebuilds the mesh into quads. Fast, but loops may not follow the form.\n- **Remesh**: uniform mesh rebuilding, handy in sculpting, but doesn't give tidy topology.\n- **Decimation**: reducing the face count without caring about topology; suitable for static background objects.\n\n**What to do afterward.**\n1. UV-unwrap the new mesh.\n2. Bake normals and other maps from the original model.\n3. Test on deformations if the model will move.\n\n**AI models and retopology.** 3D generators usually output dense triangle meshes. For a product render this is often tolerable; for games and animation retopology is almost always needed.\n\n**For you.** Don't retopologize “just in case”: judge whether the model will move, be edited or go into real time. If not, decimation and cleanup are enough.",
+    "example": "You get a character model of 800 thousand triangles from a generator and build a 15-thousand-quad mesh over it so it can be animated.",
+    "analogy": "Retopology is like tracing a detailed drawing on tracing paper with simple, clean lines.",
+    "etymology": "Re + topology: “re-creating the topology”.",
+    "confusedWithNotes": {
+      "topology": "Topology is the structure of a mesh; retopology is the process of rebuilding it."
+    }
+  },
+  "normals": {
+    "gist": "Directions perpendicular to a mesh surface: where a face “looks”. They determine lighting and which side counts as outside.",
+    "deeper": "Every face has a normal, a vector pointing outward. The renderer uses normals to work out how light reflects from the surface. If a normal is flipped inward, the face is lit wrongly: dark patches appear, and in some engines the face disappears altogether.\n\nBesides face normals there are vertex normals and corner normals. Smoothing them makes the surface look smooth even with a small number of faces; this is called smooth shading, as opposed to flat shading with visible facets.",
+    "core": "**Common problems with normals.**\n- **Flipped normals**: some faces point inward. Fixed by recalculating normals outward.\n- **Wrong smoothing**: sharp edges look blurry, or flat areas look dirty.\n- **Artifacts after booleans**: dark smears on flat surfaces.\n\n**Tools in Blender.**\n- Display of normals and face orientation: blue is outward, red is inward.\n- Recalculate Outside and manual flipping.\n- Smoothing by angle: sharp edges stay sharp, the rest are smoothed.\n\n**Normal map.** A separate concept: a texture that replaces normals at pixel level and imitates fine relief without extra geometry.\n\n**For you.** If a model from a generator or an import looks blotchy or strangely dark, first turn on the face orientation display and recalculate the normals.\n\n**Normals on export.** Many formats store custom normals; if smoothing looks different after import, check whether they were exported.",
+    "example": "After importing a model, half of the faces show red in the Face Orientation view. You recalculate normals outward, and the dark patches on the render disappear.",
+    "analogy": "A normal is like a “front side” arrow on a part: flip it, and light falls on the wrong side.",
+    "etymology": "In geometry, a normal is a line perpendicular to a surface.",
+    "confusedWithNotes": {
+      "normal-map": "Normals are a property of the geometry; a normal map is a texture that imitates fine relief."
+    }
+  },
+  "bevel": {
+    "gist": "Rounding or chamfering a sharp edge of a model. It makes an object more realistic, because in real life almost nothing has perfectly sharp corners.",
+    "deeper": "In the real world even a box or a phone has slightly rounded edges that catch highlights. A perfectly sharp edge in 3D looks artificial. A bevel replaces the edge with a narrow strip of faces that rounds or chamfers it.\n\nIn Blender a bevel is made with a tool in Edit Mode or with the Bevel modifier, which works non-destructively and doesn't change the original mesh. For product visualization, thin bevels on edges are one of the main details that separate a “computer” render from a photorealistic one.",
+    "core": null,
+    "example": "You add a Bevel modifier with a small width to a smartphone model, and thin highlights appear on the housing edges, just as in a photograph.",
+    "analogy": "A bevel is like sanding the edge of a table: remove the sharp rim and it looks real.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "boolean": {
+    "gist": "Combining, subtracting or intersecting two objects: for example, cutting a hole in one shape using another.",
+    "deeper": "Boolean operations work like set logic: union joins objects, difference subtracts one from another, intersection keeps only the shared part. In Blender this is the Boolean modifier, which you don't have to apply right away, so you can change the cutter's shape later.\n\nThis is a quick way to model hardware and hard-surface objects: holes, slots, cutouts. The downside is that after booleans the mesh is often messy, with n-gons and thin triangles, so it is cleaned up or used together with bevels and normal fixes.",
+    "core": null,
+    "example": "To make connector holes in a headphone housing, you subtract cylinders from it with the Boolean modifier.",
+    "analogy": "A boolean difference is like a cookie cutter: press it into dough and you cut out the shape you want.",
+    "etymology": "Named after the mathematician George Boole, author of the algebra of logic.",
+    "confusedWithNotes": {}
+  },
+  "modifier": {
+    "gist": "An automatic operation on an object that changes how it looks without touching the original mesh: smoothing, bevel, mirror, array.",
+    "deeper": "In Blender and other programs, modifiers are stacked on an object and executed in order. The original mesh stays untouched: you can switch a modifier off, change its settings or delete it at any time. When you're happy with the result, you can “apply” the modifier, and then its changes are written into the mesh permanently.\n\nThis is the basis of non-destructive modeling: a complex object is built from a simple base and a chain of modifiers. For example, a bevel, smoothing and mirror symmetry can work at once while you still edit the simple original shape.",
+    "core": "**Popular modifiers.**\n- **Subdivision Surface**: smoothing.\n- **Bevel**: bevels on edges.\n- **Mirror**: mirror symmetry; you model half.\n- **Array**: repeats an object in rows.\n- **Boolean**: cutouts and unions.\n- **Solidify**: thickness for a flat surface.\n- **Decimate**: reduces the face count.\n\n**Order matters.** Modifiers run from top to bottom. A bevel before smoothing and after it gives different results.\n\n**When to apply.** Usually modifiers are kept until the end of the work and applied on export: many formats and engines don't understand Blender modifiers and receive the finished mesh.\n\n**Link to Geometry Nodes.** Geometry Nodes in Blender works as a modifier with a whole graph of operations inside.\n\n**For you.** If you're editing a model from a generator, add modifiers instead of editing the mesh directly: you can always roll back. But save a copy of the file before applying. An applied modifier can no longer be turned off.",
+    "example": "You model half a bottle, add Mirror for symmetry, Subdivision Surface for smoothness and Solidify for the glass thickness.",
+    "analogy": "Modifiers are like photo filters that you can switch off or reorder at any moment.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "non-destructive": {
+    "gist": "An approach where the source data is not changed, and all edits are stored separately and can be altered or undone at any time.",
+    "deeper": "In destructive work you edit the object itself: once you've applied an operation there is no way back except undo. In non-destructive work each operation is stored separately: modifiers in 3D, layers and adjustment layers in a photo editor, nodes in ComfyUI and Geometry Nodes.\n\nThis is especially valuable when working with clients: when they ask to change a parameter at a late stage, you don't have to redo everything, just adjust a setting in the chain. Photo editors with adjustment layers and video editing programs use the same principle.",
+    "core": "**Examples of non-destructive work.**\n- **3D**: modifiers, Geometry Nodes, procedural materials.\n- **Photo**: adjustment layers and masks instead of painting directly on pixels.\n- **Video**: editing where the source footage is not changed.\n- **ComfyUI**: a node graph where you can change any node and rerun.\n\n**Pros.**\n- Edits at any stage.\n- You can make variants from one base.\n- Easy to return to an earlier state.\n\n**Cons.**\n- More computation: the chain is recalculated.\n- A more complex file: you need to understand what is set up where.\n- At some point you still have to “bake” the result for export.\n\n**For you.** The habit of working non-destructively saves a lot of time on client revisions: “can we make the bevel smaller” means changing one number, not remodeling the object.\n\n**Good practice.** Give modifiers, layers and nodes clear names: a month later you'll thank yourself.",
+    "example": "A client asks for a wider cutout on the housing. Since the cutout was made with a Boolean modifier, you simply scale the cutter object.",
+    "analogy": "Non-destructive work is like a recipe rather than a finished dish: you can change the amount of salt and cook it again.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "geometry-nodes": {
+    "gist": "Blender's procedural modeling system: geometry is created and changed by a node graph instead of by hand.",
+    "deeper": "Geometry Nodes is Blender's node editor in which you build chains of operations on geometry: create shapes, scatter objects over a surface, deform, generate meshes from parameters. On an object the graph works as a modifier, so everything stays non-destructive.\n\nThis is how procedural things are made: forests and grass, cables, arrays of parts, parametric packaging. The logic is similar to ComfyUI: data flows along wires from node to node, and the result is recomputed when any parameter changes.",
+    "core": "**What you can do.**\n- **Scatter**: spread objects over a surface: stones, grass, droplets.\n- **Parametric models**: a box that changes its dimensions and lettering by parameters.\n- **Procedural geometry**: cables, grilles, staircases, patterns.\n- **Effects and animation**: destruction, growth, deformations.\n\n**How it is built.**\n- Nodes are connected by wires, as in ComfyUI.\n- Fields are values computed for every point or face.\n- Attributes are data on the geometry: positions, normals, colors.\n- The graph's inputs are exposed in the modifier panel, where they are easy to change.\n\n**Learning curve.** The system is powerful, but the logic of fields takes time to master. It helps to start with ready-made assets and tutorials.\n\n**For you.** If you make series of similar product renders (different package sizes, product layouts), Geometry Nodes lets you change a parameter instead of redoing things manually.\n\n**Assets.** Ready-made node sets can be saved as assets and reused in other projects.",
+    "example": "In Geometry Nodes you build a graph that scatters coffee beans across a table around a package, with adjustable density and random rotation.",
+    "analogy": "Geometry Nodes is like ComfyUI for shape: instead of pixels, geometry flows along the wires.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "sculpting": {
+    "gist": "Modeling with brushes, like working clay: you pull, press and smooth the form instead of moving individual vertices.",
+    "deeper": "In sculpting you work on a very dense mesh with brushes: Draw, Clay, Grab, Smooth, Crease and others. It is a natural way to make organic forms and fine detail: faces, fabrics, stones, folds.\n\nBlender has a sculpt mode with the Multiresolution modifier for several detail levels, Dyntopo, which adds detail where you move the brush, and Remesh for uniform mesh rebuilding. The dedicated sculpting program is ZBrush. Sculpting is more comfortable on a graphics tablet: pen pressure controls brush strength.",
+    "core": "**Main ways of working.**\n- **Multiresolution**: several detail levels: you adjust the form at a coarse level and details at a dense one.\n- **Dyntopo**: dynamic topology: the mesh gets denser under the brush.\n- **Remesh**: periodic rebuilding of the mesh to a uniform one so you can keep sculpting without stretching.\n\n**Typical brushes.**\n- Draw and Clay: building up form.\n- Grab: dragging large masses.\n- Smooth: smoothing.\n- Crease: sharp folds and seams.\n\n**What comes next.** A sculpt is almost always very dense, so for games and animation it is retopologized and its details are baked into normal maps.\n\n**Sculpting and AI.** Models from generators are convenient to refine with brushes: remove bumps, smooth out artifacts, add detail.\n\n**For you.** For product visualization sculpting is rarely needed, since there are mostly hard surfaces. But for organics, food, fabric and decor it is indispensable. Masks and face sets help you work only on the part of the model you need.",
+    "example": "You refine a croissant model from a generator: with the Smooth brush you remove noise, and with Crease you add crisp layers of dough.",
+    "analogy": "Sculpting is like shaping plasticine with your fingers, while polygonal modeling is like assembling a construction set.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "lod": {
+    "gist": "Several versions of one model at different detail levels: a detailed one is shown up close, a simplified one far away, so the scene runs faster.",
+    "deeper": "An object in the background occupies a few pixels, and drawing it with a million faces is pointless. So in games and interactive apps a chain of simplified versions is prepared for a model: LOD0 is the full one, then LOD1, LOD2 and on, each lighter. The engine switches between them by distance from the camera.\n\nIn Unreal Engine 5, the Nanite technology automatically adjusts mesh detail, so manual LODs are needed less often there. For web, AR and mobile platforms LODs are still important.",
+    "core": null,
+    "example": "For an online furniture configurator you prepare three versions of an armchair: 50 thousand, 10 thousand and 2 thousand faces. The site shows the right one by distance.",
+    "analogy": "LOD is like maps at different scales: for a city you need a detailed one, for a country a general one.",
+    "etymology": "Level of Detail.",
+    "confusedWithNotes": {}
+  },
+  "uv-unwrapping": {
+    "gist": "Laying out a 3D model's surface onto a plane so a 2D texture can be applied to it. U and V are the axes of that plane.",
+    "deeper": "To paint a model with an image, you need to know which texture pixel lands on which point of the surface. To do that, the surface is “cut” along seams and flattened onto a plane, like a sewing pattern. The resulting pieces are called UV islands.\n\nThe letters U and V were chosen so as not to confuse the texture axes with the X, Y, Z axes of space. Blender has a dedicated editor for unwrapping and automatic methods, while seams are marked on edges by hand.",
+    "core": "**How an unwrap is done.**\n1. Mark **seams** on edges: the places of the cut, usually in inconspicuous spots.\n2. Run the unwrap: Blender lays out the islands.\n3. Check distortion with a checker test texture.\n4. Pack the islands so they fill the texture tightly and without overlap.\n\n**Automatic options.**\n- **Smart UV Project**: quickly cuts by angles; good for hard-surface objects and baking.\n- **Projections**: from camera view, cube, cylinder, sphere.\n\n**What counts as a good unwrap.**\n- Little stretching: the checker squares look square.\n- Seams are hidden.\n- Equal pixel density across all parts.\n- Islands don't overlap if you need baking.\n\n**AI models and UVs.** 3D generators output models with an automatic unwrap and a baked texture. The islands there are small and chaotic, so repainting such a texture by hand is inconvenient.\n\n**For you.** For procedural materials an unwrap is sometimes unnecessary, but for labels, logos and photo-based textures it is mandatory.",
+    "example": "To make a label lie flat on a can, you put a seam along the back of the cylinder and unwrap the side surface into a rectangle.",
+    "analogy": "A UV unwrap is like a dress pattern: a three-dimensional thing is laid out on flat fabric.",
+    "etymology": "U and V are the names of the texture coordinate axes, chosen so as not to confuse them with X, Y, Z.",
+    "confusedWithNotes": {}
+  },
+  "texel-density": {
+    "gist": "How many texture pixels fall on a unit of model size. Equal density keeps detail even across the whole scene.",
+    "deeper": "A texel is a texture pixel on a model's surface. If a mug and a table in one scene have different texel density, one will look sharp and the other blurry, even with textures of the same size. That's why games and visualization set a target density, for example so many pixels per meter, and fit the UV islands to it.\n\nLarge objects viewed up close get more pixels. Small and distant ones get fewer. Special add-ons and tools help equalize density across the whole scene.",
+    "core": null,
+    "example": "In an interior scene a pillow looks blurry next to a crisp mug. You scale up its UV islands so the texel density matches.",
+    "analogy": "Texel density is like print density: if one poster is printed at high resolution and its neighbor at low, the difference is striking.",
+    "etymology": "Texel comes from texture element.",
+    "confusedWithNotes": {}
+  },
+  "udim": {
+    "gist": "A scheme where one model's UV layout is spread across several texture tiles to achieve high detail.",
+    "deeper": "An ordinary unwrap fits the whole model into one texture, and for large detailed objects its resolution is not enough. UDIM lets you spread UV islands across several adjacent square tiles, each with its own texture. Blender, Substance Painter and other programs understand such texture sets.\n\nUDIM is used in film and high-end visualization: characters, machinery, large products where you need more resolution than a single texture gives. It is used less in games.",
+    "core": null,
+    "example": "For a close-up of a car you lay out the body, interior and wheels on separate UDIM tiles, each with its own 4K texture.",
+    "analogy": "UDIM is like an atlas of several map sheets instead of one huge sheet.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  }
+}

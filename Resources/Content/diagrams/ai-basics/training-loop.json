@@ -1,0 +1,219 @@
+{
+  "id": "training-loop",
+  "category": "ai-basics",
+  "type": "flow",
+  "title": {
+    "ru": "Один шаг обучения нейросети",
+    "en": "One training step of a neural network"
+  },
+  "caption": {
+    "ru": "Прямой проход, ошибка, градиенты, шаг оптимизатора — и так миллионы раз.",
+    "en": "Forward pass, error, gradients, an optimizer step, and so on millions of times."
+  },
+  "nodes": [
+    {
+      "id": "data",
+      "label": {
+        "ru": "Батч данных",
+        "en": "Data batch"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 0,
+      "sublabel": {
+        "ru": "примеры и правильные ответы",
+        "en": "examples and correct answers"
+      },
+      "termId": "training-batch"
+    },
+    {
+      "id": "model",
+      "label": {
+        "ru": "Модель",
+        "en": "Model"
+      },
+      "role": "model",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "прямой проход",
+        "en": "forward pass"
+      },
+      "termId": "neural-network"
+    },
+    {
+      "id": "pred",
+      "label": {
+        "ru": "Предсказания",
+        "en": "Predictions"
+      },
+      "role": "output",
+      "x": 2,
+      "y": 0,
+      "sublabel": {
+        "ru": "сначала почти случайные",
+        "en": "nearly random at first"
+      }
+    },
+    {
+      "id": "loss",
+      "label": {
+        "ru": "Функция потерь",
+        "en": "Loss function"
+      },
+      "role": "process",
+      "x": 3,
+      "y": 0,
+      "sublabel": {
+        "ru": "насколько ошиблась",
+        "en": "how wrong it was"
+      },
+      "termId": "loss-function"
+    },
+    {
+      "id": "grad",
+      "label": {
+        "ru": "Обратное распространение",
+        "en": "Backpropagation"
+      },
+      "role": "process",
+      "x": 3,
+      "y": 1,
+      "sublabel": {
+        "ru": "градиент для каждого веса",
+        "en": "a gradient for every weight"
+      },
+      "termId": "backpropagation"
+    },
+    {
+      "id": "opt",
+      "label": {
+        "ru": "Оптимизатор",
+        "en": "Optimizer"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "AdamW, learning rate",
+        "en": "AdamW, learning rate"
+      },
+      "termId": "optimizer"
+    },
+    {
+      "id": "upd",
+      "label": {
+        "ru": "Обновлённые веса",
+        "en": "Updated weights"
+      },
+      "role": "model",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "шаг против градиента",
+        "en": "a step against the gradient"
+      },
+      "termId": "gradient-descent"
+    }
+  ],
+  "edges": [
+    {
+      "from": "data",
+      "to": "model",
+      "animated": true
+    },
+    {
+      "from": "model",
+      "to": "pred",
+      "animated": true
+    },
+    {
+      "from": "pred",
+      "to": "loss",
+      "animated": true
+    },
+    {
+      "from": "loss",
+      "to": "grad",
+      "animated": true
+    },
+    {
+      "from": "grad",
+      "to": "opt",
+      "animated": true
+    },
+    {
+      "from": "opt",
+      "to": "upd",
+      "animated": true
+    },
+    {
+      "from": "upd",
+      "to": "model",
+      "animated": true,
+      "label": {
+        "ru": "следующий шаг",
+        "en": "next step"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "data"
+      ],
+      "text": {
+        "ru": "Берут батч — порцию примеров вместе с правильными ответами.",
+        "en": "Take a batch: a portion of examples together with the correct answers."
+      }
+    },
+    {
+      "highlight": [
+        "model",
+        "pred"
+      ],
+      "text": {
+        "ru": "Модель делает прямой проход и выдаёт предсказания. В начале обучения они почти случайные.",
+        "en": "The model runs a forward pass and produces predictions. At the start of training they are almost random."
+      }
+    },
+    {
+      "highlight": [
+        "loss"
+      ],
+      "text": {
+        "ru": "Функция потерь одним числом говорит, насколько предсказания далеки от правильных ответов.",
+        "en": "The loss function says in a single number how far the predictions are from the correct answers."
+      }
+    },
+    {
+      "highlight": [
+        "grad"
+      ],
+      "text": {
+        "ru": "Обратное распространение считает градиент: в какую сторону сдвинуть каждый вес, чтобы ошибка уменьшилась.",
+        "en": "Backpropagation computes the gradient: which way to move each weight so the error goes down."
+      }
+    },
+    {
+      "highlight": [
+        "opt",
+        "upd"
+      ],
+      "text": {
+        "ru": "Оптимизатор делает маленький шаг против градиента. Размер шага задаёт learning rate.",
+        "en": "The optimizer takes a small step against the gradient. The learning rate sets the step size."
+      }
+    },
+    {
+      "highlight": [
+        "upd",
+        "model"
+      ],
+      "text": {
+        "ru": "Это один шаг обучения. Llama 3 405B сделала их около 1,2 миллиона, каждый — на батче в миллионы токенов.",
+        "en": "That is one training step. Llama 3 405B took about 1.2 million of them, each on a batch of millions of tokens."
+      }
+    }
+  ]
+}

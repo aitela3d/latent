@@ -1,0 +1,199 @@
+{
+  "id": "agent-loop-cycle",
+  "category": "agents",
+  "type": "flow",
+  "title": {
+    "ru": "Цикл агента",
+    "en": "The agent loop"
+  },
+  "caption": {
+    "ru": "Агент — это модель, которая в цикле вызывает инструменты, пока не выполнит задачу.",
+    "en": "An agent is a model that calls tools in a loop until the task is done."
+  },
+  "nodes": [
+    {
+      "id": "task",
+      "label": {
+        "ru": "Задача",
+        "en": "Task"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 1,
+      "sublabel": {
+        "ru": "цель от человека",
+        "en": "a goal from a person"
+      },
+      "termId": "prompt"
+    },
+    {
+      "id": "ctx",
+      "label": {
+        "ru": "Контекст",
+        "en": "Context"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "промпт, история, результаты",
+        "en": "prompt, history, results"
+      },
+      "termId": "llm-context-window"
+    },
+    {
+      "id": "model",
+      "label": {
+        "ru": "Модель",
+        "en": "Model"
+      },
+      "role": "model",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "думает и решает",
+        "en": "thinks and decides"
+      },
+      "termId": "agent-loop"
+    },
+    {
+      "id": "tool",
+      "label": {
+        "ru": "Вызов инструмента",
+        "en": "Tool call"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 0,
+      "sublabel": {
+        "ru": "читать, искать, править, запускать",
+        "en": "read, search, edit, run"
+      },
+      "termId": "tool-use"
+    },
+    {
+      "id": "env",
+      "label": {
+        "ru": "Окружение",
+        "en": "Environment"
+      },
+      "role": "note",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "файлы, терминал, веб",
+        "en": "files, terminal, web"
+      },
+      "termId": "harness"
+    },
+    {
+      "id": "done",
+      "label": {
+        "ru": "Результат",
+        "en": "Result"
+      },
+      "role": "output",
+      "x": 3,
+      "y": 1,
+      "sublabel": {
+        "ru": "ответ или готовая работа",
+        "en": "an answer or finished work"
+      },
+      "termId": "agent"
+    }
+  ],
+  "edges": [
+    {
+      "from": "task",
+      "to": "ctx",
+      "animated": true
+    },
+    {
+      "from": "ctx",
+      "to": "model",
+      "animated": true
+    },
+    {
+      "from": "model",
+      "to": "tool",
+      "animated": true,
+      "label": {
+        "ru": "tool_use",
+        "en": "tool_use"
+      }
+    },
+    {
+      "from": "tool",
+      "to": "env",
+      "animated": true
+    },
+    {
+      "from": "env",
+      "to": "ctx",
+      "animated": true,
+      "label": {
+        "ru": "результат",
+        "en": "result"
+      }
+    },
+    {
+      "from": "model",
+      "to": "done",
+      "animated": true,
+      "label": {
+        "ru": "готово",
+        "en": "done"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "task",
+        "ctx"
+      ],
+      "text": {
+        "ru": "Задача попадает в контекст вместе с системным промптом, описаниями инструментов и инструкциями проекта.",
+        "en": "The task enters the context together with the system prompt, tool descriptions and project instructions."
+      }
+    },
+    {
+      "highlight": [
+        "model"
+      ],
+      "text": {
+        "ru": "Модель читает весь контекст и решает, что делать дальше: ответить или вызвать инструмент.",
+        "en": "The model reads the whole context and decides what to do next: answer or call a tool."
+      }
+    },
+    {
+      "highlight": [
+        "tool",
+        "env"
+      ],
+      "text": {
+        "ru": "Harness выполняет вызов: читает файл, запускает команду, ищет в вебе. Рискованные действия может сначала показать человеку.",
+        "en": "The harness runs the call: reads a file, runs a command, searches the web. Risky actions can be shown to a person first."
+      }
+    },
+    {
+      "highlight": [
+        "env",
+        "ctx"
+      ],
+      "text": {
+        "ru": "Результат инструмента добавляется в контекст, и цикл повторяется — иногда десятки раз.",
+        "en": "The tool result is added to the context and the loop repeats, sometimes dozens of times."
+      }
+    },
+    {
+      "highlight": [
+        "done"
+      ],
+      "text": {
+        "ru": "Когда модель решает, что задача выполнена, она отвечает без вызова инструмента — цикл заканчивается.",
+        "en": "When the model decides the task is done, it answers without a tool call, and the loop ends."
+      }
+    }
+  ]
+}

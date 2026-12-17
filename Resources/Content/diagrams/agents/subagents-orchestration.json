@@ -1,0 +1,196 @@
+{
+  "id": "subagents-orchestration",
+  "category": "agents",
+  "type": "flow",
+  "title": {
+    "ru": "Оркестратор и сабагенты",
+    "en": "Orchestrator and subagents"
+  },
+  "caption": {
+    "ru": "Главный агент раздаёт подзадачи сабагентам, у каждого свой чистый контекст, и собирает их краткие итоги.",
+    "en": "The main agent hands subtasks to subagents, each with its own clean context, and collects their short summaries."
+  },
+  "nodes": [
+    {
+      "id": "task",
+      "label": {
+        "ru": "Задача",
+        "en": "Task"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 1,
+      "termId": "prompt"
+    },
+    {
+      "id": "orch",
+      "label": {
+        "ru": "Оркестратор",
+        "en": "Orchestrator"
+      },
+      "role": "model",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "планирует и делит работу",
+        "en": "plans and splits the work"
+      },
+      "termId": "orchestrator"
+    },
+    {
+      "id": "s1",
+      "label": {
+        "ru": "Сабагент 1",
+        "en": "Subagent 1"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 0,
+      "sublabel": {
+        "ru": "свой контекст",
+        "en": "its own context"
+      },
+      "termId": "subagent"
+    },
+    {
+      "id": "s2",
+      "label": {
+        "ru": "Сабагент 2",
+        "en": "Subagent 2"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 1,
+      "sublabel": {
+        "ru": "свой контекст",
+        "en": "its own context"
+      },
+      "termId": "subagent"
+    },
+    {
+      "id": "s3",
+      "label": {
+        "ru": "Сабагент 3",
+        "en": "Subagent 3"
+      },
+      "role": "process",
+      "x": 2,
+      "y": 2,
+      "sublabel": {
+        "ru": "свой контекст",
+        "en": "its own context"
+      },
+      "termId": "subagent"
+    },
+    {
+      "id": "sum",
+      "label": {
+        "ru": "Краткие итоги",
+        "en": "Short summaries"
+      },
+      "role": "note",
+      "x": 3,
+      "y": 1,
+      "termId": "context-engineering"
+    },
+    {
+      "id": "result",
+      "label": {
+        "ru": "Результат",
+        "en": "Result"
+      },
+      "role": "output",
+      "x": 4,
+      "y": 1,
+      "termId": "multi-agent"
+    }
+  ],
+  "edges": [
+    {
+      "from": "task",
+      "to": "orch",
+      "animated": true
+    },
+    {
+      "from": "orch",
+      "to": "s1",
+      "animated": true
+    },
+    {
+      "from": "orch",
+      "to": "s2",
+      "animated": true
+    },
+    {
+      "from": "orch",
+      "to": "s3",
+      "animated": true
+    },
+    {
+      "from": "s1",
+      "to": "sum",
+      "animated": true
+    },
+    {
+      "from": "s2",
+      "to": "sum",
+      "animated": true
+    },
+    {
+      "from": "s3",
+      "to": "sum",
+      "animated": true
+    },
+    {
+      "from": "sum",
+      "to": "result",
+      "animated": true,
+      "label": {
+        "ru": "оркестратор сводит",
+        "en": "orchestrator merges"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "task",
+        "orch"
+      ],
+      "text": {
+        "ru": "Оркестратор получает задачу и делит её на независимые части.",
+        "en": "The orchestrator gets the task and splits it into independent parts."
+      }
+    },
+    {
+      "highlight": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "text": {
+        "ru": "Каждая часть уходит сабагенту с собственным контекстом, промптом и набором инструментов. Они могут работать параллельно.",
+        "en": "Each part goes to a subagent with its own context, prompt and tools. They can work in parallel."
+      }
+    },
+    {
+      "highlight": [
+        "sum"
+      ],
+      "text": {
+        "ru": "Сабагенты читают много, а возвращают мало — краткий итог. Так основной контекст остаётся чистым.",
+        "en": "Subagents read a lot but return little: a short summary. That keeps the main context clean."
+      }
+    },
+    {
+      "highlight": [
+        "sum",
+        "result"
+      ],
+      "text": {
+        "ru": "Оркестратор сводит итоги в результат. Цена — больше токенов: многоагентные системы расходуют их в разы больше одиночного агента.",
+        "en": "The orchestrator merges the summaries into a result. The price is tokens: multi-agent systems use several times more than a single agent."
+      }
+    }
+  ]
+}

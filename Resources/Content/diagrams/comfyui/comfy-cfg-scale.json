@@ -1,0 +1,114 @@
+{
+  "id": "comfy-cfg-scale",
+  "category": "comfyui",
+  "type": "compare",
+  "title": {
+    "ru": "Типичные значения CFG",
+    "en": "Typical CFG values"
+  },
+  "caption": {
+    "ru": "Правильный CFG зависит от модели. Значения — ориентиры из официальных шаблонов и практики.",
+    "en": "The right CFG depends on the model. The values are guides from official templates and practice."
+  },
+  "unit": {
+    "ru": "CFG",
+    "en": "CFG"
+  },
+  "items": [
+    {
+      "id": "c1",
+      "label": {
+        "ru": "Flux dev, few-step LoRA",
+        "en": "Flux dev, few-step LoRA"
+      },
+      "value": 1,
+      "role": "process",
+      "valueLabel": {
+        "ru": "1 — без негатива",
+        "en": "1 — no negative"
+      },
+      "termId": "guidance-distillation"
+    },
+    {
+      "id": "c35",
+      "label": {
+        "ru": "Wan 2.2 14B",
+        "en": "Wan 2.2 14B"
+      },
+      "value": 3.5,
+      "role": "process",
+      "valueLabel": {
+        "ru": "3,5 — без ускоряющих LoRA",
+        "en": "3.5 — without speed-up LoRAs"
+      },
+      "termId": "high-low-noise"
+    },
+    {
+      "id": "c8",
+      "label": {
+        "ru": "SDXL · KSampler по умолчанию",
+        "en": "SDXL · KSampler default"
+      },
+      "value": 8,
+      "role": "model",
+      "valueLabel": {
+        "ru": "8 — шаблон SDXL",
+        "en": "8 — SDXL template"
+      },
+      "termId": "ksampler"
+    },
+    {
+      "id": "c15",
+      "label": {
+        "ru": "Пережарка",
+        "en": "Overcooked"
+      },
+      "value": 15,
+      "role": "note",
+      "valueLabel": {
+        "ru": "пересвет, грязь",
+        "en": "burnt colours, artefacts"
+      },
+      "termId": "cfg"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "c1"
+      ],
+      "text": {
+        "ru": "CFG 1 — модель считается один раз: вдвое быстрее, но негативный промпт не работает. Так используют дистиллированные модели.",
+        "en": "CFG 1: the model runs once per step — twice as fast, but the negative prompt does nothing. Distilled models use this."
+      }
+    },
+    {
+      "highlight": [
+        "c35",
+        "c8"
+      ],
+      "text": {
+        "ru": "Обычные модели работают примерно на CFG 3–8: промпт слушается, картинка остаётся естественной. Wan 2.2 без ускоряющих LoRA — 3,5, шаблон SDXL — 8.",
+        "en": "Regular models work at roughly CFG 3–8: they follow the prompt and the image stays natural. Wan 2.2 without speed-up LoRAs uses 3.5, the SDXL template 8."
+      }
+    },
+    {
+      "highlight": [
+        "c8"
+      ],
+      "text": {
+        "ru": "8,0 — ещё и значение по умолчанию в KSampler. Это лишь стартовая точка: для новых моделей часто слишком много.",
+        "en": "8.0 is also the KSampler default. It is only a starting point and often too high for newer models."
+      }
+    },
+    {
+      "highlight": [
+        "c15"
+      ],
+      "text": {
+        "ru": "Слишком высокий CFG «пережаривает» картинку: пересвет, кислотные цвета, пластиковая кожа.",
+        "en": "Too high a CFG overcooks the image: blown highlights, acid colours, plastic skin."
+      }
+    }
+  ]
+}

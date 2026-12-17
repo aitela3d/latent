@@ -1,0 +1,42 @@
+{
+  "fal": {
+    "gist": "A platform for running generative media models through an API: images, video, audio. Hundreds of models from different companies, plus serverless compute for your own.",
+    "deeper": "fal gives you one API to many models: FLUX, Kling, Seedance, MiniMax H3, Nano Banana and dozens of others. You pay per generation without renting graphics cards, and the platform handles scaling and queues. For your own models there is serverless compute.\n\nThe company stresses speed: its own inference engine, by its own account, speeds up diffusion models by up to 10 times. Sometimes fal also releases its own fine-tuned versions of other companies' models.",
+    "core": "**What fal gives you.**\n- **Model APIs** are ready-made endpoints for image, video and audio models.\n- **Serverless** lets you run your own models and workflows without managing servers.\n- **SDKs and request queues** for long generations.\n- **MCP** to connect to AI agents.\n\n**When it is handy.**\n- You need to compare several closed models in one place.\n- You need generation inside your own app or script without renting a GPU.\n- You need a load peak for a short time.\n\n**As of December 2026.** fal claims access to more than 1,500 generative media models and more than 2.5 million developers and offers, for example, its own fine-tuned version of H3 Max based on MiniMax H3.\n\n**For you.** If you want to automate generation, such as a script, a bot or a service for a client, fal lets you call dozens of models in one API style. Keep the API key like a password.\n\n**Payment.** Usually per result, per image or per second of video, or per GPU time, depending on the model.",
+    "example": "You write a script that, for each product in a spreadsheet, generates a picture with one model and a short video with another. Both are called through the fal API.",
+    "analogy": "fal is a socket where you can plug in any of hundreds of models without buying a generator.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "replicate": "Replicate is a similar platform for running models through an API, now part of Cloudflare. fal is a separate company that focuses on media models."
+    }
+  },
+  "replicate": {
+    "gist": "A platform for running AI models through an API with pay-per-use pricing. You package your own models with the open tool Cog. Part of Cloudflare since November 2025.",
+    "deeper": "Replicate lets you call many models in a few lines of code: image, video, speech and music generation, photo restoration. Many models are uploaded by the community. You can publish your own model by packaging it with the open tool Cog.\n\nOn November 17, 2025 Replicate announced that it was joining Cloudflare. The service keeps working as a platform for running models. It is handy when you want to try a model without installing anything: each model page has a form to run it in the browser and code examples for the API.",
+    "core": "**How it works.**\n- You pick a model on the website and look at the code example.\n- You call it through the API from Python, JavaScript or plain HTTP.\n- You pay for run time or per generation, depending on the model.\n\n**Cog.** Replicate's open tool for packaging a model into a container with a clear interface. People use it to deploy their own model or LoRA on the platform.\n\n**How it differs from fal.**\n- Replicate is historically broader: many community models and experimental projects.\n- fal is more focused on media models and speed.\nTheir features overlap a lot, so compare prices and whether the model you need is available.\n\n**For you.** Replicate is handy for quickly trying a rare model from a paper without setting up an environment, or for running your own LoRA in the cloud without renting a pod.\n\n**Privacy.** The files you upload go to the platform's servers. For confidential projects, read the data retention terms.",
+    "example": "You find a new old-photo restoration model on arXiv. Instead of installing dependencies, you run its demo on Replicate and test it on your own photos right away.",
+    "analogy": "Replicate is a library of models with a subscription: you borrow any one for a while and pay only for reading.",
+    "etymology": "To replicate means to reproduce or copy.",
+    "confusedWithNotes": {
+      "fal": "fal is a similar platform that focuses on media models and speed. Replicate has more community models and is now part of Cloudflare."
+    }
+  },
+  "higgsfield": {
+    "gist": "A creative platform that combines dozens of other companies' image and video models with its own tools: cinematic presets, agents and its own Soul models.",
+    "deeper": "Higgsfield calls itself an AI-native creative suite. According to the company, the platform combines more than 35 frontier models with its own agent engine, model tuning and cinematic controls. The website has dozens of ready-made tools: an editing room for changing the camera angle and lighting in a video, lip sync, templates for short clips, and its own image models Soul and Soul ID for characters.\n\nThere is also an MCP connection to Claude and an agent called Supercomputer. The company claims more than 40 million users.",
+    "core": null,
+    "example": "You need a vertical clip for social media with ready-made cinematic camera moves. In Higgsfield you pick a preset and a model without writing the prompt from scratch.",
+    "analogy": "Higgsfield is a mall of models with its own shop windows and consultants.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  },
+  "krea": {
+    "gist": "A creative AI studio for images and video: real-time drawing, Krea's own models, dozens of other companies' models, LoRA training and an API.",
+    "deeper": "Krea describes itself as a creative AI studio for professional work with images and video. Its signature feature is Realtime: you draw or move shapes on a canvas, and the picture is redrawn instantly. Next to it are generation, upscaling, editing and video.\n\nKrea has its own image models Krea 2 in the Large, Medium and Turbo variants, plus the announced Krea 3. The platform also gives access to other companies' models: Nano Banana, GPT Image, Seedance, MiniMax H3, Kling, Gemini Omni Flash.",
+    "core": "**Krea tools.**\n- **Realtime** is generation on a live canvas.\n- **Node Editor** is its own chain editor, similar in idea to ComfyUI.\n- **LoRA training** lets you train your own style or character right in the service.\n- **Krea Agent** plans and runs a series of generations for a task.\n- **API, MCP and plugins** to integrate into your own programs and AI agents.\n\n**When Krea is more convenient than ComfyUI.**\n- You need to quickly compare many closed models in one interface.\n- Live response matters while you search for a composition.\n- You have no powerful graphics card of your own.\n\n**When ComfyUI is better.** You need full control over the pipeline, open models, and work without paying for each generation.\n\n**As of December 2026.** The own models are Krea 2 and the announced Krea 3. The set of third-party models changes with the market.\n\n**For you.** Krea is good for finding an idea and quickly comparing models, and you can move the final production to ComfyUI.",
+    "example": "On a call with a client you move shapes on the Krea Realtime canvas, and the picture updates instantly. Together you find the composition in ten minutes.",
+    "analogy": "Krea is a sketchbook that finishes the drawing for you as you go.",
+    "etymology": null,
+    "confusedWithNotes": {}
+  }
+}

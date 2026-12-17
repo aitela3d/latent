@@ -1,0 +1,167 @@
+{
+  "id": "path-tracing-steps",
+  "category": "cgi",
+  "type": "sequence",
+  "title": {
+    "ru": "Как трассировка путей получает картинку",
+    "en": "How path tracing builds an image"
+  },
+  "caption": {
+    "ru": "Каждый пиксель — среднее множества случайных путей света. Мало путей — шум, много — чистая картинка.",
+    "en": "Every pixel is the average of many random light paths. Few paths mean noise; many mean a clean image."
+  },
+  "frames": [
+    {
+      "id": "ray",
+      "label": {
+        "ru": "1. Луч из камеры",
+        "en": "1. A ray from the camera"
+      },
+      "text": {
+        "ru": "Через пиксель в сцену выпускается луч и ищет ближайшую поверхность.",
+        "en": "A ray is fired through the pixel into the scene and looks for the nearest surface."
+      },
+      "items": [
+        {
+          "id": "r1",
+          "label": {
+            "ru": "Луч",
+            "en": "Ray"
+          },
+          "termId": "ray-tracing",
+          "highlight": true
+        },
+        {
+          "id": "r2",
+          "label": {
+            "ru": "Пиксель",
+            "en": "Pixel"
+          }
+        }
+      ],
+      "progress": 0.1
+    },
+    {
+      "id": "bounce",
+      "label": {
+        "ru": "2. Отскоки",
+        "en": "2. Bounces"
+      },
+      "text": {
+        "ru": "Попав на поверхность, луч отражается или преломляется в случайном направлении по свойствам материала — и так несколько раз.",
+        "en": "When it hits a surface, the ray reflects or refracts in a random direction based on the material, several times over."
+      },
+      "items": [
+        {
+          "id": "b1",
+          "label": {
+            "ru": "Материал",
+            "en": "Material"
+          },
+          "termId": "bsdf"
+        },
+        {
+          "id": "b2",
+          "label": {
+            "ru": "Отскоки света",
+            "en": "Light bounces"
+          },
+          "termId": "global-illumination",
+          "highlight": true
+        }
+      ],
+      "progress": 0.3
+    },
+    {
+      "id": "light",
+      "label": {
+        "ru": "3. Источник света",
+        "en": "3. The light source"
+      },
+      "text": {
+        "ru": "Путь заканчивается, когда находит источник света или упирается в лимит отскоков. Так считается вклад этого пути в пиксель.",
+        "en": "The path ends when it finds a light or hits the bounce limit. That gives this path's contribution to the pixel."
+      },
+      "items": [
+        {
+          "id": "l1",
+          "label": {
+            "ru": "Свет",
+            "en": "Light"
+          },
+          "termId": "area-light",
+          "highlight": true
+        },
+        {
+          "id": "l2",
+          "label": {
+            "ru": "Лимит отскоков",
+            "en": "Bounce limit"
+          }
+        }
+      ],
+      "progress": 0.5
+    },
+    {
+      "id": "noise",
+      "label": {
+        "ru": "4. Мало сэмплов",
+        "en": "4. Few samples"
+      },
+      "text": {
+        "ru": "Один путь — случайная выборка. При малом числе путей соседние пиксели сильно различаются: картинка шумная.",
+        "en": "One path is a random sample. With few paths, neighbouring pixels differ a lot and the image is noisy."
+      },
+      "items": [
+        {
+          "id": "n1",
+          "label": {
+            "ru": "Сэмплы",
+            "en": "Samples"
+          },
+          "termId": "render-samples",
+          "highlight": true
+        },
+        {
+          "id": "n2",
+          "label": {
+            "ru": "Шум",
+            "en": "Noise"
+          }
+        }
+      ],
+      "progress": 0.7
+    },
+    {
+      "id": "clean",
+      "label": {
+        "ru": "5. Много сэмплов + денойзер",
+        "en": "5. More samples + denoiser"
+      },
+      "text": {
+        "ru": "С ростом числа путей шум уходит, а денойзер дочищает остаток. Адаптивная выборка останавливает уже чистые пиксели раньше.",
+        "en": "As paths add up, noise fades and the denoiser cleans the rest. Adaptive sampling stops pixels that are already clean."
+      },
+      "items": [
+        {
+          "id": "c1",
+          "label": {
+            "ru": "Денойзер",
+            "en": "Denoiser"
+          },
+          "termId": "denoising",
+          "highlight": true
+        },
+        {
+          "id": "c2",
+          "label": {
+            "ru": "Чистый кадр",
+            "en": "Clean frame"
+          },
+          "termId": "path-tracing"
+        }
+      ],
+      "progress": 1.0
+    }
+  ]
+}

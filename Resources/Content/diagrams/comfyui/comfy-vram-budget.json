@@ -1,0 +1,143 @@
+{
+  "id": "comfy-vram-budget",
+  "category": "comfyui",
+  "type": "compare",
+  "title": {
+    "ru": "Сколько весят части Flux.1 dev",
+    "en": "How much the parts of Flux.1 dev weigh"
+  },
+  "caption": {
+    "ru": "Размеры файлов на Hugging Face. Поверх весов нужна память на активации — от пары ГБ и больше.",
+    "en": "File sizes on Hugging Face. On top of the weights you need memory for activations — a few GB or more."
+  },
+  "unit": {
+    "ru": "ГБ",
+    "en": "GB"
+  },
+  "items": [
+    {
+      "id": "bf16",
+      "label": {
+        "ru": "Модель bf16",
+        "en": "Model bf16"
+      },
+      "value": 23.8,
+      "role": "model",
+      "valueLabel": {
+        "ru": "23,8",
+        "en": "23.8"
+      },
+      "termId": "diffusion-model"
+    },
+    {
+      "id": "q8",
+      "label": {
+        "ru": "Модель GGUF Q8_0",
+        "en": "Model GGUF Q8_0"
+      },
+      "value": 12.71,
+      "role": "process",
+      "valueLabel": {
+        "ru": "12,7",
+        "en": "12.7"
+      },
+      "termId": "comfyui-gguf"
+    },
+    {
+      "id": "q4",
+      "label": {
+        "ru": "Модель GGUF Q4_K_S",
+        "en": "Model GGUF Q4_K_S"
+      },
+      "value": 6.81,
+      "role": "process",
+      "valueLabel": {
+        "ru": "6,8",
+        "en": "6.8"
+      },
+      "termId": "comfyui-gguf"
+    },
+    {
+      "id": "t5",
+      "label": {
+        "ru": "T5-XXL fp16",
+        "en": "T5-XXL fp16"
+      },
+      "value": 9.79,
+      "role": "input",
+      "valueLabel": {
+        "ru": "9,8",
+        "en": "9.8"
+      },
+      "termId": "text-encoder"
+    },
+    {
+      "id": "t5fp8",
+      "label": {
+        "ru": "T5-XXL fp8",
+        "en": "T5-XXL fp8"
+      },
+      "value": 4.89,
+      "role": "input",
+      "valueLabel": {
+        "ru": "4,9",
+        "en": "4.9"
+      },
+      "termId": "fp8-weight-dtype"
+    },
+    {
+      "id": "vae",
+      "label": {
+        "ru": "VAE",
+        "en": "VAE"
+      },
+      "value": 0.34,
+      "role": "output",
+      "valueLabel": {
+        "ru": "0,34",
+        "en": "0.34"
+      },
+      "termId": "vae"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "bf16"
+      ],
+      "text": {
+        "ru": "Полная модель в bf16 — 23,8 ГБ: это почти вся память карты на 24 ГБ. На активации места почти не остаётся, поэтому часть весов уходит в оперативную память.",
+        "en": "The full model in bf16 is 23.8 GB, almost all the memory of a 24 GB card. Little room is left for activations, so part of the weights moves to system RAM."
+      }
+    },
+    {
+      "highlight": [
+        "q8",
+        "q4"
+      ],
+      "text": {
+        "ru": "GGUF Q8_0 почти не теряет качество при половине размера; Q4_K_S — для совсем малой памяти.",
+        "en": "GGUF Q8_0 loses almost no quality at half the size; Q4_K_S is for very little memory."
+      }
+    },
+    {
+      "highlight": [
+        "t5",
+        "t5fp8"
+      ],
+      "text": {
+        "ru": "Текстовый энкодер T5-XXL тоже большой. Его fp8-версия вдвое меньше и почти не хуже.",
+        "en": "The T5-XXL text encoder is large too. Its fp8 version is half the size and almost as good."
+      }
+    },
+    {
+      "highlight": [
+        "vae"
+      ],
+      "text": {
+        "ru": "VAE весит мало, но при декодировании больших картинок и видео ему нужно много памяти на активации.",
+        "en": "The VAE file is small, but decoding large images and videos needs a lot of memory for activations."
+      }
+    }
+  ]
+}

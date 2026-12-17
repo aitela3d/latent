@@ -1,0 +1,209 @@
+{
+  "id": "precision-bits",
+  "category": "weights",
+  "type": "stack",
+  "title": {
+    "ru": "Как устроено число с плавающей точкой",
+    "en": "How a floating-point number is built"
+  },
+  "caption": {
+    "ru": "Каждый вес — число из трёх частей: знак, порядок и мантисса. Форматы различаются тем, сколько бит отдано каждой части.",
+    "en": "Every weight is a number with three parts: sign, exponent and mantissa. Formats differ in how many bits each part gets."
+  },
+  "layers": [
+    {
+      "id": "fp32",
+      "label": {
+        "ru": "FP32",
+        "en": "FP32"
+      },
+      "sublabel": {
+        "ru": "32 бита · 4 байта",
+        "en": "32 bits · 4 bytes"
+      },
+      "role": "process",
+      "children": [
+        {
+          "id": "fp32-sign",
+          "label": {
+            "ru": "Знак",
+            "en": "Sign"
+          },
+          "sublabel": {
+            "ru": "1 бит",
+            "en": "1 bit"
+          },
+          "role": "input"
+        },
+        {
+          "id": "fp32-exp",
+          "label": {
+            "ru": "Порядок",
+            "en": "Exponent"
+          },
+          "sublabel": {
+            "ru": "8 бит",
+            "en": "8 bits"
+          },
+          "role": "process"
+        },
+        {
+          "id": "fp32-mant",
+          "label": {
+            "ru": "Мантисса",
+            "en": "Mantissa"
+          },
+          "sublabel": {
+            "ru": "23 бита",
+            "en": "23 bits"
+          },
+          "role": "output"
+        }
+      ]
+    },
+    {
+      "id": "fp16",
+      "label": {
+        "ru": "FP16",
+        "en": "FP16"
+      },
+      "sublabel": {
+        "ru": "16 бит · 2 байта",
+        "en": "16 bits · 2 bytes"
+      },
+      "role": "process",
+      "children": [
+        {
+          "id": "fp16-sign",
+          "label": {
+            "ru": "Знак",
+            "en": "Sign"
+          },
+          "sublabel": {
+            "ru": "1 бит",
+            "en": "1 bit"
+          },
+          "role": "input"
+        },
+        {
+          "id": "fp16-exp",
+          "label": {
+            "ru": "Порядок",
+            "en": "Exponent"
+          },
+          "sublabel": {
+            "ru": "5 бит",
+            "en": "5 bits"
+          },
+          "role": "process"
+        },
+        {
+          "id": "fp16-mant",
+          "label": {
+            "ru": "Мантисса",
+            "en": "Mantissa"
+          },
+          "sublabel": {
+            "ru": "10 бит",
+            "en": "10 bits"
+          },
+          "role": "output"
+        }
+      ]
+    },
+    {
+      "id": "bf16",
+      "label": {
+        "ru": "BF16",
+        "en": "BF16"
+      },
+      "sublabel": {
+        "ru": "16 бит · 2 байта",
+        "en": "16 bits · 2 bytes"
+      },
+      "role": "process",
+      "children": [
+        {
+          "id": "bf16-sign",
+          "label": {
+            "ru": "Знак",
+            "en": "Sign"
+          },
+          "sublabel": {
+            "ru": "1 бит",
+            "en": "1 bit"
+          },
+          "role": "input"
+        },
+        {
+          "id": "bf16-exp",
+          "label": {
+            "ru": "Порядок",
+            "en": "Exponent"
+          },
+          "sublabel": {
+            "ru": "8 бит",
+            "en": "8 bits"
+          },
+          "role": "process"
+        },
+        {
+          "id": "bf16-mant",
+          "label": {
+            "ru": "Мантисса",
+            "en": "Mantissa"
+          },
+          "sublabel": {
+            "ru": "7 бит",
+            "en": "7 bits"
+          },
+          "role": "output"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "fp32-sign",
+        "fp16-sign",
+        "bf16-sign"
+      ],
+      "text": {
+        "ru": "Знак — один бит: плюс или минус. Он есть в любом формате.",
+        "en": "The sign is one bit: plus or minus. Every format has it."
+      }
+    },
+    {
+      "highlight": [
+        "fp32-exp",
+        "fp16-exp",
+        "bf16-exp"
+      ],
+      "text": {
+        "ru": "Порядок задаёт масштаб: насколько число огромное или крошечное. У BF16 он такой же, как у FP32 (8 бит), поэтому BF16 покрывает тот же диапазон значений.",
+        "en": "The exponent sets the scale: how huge or tiny the number is. BF16 has the same exponent as FP32 (8 bits), so BF16 covers the same range of values."
+      }
+    },
+    {
+      "highlight": [
+        "fp32-mant",
+        "fp16-mant",
+        "bf16-mant"
+      ],
+      "text": {
+        "ru": "Мантисса отвечает за точность — сколько значащих цифр сохраняется. У FP16 её больше, чем у BF16 (10 бит против 7), зато диапазон у FP16 намного уже.",
+        "en": "The mantissa controls precision: how many significant digits are kept. FP16 has more of it than BF16 (10 bits vs 7), but FP16's range is much narrower."
+      }
+    },
+    {
+      "highlight": [
+        "bf16"
+      ],
+      "text": {
+        "ru": "Поэтому модели часто обучают в BF16: точность чуть ниже, чем у FP16, но большие и маленькие значения не выходят за пределы формата, а размер тот же — 2 байта на вес.",
+        "en": "That is why models are often trained in BF16: precision is slightly lower than FP16, but large and small values stay within the format, and the size is the same: 2 bytes per weight."
+      }
+    }
+  ]
+}

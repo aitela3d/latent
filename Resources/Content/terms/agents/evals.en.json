@@ -1,0 +1,223 @@
+{
+  "eval": {
+    "gist": "A test of a model or AI system on prepared tasks, with a clear way to count the result. Without evals, \"it got better\" is a feeling, not a fact.",
+    "deeper": "An eval is a set of tasks plus a rule for scoring the answers. The tasks come from real work: typical prompts, questions, input images. Scoring can be done in different ways: exact comparison with a reference answer, running code and tests, or a check by a person or another model using a rubric (LLM-as-a-judge).\n\nYou need evals when you change something: a prompt, a model, settings, an agent setup. You run the same set before and after and compare the numbers. A good eval is small but similar to real work: 30–100 real tasks are more useful than a thousand random ones. A practical tip: save the cases where the model made a mistake. They make the best test set.",
+    "core": "An eval has three parts: a **dataset** (inputs and, if available, reference answers), a **run** (the system answers every task under the same conditions) and a **grader** (a function or a judge that turns an answer into a number). The result is a metric: the share of correct answers (pass rate), the average rubric score, or the win rate in pairwise comparison.\n\nThe main difficulty is the grader. Where an answer can be checked (code passes tests, a number matches), everything is simple and reliable. Where the answer is free-form (text, an image), you need a rubric and a judge, either a person or a model. A model judge is cheap and fast, but it has its own biases: it may like long answers or answers in its \"own\" style. So the judge must be checked too: compare its scores with human scores on part of the examples.\n\nTwo more traps:\n- **noise**: model answers contain randomness, so on a small set a difference of 2–3% may be random; run it several times;\n- **contamination**: if the tasks of a public benchmark got into the training data, the model \"remembers\" the answers and the number is too high.\n\nAn eval and a benchmark are relatives. A benchmark is a public, standard eval used to compare different models. Your own eval answers a different question: which model or prompt is better for your specific task.",
+    "example": "You change the system prompt of an agent that writes product descriptions. You run 40 real briefs through the old and the new version, and give a judge model a rubric: accuracy of facts, tone, length. The new version wins in 31 cases out of 40. That is an argument, not a feeling.",
+    "analogy": "Like a school test with an answer key: everyone gets the same tasks, and it is clear in advance how to give the grade.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "benchmark": "A benchmark is a public, standardized eval for comparing models; an eval is any check, including your own private one for a specific task."
+    }
+  },
+  "benchmark": {
+    "gist": "A public, standard set of tasks used to compare models with each other: SWE-bench for coding, GPQA for science questions, ARC-AGI for generalization.",
+    "deeper": "Almost every new model announcement includes a table of benchmark results. A benchmark is a public eval with fixed tasks, a scoring method and run rules, so models from different companies can be compared on one scale.\n\nBenchmarks age fast. They **saturate**: the best models approach the maximum, and the differences between them drown in noise. And they **leak**: the tasks end up in training data. That is why new, harder versions keep appearing: MMLU gave way to MMLU-Pro, and in 2026 OpenAI dropped SWE-bench Verified, then soon found serious problems in its successor, SWE-bench Pro, too.",
+    "core": "How to read benchmark numbers critically:\n- **Run conditions.** How many attempts (pass@1 or pass@k), what reasoning level, whether tools are allowed, which agent harness. Companies publish results under different conditions, so the numbers often can't be compared directly.\n- **Version.** \"Verified\", \"Diamond\", \"Pro\" are different task sets under one name.\n- **Noise.** A gap of 1–2 points on a few hundred tasks can be random.\n- **Who measured.** The model developer's numbers and an independent re-run sometimes differ noticeably.\n- **What is actually measured.** A benchmark tests a narrow skill. A high score on science questions says nothing about how well a model writes SwiftUI code.\n\nThere is also a systemic problem known as Goodhart's law: once a measure becomes a target, it stops measuring well what it was invented for. Companies compete on numbers, and models get optimized for popular benchmarks. In slang this is called benchmaxxing.\n\nPractical takeaway: benchmarks are good for building a shortlist of candidates and tracking overall progress. The final choice of a model for your own task is better made on your own eval with real examples.",
+    "example": "An announcement for a new model has a table: SWE-bench Pro, GPQA Diamond, HLE, ARC-AGI-2, with the same scores for competitors next to it.",
+    "analogy": "Like a single standard entrance exam: it's convenient to compare everyone on one scale, but you can also cram for it.",
+    "etymology": "Benchmark was originally a surveyor's mark cut into stone, the fixed point from which height measurements are taken. Hence \"a point of reference\".",
+    "confusedWithNotes": {
+      "eval": "An eval is any test, including your own personal one; a benchmark is a public standard eval for comparing models.",
+      "leaderboard": "A benchmark is a set of tasks; a leaderboard is a table where models are ranked by their results."
+    }
+  },
+  "golden-set": {
+    "gist": "A set of tasks with pre-verified correct answers, used to evaluate a model or AI system. The foundation of any eval.",
+    "deeper": "Ground truth is the correct answer you compare the model's answer with: an exact number, the right label, code that passes tests, or a reference text. A golden set is a collection of such examples, ideally from real work: actual user questions, real bugs, working briefs.\n\nSize matters less than quality: a few dozen carefully chosen cases are more useful than a thousand random ones. Sources: logs of real usage, system failures (every bug found becomes a new example), edge cases and questions suggested by experts.",
+    "core": "The quality of the golden set determines the quality of the whole eval. Typical mistakes:\n- **Wrong references.** If a reference answer is wrong, the model \"fails\" where it is actually right. When OpenAI audited some of the SWE-bench Verified tasks that models often failed, it found flawed tests in at least 59.4% of the audited tasks.\n- **Unrepresentative data.** The set has only easy cases or only English, while real users write in Russian and make typos.\n- **Overfitting.** If you tweak a prompt many times against the same examples, the system adapts to exactly those examples. So part of the set is held back and not looked at during tuning. That is a test set in the machine-learning sense: data that took no part in training or tuning.\n- **Going stale.** The product changes, and the set must change with it.\n\nFor open-ended tasks, such as text and images, there is no single correct answer. Then the reference is an example of a good answer plus a rubric to score against.\n\nIt's worth storing and versioning a golden set like code: record which examples were added and why, so results from different runs can be compared.",
+    "example": "A support team collects 80 real customer requests and records the correct answer and the right knowledge-base article for each. That is the golden set for their RAG bot.",
+    "analogy": "An answer key for a test: without it, there is nothing to check the work against.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "benchmark": "A benchmark is a public reference set for everyone; a golden set is usually your own, built for your task."
+    }
+  },
+  "pass-rate": {
+    "gist": "The share of tasks that a model or agent solved successfully: 42 out of 50 is 84%. The simplest and most common metric in evals.",
+    "deeper": "For each task, the check gives a pass/fail verdict: tests are green, the answer matched the reference, the judge approved. Pass rate is the share that passed. Figures like \"70% on SWE-bench\" are exactly a pass rate.\n\nIt's an easy metric to understand, but it hides details: which tasks failed, how badly, and at what cost. On top of that, model answers are random and change from run to run. On 50 tasks, one task is 2 percentage points, so 84% versus 86% may well be chance.",
+    "core": "A bit of statistics. A pass rate on a small set is an estimate with a large margin of error. For 100 tasks and a success rate of about 80%, the standard error is roughly 4 percentage points: the square root of 0.8 × 0.2 / 100. So a difference of a couple of points between versions proves nothing yet.\n\nWhat helps:\n- more tasks and several runs of each;\n- **paired comparison**: look not only at the total but at which specific tasks \"flipped\" between versions;\n- confidence intervals instead of a single number.\n\nIt's useful to break pass rate down by task type: the overall result may not change while one category dropped.\n\nLimits of binary scoring. For long agent tasks, \"pass/fail\" loses information: the agent may have done 90% of the work. In that case you add rubric scores or intermediate checkpoints.\n\nTake cost into account: two agents with the same pass rate can spend several times more or less in tokens and time. A good report shows success, cost and time together.\n\nFor agents that try a task several times, there are refinements: pass@1, pass@k and pass^k.",
+    "example": "The agent's new prompt solved 43 of 50 tasks (86%), the old one 41 (82%). A difference of two tasks is a reason to run again, not to celebrate.",
+    "analogy": "Like a penalty-conversion rate: a clear number, but ten kicks are too few to judge a player's skill.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "pass-at-k": "Pass@k counts a task as solved if at least one of k attempts succeeds; ordinary pass rate is computed from a single attempt."
+    }
+  },
+  "pass-at-k": {
+    "gist": "Metrics for multiple attempts: pass@k is the probability that at least one of k attempts succeeds, pass^k that all k succeed. The first is about the ceiling of capability, the second about reliability.",
+    "deeper": "Pass@k came from programming: in OpenAI's 2021 Codex paper, alongside the HumanEval benchmark, the model generated k solutions, and a task counted as solved if at least one passed the tests. Pass@1 is the probability of success on the first attempt.\n\nIn Anthropic's 2026 article on evals for agents, pass^k sits alongside it: the probability that all k attempts succeed. This matters for agents that must work every time. An example from that article: with a 75% success rate per attempt, all three attempts in a row succeed only about 42% of the time (0.75³).",
+    "core": "When each one matters:\n- **pass@k** when you can verify the result and pick the best: code with tests (generate 10 variants and keep the one that passes), math with answer checking. It grows as k grows.\n- **pass^k** when the user gets one attempt and needs consistency: a support bot, an agent that makes payments or edits production. It falls as k grows.\n- **pass@1** is an honest estimate of a single attempt, what an ordinary user sees.\n\nPitfalls:\n- comparing one model's pass@10 with another's pass@1;\n- computing pass@k naively from exactly k attempts, which gives a noisy estimate. The Codex paper suggests making more attempts than k and computing an unbiased estimate;\n- forgetting that pass@k assumes reliable automatic checking. Without it, extra attempts don't help the user, who doesn't know which one to choose.\n\nA useful signal is the gap between pass@k and pass@1. If a model \"can\" solve a task but does so unreliably, there is room to improve: a better prompt, self-checking, generating several variants and selecting among them.",
+    "example": "An agent fixes a bug and succeeds on 60% of tasks with one attempt. Give it five attempts and run the tests after each, and at least one will work far more often. That is what pass@5 shows.",
+    "analogy": "pass@k is whether you hit the hoop at least once in k throws; pass^k is whether you hit it all k times in a row.",
+    "etymology": "The @ is read as \"at\": pass at k, meaning \"success within k attempts\".",
+    "confusedWithNotes": {
+      "pass-rate": "Pass rate is the share of successful tasks with a single attempt; pass@k and pass^k take multiple attempts into account."
+    }
+  },
+  "eval-regression": {
+    "gist": "A worsening of something that used to work after a change: a new prompt, model or code. Regression evals catch such breakage before users do.",
+    "deeper": "You improve a prompt for one case and break three others. Or you move to a newer model: it is better overall, but your particular task got worse.\n\nIn its article on evals for agents, Anthropic distinguishes two kinds. **Capability evals** test what the agent can't do yet, and their pass rate is low at first. **Regression evals** contain what already works and should pass close to 100%: a drop signals that something broke. Tasks the agent has learned to solve reliably are moved from the first kind to the second.",
+    "core": "How to build a regression set:\n- every fixed bug becomes a check, so it doesn't come back;\n- the set includes must-have scenarios that should always work;\n- the run is triggered automatically on every change to the prompt, model or code, like tests in ordinary software development.\n\nCompare per example, not just the total. The overall pass rate can stay the same even though three tasks got fixed and three others broke, and the most important one may be among the broken.\n\nSwitching models is a frequent source of regressions. A new version behaves differently: it formats answers differently and follows instructions differently. So a product pins a specific model version and runs the regression set before moving.\n\nNoise gets in the way here too: because of randomness in answers, individual checks sometimes \"flicker\". Run those several times, mark them as flaky and deal with them separately, otherwise people get used to red results and stop noticing them.\n\nDon't confuse it with regression in statistics and machine learning, where it means the task of predicting a number, such as a price from features.",
+    "example": "After a prompt tweak, the bot answers better about refunds, but 4 of 60 old checks about delivery now fail. That is a regression, and the tweak needs more work.",
+    "analogy": "Like renovating an apartment: you fixed the kitchen tap, so check that the bathroom isn't leaking now.",
+    "etymology": "Regression means \"moving backward\": the system has slid back to a worse state.",
+    "confusedWithNotes": {
+      "baseline": "A baseline is a reference point for comparison; a regression is when the result got worse than it was."
+    }
+  },
+  "baseline": {
+    "gist": "The result a change is compared against: the current prompt version, the previous model or the simplest possible solution. Without a baseline, you can't tell whether a new result is good.",
+    "deeper": "\"82%\" on its own tells you nothing. If the old prompt scored 80%, it's a modest improvement. If simple keyword search scored 85%, the new system is worse.\n\nKinds of baseline:\n- the current working version;\n- a simple non-AI solution: rules, keyword search;\n- a cheaper model;\n- human level. On GPQA, for example, experts with relevant scientific training score 65%, while strong non-specialists with internet access score 34%.",
+    "core": "Good practice is to measure the baseline first and only then change anything. And measure it on the same golden set and under the same conditions: the same tasks, the same number of attempts, the same reasoning level and tools. Otherwise the comparison is unfair.\n\nChange one thing at a time. If you swap the model, the prompt and the retrieval all at once, you can't tell what produced the effect.\n\nA strong baseline protects against fooling yourself. A simple prompt with a strong model often turns out to be no worse than a complex five-step pipeline. So it helps to always keep \"the simplest thing that could work\" in the comparison.\n\nIt's worth counting more than quality: a baseline for cost and speed shows whether an improvement is worth its price. A 2% gain in quality at double the cost isn't always a win.\n\nA human baseline helps in understanding benchmark numbers, but it matters which people: experts and random crowd workers give very different levels.\n\nBaselines go stale. A new model came out, the data was updated: re-measure the reference point before comparing against it.",
+    "example": "Before you build RAG, run the questions through the model with no retrieval at all. If it already answers 70% correctly, that is your baseline, and RAG has to beat it by a clear margin.",
+    "analogy": "Like weighing yourself before a diet: without a starting weight, you can't tell whether it worked.",
+    "etymology": "Baseline is the \"base line\" from which measurement starts.",
+    "confusedWithNotes": {
+      "golden-set": "A golden set is the tasks and reference answers; a baseline is the result the original version gets on those tasks."
+    }
+  },
+  "ab-test": {
+    "gist": "Comparing two variants on real users: some get version A, others version B, and their behavior shows which is better.",
+    "deeper": "Offline evals test a system on a prepared set. An A/B test tests it in the live product: requests or users are randomly split into two groups, and you compare the metrics that really matter: share of tasks resolved, repeat questions, thumbs up/down ratings, return visits, cost.\n\nIn AI products this is how prompts, models and interfaces are compared. In its article on evals, Anthropic lists A/B tests, together with production monitoring and user research, as sources of signal that complement evals.",
+    "core": "Why you need both evals and A/B tests. An offline eval is fast and safe, but its set may not reflect real usage. An A/B test reflects reality, but it is slow, needs traffic and is risky: real users see the bad variant. The typical path is offline eval, then an A/B test on a small share of traffic, then full rollout.\n\nPitfalls:\n- **too little traffic**: the difference drowns in noise;\n- **peeking**: stopping the test as soon as the difference looks \"significant\" is a sure way to catch randomness;\n- **too many metrics**: by chance, some metric will show a difference;\n- **novelty effect**: something new is liked at first simply because it is new;\n- **misleading proxies**: long answers may collect more likes without solving more tasks.\n\nFor a personal single-user app like Latent, A/B tests make no sense: there are no statistics. What works there is offline evals and your own careful judgment: read two dozen answers from the old and new versions and honestly decide which are better.",
+    "example": "Half of a support bot's users get answers from the new model, half from the old one. After two weeks, the share of questions resolved without a human agent is compared.",
+    "analogy": "Like a blind tasting: two glasses with no labels, and the taste buds choose, not expectations.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "arena": "Arena compares pairs of answers using visitors' votes on their own queries; an A/B test compares versions in your product on your users."
+    }
+  },
+  "llm-as-judge": {
+    "gist": "Evaluating answers with another language model: it is given the task, the answer and a rubric, and it gives a score or picks the better of two. Fast and cheap, but with its own biases.",
+    "deeper": "For free-form answers, such as texts, summaries, code style and images, there is no single correct answer, and people grade slowly and at high cost. A judge model reads the answer and scores it against criteria.\n\nA 2023 study (MT-Bench and Chatbot Arena) found that strong judges such as GPT-4 agreed with human preferences in more than 80% of cases, as often as people agree with each other. It also described judge biases: favoring an answer by its position, a liking for long answers and for answers in the judge's own style. Images and video are graded by a vision-capable model, a VLM judge.",
+    "core": "How to make a judge more reliable:\n- **A clear rubric** with specific criteria and examples for each score, not \"rate the quality from 1 to 10\".\n- **Reasoning before the score**, or a separate score for each criterion.\n- **Swapping in pairwise comparisons**: run both orders, A–B and B–A, to cancel out position bias.\n- **Length control**: explicitly ask the judge to ignore length, or compare answers of similar length.\n- **A different model as judge**, ideally from another family, to weaken the liking for \"its own\" style.\n- **Calibration**: people grade some of the examples, and their scores are compared with the judge's. If the agreement is low, you refine the rubric.\n\nThe main rule: use a judge only for what code can't check. If you can run tests, compare a number or check a format, that is more reliable and cheaper.\n\nLimits: a judge can be persuaded by a confident but wrong answer; it can't verify a fact it doesn't know itself; every eval run costs money. So the judge's scores are a signal, not the truth.",
+    "example": "For 40 product descriptions, the judge model gets the rubric \"factual accuracy, brand tone, length under 80 words\" and scores each point. A person also grades ten of the cases to check the judge itself.",
+    "analogy": "Like an experienced editor checking interns' texts against a checklist: quick and consistent, but with tastes of their own.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "human-eval": "Human eval is grading by people: more expensive and slower, but it serves as the reference against which the judge model is checked."
+    }
+  },
+  "rubric": {
+    "gist": "A list of criteria and a scale used to evaluate an answer: what counts as excellent, acceptable and bad. It makes grading by a person or a judge model consistent.",
+    "deeper": "Asking to \"rate the quality from 1 to 10\" produces noise: everyone understands quality in their own way. A rubric breaks the grade into criteria, such as factual accuracy, completeness, tone, format and length, and describes the levels for each, ideally with examples.\n\nBinary criteria (\"is the refund deadline stated? yes/no\") are more reliable than long scales. A rubric also works as a spec: while you write it, you have to spell out what you actually want from the system.",
+    "core": "Principles of a good rubric:\n- **Observable criteria** instead of vague ones: \"cites a source\" or \"no more than 80 words\" rather than \"a good answer\".\n- **Few criteria**, usually three to seven, each about one thing.\n- **Anchors**: a description and a sample answer for each point on the scale.\n- **Short scales**: yes/no or 1–3 produce less disagreement than 1–10.\n- **Must-haves separately**: violating a critical requirement is a fail, however many points are earned on the rest.\n\nA rubric has to be tested. Two graders, two people or a person and a judge model, score the same answers. If they often disagree, the rubric is ambiguous and needs clarifying.\n\nIn evals for agents, a rubric can grade not only the outcome but the path: did the agent ask permission before deleting, did it avoid touching files it wasn't asked to touch, did it avoid wasting resources.\n\nA rubric lives with the product: requirements change, so criteria change. It's worth keeping its versions, otherwise old and new scores become incomparable.",
+    "example": "A rubric for a support bot: 1) the answer is correct per the knowledge base (yes/no, mandatory); 2) there is a link to an article (yes/no); 3) the tone is polite and free of bureaucratese (1–3).",
+    "analogy": "Like scoring in figure skating: judges don't score \"by eye\" but give separate marks for technique, skating skills and the program.",
+    "etymology": "Rubric comes from the Latin rubrica, \"red ink\": headings and instructions in old books were written in red.",
+    "confusedWithNotes": {
+      "golden-set": "A golden set provides correct answers; a rubric describes how to grade when there is no single correct answer."
+    }
+  },
+  "human-eval": {
+    "gist": "Evaluation of model answers by people, either experts or ordinary users. The most reliable reference for subjective tasks, but slow and expensive.",
+    "deeper": "Some things only people can judge well: whether a text sounds natural, whether a picture is beautiful, whether advice is useful to a specialist. Formats: experts score against a rubric; people pick the better of two answers, as on Arena; side-by-side comparison of versions; reading full transcripts of an agent's work.\n\nDon't confuse it with HumanEval, OpenAI's 2021 programming benchmark. The name is similar, but there answers are checked by tests, not by people.",
+    "core": "Human grading has its own problems:\n- **Disagreement.** Different people grade differently. So you measure agreement between graders; if it is low, vague criteria are usually to blame.\n- **Fatigue.** The hundredth answer is graded worse than the first.\n- **Bias toward style.** A confident, long, nicely formatted answer looks better even if it is wrong.\n- **Expertise.** A non-specialist can't verify professional correctness. On GPQA, strong non-specialists with internet access scored 34%, while experts scored 65%.\n- **Cost and time.** That is why people are brought in to calibrate judge models and for final checks, not for every change.\n\nPractices:\n- **blind grading**: the grader doesn't know which version is in front of them;\n- **random order** of answers;\n- **a clear rubric**;\n- **several graders** per example;\n- **control examples** with a known answer, to check attentiveness.\n\nFor a personal project, human eval is you, carefully reading two dozen answers. It is often the most valuable step: your eyes see what no metric catches.",
+    "example": "Before switching models, Latent's owner reads 20 cards translated by the old and new model, mixed together and unlabeled, and marks where the text sounds more natural.",
+    "analogy": "Like a tasting panel: expensive and slow, but its opinion is the standard of taste.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "llm-as-judge": "A judge model grades quickly and cheaply, but with biases; human grading is the reference against which the judge is checked."
+    }
+  },
+  "precision-recall": {
+    "gist": "Metrics for \"find\" and \"flag\" tasks: precision is the share of what was found that is actually correct, recall is the share of what was needed that was found. F1 combines them into one number.",
+    "deeper": "Example: a filter flags spam. It flagged 100 emails, and 90 of them really are spam: precision 90%. But there were 120 spam emails in the inbox in total, and 90 were found: recall 75%.\n\nAccuracy is the share of all correct decisions, both on spam and on normal emails. It is misleading when classes are unequal: if only 1% of mail is spam, a filter that flags nothing gets 99% accuracy.\n\nF1 is the harmonic mean of precision and recall: it is high only if both are high. In search for RAG, people use recall@k: was the needed passage among the top k results.",
+    "core": "Precision and recall pull in opposite directions. Raise the confidence threshold and precision goes up while recall goes down; lower it and the reverse happens. Which matters more depends on the cost of an error:\n- medical screening: recall, because you can't miss a disease;\n- spam filter: precision, because you can't lose an important email;\n- prompt injection detection or moderation: both, with the balance chosen deliberately.\n\nEverything is computed from four outcomes: TP is a correct find, FP is a false alarm, FN is a miss, TN is a correct non-flag.\n\nWhere this shows up in LLM systems:\n- classifiers built on prompts: request routing, intent detection, protective filters;\n- search in RAG: recall@k and precision@k;\n- checking judge models: how well their \"fail\" verdicts match human verdicts.\n\nTip: show metrics per class, not one overall number. A good average can hide a class the system barely recognizes.\n\nDon't confuse it with precision in the sense of numeric precision, such as FP16, BF16 or FP8. That is the bit width of a model's weights, an entirely different concept.",
+    "example": "A prompt injection detector flagged 50 emails, and 45 of them are real attacks: precision 90%. But there were 60 attacks in total, and it missed 15: recall 75%.",
+    "analogy": "A fisherman with a net: precision is how much of the catch is the fish you want; recall is how much of the wanted fish in the lake you managed to catch.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "pass-rate": "Pass rate is the share of solved tasks; precision and recall evaluate how a system finds and flags what is needed, and account for different kinds of errors."
+    }
+  },
+  "contamination": {
+    "gist": "A situation where a benchmark's or eval's tasks have ended up in a model's training data. The model \"remembers\" the answers and the result is inflated: memory is measured, not skill.",
+    "deeper": "Models learn from huge samples of the internet, and public benchmarks with answers sit right there: in repositories, papers, discussions.\n\nIn February 2026, OpenAI announced it would no longer evaluate models on SWE-bench Verified: the benchmark is increasingly contaminated, models may have learned the solutions during training, and some of its tests are also flawed. OpenAI first recommended SWE-bench Pro in its place, but in July 2026 withdrew that recommendation too: by its estimate, about 30% of the tasks in it are broken as well.\n\nSigns of a leak: the model reproduces the reference answer word for word, or solves old public tasks noticeably better than fresh tasks of the same difficulty.",
+    "core": "Forms of leakage, plus a closely related problem:\n- **direct**: the tasks together with their answers got into the training data;\n- **indirect**: discussions, walkthroughs, solutions on GitHub or retellings of the tasks ended up in the data;\n- **fitting to the test set**: strictly speaking not leakage into training, but with a similar effect: developers measure results on a test set many times and pick the best variant, and the system adapts to that set. In slang, the race for numbers is called benchmaxxing.\n\nHow people defend against it:\n- closed test sets that are never published;\n- fresh tasks that appeared after the model's training cutoff;\n- special \"canary\" strings in datasets, which let you notice that a dataset got into training;\n- regularly replacing benchmarks with newer ones.\n\nLeakage affects your own evals too. If you tweak a prompt many times on the same examples, the system adapts to exactly those examples. It's worth holding back part of the golden set and checking only the final version on it.\n\nLeakage isn't necessarily cheating. Copies of benchmarks are scattered across the internet, and excluding them entirely from training data is hard. But numbers on old public benchmarks should be read with that in mind.",
+    "example": "If a model solves old tasks from a well-known site almost without errors, but does noticeably worse on new tasks of the same difficulty published after its training, it has most likely seen the old ones.",
+    "analogy": "Like an exam whose questions leaked online in advance: the grades are excellent, but the knowledge was never tested.",
+    "etymology": "Contamination means \"pollution\": the test data \"polluted\" the training data.",
+    "confusedWithNotes": {
+      "golden-set": "A golden set is the tasks used for checking; contamination is when those tasks ended up in the model's training in advance."
+    }
+  },
+  "arena": {
+    "gist": "A public platform where people ask a question to two anonymous models and vote for the better answer. A ranking of models is built from many such votes.",
+    "deeper": "The platform was launched in April 2023 as Chatbot Arena by researchers at the University of California, Berkeley. It later moved to its own domain as LMArena, became a venture-funded company and, in January 2026, changed its name to Arena (arena.ai).\n\nThe ranking is computed from pairwise votes, much like the Elo rating in chess: beating a strong opponent earns more. There are separate rankings for text, code, vision, and image and video generation. The value of Arena is that it reflects the preferences of real people on a wide variety of queries rather than a fixed set of tasks.",
+    "core": "Strengths:\n- queries are fresh, so leakage into training data hardly interferes;\n- it measures human preferences, not answers against a key;\n- it covers open-ended tasks that have no single correct answer.\n\nWeaknesses and criticism:\n- **Preference is not correctness.** Votes tend to go to confident, long, nicely formatted answers, even if they are worse in substance.\n- **Other people's tasks.** Visitors' queries can differ greatly from yours.\n- **Tuning for the ranking.** In April 2025, Meta's Llama 4 Maverick climbed high in the ranking, but the version that was tested differed from the one released publicly.\n- **\"The Leaderboard Illusion\" (2025).** The authors of that study described how large labs privately testing many variants and selectively publishing results distort the picture.\n\nHow to use it: as one signal among others. Look at the ranking in the relevant category, such as coding, and at confidence intervals: neighbors in the table are often statistically indistinguishable.",
+    "example": "A new model comes out, and within a few days it climbs to the top of Arena's text ranking: thousands of people blindly preferred its answers to its competitors'.",
+    "analogy": "Like a blind soda tasting: people don't know the brand and pick what tastes better, but \"tastier\" doesn't always mean \"healthier\".",
+    "etymology": "Arena is, well, an arena: models meet in pairs in \"duels\".",
+    "confusedWithNotes": {
+      "leaderboard": "A leaderboard is any results table; Arena is a specific platform whose ranking is built from people's votes."
+    }
+  },
+  "swe-bench": {
+    "gist": "A coding benchmark based on real GitHub tasks: the agent gets a repository and a bug description and must write a fix that passes hidden tests.",
+    "deeper": "The original SWE-bench (2023) has 2,294 tasks drawn from real issues and pull requests in 12 popular Python repositories. In August 2024, OpenAI together with the authors released SWE-bench Verified, 500 tasks checked by humans. It became the main coding benchmark in model announcements.\n\nIn February 2026, OpenAI stopped evaluating models on Verified: its tasks increasingly leak into training data, and among the audited tasks that models often failed to solve, at least 59.4% had flawed tests that reject correct solutions. OpenAI first recommended the harder SWE-bench Pro in its place, but in July 2026 withdrew the recommendation: its audit found about 30% of Pro's tasks broken too.",
+    "core": "Why SWE-bench became so important. Unlike short puzzles such as HumanEval, here you have to understand a real project: find where the bug lives, understand it and fix one or several files. That is close to the everyday work of coding agents like Claude Code and Codex.\n\nThe result depends not only on the model but on the harness. The same model scores different percentages with different agent wrappers, tools and numbers of attempts. So numbers from different companies are comparable only if the conditions are the same, and that isn't always the case.\n\nLessons from the Verified story:\n- even a carefully vetted benchmark saturates and leaks within a couple of years;\n- tests make mistakes too, and a model's \"failure\" sometimes means a defect in the task;\n- a high score on bugs in Python libraries doesn't guarantee the same result on your Swift project.\n\nHow to read the numbers today: check which version of the benchmark (Verified, Pro or another), how many attempts, which harness, and who ran the measurement. To choose an agent for your own work, a few of your own real tasks are the most reliable.",
+    "example": "A typical task: a popular library has an open issue about an error when handling dates. The agent gets the repository code and the issue text, makes a change, and the check runs the tests from the real fix.",
+    "analogy": "Like an exam for a programmer on a real project: here is a ticket from the tracker, fix it so that the team's tests pass.",
+    "etymology": "SWE stands for software engineering.",
+    "confusedWithNotes": {
+      "benchmark": "Benchmark is the general concept; SWE-bench is a specific benchmark on fixing real bugs."
+    }
+  },
+  "leaderboard": {
+    "gist": "A public table where models or systems are ranked by benchmark results or by people's votes.",
+    "deeper": "Almost every well-known benchmark has a leaderboard: SWE-bench has one on swebench.com, ARC-AGI on the ARC Prize site, and Arena has a ranking based on votes.\n\nHow to read a leaderboard:\n- the update date, since the table may be out of date;\n- the conditions: number of attempts, tools, agent harness, sometimes the cost of solving one task;\n- who submitted the result, the model developer or an independent check;\n- the margin of error: neighboring places are often statistically indistinguishable.\n\nThe 2025 study \"The Leaderboard Illusion\" showed that selective publication of results can distort rankings noticeably, so a single position in a table is a weak argument.",
+    "core": null,
+    "example": "On the SWE-bench leaderboard, two models are separated by 0.8 points, but one was run with the developer's own harness and the other with a standard one. They can't be compared directly.",
+    "analogy": "Like a league table in sports: it shows the places, but doesn't explain who played at home and who played away.",
+    "etymology": "Leaderboard is a board of leaders, like the scoreboards at golf tournaments.",
+    "confusedWithNotes": {
+      "benchmark": "A benchmark is the set of tasks itself; a leaderboard is the table of results on it."
+    }
+  },
+  "gpqa": {
+    "gist": "A benchmark of very hard multiple-choice questions in biology, physics and chemistry. Experts wrote them so that the answer can't be quickly found by searching.",
+    "deeper": "A 2023 paper describes 448 questions written by specialists. Experts with a relevant doctorate or working toward one answered correctly 65% of the time (74% if you exclude clear mistakes that they themselves later admitted). Strong non-specialists scored only 34%, even though they spent more than 30 minutes per question on average, with unlimited internet access.\n\nModel announcements most often cite GPQA Diamond, a curated subset of the highest-quality questions. It is handy to compare model results with these human levels.",
+    "core": null,
+    "example": "If an announcement says \"GPQA Diamond: 80%\", it means that on a curated set of graduate-level science questions, the model answers correctly about four times out of five.",
+    "analogy": "Like questions from a doctoral qualifying exam, where no search engine will help.",
+    "etymology": "The name \"Google-proof\" means protected against googling.",
+    "confusedWithNotes": {
+      "hle": "GPQA covers natural sciences with multiple-choice questions; HLE spans dozens of disciplines and was designed as a harder replacement for older benchmarks."
+    }
+  },
+  "hle": {
+    "gist": "A benchmark of 2,500 very hard questions across dozens of disciplines, designed as the last closed-ended academic exam of its kind for AI.",
+    "deeper": "HLE appeared in early 2025. Its authors, the Center for AI Safety and Scale AI, explained that benchmarks can't keep up with models: on popular tests like MMLU, models were already scoring above 90%. Experts from around the world wrote questions in math, the humanities and the natural sciences; the format is multiple choice or a short answer that can be checked automatically.\n\nThe name is deliberately dramatic: it means the last exam with closed-ended answers, not the end of humanity.",
+    "core": null,
+    "example": "An HLE question may require narrow expertise, for example in ancient languages or a specialized area of mathematics, and have a short, exact answer that is checked automatically.",
+    "analogy": "Like an olympiad whose problems were gathered from the best teachers around the world: the hardest they could come up with.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "gpqa": "GPQA covers natural sciences and multiple choice; HLE is broader across disciplines and was created as a harder test."
+    }
+  },
+  "arc-agi": {
+    "gist": "A series of benchmarks on generalization: puzzle tasks that are easy for people and hard for AI. They can only be solved by understanding a new rule from a few examples.",
+    "deeper": "The basis is François Chollet's 2019 paper \"On the Measure of Intelligence\", which understands intelligence as the efficiency of acquiring new skills rather than a stock of knowledge. In ARC-AGI-1, from a couple of examples on colored grids, you have to figure out the transformation rule and apply it to a new grid.\n\nARC-AGI-2 (2025) made the tasks harder. ARC-AGI-3 is the first interactive benchmark in the series: an agent explores unfamiliar game environments and works out the goal on its own as it goes. The ARC Prize foundation runs competitions with prizes; the principle of the series is \"easy for humans, hard for AI\".",
+    "core": null,
+    "example": "A grid holds several colored shapes; in the examples, each shape \"falls\" down as far as it can. You need to spot that rule and apply it to a new grid.",
+    "analogy": "Like a quick-wits test where what matters is not a store of knowledge but the ability to quickly grasp the rules of an unfamiliar game.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "hle": "HLE tests expert-level knowledge; ARC-AGI tests the ability to grasp a new rule without specialized knowledge."
+    }
+  },
+  "mmlu": {
+    "gist": "A classic knowledge benchmark: multiple-choice questions on 57 subjects, from elementary math to law. For modern models it is already too easy.",
+    "deeper": "MMLU (2020) was long the main measure of models' \"erudition\". Over time, results hit a ceiling: the authors of MMLU-Pro wrote that differences between models were getting hard to see, and the authors of HLE noted in 2025 that models score above 90% on MMLU.\n\nMMLU-Pro (2024) added questions that require reasoning, expanded the choices from four to ten answer options and removed trivial and \"noisy\" questions. The story of MMLU is a typical benchmark path: from a hard test to saturation and replacement.",
+    "core": null,
+    "example": "If the old and new models both score above 90% on MMLU, this test says little about the difference between them. You need to look at harder benchmarks.",
+    "analogy": "Like a high-school final exam for a PhD student: they will almost certainly pass, but it says little about their level.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "gpqa": "MMLU is broad knowledge across 57 subjects; GPQA is a small number of very hard science questions."
+    }
+  }
+}

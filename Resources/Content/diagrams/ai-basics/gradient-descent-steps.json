@@ -1,0 +1,159 @@
+{
+  "id": "gradient-descent-steps",
+  "category": "ai-basics",
+  "type": "sequence",
+  "title": {
+    "ru": "Градиентный спуск: вниз по склону ошибки",
+    "en": "Gradient descent: down the slope of the error"
+  },
+  "caption": {
+    "ru": "Полоса показывает, сколько ошибки уже убрано. Модель спускается к низине маленькими шагами.",
+    "en": "The bar shows how much of the error is already gone. The model walks down to the valley in small steps."
+  },
+  "frames": [
+    {
+      "id": "start",
+      "label": {
+        "ru": "1. Старт",
+        "en": "1. Start"
+      },
+      "text": {
+        "ru": "Веса случайные, ошибка большая. Модель стоит высоко на склоне функции потерь.",
+        "en": "The weights are random and the error is large. The model stands high on the slope of the loss function."
+      },
+      "items": [
+        {
+          "id": "loss",
+          "label": {
+            "ru": "Ошибка: высокая",
+            "en": "Loss: high"
+          },
+          "termId": "loss-function",
+          "highlight": true
+        }
+      ],
+      "progress": 0.0
+    },
+    {
+      "id": "grad",
+      "label": {
+        "ru": "2. Направление",
+        "en": "2. Direction"
+      },
+      "text": {
+        "ru": "Градиент показывает, куда ошибка растёт быстрее всего. Шаг делают в противоположную сторону.",
+        "en": "The gradient shows where the error grows fastest. The step goes the opposite way."
+      },
+      "items": [
+        {
+          "id": "g",
+          "label": {
+            "ru": "− градиент",
+            "en": "− gradient"
+          },
+          "termId": "gradient",
+          "highlight": true
+        }
+      ],
+      "progress": 0.25
+    },
+    {
+      "id": "lr",
+      "label": {
+        "ru": "3. Размер шага",
+        "en": "3. Step size"
+      },
+      "text": {
+        "ru": "Длину шага задаёт learning rate. Слишком большой — перепрыгнешь низину, слишком маленький — будешь спускаться вечно.",
+        "en": "The learning rate sets the step length. Too large and you jump over the valley; too small and the descent takes forever."
+      },
+      "items": [
+        {
+          "id": "lr",
+          "label": {
+            "ru": "Learning rate",
+            "en": "Learning rate"
+          },
+          "termId": "learning-rate",
+          "highlight": true
+        },
+        {
+          "id": "big",
+          "label": {
+            "ru": "Большой: скачки",
+            "en": "Large: overshooting"
+          }
+        },
+        {
+          "id": "small",
+          "label": {
+            "ru": "Малый: медленно",
+            "en": "Small: slow"
+          }
+        }
+      ],
+      "progress": 0.5
+    },
+    {
+      "id": "repeat",
+      "label": {
+        "ru": "4. Повторение",
+        "en": "4. Repetition"
+      },
+      "text": {
+        "ru": "Шаги повторяются тысячи раз на разных батчах. Ошибка падает — сначала быстро, потом всё медленнее.",
+        "en": "Steps repeat thousands of times on different batches. The error falls, quickly at first, then more and more slowly."
+      },
+      "items": [
+        {
+          "id": "step",
+          "label": {
+            "ru": "Шаг обучения",
+            "en": "Training step"
+          },
+          "termId": "training-step"
+        },
+        {
+          "id": "epoch",
+          "label": {
+            "ru": "Эпоха",
+            "en": "Epoch"
+          },
+          "termId": "epoch"
+        }
+      ],
+      "progress": 0.75
+    },
+    {
+      "id": "valley",
+      "label": {
+        "ru": "5. Низина",
+        "en": "5. The valley"
+      },
+      "text": {
+        "ru": "Под конец learning rate плавно уменьшают, чтобы аккуратно сесть в низину. Важно, чтобы ошибка падала и на новых данных, — иначе это переобучение.",
+        "en": "Towards the end the learning rate is lowered gradually to settle gently into the valley. The error must also fall on new data; otherwise it is overfitting."
+      },
+      "items": [
+        {
+          "id": "ok",
+          "label": {
+            "ru": "Ошибка: низкая",
+            "en": "Loss: low"
+          },
+          "termId": "loss-function",
+          "highlight": true
+        },
+        {
+          "id": "of",
+          "label": {
+            "ru": "Переобучение?",
+            "en": "Overfitting?"
+          },
+          "termId": "overfitting"
+        }
+      ],
+      "progress": 1.0
+    }
+  ]
+}

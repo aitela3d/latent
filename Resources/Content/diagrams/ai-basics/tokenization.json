@@ -1,0 +1,202 @@
+{
+  "id": "tokenization",
+  "category": "ai-basics",
+  "type": "sequence",
+  "title": {
+    "ru": "От текста к следующему токену",
+    "en": "From text to the next token"
+  },
+  "caption": {
+    "ru": "Что происходит с твоим сообщением внутри LLM. Числа — для Qwen3-8B.",
+    "en": "What happens to your message inside an LLM. The numbers are for Qwen3-8B."
+  },
+  "frames": [
+    {
+      "id": "text",
+      "label": {
+        "ru": "1. Текст",
+        "en": "1. Text"
+      },
+      "text": {
+        "ru": "Ты отправляешь сообщение. Шаблон чата добавляет к нему служебные токены: где реплика пользователя, где ответ ассистента.",
+        "en": "You send a message. The chat template adds special tokens to it: where the user's turn is and where the assistant's answer goes."
+      },
+      "items": [
+        {
+          "id": "msg",
+          "label": {
+            "ru": "Твоё сообщение",
+            "en": "Your message"
+          },
+          "highlight": true
+        },
+        {
+          "id": "tpl",
+          "label": {
+            "ru": "<|im_start|>",
+            "en": "<|im_start|>"
+          },
+          "termId": "vocabulary"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "label": {
+        "ru": "2. Нарезка",
+        "en": "2. Splitting"
+      },
+      "text": {
+        "ru": "Токенизатор режет текст на кусочки по правилам BPE. Частое слово — один токен, редкое — несколько, пробелы и знаки — тоже токены.",
+        "en": "The tokenizer cuts the text into pieces by BPE rules. A common word is one token, a rare one several, and spaces and punctuation are tokens too."
+      },
+      "items": [
+        {
+          "id": "common",
+          "label": {
+            "ru": "Частое слово → 1",
+            "en": "Common word → 1"
+          },
+          "termId": "bpe",
+          "highlight": true
+        },
+        {
+          "id": "rare",
+          "label": {
+            "ru": "Редкое → 2–4",
+            "en": "Rare → 2–4"
+          },
+          "termId": "bpe"
+        },
+        {
+          "id": "ru",
+          "label": {
+            "ru": "Русский текст длиннее",
+            "en": "Russian text runs longer"
+          },
+          "termId": "token"
+        }
+      ]
+    },
+    {
+      "id": "ids",
+      "label": {
+        "ru": "3. Номера",
+        "en": "3. Numbers"
+      },
+      "text": {
+        "ru": "Каждый кусочек — это номер в словаре. У Qwen3 в словаре около 152 тысяч вариантов.",
+        "en": "Each piece is a number in the vocabulary. Qwen3's vocabulary has about 152 thousand entries."
+      },
+      "items": [
+        {
+          "id": "id",
+          "label": {
+            "ru": "Номер токена",
+            "en": "Token number"
+          },
+          "termId": "vocabulary",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "vec",
+      "label": {
+        "ru": "4. Векторы",
+        "en": "4. Vectors"
+      },
+      "text": {
+        "ru": "Номера превращаются в векторы по 4096 чисел и проходят через 36 трансформерных блоков.",
+        "en": "The numbers become vectors of 4,096 numbers and pass through 36 transformer blocks."
+      },
+      "items": [
+        {
+          "id": "emb",
+          "label": {
+            "ru": "Эмбеддинг",
+            "en": "Embedding"
+          },
+          "termId": "embedding"
+        },
+        {
+          "id": "tr",
+          "label": {
+            "ru": "36 блоков",
+            "en": "36 blocks"
+          },
+          "termId": "transformer",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "label": {
+        "ru": "5. Следующий токен",
+        "en": "5. Next token"
+      },
+      "text": {
+        "ru": "На выходе — логиты для всех токенов словаря. Softmax и семплер выбирают один.",
+        "en": "Out come logits for every vocabulary token. Softmax and the sampler pick one."
+      },
+      "items": [
+        {
+          "id": "log",
+          "label": {
+            "ru": "Логиты",
+            "en": "Logits"
+          },
+          "termId": "logits"
+        },
+        {
+          "id": "sm",
+          "label": {
+            "ru": "Softmax",
+            "en": "Softmax"
+          },
+          "termId": "softmax"
+        },
+        {
+          "id": "pick",
+          "label": {
+            "ru": "Выбор токена",
+            "en": "Token choice"
+          },
+          "termId": "decoding",
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "label": {
+        "ru": "6. И снова",
+        "en": "6. And again"
+      },
+      "text": {
+        "ru": "Выбранный токен дописывается к тексту, и всё повторяется. Ответ из 500 токенов — 500 таких кругов, ускоренных KV-кешем.",
+        "en": "The chosen token is appended to the text and everything repeats. A 500-token answer is 500 such rounds, sped up by the KV cache."
+      },
+      "items": [
+        {
+          "id": "ar",
+          "label": {
+            "ru": "Авторегрессия",
+            "en": "Autoregression"
+          },
+          "termId": "autoregressive",
+          "highlight": true
+        },
+        {
+          "id": "kv",
+          "label": {
+            "ru": "KV-кеш",
+            "en": "KV cache"
+          },
+          "termId": "kv-cache"
+        }
+      ]
+    }
+  ]
+}

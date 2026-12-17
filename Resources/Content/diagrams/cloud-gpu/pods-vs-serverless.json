@@ -1,0 +1,279 @@
+{
+  "id": "pods-vs-serverless",
+  "category": "cloud-gpu",
+  "type": "matrix",
+  "title": {
+    "ru": "Под, serverless или готовый API",
+    "en": "Pod, serverless or a ready-made API"
+  },
+  "caption": {
+    "ru": "Галочка — да, прочерк — нет, половинка — отчасти. Под — для работы руками, serverless — для своего сервиса, API — когда модель уже кто-то развернул.",
+    "en": "A check mark means yes, a dash means no, a half mark means partly. A pod is for hands-on work, serverless for your own service, an API for when someone has already deployed the model."
+  },
+  "rows": [
+    {
+      "id": "idle",
+      "label": {
+        "ru": "Платишь за простой",
+        "en": "You pay for idle time"
+      }
+    },
+    {
+      "id": "interactive",
+      "label": {
+        "ru": "Работа руками в ComfyUI",
+        "en": "Hands-on work in ComfyUI"
+      }
+    },
+    {
+      "id": "own",
+      "label": {
+        "ru": "Свои модели, LoRA и ноды",
+        "en": "Your own models, LoRAs and nodes"
+      }
+    },
+    {
+      "id": "image",
+      "label": {
+        "ru": "Нужно готовить свой образ",
+        "en": "You must build your own image"
+      }
+    },
+    {
+      "id": "scale",
+      "label": {
+        "ru": "Само масштабируется",
+        "en": "Scales by itself"
+      }
+    },
+    {
+      "id": "cold",
+      "label": {
+        "ru": "Бывает холодный старт",
+        "en": "Cold starts happen"
+      }
+    },
+    {
+      "id": "pay",
+      "label": {
+        "ru": "За что платишь",
+        "en": "What you pay for"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "id": "pod",
+      "label": {
+        "ru": "Под",
+        "en": "Pod"
+      },
+      "termId": "pod"
+    },
+    {
+      "id": "sls",
+      "label": {
+        "ru": "Serverless",
+        "en": "Serverless"
+      },
+      "termId": "serverless"
+    },
+    {
+      "id": "api",
+      "label": {
+        "ru": "Inference API",
+        "en": "Inference API"
+      },
+      "termId": "inference-api"
+    }
+  ],
+  "cells": [
+    {
+      "row": "idle",
+      "column": "pod",
+      "mark": "yes",
+      "label": {
+        "ru": "пока запущен",
+        "en": "while running"
+      },
+      "termId": "idle-cost"
+    },
+    {
+      "row": "idle",
+      "column": "sls",
+      "mark": "partial",
+      "label": {
+        "ru": "active-воркеры, idle timeout",
+        "en": "active workers, idle timeout"
+      },
+      "termId": "serverless-worker"
+    },
+    {
+      "row": "idle",
+      "column": "api",
+      "mark": "no"
+    },
+    {
+      "row": "interactive",
+      "column": "pod",
+      "mark": "yes"
+    },
+    {
+      "row": "interactive",
+      "column": "sls",
+      "mark": "no"
+    },
+    {
+      "row": "interactive",
+      "column": "api",
+      "mark": "no"
+    },
+    {
+      "row": "own",
+      "column": "pod",
+      "mark": "yes"
+    },
+    {
+      "row": "own",
+      "column": "sls",
+      "mark": "yes"
+    },
+    {
+      "row": "own",
+      "column": "api",
+      "mark": "partial",
+      "label": {
+        "ru": "если сервис позволяет",
+        "en": "if the service allows"
+      }
+    },
+    {
+      "row": "image",
+      "column": "pod",
+      "mark": "no",
+      "label": {
+        "ru": "готовый шаблон",
+        "en": "ready template"
+      },
+      "termId": "pod-template"
+    },
+    {
+      "row": "image",
+      "column": "sls",
+      "mark": "yes",
+      "label": {
+        "ru": "образ с обработчиком",
+        "en": "image with a handler"
+      },
+      "termId": "docker-image"
+    },
+    {
+      "row": "image",
+      "column": "api",
+      "mark": "no"
+    },
+    {
+      "row": "scale",
+      "column": "pod",
+      "mark": "no"
+    },
+    {
+      "row": "scale",
+      "column": "sls",
+      "mark": "yes"
+    },
+    {
+      "row": "scale",
+      "column": "api",
+      "mark": "yes"
+    },
+    {
+      "row": "cold",
+      "column": "pod",
+      "mark": "no",
+      "label": {
+        "ru": "один раз при запуске",
+        "en": "once at startup"
+      }
+    },
+    {
+      "row": "cold",
+      "column": "sls",
+      "mark": "yes",
+      "label": {
+        "ru": "у flex-воркеров",
+        "en": "with flex workers"
+      },
+      "termId": "cold-start"
+    },
+    {
+      "row": "cold",
+      "column": "api",
+      "mark": "partial",
+      "label": {
+        "ru": "забота сервиса",
+        "en": "the service's problem"
+      }
+    },
+    {
+      "row": "pay",
+      "column": "pod",
+      "label": {
+        "ru": "час GPU",
+        "en": "GPU hours"
+      },
+      "termId": "gpu-billing"
+    },
+    {
+      "row": "pay",
+      "column": "sls",
+      "label": {
+        "ru": "секунды работы воркера",
+        "en": "worker seconds"
+      },
+      "termId": "gpu-billing"
+    },
+    {
+      "row": "pay",
+      "column": "api",
+      "label": {
+        "ru": "картинки, секунды видео, токены",
+        "en": "images, video seconds, tokens"
+      },
+      "termId": "inference-api"
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "idle",
+        "interactive"
+      ],
+      "text": {
+        "ru": "Под — твоя машина на время работы: удобно экспериментировать в ComfyUI, но платишь, пока он запущен, даже без генерации.",
+        "en": "A pod is your machine for the session: great for experimenting in ComfyUI, but you pay while it runs, even when nothing is generating."
+      }
+    },
+    {
+      "highlight": [
+        "image",
+        "scale",
+        "cold"
+      ],
+      "text": {
+        "ru": "Serverless сам запускает воркеры под запросы и сворачивает до нуля. Плата за это — свой образ с обработчиком и холодные старты.",
+        "en": "Serverless starts workers for incoming requests and scales to zero. The price is building your own image with a handler and living with cold starts."
+      }
+    },
+    {
+      "highlight": [
+        "own",
+        "pay"
+      ],
+      "text": {
+        "ru": "Готовый API проще всего: платишь за результат. Но свои LoRA и ноды там доступны только если сервис это поддерживает.",
+        "en": "A ready-made API is the simplest: you pay for results. But your own LoRAs and nodes work there only if the service supports them."
+      }
+    }
+  ]
+}
