@@ -203,6 +203,7 @@ Other scripts:
 | `scripts/check.sh` | Debug build with warnings as errors, all tests, content validation, types, tests and build of the phone version |
 | `scripts/e2e_sync.sh` | The Mac code and the web app exchange answers through a simulated GitHub |
 | `scripts/make_fixtures.sh` | Shared test data made by the Mac code for the phone version |
+| `scripts/clean_builds.sh` | Removes the app copies that builds leave behind; the other scripts call it |
 | `scripts/publish_web.sh` | Builds the phone version and publishes it to GitHub Pages |
 | `scripts/release.sh` | Ad-hoc signed, stripped `Latent.dmg` for a release |
 | `scripts/validate_content.py` | Checks every term, article and diagram: schema, links, ids, both languages |

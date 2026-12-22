@@ -44,4 +44,5 @@ if [ -n "$WARNINGS" ]; then
     exit 1
 fi
 
+./scripts/clean_builds.sh
 echo "All checks passed."

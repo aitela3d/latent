@@ -17,3 +17,4 @@ wait $WEB || { kill $MAC || true; tail -40 build/logs/e2e-web.log; exit 1; }
 wait $MAC || { grep -E "✘|error:" build/logs/e2e-mac.log | head -20; exit 1; }
 grep -E "Test run with" build/logs/e2e-mac.log | tail -1
 tail -1 build/logs/e2e-web.log
+./scripts/clean_builds.sh

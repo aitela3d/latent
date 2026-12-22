@@ -15,7 +15,7 @@ import { Btn, Dialog, Icon, Page, Section, Seg, Switch, toast } from '../ui/kit'
 import { topicIcon } from '../ui/icons'
 
 /** Name, rights and a year of validity are filled in; the owner picks the repository. */
-const NEW_KEY = 'https://github.com/settings/personal-access-tokens/new?name=Latent&description=Latent+sync&expires_in=366&contents=write'
+const NEW_KEY = 'https://github.com/settings/personal-access-tokens/new?name=Latent&description=Latent+sync&expires_in=365&contents=write'
 const CODE = 'https://github.com/aitela3d/latent'
 
 const Row = ({ label, note, tall, children }: { label: string; note?: string; tall?: boolean; children: ReactNode }) => (

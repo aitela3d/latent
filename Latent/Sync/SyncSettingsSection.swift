@@ -12,7 +12,7 @@ struct SyncSettingsSection: View {
 
     /// Name, rights and a year of validity are filled in; the owner picks the repository.
     static let newKey = URL(
-        string: "https://github.com/settings/personal-access-tokens/new?name=Latent&description=Latent+sync&expires_in=366&contents=write")
+        string: "https://github.com/settings/personal-access-tokens/new?name=Latent&description=Latent+sync&expires_in=365&contents=write")
 
     var body: some View {
         SettingsSection(title: Strings.Sync.section(lang)) {

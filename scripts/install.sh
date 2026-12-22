@@ -40,4 +40,6 @@ ditto "$APP" "$DEST"
 # Register with Launch Services so Launchpad and Spotlight pick up the new copy.
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$DEST" || true
 
+./scripts/clean_builds.sh
+
 echo "Installed Latent $(defaults read "$DEST/Contents/Info" CFBundleShortVersionString) to $DEST"

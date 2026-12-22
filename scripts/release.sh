@@ -51,3 +51,4 @@ hdiutil verify "$OUT/Latent.dmg" -quiet
 VERSION=$(defaults read "$PWD/$APP/Contents/Info" CFBundleShortVersionString)
 echo "Latent $VERSION → $OUT/Latent.dmg ($(du -h "$OUT/Latent.dmg" | cut -f1))"
 shasum -a 256 "$OUT/Latent.dmg"
+./scripts/clean_builds.sh
