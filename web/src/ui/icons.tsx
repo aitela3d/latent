@@ -1,0 +1,52 @@
+import type { ReactNode } from 'react'
+
+/** Line icons of our own, on one 24-point grid. */
+const P = {
+  today: <><path d="M12 3.2V5M12 19v1.8M3.2 12H5M19 12h1.8M5.8 5.8l1.25 1.25M16.95 16.95l1.25 1.25M18.2 5.8l-1.25 1.25M7.05 16.95L5.8 18.2" /><circle cx="12" cy="12" r="3.8" /></>,
+  topics: <><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></>,
+  search: <><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></>,
+  articles: <><path d="M12 6.5C10 5 7.2 4.5 4 4.5v13c3.2 0 6 .5 8 2 2-1.5 4.8-2 8-2v-13c-3.2 0-6 .5-8 2zM12 6.5v13" /></>,
+  more: <><circle cx="5.5" cy="12" r="1.1" fill="currentColor" /><circle cx="12" cy="12" r="1.1" fill="currentColor" /><circle cx="18.5" cy="12" r="1.1" fill="currentColor" /></>,
+  diagrams: <><circle cx="6" cy="17" r="2.5" /><circle cx="18" cy="17" r="2.5" /><circle cx="12" cy="6.5" r="2.5" /><path d="M10.7 8.7L7.3 14.8M13.3 8.7l3.4 6.1M8.5 17h7" /></>,
+  library: <><path d="M5 4.5h3.5v15H5zM8.5 4.5H12v15H8.5zM13.2 5.6l3.3-.9 3.7 14.1-3.3.9z" /></>,
+  exams: <><path d="M12 4.5L2.5 9.2 12 14l9.5-4.8z" /><path d="M6.5 11.3v4.4c1.6 1.5 3.4 2.2 5.5 2.2s3.9-.7 5.5-2.2v-4.4M21.5 9.2v5" /></>,
+  settings: <><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></>,
+  next: <path d="M9.5 5.5L16 12l-6.5 6.5" />,
+  back: <path d="M14.5 5.5L8 12l6.5 6.5" />,
+  close: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  plus: <path d="M12 5.5v13M5.5 12h13" />,
+  minus: <path d="M5.5 12h13" />,
+  play: <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />,
+  star: <path d="M12 4l2.45 5 5.5.8-3.98 3.88.94 5.47L12 16.57l-4.91 2.58.94-5.47L4.05 9.8l5.5-.8z" />,
+  flame: <path d="M12 3.5c.6 3.2 5.2 5 5.2 10a5.2 5.2 0 0 1-10.4 0c0-2 .9-3.3 2-4.3.2 1.5.8 2.3 1.6 2.7C10.2 8.6 10.6 5.6 12 3.5z" />,
+  sync: <path d="M4.5 10a8 8 0 0 1 14-3L20 9M19.5 14a8 8 0 0 1-14 3L4 15M20 4.5V9h-4.5M4 19.5V15h4.5" />,
+  share: <><path d="M12 14.5V3.5M8.5 6.8L12 3.5l3.5 3.3" /><path d="M8 10H5.5v10.5h13V10H16" /></>,
+  clock: <><circle cx="12" cy="12" r="8" /><path d="M12 7.5V12l3 2" /></>,
+  warn: <><path d="M12 4.5L3 19.5h18z" /><path d="M12 10v4M12 16.7v.1" /></>,
+  tip: <><path d="M9 17.5h6M10 20.5h4" /><path d="M8.8 14.7a5.8 5.8 0 1 1 6.4 0c-.5.4-.7.9-.7 1.4v1.4h-5v-1.4c0-.5-.2-1-.7-1.4z" /></>,
+  note: <><path d="M5 19l1-4L16.5 4.5l3 3L9 18z" /><path d="M14 7l3 3" /></>,
+  quote: <path d="M5 6.5h14v9.5h-7L7.5 19.5V16H5z" />,
+  sum: <path d="M5 7h14M5 12h14M5 17h8" />,
+  info: <><circle cx="12" cy="12" r="8" /><path d="M12 11v5M12 8v.1" /></>,
+  link: <><path d="M10 14a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.5 6.8" /><path d="M14 10a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.1-1.1" /></>,
+  track: <><path d="M12 3.5l2.2 1.7 2.8-.2.7 2.7 2.3 1.5-1 2.6 1 2.6-2.3 1.5-.7 2.7-2.8-.2-2.2 1.7-2.2-1.7-2.8.2-.7-2.7L4 14.4l1-2.6-1-2.6 2.3-1.5.7-2.7 2.8.2z" /><path d="M9 12l2.2 2.2L15.2 10" /></>,
+  phone: <><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 18h2" /></>,
+  comfyui: <><circle cx="6" cy="7" r="2.3" /><circle cx="18" cy="7" r="2.3" /><circle cx="12" cy="17.5" r="2.3" /><path d="M8.3 7h7.4M7.3 9l3.4 6.5M16.7 9l-3.4 6.5" strokeDasharray="2.6 2.6" /></>,
+  agents: <><path d="M10 5c.7 4.3 2 5.6 6.3 6.3C12 12 10.7 13.3 10 17.6 9.3 13.3 8 12 3.7 11.3 8 10.6 9.3 9.3 10 5z" /><path d="M18 14.5c.3 1.9.9 2.5 2.8 2.8-1.9.3-2.5.9-2.8 2.8-.3-1.9-.9-2.5-2.8-2.8 1.9-.3 2.5-.9 2.8-2.8zM18 3.5c.2 1.3.6 1.7 1.9 1.9-1.3.2-1.7.6-1.9 1.9-.2-1.3-.6-1.7-1.9-1.9 1.3-.2 1.7-.6 1.9-1.9z" /></>,
+  weights: <><path d="M12 4l8.5 4.2L12 12.4 3.5 8.2z" /><path d="M4 12.2l8 4 8-4M4 16l8 4 8-4" /></>,
+  'ai-basics': <><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" /><rect x="10" y="10" width="4" height="4" rx="1" /><path d="M9.5 6.5V3.5M14.5 6.5V3.5M9.5 20.5v-3M14.5 20.5v-3M6.5 9.5h-3M6.5 14.5h-3M20.5 9.5h-3M20.5 14.5h-3" /></>,
+  local: <><rect x="5" y="5" width="14" height="10" rx="2" /><path d="M2.5 18.5h19" /></>,
+  'cloud-gpu': <><rect x="4" y="4.5" width="16" height="6.5" rx="2" /><rect x="4" y="13" width="16" height="6.5" rx="2" /><path d="M7.5 7.7h.1M7.5 16.2h.1M11 7.7h5.5M11 16.2h5.5" /></>,
+  industry: <><circle cx="12" cy="12" r="8.2" /><path d="M3.8 12h16.4M12 3.8c2.3 2.3 3.4 5 3.4 8.2s-1.1 5.9-3.4 8.2c-2.3-2.3-3.4-5-3.4-8.2s1.1-5.9 3.4-8.2z" /></>,
+  landscape: <path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2zM9 4.5v13M15 6.5v13" />,
+  formats: <><path d="M8.5 4h6l4 4v8.5h-10z" /><path d="M14.5 4v4h4M8.5 7.5h-3V20h9.5v-3.5" /></>,
+  dev: <path d="M7.5 7.5L3 12l4.5 4.5M16.5 7.5L21 12l-4.5 4.5M13.7 5l-3.4 14" />,
+  business: <><rect x="3.5" y="7.5" width="17" height="12" rx="2.5" /><path d="M9 7.5V5.7c0-.7.5-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2v1.8M3.5 12.5h17M12 11.5v2" /></>,
+  cgi: <><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z" /><path d="M4.5 7.7l7.5 4.2 7.5-4.2M12 11.9v8.6" /></>,
+  my: <><rect x="4" y="4" width="16" height="16" rx="3" /><circle cx="12" cy="10.3" r="2.6" /><path d="M7 17.7c1-2.2 2.7-3.2 5-3.2s4 1 5 3.2" /></>,
+} satisfies Record<string, ReactNode>
+export type IconName = keyof typeof P
+export const Icon = ({ name, size }: { name: IconName; size?: number }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" style={size ? { width: size, height: size } : undefined}>{P[name]}</svg>
+/** Topics have icons under their own ids. */
+export const topicIcon = (id: string): IconName => (id in P ? (id as IconName) : 'topics')

@@ -12,9 +12,10 @@ The goal is daily use for a year or more. Content is mostly evergreen; volatile 
 
 ## 2. Constraints
 - macOS 27 only (MacBook Pro M2 Pro, 16 GB). Native SwiftUI. Not on the App Store; "Sign to Run Locally"; no paid-account features.
-- Fully offline except the optional OpenRouter feature.
+- Fully offline except two optional features, both off by default: OpenRouter (§5.13) and sync through GitHub (§4.1).
+- A phone version as a web app (§5.15): no native iOS app, because that needs a paid Apple Developer account.
 - Everything in RU and EN: UI and content. Default is RU.
-- Out of scope: Liquid Glass look, mascot, pronunciation/TTS, menu-bar quick search, ComfyUI workflow export, iOS/web, sync, notifications. Content files stay platform-neutral (JSON/Markdown), so a web version is possible later.
+- Out of scope: Liquid Glass look, mascot, pronunciation/TTS, menu-bar quick search, ComfyUI workflow export, native iOS app, notifications. Content files stay platform-neutral (JSON/Markdown); the phone version uses them as they are.
 
 ## 3. Architecture
 ```
@@ -34,10 +35,12 @@ Latent/
   Exams/          ExamBuilder, ExamView, ExamResult, History
   Stats/          StatsView, Heatmap, Charts, Achievements, Streak, XP
   AI/             OpenRouterClient, KeychainStore, ExplainSheet, AskThread, FillTermService
+  Sync/           SyncRecord, CardLog, SyncMirror, SyncCapture, SyncApply, GitHubClient, SyncService (§4.1)
   Persistence/    SwiftData models (VersionedSchema), Backup, Export/Import
   Settings/
 Resources/Content/            bundled content (CONTENT.md §2)
-scripts/  validate_content.py, install.sh, make_icon.swift
+web/                          phone version: Vite + React + TypeScript (§5.15)
+scripts/  validate_content.py, check.sh, install.sh, release.sh, e2e_sync.sh, make_fixtures.sh, publish_web.sh
 LatentTests/  FSRS, QueueBuilder, ContentLoader, MarkdownLite, ExamBuilder, Streak/XP
 ```
 - At launch, a background task decodes all content into an immutable `ContentStore` (Sendable) and builds the `SearchIndex`. If an EN text is missing, show the RU text with a small "RU" badge (validation should prevent this).
@@ -57,6 +60,20 @@ LatentTests/  FSRS, QueueBuilder, ContentLoader, MarkdownLite, ExamBuilder, Stre
 - **Settings** (`@AppStorage`): language, theme, accent, soundsOn, soundVolume, animationsOn, newPerDay, maxReviewsPerDay, desiredRetention, focusCategoryIds (ordered), sessionSize, readerFontSize, aiEnabled, aiModelId, userName, lastSeenContentVersion
 
 **Backups:** on the first launch each day, export all user data to `~/Library/Application Support/Latent/Backups/latent-YYYY-MM-DD.json` and keep the last 14. Always back up before a schema migration. Settings → Export / Import progress via a file panel.
+
+### 4.1 Sync between devices (optional, off by default)
+- Through the owner's **private** GitHub repository `latent-data` with a fine-grained key (Contents: read and write, this repository only). No server of our own. Without a key there are no network calls and everything works as before.
+- **The key** lives in the Keychain on the Mac (service `app.latent.Latent.github`) and in IndexedDB on the phone. Never logged, exported, backed up or sent anywhere but `api.github.com`.
+- **Private only:** `private` is checked when connecting, on the first exchange of each run and then hourly. A public repository is refused, nothing is sent.
+- **Files:** each device writes only `devices/<device>/<YYYY-MM>.json` = `{v: 1, device, month, records}` and reads everybody's, so two devices never edit one file. A file with a higher `v` stops the sync with a request to update.
+- **Records** `{id, type, updatedAt, dev, deleted?, payload}`. Ids: `r:<term>:<ms>` answer, `b:<term>` card without a log, `f:` favourite, `s:` paused, `n:` note, `a:` article read, `o:` article opened, `d:` diagram, `g:<day>` goal, `e:<scope>:<ms>` exam, `t:` own term, `p:<key>` setting. Answers are append-only; everything else: the later `updatedAt` wins, then `dev`.
+- **Cards are not synced as state, they are folded from answers.** Each answer keeps the card it produced (`card`) and the answer it was built on (`prev`). Fold: sort by time and id; if `prev` is the previous answer, take `card` as it is, otherwise (two devices answered apart) recalculate this step with FSRS. So every device gets the same card.
+- **Shared settings:** newPerDay, maxReviewsPerDay, desiredRetention, sessionSize, classicOnly, focusCategoryIds, priorityTermIds, trackId. Not shared: look, language, sounds, name, AI chats, achievements, any key.
+- **First meeting** on the Mac: a backup `before-sync-*` first, then a merge. The repository wins for settings, local values fill the gaps, two different notes are joined. Nothing is deleted.
+- **Mac store:** SwiftData stays `SchemaV1`. `Application Support/Latent/Sync/` holds a mirror of all records; differences between it and SwiftData are what gets sent. Fewer rows than last time mean a lost store: the Mac meets the repository anew and never reports deletions.
+- **When:** at launch, on becoming active, a few seconds after a change, on leaving the app; quitting waits at most 5 s. Errors that pass by themselves are retried with growing pauses. Errors that need the owner (key, rights, public repository) show a dot on «Настройки».
+- Import of a backup merges with the repository. Reset of the progress on the Mac turns sync off on this Mac.
+- Tests: `web/tests/fixtures` are made by the Swift code (`scripts/make_fixtures.sh`) and checked on both sides; `scripts/e2e_sync.sh` runs the real Mac code against the web app in WebKit.
 
 ## 5. Screens & features
 
@@ -144,6 +161,16 @@ LatentTests/  FSRS, QueueBuilder, ContentLoader, MarkdownLite, ExamBuilder, Stre
 
 ### 5.14 Настройки
 Язык (Русский / English, instant) · Тема (Система / Тёмная / Светлая) · Акцентный цвет (6 swatches, live preview) · Звуки (on/off + volume) · Анимации (on/off; also respects Reduce Motion) · Новых терминов в день (5 / 10 / 15 / 20 / 25 / Своё 1–100; default 10) · Лимит повторений в день (default 200) · Целевая запоминаемость (85–95%, default 90%) · Размер сессии · Фокус-категории (drag to reorder) · Шрифт статей · ИИ · Резервные копии (export/import, open folder) · Имя для приветствия (optional) · Сбросить прогресс (double confirmation).
+
+### 5.15 Phone version (`web/`)
+- A web app (PWA) at `https://aitela3d.github.io/latent/`: opens in any phone browser, installs through «На экран „Домой“», works offline. Main device: iPhone 13 Pro, 390 × 844.
+- Content is packed from `Resources/Content` by `web/scripts/build-content.mjs`; never copy or edit it by hand.
+- Tabs: Сегодня, Темы, Поиск, Статьи, Ещё (Схемы, Экзамены, Библиотека, Настройки). The session and the exam take the whole screen.
+- Same rules as on the Mac: queue (§7), day from 04:00, answer mask, quiz modes, exams, FSRS dates. FSRS is a TypeScript rewrite of what swift-fsrs computes: `ts-fsrs` spreads intervals differently.
+- Not in the phone version: AI explanations, editing own terms (they are shown and studied), statistics, achievements and XP, sounds.
+- Look: the same tokens, solid surfaces, no blur or translucency, Reduce Motion respected, safe areas for the notch and the home indicator.
+- The address is shared with the owner's other web apps: IndexedDB, localStorage and caches have `latent` in the name, the service worker is limited to `/latent/`.
+- `scripts/publish_web.sh` builds and publishes it to the `gh-pages` branch.
 
 ## 6. Localization
 - `Lang` (.ru / .en) lives in AppState. UI strings are in `L10n/Strings` (key → ru/en). Switching re-renders everything instantly, independent of the system locale.

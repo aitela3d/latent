@@ -52,8 +52,11 @@ private struct SidebarRow: View {
     @Environment(Router.self) private var router
     @Environment(\.lang) private var lang
     @Environment(\.accent) private var accent
+    @Environment(SyncService.self) private var sync
     @State private var hovering = false
 
+    /// A stopped sync must not stay unnoticed until somebody opens the settings.
+    private var needsAttention: Bool { section == .settings && sync.needsOwner }
     private var isActive: Bool { router.section == section }
 
     var body: some View {
@@ -66,6 +69,9 @@ private struct SidebarRow: View {
                     .symbolRenderingMode(.hierarchical)
                     .foregroundStyle(isActive ? accent.fill : Palette.text2)
                     .frame(width: 20)
+                    .overlay(alignment: .topTrailing) {
+                        if needsAttention { Circle().fill(Palette.again).frame(width: 7, height: 7).offset(x: 3, y: -3) }
+                    }
                 if !collapsed {
                     Text(section.title(lang))
                         .font(isActive ? Typo.bodyEmphasis : Typo.body)
@@ -82,8 +88,8 @@ private struct SidebarRow: View {
         }
         .buttonStyle(.plain)
         .onHover { hovering = $0 }
-        .help(collapsed ? section.title(lang) : "")
-        .accessibilityLabel(section.title(lang))
+        .help(needsAttention ? Strings.Sync.attention(lang) : collapsed ? section.title(lang) : "")
+        .accessibilityLabel(needsAttention ? section.title(lang) + ". " + Strings.Sync.attention(lang) : section.title(lang))
         .accessibilityAddTraits(isActive ? .isSelected : [])
         .motion(Motion.fade, value: hovering)
     }

@@ -17,3 +17,9 @@ __pycache__/
 CLAUDE.md
 PROGRESS.md
 .claude/
+
+# Web app
+web/node_modules/
+web/dist/
+web/generated/
+web/test-results/

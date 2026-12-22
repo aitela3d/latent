@@ -131,6 +131,8 @@ struct SettingsView: View {
 
             AISettingsSection()
 
+            SyncSettingsSection()
+
             DataSettingsSection()
         }
         .motion(Motion.spring, value: state.soundsOn)

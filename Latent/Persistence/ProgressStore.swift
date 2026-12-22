@@ -102,12 +102,15 @@ final class ProgressStore {
         }
     }
 
-    func save() {
+    @discardableResult
+    func save() -> Bool {
         do {
             try context.save()
             revision += 1
+            return true
         } catch {
             problem = .saveFailed(String(describing: error))
+            return false
         }
     }
 

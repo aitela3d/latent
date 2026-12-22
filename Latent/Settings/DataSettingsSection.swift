@@ -8,6 +8,7 @@ struct DataSettingsSection: View {
     @Environment(ProgressStore.self) private var progress
     @Environment(StudyCoordinator.self) private var study
     @Environment(ExamCoordinator.self) private var exams
+    @Environment(SyncService.self) private var sync
     @Environment(\.lang) private var lang
 
     @State private var status: String?
@@ -44,7 +45,7 @@ struct DataSettingsSection: View {
             Button(Strings.Backup.replace(lang), role: .destructive) { importPending() }
             Button(Strings.Backup.cancel(lang), role: .cancel) { pendingImport = nil }
         } message: {
-            Text(Strings.Backup.importMessage(lang))
+            Text(Strings.Backup.importMessage(lang) + (sync.isOn ? "\n\n" + Strings.Sync.importNote(lang) : ""))
         }
         .alert(Strings.Backup.resetTitle(lang), isPresented: step(1)) {
             Button(Strings.Backup.resetButton(lang), role: .destructive) { resetStep = 2 }
@@ -55,6 +56,8 @@ struct DataSettingsSection: View {
         .alert(Strings.Backup.resetConfirmTitle(lang), isPresented: step(2)) {
             Button(Strings.Backup.reset(lang), role: .destructive) {
                 closeSessions()
+                // Otherwise the next exchange would bring everything back.
+                if sync.isOn { sync.disconnect() }
                 progress.resetProgress(settings: appState.settingsSnapshot)
                 Task {
                     await appState.applyCustomTerms([])
@@ -65,7 +68,7 @@ struct DataSettingsSection: View {
             }
             Button(Strings.Backup.cancel(lang), role: .cancel) { resetStep = 0 }
         } message: {
-            Text(Strings.Backup.resetConfirmMessage(lang))
+            Text(Strings.Backup.resetConfirmMessage(lang) + (sync.isOn ? "\n\n" + Strings.Sync.resetNote(lang) : ""))
         }
     }
 
@@ -108,6 +111,7 @@ struct DataSettingsSection: View {
             Task {
                 await appState.applyCustomTerms(progress.customTerms())
                 progress.content = appState.content
+                sync.progressReplaced()
             }
             status = Strings.Backup.imported(lang)
         } catch ProgressStore.BackupError.newerFormat {

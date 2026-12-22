@@ -1,6 +1,6 @@
 #!/bin/bash
 # Everything that must pass before an item is "done" (CLAUDE.md): content validator,
-# Debug build with tests, and no warnings in our own code.
+# Debug build with tests, no warnings in our own code, and the phone version with its tests.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,6 +13,11 @@ python3 -I scripts/validate_content.py --quiet
 echo "==> XcodeGen"
 xcodegen generate --quiet
 
+# The phone version checks itself while Xcode builds.
+echo "==> Phone version (web/): types, tests, build"
+[ -d web/node_modules ] || (cd web && npm ci --silent)
+(cd web && npm test --silent && npm run build --silent) > "$LOG_DIR/web.log" 2>&1 & WEB=$!
+
 echo "==> Build and tests"
 if ! xcodebuild -project Latent.xcodeproj -scheme Latent -configuration Debug \
     -destination 'platform=macOS,arch=arm64' -derivedDataPath build/DerivedData.noindex -allowProvisioningUpdates \
@@ -22,6 +27,13 @@ if ! xcodebuild -project Latent.xcodeproj -scheme Latent -configuration Debug \
     exit 1
 fi
 grep -E "Test run with|Executed .* tests" "$LOG_DIR/test.log" | tail -2 || true
+
+if ! wait $WEB; then
+    grep -vE "✓" "$LOG_DIR/web.log" | tail -40
+    echo "Phone version FAILED. Full log: $LOG_DIR/web.log"
+    exit 1
+fi
+grep -E "Tests +[0-9]|built in" "$LOG_DIR/web.log" || true
 
 echo "==> Warnings in our code"
 ROOT="$(pwd)"

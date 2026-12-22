@@ -5,7 +5,7 @@
 <h1 align="center">Latent</h1>
 
 <p align="center">
-  <b>A native macOS app for learning the vocabulary of the AI world.</b><br>
+  <b>A native macOS app and a phone web app for learning the vocabulary of the AI world.</b><br>
   ComfyUI and generative pipelines, prompts and agents, model weights, GPUs, formats and industry slang.<br>
   Flashcards with spaced repetition, short articles and step-by-step diagrams. Russian and English.<br>
   <sub>Designed by me, built with Claude Code · <a href="#how-it-was-made">how it was made</a> ·
@@ -18,14 +18,16 @@
   <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white">
   <img alt="SwiftUI" src="https://img.shields.io/badge/UI-SwiftUI-5A9BE0">
   <img alt="Terms" src="https://img.shields.io/badge/terms-950-A62B45">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-80%20passing-2EA043">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-140%2B%20passing-2EA043">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/code-MIT-blue"></a>
   <a href="#license"><img alt="Content CC BY 4.0" src="https://img.shields.io/badge/content-CC%20BY%204.0-blue"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/aitela3d/latent/releases/latest/download/Latent.dmg"><img alt="Download Latent for Mac" src="https://img.shields.io/badge/Download-Latent%20for%20Mac-2EA043?style=for-the-badge&logo=apple&logoColor=white"></a><br>
-  <sub>Free · 4 MB · macOS 27+ on Apple silicon · <a href="#install">first launch steps</a></sub>
+  <sub>Free · 4 MB · macOS 27+ on Apple silicon · <a href="#install">first launch steps</a></sub><br><br>
+  <a href="https://aitela3d.github.io/latent/"><img alt="Open Latent on a phone" src="https://img.shields.io/badge/Open-Latent%20on%20a%20phone-A62B45?style=for-the-badge&logo=safari&logoColor=white"></a><br>
+  <sub>Any phone browser · works offline · <a href="#on-the-phone">about the phone version</a></sub>
 </p>
 
 <p align="center">
@@ -80,6 +82,41 @@ Also inside:
 - **AI explanations** (optional, off by default): "explain simpler", "give an analogy", "compare"
   or your own question about a term, through [OpenRouter](https://openrouter.ai) with your own key.
 
+## On the phone
+
+**[aitela3d.github.io/latent](https://aitela3d.github.io/latent/)** is Latent as a web app: the same
+950 terms, articles and diagrams in both languages, made for one hand and a phone screen.
+
+| | | | |
+|---|---|---|---|
+| <img src="docs/screenshots/phone-today.png" alt="Today on the phone"> | <img src="docs/screenshots/phone-card.png" alt="A card with its answer and four grades"> | <img src="docs/screenshots/phone-term.png" alt="A term page"> | <img src="docs/screenshots/phone-diagram.png" alt="A diagram turned to fit the phone"> |
+
+- **Install it:** open the link in Safari on the iPhone, tap **Share → Add to Home Screen**. On
+  Android use **Install app** in the browser menu. It then opens like an app and works offline.
+- **The same schedule:** the queue, the day that starts at 04:00 and the FSRS-6 dates are computed
+  exactly as on the Mac. Shared test data checks both.
+- **Inside:** the daily session, topics, tracks, search, articles, diagrams, exams, library,
+  settings, export and import. A backup of the Mac app can be loaded too.
+- **Only on the Mac:** AI explanations, editing your own terms, statistics and achievements.
+
+Without sync, progress stays in the browser of the phone. iOS may clear the storage of a page that
+is not on the Home Screen, so install it or turn on sync.
+
+## Sync
+
+Sync is optional and off by default. It shares progress between the Mac and the phone through
+**your own private GitHub repository**. There is no server of ours in between.
+
+1. Create a **private** repository named `latent-data` in your GitHub account, with a README.
+2. In Latent open **Settings → Sync** and choose **Create a key on GitHub**. The name, the rights and
+   the expiry date are filled in. Pick **Only select repositories → latent-data** and generate the key.
+3. Paste the key in the settings on the Mac and on the phone.
+
+How it works: every device appends its answers to its own files and reads the files of the others.
+Cards are recalculated from the shared list of answers, so two devices that worked offline end with
+the same schedule and nothing is lost. The first sync makes a backup and only ever adds. Latent
+refuses to sync with a repository that is not private.
+
 ## What's inside
 
 | | |
@@ -111,11 +148,17 @@ Facts that change quickly are current as of **December 2026**.
 ## Privacy
 
 - No account, no analytics, no ads.
-- Your progress stays on your Mac, in the app's sandbox container
-  (`~/Library/Containers/app.latent.Latent`). Settings has backup export and import.
-- Latent goes online only if you turn on AI explanations. Then the term's text and your question go
-  to OpenRouter with your own API key. The key is stored in the macOS Keychain and is never written
-  to files, logs or backups.
+- Your progress stays on your device: on the Mac in the app's sandbox container
+  (`~/Library/Containers/app.latent.Latent`), on the phone in the browser's storage. Settings has
+  backup export and import.
+- The Mac app goes online only for two things, both off by default. **AI explanations** send the
+  term's text and your question to OpenRouter with your own API key. **Sync** talks to GitHub and to
+  your private repository only.
+- The phone version is loaded from GitHub Pages and then talks to nobody, except GitHub if you turn
+  on sync.
+- Keys are never written to files, logs, backups or the repository. The Mac keeps them in the
+  Keychain. The phone keeps the GitHub key in the browser's storage, so give that key access to
+  `latent-data` only.
 
 ## Install
 
@@ -157,9 +200,23 @@ Other scripts:
 
 | Script | What it does |
 |---|---|
-| `scripts/check.sh` | Debug build with warnings as errors, all tests, content validation |
+| `scripts/check.sh` | Debug build with warnings as errors, all tests, content validation, types, tests and build of the phone version |
+| `scripts/e2e_sync.sh` | The Mac code and the web app exchange answers through a simulated GitHub |
+| `scripts/make_fixtures.sh` | Shared test data made by the Mac code for the phone version |
+| `scripts/publish_web.sh` | Builds the phone version and publishes it to GitHub Pages |
 | `scripts/release.sh` | Ad-hoc signed, stripped `Latent.dmg` for a release |
 | `scripts/validate_content.py` | Checks every term, article and diagram: schema, links, ids, both languages |
+
+### Phone version
+
+Needs [Node.js](https://nodejs.org) 22 or later.
+
+```bash
+cd web
+npm install
+npm run content   # packs Resources/Content for the web
+npm run dev
+```
 
 ## Keyboard
 
@@ -188,17 +245,22 @@ Other scripts:
 - **Design system**: colors, spacing, fonts, motion and sounds come from tokens in
   `Latent/DesignSystem`. The controls are custom and solid, without system translucency.
 - **One dependency:** [swift-fsrs](https://github.com/open-spaced-repetition/swift-fsrs) 6.0.0.
+- **Phone version** in `web/`: React and TypeScript, built with Vite as an installable web app. The
+  content comes from the same `Resources/Content` through a build step.
 
 | Folder | Lines | What is there |
 |---|---:|---|
-| `Latent/App`, `Home`, `Library`, `Settings` | 3,516 | Window, navigation and the main screens |
+| `Latent/App`, `Home`, `Library`, `Settings` | 3,565 | Window, navigation and the main screens |
 | `Latent/Content`, `Reader`, `Diagrams` | 3,183 | Content store, search, article reader, diagram engine |
-| `Latent/Persistence`, `Stats` | 2,334 | SwiftData models, backups, statistics, achievements |
-| `Latent/SRS`, `Study`, `Exams` | 2,229 | FSRS scheduler, review queue, study modes, exams |
+| `Latent/Persistence`, `Stats` | 2,351 | SwiftData models, backups, statistics, achievements |
+| `Latent/SRS`, `Study`, `Exams` | 2,236 | FSRS scheduler, review queue, study modes, exams |
 | `Latent/DesignSystem` | 1,465 | Tokens and custom components |
 | `Latent/AI` | 1,058 | OpenRouter client, Keychain, explanation threads |
-| `Latent/L10n` | 759 | Russian and English interface strings |
-| `LatentTests` | 1,347 | 86 tests in 19 suites |
+| `Latent/Sync` | 1,710 | Records, merging, GitHub client |
+| `Latent/L10n` | 862 | Russian and English interface strings |
+| `LatentTests` | 1,908 | 104 tests in 21 suites |
+| `web/src` | 4,511 | The phone version |
+| `web/tests`, `web/e2e` | 1,029 | 42 unit tests and browser tests in WebKit |
 | `Resources/Content` | 70,456 | 950 terms, 136 article files, 45 diagrams |
 
 ## How it was made
@@ -208,14 +270,17 @@ I designed Latent: the idea, the product and content specs ([SPEC](docs/SPEC.md)
 the code, the tests and all the learning content. Sonnet helpers translated the content into English
 and double-checked facts.
 
-About 10 hours of active work over three days: 16,308 lines of code and 68,799 lines of content.
+The phone version and sync came a few days later, built by Claude Opus 5.6.
+
+Version 1.0 took about 10 hours of active work over three days: 16,308 lines of code and 68,799 lines of content.
 The numbers behind it are in the interesting facts PDF:
 [English](docs/latent-facts-en.pdf) · [Russian](docs/latent-facts-ru.pdf).
 
 ## Credits
 
 - [swift-fsrs](https://github.com/open-spaced-repetition/swift-fsrs) by the
-  open-spaced-repetition project (MIT): the FSRS scheduler.
+  open-spaced-repetition project (MIT): the FSRS scheduler. The phone version repeats its calculations.
+- [React](https://react.dev) and [Workbox](https://developer.chrome.com/docs/workbox) (MIT) in the phone version.
 - Every term and article lists the primary sources it was checked against.
 - Product names and trademarks (ComfyUI, NVIDIA, Hugging Face and others) belong to their owners.
   Latent is an independent learning app and is not affiliated with them.

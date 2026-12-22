@@ -117,13 +117,27 @@ struct BackupFile: Codable, Sendable {
     static let encoder: JSONEncoder = {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        encoder.dateEncodingStrategy = .iso8601
+        // Milliseconds matter: an answer is recognised by its exact time (SPEC §4.1).
+        encoder.dateEncodingStrategy = .custom { date, encoder in
+            // A little more than the whole millisecond, because the format cuts and does not round.
+            let exact = SyncTime.date(SyncTime.ms(date)).addingTimeInterval(0.0002)
+            var box = encoder.singleValueContainer()
+            try box.encode(exact.formatted(withMilliseconds))
+        }
         return encoder
     }()
 
+    private static let withMilliseconds = Date.ISO8601FormatStyle(includingFractionalSeconds: true)
+
     static let decoder: JSONDecoder = {
         let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
+        decoder.dateDecodingStrategy = .custom { decoder in
+            let box = try decoder.singleValueContainer()
+            let text = try box.decode(String.self)
+            // Files made before 1.2 have whole seconds.
+            if let date = (try? withMilliseconds.parse(text)) ?? (try? Date.ISO8601FormatStyle().parse(text)) { return date }
+            throw DecodingError.dataCorruptedError(in: box, debugDescription: "date")
+        }
         return decoder
     }()
 }

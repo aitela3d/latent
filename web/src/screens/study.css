@@ -1,0 +1,16 @@
+/* A session takes the whole screen: progress on top, the card in the middle, the buttons under the thumb. */
+.study { height: 100%; display: flex; flex-direction: column; max-width: 680px; margin: 0 auto }
+.study-top { display: flex; align-items: center; gap: 12px; padding: calc(6px + var(--safe-t)) 18px 6px 6px } .study-top .progress { flex: 1; background: var(--stroke-strong) }
+.study-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 10px 16px 16px; display: flex; flex-direction: column } .study-body > * { width: 100% }
+.study-foot { padding: 10px 16px calc(12px + var(--safe-b)); min-height: calc(74px + var(--safe-b)) }
+.study-foot .btn.half { width: auto; min-width: 150px }
+.face { flex: 1 0 auto; padding: 20px; animation: face .22s ease-out } .front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center } .front:active { background: var(--surface) !important }
+.front-name { font-size: 31px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; overflow-wrap: anywhere; max-width: 100% } .front-name.mono { font-size: 25px }
+.back { animation: flip .28s ease-out }
+@keyframes face { from { opacity: 0; transform: translateY(10px) } } @keyframes flip { from { transform: perspective(1200px) rotateY(-80deg); opacity: .3 } }
+.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px } .grade { --c: var(--again); min-height: 60px; border-radius: 14px; text-align: center; color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 30%, var(--surface)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.25; transition: transform .12s, background .12s; font-size: 15px } .grade span { font-size: 13px } .grade b { font-weight: 650 }
+.grade:active { transform: scale(.96); background: color-mix(in srgb, var(--c) 26%, var(--surface)) } .g2 { --c: var(--hard) } .g3 { --c: var(--good) } .g4 { --c: var(--easy) }
+.option { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--stroke-strong); background: var(--surface); line-height: 1.4; transition: background .15s, border-color .15s, opacity .15s; opacity: 1 } .option:active { background: var(--surface2) } .option .icon { flex: none } .option .grow { overflow-wrap: anywhere }
+.option.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 13%, var(--surface)) } .option.right .icon { color: var(--good) } .option.wrong { border-color: var(--again); background: color-mix(in srgb, var(--again) 13%, var(--surface)) } .option.wrong .icon { color: var(--again) } .option.dim { opacity: .55 }
+.sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .sum-grid b { display: block; font-size: 27px; line-height: 1.2 }
+.option .clamp { -webkit-line-clamp: 3 }

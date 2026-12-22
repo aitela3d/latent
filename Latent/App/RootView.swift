@@ -6,6 +6,7 @@ struct RootView: View {
     @Environment(ProgressStore.self) private var progress
     @Environment(StudyCoordinator.self) private var study
     @Environment(SoundPlayer.self) private var sounds
+    @Environment(SyncService.self) private var sync
     @Environment(\.lang) private var lang
 
     var body: some View {
@@ -41,6 +42,16 @@ struct RootView: View {
             }
             _ = progress.refreshDay()
             progress.dailyBackupIfNeeded(settings: appState.settingsSnapshot)
+            await sync.start()
+        }
+        // Each of these does nothing while sync is off.
+        .onChange(of: progress.revision) { sync.noteLocalChange() }
+        .onChange(of: appState.sharedSettings) { sync.noteLocalChange() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            sync.becameActive()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
+            sync.resignedActive()
         }
         // The app may stay open for days: a new day needs fresh counters and its own backup.
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
