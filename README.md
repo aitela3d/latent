@@ -25,7 +25,7 @@
 
 <p align="center">
   <a href="https://github.com/aitela3d/latent/releases/latest/download/Latent.dmg"><img alt="Download Latent for Mac" src="https://img.shields.io/badge/Download-Latent%20for%20Mac-2EA043?style=for-the-badge&logo=apple&logoColor=white"></a><br>
-  <sub>Free · 4 MB · macOS 27+ on Apple silicon · <a href="#install">first launch steps</a></sub><br><br>
+  <sub>Free · 5 MB · macOS 27+ on Apple silicon · <a href="#install">first launch steps</a></sub><br><br>
   <a href="https://aitela3d.github.io/latent/"><img alt="Open Latent on a phone" src="https://img.shields.io/badge/Open-Latent%20on%20a%20phone-A62B45?style=for-the-badge&logo=safari&logoColor=white"></a><br>
   <sub>Any phone browser · works offline · <a href="#on-the-phone">about the phone version</a></sub>
 </p>
