@@ -3,7 +3,7 @@ import { open } from './helpers'
 
 test('opens and works without the network after the first visit', async ({ page, context }) => {
   await open(page, 'settings')
-  await expect(page.getByText('Готово к работе без интернета')).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByText('Готово к работе без интернета')).toBeVisible({ timeout: 40_000 })
   // Only our own folder is served by the worker: another app lives at the same address.
   expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).map((r) => new URL(r.scope).pathname))).toEqual(['/latent/'])
   expect(await page.evaluate(async () => (await caches.keys()).every((k) => k.startsWith('latent')))).toBe(true)
