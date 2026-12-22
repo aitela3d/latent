@@ -10,8 +10,8 @@ final class StudyCoordinator {
     /// Plays a sound cue; wired to `SoundPlayer` by `RootView`.
     @ObservationIgnored var sound: @MainActor (SoundCue) -> Void = { _ in }
 
-    func start(app: AppState, progress: ProgressStore, scope: String? = nil, extraNew: Int = 0) {
-        let queue = StudySession.plan(app: app, progress: progress, scope: scope, extraNew: extraNew)
+    func start(app: AppState, progress: ProgressStore, scope: String? = nil, terms: [String]? = nil, extraNew: Int = 0) {
+        let queue = StudySession.plan(app: app, progress: progress, scope: scope, terms: terms, extraNew: extraNew)
         xpAtStart = progress.totalXP()
         session = StudySession(
             queue: queue, content: app.content, progress: progress,
@@ -106,7 +106,9 @@ private struct StudyStartView: View {
     }
 
     private var focusNames: String {
-        appState.focusCategoryIds.compactMap { appState.content.category($0)?.name(lang) }.joined(separator: " → ")
+        let track = appState.activeTrack.map { Strings.Track.caption(lang) + " «" + $0.name(lang) + "»" }
+        return ([track].compactMap { $0 } + appState.focusCategoryIds.compactMap { appState.content.category($0)?.name(lang) })
+            .joined(separator: " → ")
     }
 }
 

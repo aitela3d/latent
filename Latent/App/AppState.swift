@@ -69,6 +69,10 @@ final class AppState {
     var priorityTermIds: [String] {
         didSet { defaults.set(priorityTermIds, forKey: Key.priorityTermIds) }
     }
+    /// The track whose terms are introduced before everything else («Подборка»); nil = usual order.
+    var trackId: String? {
+        didSet { defaults.set(trackId, forKey: Key.trackId) }
+    }
     var onboardingDone: Bool {
         didSet { defaults.set(onboardingDone, forKey: Key.onboardingDone) }
     }
@@ -106,6 +110,7 @@ final class AppState {
         focusCategoryIds = defaults.stringArray(forKey: Key.focusCategoryIds) ?? Self.defaultFocus
         priorityTermIds = defaults.stringArray(forKey: Key.priorityTermIds) ?? []
         recentTermIds = defaults.stringArray(forKey: Key.recentTermIds) ?? []
+        trackId = defaults.string(forKey: Key.trackId)
         onboardingDone = defaults.bool(forKey: Key.onboardingDone)
         lastSeenContentVersion = defaults.string(forKey: Key.lastSeenContentVersion) ?? ""
     }
@@ -149,6 +154,7 @@ final class AppState {
         static let focusCategoryIds = "focusCategoryIds"
         static let onboardingDone = "onboardingDone"
         static let priorityTermIds = "priorityTermIds"
+        static let trackId = "trackId"
         static let recentTermIds = "recentTermIds"
         static let lastSeenContentVersion = "lastSeenContentVersion"
     }
@@ -196,6 +202,8 @@ enum AppTheme: String, CaseIterable, Identifiable, Sendable {
 }
 
 extension AppState {
+    var activeTrack: LearningTrack? { content.track(trackId) }
+
     /// Queues terms to be introduced first; already introduced ones are dropped from the list.
     static let recentLimit = 40
 

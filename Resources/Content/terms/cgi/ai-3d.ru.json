@@ -31,7 +31,8 @@
       "photogrammetry",
       "image-to-3d",
       "mesh",
-      "ply"
+      "ply",
+      "world-model"
     ],
     "diagramIds": [],
     "volatility": "evergreen",

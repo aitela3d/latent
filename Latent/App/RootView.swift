@@ -39,6 +39,12 @@ struct RootView: View {
             if appState.lastSeenContentVersion.isEmpty {
                 appState.lastSeenContentVersion = appState.content.meta.contentVersion
             }
+            _ = progress.refreshDay()
+            progress.dailyBackupIfNeeded(settings: appState.settingsSnapshot)
+        }
+        // The app may stay open for days: a new day needs fresh counters and its own backup.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            guard appState.isContentLoaded, progress.refreshDay() else { return }
             progress.dailyBackupIfNeeded(settings: appState.settingsSnapshot)
         }
         .onChange(of: appState.theme, initial: true) { _, theme in theme.apply() }

@@ -18,6 +18,7 @@ struct PageScroll<Content: View>: View {
             .frame(maxWidth: .infinity)
         }
         .scrollEdgeEffectHidden(true, for: .all)
+        .remembersScroll()
     }
 }
 

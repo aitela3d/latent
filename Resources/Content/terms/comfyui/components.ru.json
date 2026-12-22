@@ -720,7 +720,10 @@
       "ip-adapter",
       "lora",
       "face-swap",
-      "image-editing"
+      "image-editing",
+      "face-embedding",
+      "identity-drift",
+      "face-detailer"
     ],
     "diagramIds": [],
     "volatility": "volatile",

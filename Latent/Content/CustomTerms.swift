@@ -36,7 +36,7 @@ enum CustomTerms {
         for term in custom where known.contains(term.categoryId) { terms[term.id] = term }
         return ContentStore(
             meta: base.meta, categories: categories, terms: terms, articles: base.articles,
-            diagrams: base.diagrams, issues: base.issues)
+            diagrams: base.diagrams, tracks: base.tracks, issues: base.issues)
     }
 
     /// A new stable id from the primary name: "my-" + latin slug, or a short random tail.

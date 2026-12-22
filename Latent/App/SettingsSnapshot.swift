@@ -20,6 +20,8 @@ struct SettingsSnapshot: Codable, Sendable, Equatable {
     var focusCategoryIds: [String]?
     var onboardingDone: Bool?
     var priorityTermIds: [String]?
+    /// Empty string: no track (nil means the backup is older than tracks).
+    var trackId: String?
 }
 
 extension AppState {
@@ -29,7 +31,7 @@ extension AppState {
             soundsOn: soundsOn, soundVolume: soundVolume, soundPreset: soundPreset.rawValue, newPerDay: newPerDay, maxReviewsPerDay: maxReviewsPerDay,
             desiredRetention: desiredRetention, sessionSize: sessionSize.rawValue, classicOnly: classicOnly,
             readerFontSize: readerFontSize.rawValue, userName: userName, focusCategoryIds: focusCategoryIds,
-            onboardingDone: onboardingDone, priorityTermIds: priorityTermIds)
+            onboardingDone: onboardingDone, priorityTermIds: priorityTermIds, trackId: trackId ?? "")
     }
 
     func apply(_ snapshot: SettingsSnapshot) {
@@ -50,5 +52,6 @@ extension AppState {
         if let value = snapshot.focusCategoryIds { focusCategoryIds = value }
         if let value = snapshot.onboardingDone { onboardingDone = value }
         if let value = snapshot.priorityTermIds { priorityTermIds = value }
+        if let value = snapshot.trackId { trackId = value.isEmpty ? nil : value }
     }
 }

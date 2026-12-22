@@ -42,7 +42,7 @@ If the subscription costs $20, such a customer is unprofitable. That is why deve
 
 ## Prices fall, costs don't always
 
-Model prices usually drop with each generation. For example, at [[anthropic|Anthropic]] [[claude|Claude]] Opus 5.5 costs $4 per million input tokens versus $5 for Claude Opus 5, and Claude Fable 5.2 costs $8 versus $10 for Fable 5.1. But usage also gets cheaper, so there is more of it: agents make dozens of steps where there used to be a single answer. This is an example of the [[jevons-paradox|Jevons paradox]]: making a resource cheaper often increases total consumption.
+Model prices usually drop with each generation. For example, at [[anthropic|Anthropic]] [[claude|Claude]] Opus 5.6 costs $4 per million input tokens versus $5 for Claude Opus 5, and Claude Fable 5.2 costs $8 versus $10 for Fable 5.1. But usage also gets cheaper, so there is more of it: agents make dozens of steps where there used to be a single answer. This is an example of the [[jevons-paradox|Jevons paradox]]: making a resource cheaper often increases total consumption.
 
 ## Wrappers and platform risk
 

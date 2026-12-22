@@ -30,6 +30,7 @@ final class ProgressStore {
     }
 
     private(set) var revision = 0
+    @ObservationIgnored private var lastSeenDay: String?
     private(set) var problem: Problem?
     /// Toasts waiting to be shown (goal met, level up, achievement), oldest first.
     var events: [MotivationEvent] = []
@@ -108,6 +109,16 @@ final class ProgressStore {
         } catch {
             problem = .saveFailed(String(describing: error))
         }
+    }
+
+    /// Redraws everything that depends on «today» when the app is still open on a new study day.
+    /// Returns true when the day has changed since the last call.
+    func refreshDay(now: Date = .now) -> Bool {
+        let key = day.key(for: now)
+        defer { lastSeenDay = key }
+        guard let lastSeenDay, lastSeenDay != key else { return false }
+        revision += 1
+        return true
     }
 
     // MARK: Reading

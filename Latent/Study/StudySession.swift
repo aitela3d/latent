@@ -248,11 +248,10 @@ final class StudySession {
         }
         let terms = ids.compactMap { content.terms[$0] }.prefix(Self.matchSize)
         guard terms.count == Self.matchSize else { return nil }
-        let label: (String) -> String = { [content] in content.terms[$0]?.primaryName ?? $0 }
         return terms.map {
             MatchPair(
                 termId: $0.id, term: $0.primaryName, mono: $0.mono,
-                gist: MarkdownLite.plainText($0.text(lang).gist, label: label))
+                gist: AnswerMask.gist(of: $0, content: content, lang: lang))
         }
     }
 
@@ -266,17 +265,18 @@ final class StudySession {
 extension StudySession {
     /// Builds today's queue from the settings and the owner's progress.
     static func plan(
-        app: AppState, progress: ProgressStore, scope categoryId: String? = nil, extraNew: Int = 0, limited: Bool = true,
+        app: AppState, progress: ProgressStore, scope categoryId: String? = nil, terms: [String]? = nil,
+        extraNew: Int = 0, limited: Bool = true,
         now: Date = .now
     ) -> [QueueBuilder.Item] {
         let cards = progress.introducedCards()
         let stat = progress.stat(for: now)
-        let scope = categoryId.map { Set(app.content.terms(in: $0).map(\.id)) }
+        let scope = terms.map(Set.init) ?? categoryId.map { Set(app.content.terms(in: $0).map(\.id)) }
         let input = QueueBuilder.Input(
             now: now, dayEnd: progress.day.end(of: now), cards: cards, suspended: progress.suspendedIds(),
             newCandidates: QueueBuilder.newCandidates(
                 content: app.content, focus: app.focusCategoryIds, introduced: Set(cards.keys),
-                priority: app.priorityTermIds),
+                priority: app.priorityTermIds, track: terms ?? app.activeTrack?.termIds ?? []),
             newRemaining: max(app.newPerDay - stat.newIntroduced, 0) + extraNew,
             reviewRemaining: max(app.maxReviewsPerDay - stat.reviews, 0),
             sessionLimit: limited ? app.sessionSize.limit : nil, scope: scope)

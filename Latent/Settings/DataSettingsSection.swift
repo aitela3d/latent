@@ -6,6 +6,8 @@ import UniformTypeIdentifiers
 struct DataSettingsSection: View {
     @Environment(AppState.self) private var appState
     @Environment(ProgressStore.self) private var progress
+    @Environment(StudyCoordinator.self) private var study
+    @Environment(ExamCoordinator.self) private var exams
     @Environment(\.lang) private var lang
 
     @State private var status: String?
@@ -52,6 +54,7 @@ struct DataSettingsSection: View {
         }
         .alert(Strings.Backup.resetConfirmTitle(lang), isPresented: step(2)) {
             Button(Strings.Backup.reset(lang), role: .destructive) {
+                closeSessions()
                 progress.resetProgress(settings: appState.settingsSnapshot)
                 Task {
                     await appState.applyCustomTerms([])
@@ -100,6 +103,7 @@ struct DataSettingsSection: View {
         pendingImport = nil
         do {
             let settings = try progress.importData(data, currentSettings: appState.settingsSnapshot)
+            closeSessions()
             appState.apply(settings)
             Task {
                 await appState.applyCustomTerms(progress.customTerms())
@@ -111,6 +115,12 @@ struct DataSettingsSection: View {
         } catch {
             status = Strings.Backup.failed(lang, Strings.Backup.unreadable(lang))
         }
+    }
+
+    /// A running session or exam was built from the progress that is being replaced.
+    private func closeSessions() {
+        study.close()
+        exams.close()
     }
 
     private func openFolder() {

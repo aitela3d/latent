@@ -39,6 +39,7 @@ struct TodayView: View {
             }
             HStack(alignment: .top, spacing: Space.m) {
                 VStack(spacing: Space.m) {
+                    if let track = appState.activeTrack { TrackCard(track: track) }
                     ContinueReadingCard()
                     TermOfDayCard()
                 }

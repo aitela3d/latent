@@ -34,6 +34,7 @@ struct ArticleReaderView: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollEdgeEffectHidden(true, for: .all)
+            .remembersScroll()
             .onScrollGeometryChange(for: Double.self) { geometry in
                 guard geometry.contentSize.height > 0 else { return 0 }
                 let bottom = geometry.contentOffset.y + geometry.containerSize.height

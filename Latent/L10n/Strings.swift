@@ -385,6 +385,9 @@ enum Strings {
         static let errorAPI = LText(ru: "Ошибка: %@", en: "Error: %@")
         static let errorNetwork = LText(ru: "Нет связи с OpenRouter: %@", en: "Can't reach OpenRouter: %@")
         static let errorFormat = LText(ru: "Непонятный ответ от OpenRouter", en: "Unexpected response from OpenRouter")
+        static let errorEmpty = LText(
+            ru: "Модель не вернула текст: похоже, весь лимит ушёл на размышления. Попробуй ещё раз или выбери модель попроще",
+            en: "The model returned no text: it probably spent the whole limit on reasoning. Try again or pick a simpler model")
     }
 
     enum Exam {

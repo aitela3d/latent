@@ -312,7 +312,8 @@
       "clip-text-encode",
       "conditioning",
       "guidance-distillation",
-      "flux-guidance"
+      "flux-guidance",
+      "conditioning-zero-out"
     ],
     "diagramIds": [],
     "volatility": "evergreen",
@@ -349,7 +350,9 @@
       "apply-controlnet",
       "flux-guidance",
       "negative-prompt",
-      "ksampler"
+      "ksampler",
+      "reference-latent",
+      "conditioning-zero-out"
     ],
     "diagramIds": [],
     "volatility": "evergreen",

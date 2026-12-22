@@ -17,7 +17,7 @@
   <img alt="Apple silicon" src="https://img.shields.io/badge/Apple%20silicon-arm64-111827">
   <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white">
   <img alt="SwiftUI" src="https://img.shields.io/badge/UI-SwiftUI-5A9BE0">
-  <img alt="Terms" src="https://img.shields.io/badge/terms-930-A62B45">
+  <img alt="Terms" src="https://img.shields.io/badge/terms-950-A62B45">
   <img alt="Tests" src="https://img.shields.io/badge/tests-80%20passing-2EA043">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/code-MIT-blue"></a>
   <a href="#license"><img alt="Content CC BY 4.0" src="https://img.shields.io/badge/content-CC%20BY%204.0-blue"></a>
@@ -47,7 +47,7 @@ as deep as you want to go.
 - **Spaced repetition that works.** Reviews are scheduled with **FSRS-6** through the official
   [swift-fsrs](https://github.com/open-spaced-repetition/swift-fsrs) package. Sessions mix flip
   cards, quizzes in both directions and abbreviation drills.
-- **Read and see, not only memorize.** 67 short articles and 44 animated diagrams that you step
+- **Read and see, not only memorize.** 68 short articles and 45 animated diagrams that you step
   through: how a LoRA plugs into a graph, what is inside a model file, how an agent loop runs.
 - **Two languages.** All content exists in Russian and English. The interface switches instantly,
   and any card or article can be shown in the other language with one click.
@@ -60,11 +60,11 @@ as deep as you want to go.
 
 | | |
 |---|---|
-| **Today**: one button starts the daily session: due reviews first, then new terms from your focus topics. Streak, level and a term of the day. | **Categories**: 12 topics and 57 sub-topics. Each topic has its terms in a learning order, articles, diagrams and an exam. |
+| **Today**: one button starts the daily session: due reviews first, then new terms from your focus topics. Streak, level and a term of the day. | **Categories**: 12 topics and 58 sub-topics. Each topic has its terms in a learning order, articles, diagrams and an exam. A **track** puts the terms for one goal first in the queue. |
 | <img src="docs/screenshots/today.png" alt="Today screen"> | <img src="docs/screenshots/categories.png" alt="Categories screen"> |
-| **Topic page**: terms grouped by sub-topic with levels Basic, Useful and Advanced, plus "Study now" for this topic only. | **Articles**: 67 short reads of 6 to 9 minutes. Diagrams live inside the text; Space opens one full screen. Terms are links. |
+| **Topic page**: terms grouped by sub-topic with levels Basic, Useful and Advanced, plus "Study now" for this topic only. | **Articles**: 68 short reads of 6 to 9 minutes. Diagrams live inside the text; Space opens one full screen. Terms are links. |
 | <img src="docs/screenshots/category.png" alt="Weights and Quantization topic page"> | <img src="docs/screenshots/article.png" alt="An article with a live diagram"> |
-| **Diagrams**: 44 diagrams of five kinds: flows, stacks, sequences, comparisons and matrices. | **Step by step**: walk through a diagram with ← → or A D. Each step highlights one part and explains it. |
+| **Diagrams**: 45 diagrams of five kinds: flows, stacks, sequences, comparisons and matrices. | **Step by step**: walk through a diagram with ← → or A D. Each step highlights one part and explains it. |
 | <img src="docs/screenshots/diagrams.png" alt="Diagrams library"> | <img src="docs/screenshots/diagram.png" alt="A diagram at step 2 of 4"> |
 
 Also inside:
@@ -84,19 +84,19 @@ Also inside:
 
 | | |
 |---|---|
-| Terms | **930** in 12 topics and 57 sub-topics: 319 Basic, 449 Useful, 162 Advanced |
-| Articles | **67** in each language, 517 minutes of reading |
-| Diagrams | **44**, 164 steps in total |
-| Links | 7,352 links between terms and articles |
-| Sources | 1,379 unique source links |
-| Text | about 705,000 words in Russian and English together |
+| Terms | **950** in 12 topics and 58 sub-topics: 325 Basic, 458 Useful, 167 Advanced |
+| Articles | **68** in each language, 524 minutes of reading |
+| Diagrams | **45**, 169 steps in total |
+| Links | 7,571 links between terms and articles |
+| Sources | 1,404 unique source links |
+| Text | about 722,000 words in Russian and English together |
 
 | Topic | Terms |
 |---|---:|
-| ComfyUI & Generative Pipelines | 148 |
-| Prompt Engineering & Agents | 115 |
+| ComfyUI & Generative Pipelines | 161 |
+| Prompt Engineering & Agents | 119 |
 | Programming & Dev Tools | 104 |
-| How AI Works | 86 |
+| How AI Works | 89 |
 | 3D / CGI | 82 |
 | File & Media Formats | 77 |
 | Cloud GPU | 68 |
@@ -191,15 +191,15 @@ Other scripts:
 
 | Folder | Lines | What is there |
 |---|---:|---|
-| `Latent/App`, `Home`, `Library`, `Settings` | 3,215 | Window, navigation and the main screens |
-| `Latent/Content`, `Reader`, `Diagrams` | 3,148 | Content store, search, article reader, diagram engine |
-| `Latent/Persistence`, `Stats` | 2,321 | SwiftData models, backups, statistics, achievements |
-| `Latent/SRS`, `Study`, `Exams` | 2,171 | FSRS scheduler, review queue, study modes, exams |
-| `Latent/DesignSystem` | 1,464 | Tokens and custom components |
-| `Latent/AI` | 1,052 | OpenRouter client, Keychain, explanation threads |
-| `Latent/L10n` | 736 | Russian and English interface strings |
-| `LatentTests` | 1,258 | 80 tests in 19 suites |
-| `Resources/Content` | 68,799 | 930 terms, 134 article files, 44 diagrams |
+| `Latent/App`, `Home`, `Library`, `Settings` | 3,516 | Window, navigation and the main screens |
+| `Latent/Content`, `Reader`, `Diagrams` | 3,183 | Content store, search, article reader, diagram engine |
+| `Latent/Persistence`, `Stats` | 2,334 | SwiftData models, backups, statistics, achievements |
+| `Latent/SRS`, `Study`, `Exams` | 2,229 | FSRS scheduler, review queue, study modes, exams |
+| `Latent/DesignSystem` | 1,465 | Tokens and custom components |
+| `Latent/AI` | 1,058 | OpenRouter client, Keychain, explanation threads |
+| `Latent/L10n` | 759 | Russian and English interface strings |
+| `LatentTests` | 1,347 | 86 tests in 19 suites |
+| `Resources/Content` | 70,456 | 950 terms, 136 article files, 45 diagrams |
 
 ## How it was made
 

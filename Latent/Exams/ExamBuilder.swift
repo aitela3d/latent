@@ -102,13 +102,12 @@ enum ExamBuilder {
 
     /// Half the time the term's own gist; otherwise the gist of a close neighbour.
     static func trueFalse(for term: Term, content: ContentStore, lang: Lang, rng: inout SeededRandom) -> ExamQuestion? {
-        let label: (String) -> String = { content.terms[$0]?.primaryName ?? $0 }
         let wantsTrue = Bool.random(using: &rng)
         let neighbour = wantsTrue ? nil : QuizBuilder.distractorPool(for: term, content: content, rng: &rng).first
         let shown = neighbour ?? term
         return .trueFalse(
             termId: term.id, title: term.title, mono: term.mono,
-            statement: MarkdownLite.plainText(shown.text(lang).gist, label: label), isTrue: shown.id == term.id,
+            statement: AnswerMask.gist(of: shown, content: content, lang: lang), isTrue: shown.id == term.id,
             shownTermId: shown.id)
     }
 

@@ -1,0 +1,51 @@
+{
+  "tracks": [
+    {
+      "id": "self-checking-pipelines",
+      "categoryId": "comfyui",
+      "sfSymbol": "checkmark.seal",
+      "name": { "ru": "Пайплайны с самопроверкой", "en": "Self-checking pipelines" },
+      "description": {
+        "ru": "Термины из пяти рабочих графов: пресет из одного фото, фото в видео, точечный ремонт, групповое фото и товар в рекламе. Идут в том порядке, в котором работает граф.",
+        "en": "Terms from five working graphs: a preset from one photo, photo to video, spot repair, a group photo and a product ad. They follow the order in which the graph runs."
+      },
+      "sections": [
+        {
+          "name": { "ru": "Каркас: есть в каждом графе", "en": "The skeleton: in every graph" },
+          "termIds": [
+            "image-editing", "flux", "load-diffusion-model", "load-clip", "load-vae", "clip-text-encode", "reference-latent",
+            "conditioning-zero-out", "ksampler", "seed", "cfg", "step-distillation", "batch-size", "vae-decode"
+          ]
+        },
+        {
+          "name": { "ru": "Вход: проверить фото и лицо", "en": "Input: check the photo and the face" },
+          "termIds": [
+            "vlm", "structured-output", "prompt-template", "object-detection", "face-embedding", "upscaling", "lazy-switch"
+          ]
+        },
+        {
+          "name": { "ru": "Оценка: выбрать лучший вариант", "en": "Scoring: pick the best candidate" },
+          "termIds": [
+            "best-of-n", "batch-vs-list", "llm-as-judge", "rubric", "eval", "golden-set", "pass-at-k", "jsonl"
+          ]
+        },
+        {
+          "name": { "ru": "Ремонт: исправить только сломанное", "en": "Repair: fix only what is broken" },
+          "termIds": [
+            "mask", "florence-2", "segmentation", "crop-and-stitch", "inpainting", "vae-encode", "denoise", "subgraph"
+          ]
+        },
+        {
+          "name": { "ru": "Товар: сохранить форму, цвет и надпись", "en": "Product: keep shape, color and label" },
+          "termIds": ["packshot", "background-removal", "compositing", "ssim", "delta-e", "ocr"]
+        },
+        {
+          "name": { "ru": "Видео: лицо не должно уплыть", "en": "Video: the face must not drift" },
+          "termIds": [
+            "i2v", "flf2v", "ltx", "frame-count", "fps", "sampler-custom-advanced", "sigma", "identity-drift", "video-upscaling"
+          ]
+        }
+      ]
+    }
+  ]
+}

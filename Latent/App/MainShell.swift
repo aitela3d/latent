@@ -32,7 +32,7 @@ struct MainShell: View {
             \.openURL,
             OpenURLAction { url in
                 guard url.scheme == MarkdownLite.termScheme, let id = url.host() else { return .systemAction }
-                router.open(.term(id))
+                router.push(.term(id))
                 return .handled
             })
     }
@@ -93,6 +93,7 @@ private struct TopBar: View {
         let content = appState.content
         switch route {
         case .category(let id): return content.category(id)?.name(lang)
+        case .track(let id): return content.track(id)?.name(lang)
         case .term(let id): return content.terms[id]?.title
         case .article(let id): return content.articles[id]?.text(lang).title
         case .diagram(let id): return content.diagrams[id]?.title(lang)
@@ -108,24 +109,21 @@ private struct ScreenHost: View {
     var body: some View {
         ZStack {
             screen
-                .id(key)
+                .environment(\.screenKey, router.screenKey)
+                .id(router.screenKey)
                 .transition(
                     .asymmetric(
                         insertion: .opacity.combined(with: .offset(y: Motion.screenSlide)),
                         removal: .opacity))
         }
-        .motion(Motion.spring, value: key)
-    }
-
-    private var key: String {
-        let route = router.current.map { "\($0)" } ?? "root"
-        return "\(router.section.rawValue)|\(router.stack.count)|\(route)"
+        .motion(Motion.spring, value: router.screenKey)
     }
 
     @ViewBuilder private var screen: some View {
         switch router.current {
         case .none: SectionRoot(section: router.section)
         case .category(let id): CategoryDetailView(categoryId: id)
+        case .track(let id): TrackDetailView(trackId: id)
         case .term(let id): TermDetailView(termId: id)
         case .article(let id): ArticleReaderView(articleId: id)
         case .diagram(let id): DiagramDetailView(diagramId: id)

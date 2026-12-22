@@ -71,7 +71,8 @@ struct ExamRunView: View {
                     Text(Duration.seconds(left).formatted(.time(pattern: .minuteSecond)))
                         .font(Typo.mono(12, weight: .semibold))
                         .foregroundStyle(left < 30 ? Palette.again : Palette.text2)
-                        .onChange(of: left <= 0) { _, over in if over { session.finish() } }
+                        // `initial`: the time may have run out while another section was open.
+                        .onChange(of: left <= 0, initial: true) { _, over in if over { session.finish() } }
                 }
             }
         }

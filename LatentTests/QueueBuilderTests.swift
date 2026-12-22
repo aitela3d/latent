@@ -34,6 +34,16 @@ struct QueueBuilderTests {
         #expect(queue.map(\.termId) == ["r5", "r4"])
     }
 
+    @Test func learningCardsIgnoreTheReviewLimit() {
+        let cards = [
+            "review": review(dueIn: -120),
+            "step": review(dueIn: -60, state: .learning),
+            "lapse": review(dueIn: 60, state: .relearning),
+        ]
+        let queue = QueueBuilder.build(input(cards: cards, reviewRemaining: 0))
+        #expect(queue.map(\.termId) == ["step", "lapse"])
+    }
+
     @Test func onlyDueCardsAreTaken() {
         let cards = [
             "later-today": review(dueIn: 3 * 3600),
@@ -69,6 +79,26 @@ struct QueueBuilderTests {
         #expect(Array(blocks.prefix(2)) == ["weights", "dev"])
         #expect(Set(blocks).count == blocks.count)
         #expect(!ids.contains("gguf"))
+        #expect(ids.count == content.activeTermCount - 1)
+    }
+
+    @Test func activeTrackLeadsTheNewTerms() throws {
+        let url = try #require(ContentLoader.bundledContentURL())
+        let content = ContentLoader.load(from: url)
+        let track = try #require(content.tracks.first)
+        #expect(content.categories.contains { $0.id == track.categoryId })
+        #expect(Set(track.termIds).count == track.termIds.count)
+        #expect(track.termIds.allSatisfy { content.terms[$0] != nil })
+
+        let started = track.termIds[0]
+        let ids = QueueBuilder.newCandidates(
+            content: content, focus: ["dev"], introduced: [started], priority: ["gguf", track.termIds[2]],
+            track: track.termIds)
+        // Hand-picked terms, then the track in its own order, then everything else once.
+        let rest = track.termIds.dropFirst().filter { $0 != track.termIds[2] }
+        #expect(Array(ids.prefix(2 + rest.count)) == ["gguf", track.termIds[2]] + rest)
+        #expect(content.terms[ids[2 + rest.count]]?.categoryId == "dev")
+        #expect(Set(ids).count == ids.count)
         #expect(ids.count == content.activeTermCount - 1)
     }
 

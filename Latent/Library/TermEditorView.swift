@@ -145,6 +145,7 @@ struct TermEditorView: View {
             do {
                 let result = try await client.complete(model: model, messages: messages, maxTokens: AIService.fillTokens)
                 ai.record(cost: result.cost)
+                guard !result.text.trimmed.isEmpty else { throw OpenRouterClient.Failure.empty }
                 let count = AIPrompts.apply(fillJSON: result.text, to: &draft)
                 toaster.show(count > 0 ? Strings.AI.filled(lang, "\(count)") : Strings.AI.fillNothing(lang))
             } catch is CancellationError {

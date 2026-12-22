@@ -8,6 +8,7 @@ struct ContentStore: Sendable {
     let terms: [String: Term]
     let articles: [String: Article]
     let diagrams: [String: Diagram]
+    let tracks: [LearningTrack]
     /// Non-retired terms per subcategory key `category/subcategory`, in curriculum order.
     let termsBySubcategory: [String: [Term]]
     /// Articles that link to each term, by term id.
@@ -21,7 +22,7 @@ struct ContentStore: Sendable {
 
     init(
         meta: ContentMeta, categories: [Category], terms: [String: Term], articles: [String: Article],
-        diagrams: [String: Diagram], issues: [ContentIssue]
+        diagrams: [String: Diagram], tracks: [LearningTrack] = [], issues: [ContentIssue]
     ) {
         self.meta = meta
         self.categories = categories
@@ -35,6 +36,7 @@ struct ContentStore: Sendable {
         self.terms = terms
         self.articles = articles
         self.diagrams = diagrams
+        self.tracks = tracks
         self.issues = issues
         var grouped: [String: [Term]] = [:]
         for term in terms.values where !term.retired {
@@ -65,6 +67,8 @@ struct ContentStore: Sendable {
         guard let category = category(categoryId) else { return [] }
         return category.subcategories.flatMap { terms(in: categoryId, $0.id) }
     }
+
+    func track(_ id: String?) -> LearningTrack? { tracks.first { $0.id == id } }
 
     var activeTermCount: Int { terms.values.lazy.filter { !$0.retired }.count }
 

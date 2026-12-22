@@ -436,7 +436,8 @@
       "queue",
       "seed",
       "execution-cache",
-      "vram"
+      "vram",
+      "batch-vs-list"
     ],
     "diagramIds": [],
     "volatility": "evergreen",

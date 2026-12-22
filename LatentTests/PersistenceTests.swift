@@ -51,6 +51,7 @@ struct PersistenceTests {
             ExamResult(scopeId: "weights", date: now, score: 8, total: 10, wrongTermIds: ["q8-0"], difficulty: "normal"))
         store.save()
         var settings = SettingsSnapshot()
+        settings.trackId = "self-checking-pipelines"
         settings.newPerDay = 15
         let exported = try store.exportData(settings: settings, now: now)
 
@@ -58,6 +59,7 @@ struct PersistenceTests {
         #expect(store.allCards().isEmpty)
 
         let restored = try store.importData(exported, currentSettings: SettingsSnapshot())
+        #expect(restored.trackId == "self-checking-pipelines")
         #expect(restored.newPerDay == 15)
         let again = try BackupFile.decoder.decode(BackupFile.self, from: store.exportData(settings: settings, now: now))
         let original = try BackupFile.decoder.decode(BackupFile.self, from: exported)

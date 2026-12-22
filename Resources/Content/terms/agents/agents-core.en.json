@@ -254,5 +254,16 @@
     "confusedWithNotes": {
       "subagent": "A subagent returns the result to the caller; in a handoff control passes entirely to another agent."
     }
+  },
+  "deep-research": {
+    "gist": "A mode of an AI assistant: it searches the web by itself for minutes or tens of minutes, reads many pages and builds a report with links to sources.",
+    "deeper": "Ordinary search in a chat is one or two queries and a quick answer. Deep Research works like an [[agent|agent]]: it makes a plan, searches, reads, notices gaps, searches again and only then writes.\n\nGoogle was the first to show a mode with this name, in Gemini (December 2024); OpenAI's Deep Research came out in February 2025. Now almost everyone has a similar mode; in Claude it is called Research.\n\nWhere it is useful: comparing services, getting into a new topic, preparing a market overview before a call with a client. Where it is too much: a single fact that you can find faster with ordinary search.\n\nTip: set limits: the country, the period, which sources to trust, and what form the result should take.",
+    "core": "**How it works.** Usually there is a lead agent and several helpers. The lead splits the question into parts, [[subagent|subagents]] search for their own parts in parallel and return short summaries. This way the lead's [[llm-context-window|context]] gets conclusions, not hundreds of pages. At the end a separate step adds [[citations|citations]].\n\n**Why it makes mistakes:**\n- **there is a link, but the fact is not in it** is the most common problem. Open two or three key sources yourself;\n- **circular sources**: ten articles retell the same short news item, and the report looks confirmed;\n- **closed pages**: the model cannot see paid databases and PDFs behind a login, and does not always say so honestly;\n- **a taste for length**: a long report seems more reliable than a short one, although it is not.\n\n**Cost.** One research run uses tens of times more tokens than an ordinary answer, so plans have limits on it.\n\n**How to check a report.** Ask separately for a list of claims with a date and a source, and two independent sources for disputed numbers. If there is no second source, mark the number as unverified.",
+    "example": "\"Compare RTX 5090 rental at five providers for ComfyUI: price per hour, storage, regions in Europe. Only official pricing pages, a table at the end\". In 10 minutes you have a report, and you check the prices yourself.",
+    "analogy": "An intern sent to the library with a question: they will not be back right away, but they will bring a folder of notes.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "rag": "RAG searches a database prepared in advance and answers at once; Deep Research browses the web by itself in several rounds."
+    }
   }
 }

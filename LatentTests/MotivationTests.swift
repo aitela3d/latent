@@ -52,6 +52,43 @@ import Testing
         #expect(store.streak(now: now).todayCounted)
     }
 
+    /// One answer in the morning must not close the day while other cards are due later today.
+    @MainActor
+    @Test func clearingCountsCardsDueLaterToday() throws {
+        let store = ProgressStore(
+            inMemoryWith: DataLocations(root: FileManager.default.temporaryDirectory.appending(path: "goal-test")))
+        let scheduler = Scheduler(desiredRetention: 0.9, fuzz: false)
+        let start = store.day.start(of: Date(timeIntervalSince1970: 1_800_000_000))
+        for (index, id) in ["early", "late"].enumerated() {
+            let card = store.cardOrNew(id, now: start)
+            card.srs = SRSCard(
+                due: start.addingTimeInterval(Double(index) * 10 * 3600), stability: 5, difficulty: 5, reps: 2,
+                state: .review)
+        }
+        store.save()
+        let morning = start.addingTimeInterval(3600)
+        #expect(store.dueTodayCount(now: morning) == 2)
+        _ = store.record(termId: "early", grade: .good, mode: .classic, elapsedMs: 1000, scheduler: scheduler, now: morning)
+        #expect(!store.stat(for: morning).goalMet)
+        _ = store.record(
+            termId: "late", grade: .good, mode: .classic, elapsedMs: 1000, scheduler: scheduler,
+            now: morning.addingTimeInterval(60))
+        #expect(store.stat(for: morning).goalMet)
+    }
+
+    @MainActor
+    @Test func newDayIsNoticedOnce() {
+        let store = ProgressStore(
+            inMemoryWith: DataLocations(root: FileManager.default.temporaryDirectory.appending(path: "day-test")))
+        let start = store.day.start(of: Date(timeIntervalSince1970: 1_800_000_000))
+        #expect(!store.refreshDay(now: start))
+        #expect(!store.refreshDay(now: start.addingTimeInterval(20 * 3600)))
+        let revision = store.revision
+        #expect(store.refreshDay(now: start.addingTimeInterval(25 * 3600)))
+        #expect(store.revision == revision + 1)
+        #expect(!store.refreshDay(now: start.addingTimeInterval(26 * 3600)))
+    }
+
     @MainActor
     @Test func statsCountTodayAndForecast() throws {
         let store = ProgressStore(

@@ -219,5 +219,16 @@
     "confusedWithNotes": {
       "gpqa": "MMLU is broad knowledge across 57 subjects; GPQA is a small number of very hard science questions."
     }
+  },
+  "best-of-n": {
+    "gist": "Generate several options and keep the best one. The simplest way to raise quality without a new model: you pay with time and tokens, not with training.",
+    "deeper": "Generation is random, so the attempts differ. If one attempt succeeds in 60% of cases, then at least one of four attempts will be good in 97%. With images everyone does this: run a batch of four and choose.\n\nThe question is **who chooses**:\n- code or a metric, if there is a check: tests passed, the face matched, the text is readable;\n- a [[llm-as-judge|judge model]], if you need taste;\n- a human: the most reliable, but slow.\n\nA good order: first remove the defects with a cheap check, then choose the best of what is left.\n\nIf you show the result to a client or in a portfolio, be honest: \"the best of eight\". One lucky frame and a stable process are different things.",
+    "core": "**The formula and its ceiling.** The chance that there is a good one among N attempts is 1 − (1 − p)^N, where p is the success rate. This is [[pass-at-k|pass@k]]. But it assumes a perfect choice. The real result means \"a good one exists\" **and** \"it was recognized\". If the judge is wrong in a third of cases, a bigger N barely helps: the limit is the judge, not the generator.\n\n**Diminishing returns.** With p = 0.6, going from one attempt to two adds 24 points, and going from four to eight adds less than three. But the price grows exactly N times. For expensive video models N is usually 2–5, for images 4–8.\n\n**Fooling the judge.** The bigger N is, the higher the chance to find an option that the check likes, not the human. This is a special case of [[reward-hacking|reward hacking]]: with a judge that loves sharpness, the most over-sharpened frame will win. What helps is several independent criteria and a threshold: \"nothing fits, so return a failure\", not \"the best of the bad ones\".\n\n**Where else you see it.** In language models an answer is chosen this way with a [[reward-model|reward model]] or by voting: several solutions of a task, and the most frequent answer is taken (self-consistency).",
+    "example": "Four portraits: the face check removes one, the judge gives the others 7, 9 and 6 points. The second one goes into work, and all four go into the log with reasons.",
+    "analogy": "A photographer takes forty shots to deliver one.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "pass-at-k": "Pass@k measures whether there is a good one among k attempts; best-of-N is the technique itself: generate N and choose one."
+    }
   }
 }

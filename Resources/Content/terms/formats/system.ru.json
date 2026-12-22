@@ -24,7 +24,8 @@
       "svg",
       "rag",
       "multimodal",
-      "vlm"
+      "vlm",
+      "ocr"
     ],
     "diagramIds": [],
     "volatility": "evergreen",

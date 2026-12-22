@@ -447,7 +447,8 @@
       "endpoint",
       "http",
       "api-first",
-      "replicate"
+      "replicate",
+      "n8n"
     ],
     "diagramIds": [],
     "volatility": "evergreen",

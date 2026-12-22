@@ -57,8 +57,7 @@ enum QuizBuilder {
     static func question(
         for term: Term, kind: QuizQuestion.Kind, content: ContentStore, lang: Lang, rng: inout SeededRandom
     ) -> QuizQuestion? {
-        let label: (String) -> String = { content.terms[$0]?.primaryName ?? $0 }
-        func gist(_ term: Term) -> String { MarkdownLite.plainText(term.text(lang).gist, label: label) }
+        func gist(_ term: Term) -> String { AnswerMask.gist(of: term, content: content, lang: lang) }
 
         let answer: (Term) -> String? =
             switch kind {

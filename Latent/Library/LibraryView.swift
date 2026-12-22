@@ -65,6 +65,7 @@ struct LibraryView: View {
                      empty: Strings.Library.emptyMine(lang), symbol: "person.crop.square")
             }
         }
+        .remembers("tab", $tab)
     }
 
     private static func byTitle(_ lhs: Term, _ rhs: Term) -> Bool {

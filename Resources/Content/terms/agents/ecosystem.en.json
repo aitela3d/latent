@@ -212,5 +212,16 @@
     "confusedWithNotes": {
       "openai-compatible-api": "An OpenAI-compatible API is a request format; OpenRouter is a service that uses this format to give access to many models."
     }
+  },
+  "n8n": {
+    "gist": "An automation builder: blocks with services are connected by lines, and you get a scenario like \"a request arrived → AI sorted it → a row in a table → a reply in Telegram\".",
+    "deeper": "It is like [[comfyui|ComfyUI]], but with services instead of models: email, spreadsheets, messengers, databases, any [[api|API]]. A scenario starts on an event (a [[webhook|webhook]], a new email) or on a schedule.\n\nIt is popular in the AI world for two reasons: it has ready blocks for language models and agents, and you can install it on your own server with Docker for free (Community Edition). There is also a paid cloud. The closest alternatives are Zapier and Make: they are simpler, but work only in their own cloud.\n\nA typical task for a freelancer: a request from a website goes to a model, the model finds the topic and urgency, and a person receives a ready card.",
+    "core": "**The license is not quite open source.** The code is open, but under the Sustainable Use License (the authors call this fair-code). You can use it for free for your own work and for work inside a company. You cannot sell n8n itself as a service, for example host it and charge clients for access. Setting up a scenario on a client's server for money is usually allowed, but read the terms before you sign a contract.\n\n**Scenario or agent.** Most often people build a [[workflow-vs-agent|workflow]] in n8n: the steps are known in advance, and the model does only one of them, such as understanding an email or choosing a category. This is more reliable and cheaper than giving everything to an agent. The AI Agent block is needed where the order of actions is not known in advance.\n\n**What beginners forget:**\n- **errors**: a service did not respond, and the scenario stopped silently. You need retries and a failure notification;\n- **duplicates**: a webhook can arrive twice, and the client gets two emails;\n- **keys**: access credentials are stored inside n8n, so your server must be protected and updated;\n- **other people's text**: a client's email may contain an [[prompt-injection|injection]]. Do not give the model block rights to delete or send without a check.",
+    "example": "A client sends a product photo to a Telegram bot. n8n downloads it, sends it to ComfyUI through the API, waits for the result and returns the finished image to the same chat.",
+    "analogy": null,
+    "etymology": "Short for nodemation (node + automation): there are eight letters between the two n's. It is read \"en-eight-en\".",
+    "confusedWithNotes": {
+      "comfyui": "ComfyUI connects models to make an image or a video; n8n connects services to automate work."
+    }
   }
 }

@@ -44,6 +44,26 @@ struct StudySessionTests {
         #expect(QuizBuilder.question(for: noExpansion, kind: .expansion, content: content, lang: .ru, rng: &rng) == nil)
     }
 
+    @Test func maskHidesNamesAsWholeWords() {
+        #expect(AnswerMask.hide(["LoRA"], in: "LoRA — файл. QLoRA другой, LoRA-файл.") == "••• — файл. QLoRA другой, •••-файл.")
+        #expect(AnswerMask.hide(["Epoch", "Эпоха"], in: "За эпохи и эпохой; Epoch.") == "За ••• и •••; •••.")
+        #expect(AnswerMask.hide(["Go"], in: "Go: let's go") == "•••: let's go")
+        #expect(AnswerMask.hide(["Loss function", "Loss"], in: "loss  function and loss") == "••• and •••")
+    }
+
+    /// «Суть → термин» must not contain the answer, in either language.
+    @Test(arguments: [Lang.ru, .en])
+    func gistQuestionsNeverNameTheAnswer(lang: Lang) {
+        for term in content.terms.values where !term.retired {
+            let gist = AnswerMask.gist(of: term, content: content, lang: lang)
+            let words = Set(SearchIndex.words(gist))
+            for name in term.names where name.count >= 2 && SearchIndex.words(name) == [name] {
+                #expect(!words.contains(name), "\(term.id): \(name)")
+            }
+            #expect(SearchIndex.words(gist).count >= 4, "\(term.id): too little left")
+        }
+    }
+
     @Test func quizGrades() {
         #expect(QuizBuilder.grade(correct: true, seconds: 4) == .good)
         #expect(QuizBuilder.grade(correct: true, seconds: 20) == .hard)

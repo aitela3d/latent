@@ -18,6 +18,7 @@ struct CategoryDetailView: View {
         if let category = appState.content.category(categoryId) {
             PageScroll(maxWidth: 900) {
                 header(category)
+                ForEach(appState.content.tracks.filter { $0.categoryId == category.id }) { TrackCard(track: $0) }
                 LTabs(
                     options: [
                         LSegmentOption(value: Tab.terms, title: Strings.Categories.tabTerms(lang)),
@@ -37,6 +38,7 @@ struct CategoryDetailView: View {
                     }
                 }
             }
+            .remembers("tab", $tab)
         } else {
             LEmptyState(
                 symbol: "questionmark.folder", title: Strings.Common.notFound(lang),
@@ -145,6 +147,8 @@ private struct CategoryTermsTab: View {
                 }
             }
         }
+        .remembers("level", $level)
+        .remembers("alphabetical", $alphabetical)
     }
 
     private func filtered(_ terms: [Term]) -> [Term] {

@@ -152,7 +152,8 @@
       "context-window",
       "extend-video",
       "ancestral",
-      "video-diffusion"
+      "video-diffusion",
+      "identity-drift"
     ],
     "diagramIds": [],
     "volatility": "evergreen",
@@ -277,7 +278,8 @@
       "flf2v",
       "vace",
       "temporal-consistency",
-      "frame-count"
+      "frame-count",
+      "identity-drift"
     ],
     "diagramIds": [],
     "volatility": "evergreen",

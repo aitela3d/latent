@@ -84,8 +84,13 @@ enum ContentLoader {
             diagrams[diagram.id] = diagram
         }
 
+        // Tracks (optional file)
+        let tracksURL = root.appending(path: "tracks.json")
+        let tracks =
+            FileManager.default.fileExists(atPath: tracksURL.path) ? decode(TracksFile.self, tracksURL)?.tracks ?? [] : []
+
         return ContentStore(
-            meta: meta, categories: categories, terms: terms, articles: articles, diagrams: diagrams,
+            meta: meta, categories: categories, terms: terms, articles: articles, diagrams: diagrams, tracks: tracks,
             issues: issues.sorted { ($0.file, $0.message) < ($1.file, $1.message) })
     }
 

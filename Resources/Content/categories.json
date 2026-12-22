@@ -84,6 +84,15 @@
             "en": "Prompts & sharing"
           },
           "description": null
+        },
+        {
+          "id": "quality",
+          "order": 90,
+          "name": {
+            "ru": "Маски, проверка и ремонт",
+            "en": "Masks, checks & repair"
+          },
+          "description": null
         }
       ]
     },

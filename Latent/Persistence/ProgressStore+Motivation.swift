@@ -21,8 +21,10 @@ extension ProgressStore {
         return (try? context.fetchCount(descriptor)) ?? 0
     }
 
-    func dueNowCount(now: Date = .now) -> Int {
-        allCards().filter { !$0.isSuspended && $0.state != .new && $0.due <= now }.count
+    /// Cards the study queue would still show today, by the queue's own rule.
+    func dueTodayCount(now: Date = .now) -> Int {
+        let dayEnd = day.end(of: now)
+        return allCards().filter { !$0.isSuspended && QueueBuilder.isDue($0.srs, now: now, dayEnd: dayEnd) }.count
     }
 
     func unlockedAchievements() -> [String: Date] {
@@ -55,7 +57,7 @@ extension ProgressStore {
     private func evaluateGoal(now: Date) {
         let stat = stat(for: now)
         guard !stat.goalMet else { return }
-        let cleared = stat.reviews >= 1 && dueNowCount(now: now) == 0
+        let cleared = stat.reviews >= 1 && dueTodayCount(now: now) == 0
         guard cleared || answersToday(now: now) >= XPRules.goalAnswers else { return }
         stat.goalMet = true
         award(XPRules.dailyGoal, now: now)

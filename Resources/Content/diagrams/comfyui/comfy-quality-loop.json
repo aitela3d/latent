@@ -1,0 +1,245 @@
+{
+  "id": "comfy-quality-loop",
+  "category": "comfyui",
+  "type": "flow",
+  "title": {
+    "ru": "Контроль качества вокруг генератора",
+    "en": "Quality control around the generator"
+  },
+  "caption": {
+    "ru": "Генератор — только один блок. Стабильный результат дают проверки до него и после.",
+    "en": "The generator is only one block. Steady results come from the checks before and after it."
+  },
+  "nodes": [
+    {
+      "id": "photo",
+      "label": {
+        "ru": "Исходник",
+        "en": "Source"
+      },
+      "role": "input",
+      "x": 0,
+      "y": 0,
+      "sublabel": {
+        "ru": "фото или промпт",
+        "en": "photo or prompt"
+      }
+    },
+    {
+      "id": "gate",
+      "label": {
+        "ru": "Проверка входа",
+        "en": "Input check"
+      },
+      "role": "process",
+      "x": 1,
+      "y": 0,
+      "sublabel": {
+        "ru": "лицо, размер, свет",
+        "en": "face, size, light"
+      },
+      "termId": "object-detection"
+    },
+    {
+      "id": "gen",
+      "label": {
+        "ru": "Генератор",
+        "en": "Generator"
+      },
+      "role": "model",
+      "x": 2,
+      "y": 0,
+      "sublabel": {
+        "ru": "4 разных сида",
+        "en": "4 different seeds"
+      },
+      "termId": "best-of-n"
+    },
+    {
+      "id": "check",
+      "label": {
+        "ru": "Оценка",
+        "en": "Scoring"
+      },
+      "role": "process",
+      "x": 3,
+      "y": 0,
+      "sublabel": {
+        "ru": "метрики и судья",
+        "en": "metrics and a judge"
+      },
+      "termId": "llm-as-judge"
+    },
+    {
+      "id": "out",
+      "label": {
+        "ru": "Лучший вариант",
+        "en": "Best result"
+      },
+      "role": "output",
+      "x": 4,
+      "y": 0,
+      "sublabel": {
+        "ru": "или честный отказ",
+        "en": "or an honest refusal"
+      }
+    },
+    {
+      "id": "reject",
+      "label": {
+        "ru": "Отказ",
+        "en": "Reject"
+      },
+      "role": "note",
+      "x": 1,
+      "y": 1,
+      "sublabel": {
+        "ru": "причина словами",
+        "en": "reason in words"
+      }
+    },
+    {
+      "id": "repair",
+      "label": {
+        "ru": "Ремонт",
+        "en": "Repair"
+      },
+      "role": "model",
+      "x": 3,
+      "y": 1,
+      "sublabel": {
+        "ru": "только по маске",
+        "en": "inside the mask only"
+      },
+      "termId": "crop-and-stitch"
+    },
+    {
+      "id": "log",
+      "label": {
+        "ru": "Журнал",
+        "en": "Log"
+      },
+      "role": "note",
+      "x": 4,
+      "y": 1,
+      "sublabel": {
+        "ru": "оценки, сид, время",
+        "en": "scores, seed, time"
+      },
+      "termId": "jsonl"
+    }
+  ],
+  "edges": [
+    {
+      "from": "photo",
+      "to": "gate",
+      "animated": true
+    },
+    {
+      "from": "gate",
+      "to": "gen",
+      "animated": true,
+      "label": {
+        "ru": "годится",
+        "en": "good"
+      }
+    },
+    {
+      "from": "gate",
+      "to": "reject",
+      "animated": true,
+      "label": {
+        "ru": "нет",
+        "en": "bad"
+      }
+    },
+    {
+      "from": "gen",
+      "to": "check",
+      "animated": true
+    },
+    {
+      "from": "check",
+      "to": "out",
+      "animated": true,
+      "label": {
+        "ru": "прошёл",
+        "en": "pass"
+      }
+    },
+    {
+      "from": "check",
+      "to": "repair",
+      "animated": true,
+      "label": {
+        "ru": "почти",
+        "en": "almost"
+      }
+    },
+    {
+      "from": "repair",
+      "to": "out",
+      "animated": true
+    },
+    {
+      "from": "out",
+      "to": "log",
+      "animated": true
+    }
+  ],
+  "steps": [
+    {
+      "highlight": [
+        "photo",
+        "gate",
+        "reject"
+      ],
+      "text": {
+        "ru": "Сначала дешёвая проверка: одно ли лицо, хватает ли размера. Плохой вход останавливаем до генерации и пишем причину.",
+        "en": "First a cheap check: is there one face, is the photo large enough? A bad input stops before generation, with a reason."
+      }
+    },
+    {
+      "highlight": [
+        "gate",
+        "gen"
+      ],
+      "text": {
+        "ru": "Генератор делает несколько вариантов с разными сидами. Одна попытка — лотерея, четыре — уже выбор.",
+        "en": "The generator makes several versions with different seeds. One try is a lottery; four give you a choice."
+      }
+    },
+    {
+      "highlight": [
+        "gen",
+        "check"
+      ],
+      "text": {
+        "ru": "Каждый вариант получает оценку. Сначала то, что считается кодом: сходство лица, цвет, текст. Потом вкус — модель-судья.",
+        "en": "Every version gets a score. First what code can measure: face similarity, colour, text. Then taste: a judge model."
+      }
+    },
+    {
+      "highlight": [
+        "check",
+        "repair"
+      ],
+      "text": {
+        "ru": "Почти удачный вариант не выбрасываем: перерисовываем только проблемное место и проверяем снова.",
+        "en": "An almost good version is not thrown away: only the broken spot is redrawn, then checked again."
+      }
+    },
+    {
+      "highlight": [
+        "check",
+        "repair",
+        "out",
+        "log"
+      ],
+      "text": {
+        "ru": "Наружу выходит лучший из прошедших порог. Если не прошёл никто — отказ. Все оценки идут в журнал, по нему видно, что улучшать.",
+        "en": "The best version above the threshold goes out. If none passed, the answer is a refusal. All scores go to the log, which shows what to improve."
+      }
+    }
+  ]
+}

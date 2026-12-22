@@ -21,6 +21,8 @@ struct OpenRouterClient: Sendable {
         case api(String)
         case network(String)
         case badResponse
+        /// The model answered with no text (usually: all tokens went into hidden reasoning).
+        case empty
     }
 
     let key: String

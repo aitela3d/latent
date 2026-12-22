@@ -5,9 +5,11 @@ import Observation
 /// The app works fully without it; every failure is shown as text, never a crash.
 @MainActor @Observable
 final class AIService {
-    /// Explanation answers are capped (SPEC §5.13); filling a whole term needs more room.
-    static let answerTokens = 700
-    static let fillTokens = 2600
+    /// Answers are capped (SPEC §5.13); filling a whole term needs more room. The cap also covers the
+    /// hidden reasoning of thinking models, so it is well above the length of the answer itself.
+    static let answerTokens = 2000
+    static let fillTokens = 6000
+    static let checkTokens = 64
     static let suggestedModel = "google/gemini-3.8-flash"
 
     var enabled: Bool {
@@ -90,7 +92,7 @@ final class AIService {
     func check() async throws -> Double? {
         guard let client = client() else { throw OpenRouterClient.Failure.http(401, nil) }
         let result = try await client.complete(
-            model: modelId, messages: [.init(role: "user", content: "Reply with one word: ok")], maxTokens: 5)
+            model: modelId, messages: [.init(role: "user", content: "Reply with one word: ok")], maxTokens: Self.checkTokens)
         record(cost: result.cost)
         return result.cost
     }
@@ -118,6 +120,7 @@ extension AIService {
         case .api(let message): return Strings.AI.errorAPI(lang, message)
         case .network(let message): return Strings.AI.errorNetwork(lang, message)
         case .badResponse: return Strings.AI.errorFormat(lang)
+        case .empty: return Strings.AI.errorEmpty(lang)
         case .none: return Strings.AI.errorAPI(lang, error.localizedDescription)
         }
     }

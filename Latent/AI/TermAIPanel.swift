@@ -129,6 +129,7 @@ struct TermAIPanel: View {
                         live = answer
                     case .done(let cost):
                         ai.record(cost: cost)
+                        guard !answer.trimmed.isEmpty else { throw OpenRouterClient.Failure.empty }
                         progress.addAIMessage(termId: termId, role: "user", text: text)
                         progress.addAIMessage(termId: termId, role: "assistant", text: answer, cost: cost ?? 0)
                         lastQuestion = nil

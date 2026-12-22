@@ -349,7 +349,8 @@
       "seed",
       "node",
       "batch-vs-queue",
-      "training-batch"
+      "training-batch",
+      "batch-vs-list"
     ],
     "diagramIds": [],
     "volatility": "evergreen",
@@ -651,7 +652,8 @@
       "mute",
       "group",
       "node",
-      "lora"
+      "lora",
+      "lazy-switch"
     ],
     "diagramIds": [],
     "volatility": "evergreen",
@@ -690,7 +692,8 @@
       "bypass",
       "group",
       "node",
-      "queue"
+      "queue",
+      "lazy-switch"
     ],
     "diagramIds": [],
     "volatility": "evergreen",

@@ -185,5 +185,16 @@
     "confusedWithNotes": {
       "generalization": "Generalization is the goal; overfitting is its failure, when the model memorizes instead of understanding."
     }
+  },
+  "world-model": {
+    "gist": "AI that predicts how the surroundings will change in response to an action. From text or a picture it creates a world you can walk around, not just a clip to watch.",
+    "deeper": "A video model draws the clip you asked for and stops. A world model waits for your action (a step forward, a turn) and draws what happens next.\n\nToday two different products go by this name:\n- **interactive video** in real time. Genie 3 from Google DeepMind shows 720p at 24 frames per second and keeps the scene consistent for several minutes;\n- **a finished 3D scene** that you can save. Marble from World Labs creates a world from text, a photo or a video and exports it to 3D formats.\n\nWhat it is for: training robots and agents without risk, fast game prototyping, making environments for film and 3D.",
+    "core": "**The idea is older than the hype.** In the paper \"World Models\" by Ha and Schmidhuber (2018), an agent learned to drive a car inside its own \"dream\": a network predicted the next frame, so the agent could train on predictions without touching the real game. The point is the same today: if you can predict the results, you can plan.\n\n**The main difficulty is memory.** You turn away from a house and turn back, and the house must stay the same. A frame-based model keeps the world only in recent frames, so after a few minutes the world starts to change. The approach with a real 3D scene ([[gaussian-splatting|Gaussian splats]], meshes) remembers everything, but the scene is static: it is harder to bring it to life.\n\n**The second one is physics.** The model learns from video, not from equations. Water looks like water, but a glass can pass through a table. For a game this is minor, for training a robot it is a serious problem.\n\n**The argument about words.** Some researchers believe that [[llm|language models]] also build a world model inside, since they correctly predict text about the world. Others are sure that without actions and feedback it is only an imitation. So when you see \"world model\" in the news, look at what was shown: a clip, an interactive demo or a scene export.",
+    "example": "You need a background for a scene in Blender: an old courtyard after rain. You generate a world from one photo, export the splat and place your character and camera into the scene.",
+    "analogy": "Video is rails, a world model is an open field: you drive wherever you want, and the landscape is drawn in under your wheels.",
+    "etymology": null,
+    "confusedWithNotes": {
+      "video-diffusion": "Video diffusion creates a whole finished clip; a world model responds to actions and keeps going while you are in it."
+    }
   }
 }

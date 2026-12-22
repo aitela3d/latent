@@ -167,6 +167,40 @@ def check_meta(all_ids):
     return meta
 
 
+def check_tracks(categories, term_ids):
+    """Optional tracks.json: ordered term selections («Подборка»)."""
+    path = os.path.join(CONTENT, "tracks.json")
+    if not os.path.exists(path):
+        return
+    data = load_json(path)
+    if not isinstance(data, dict) or not isinstance(data.get("tracks"), list):
+        err("tracks.json", "must be {\"tracks\": [...]}")
+        return
+    seen_tracks = set()
+    for track in data["tracks"]:
+        where = "tracks.json %s" % track.get("id")
+        if not ID_RE.match(str(track.get("id", ""))) or track.get("id") in seen_tracks:
+            err(where, "missing, invalid or duplicate id")
+        seen_tracks.add(track.get("id"))
+        if track.get("categoryId") not in categories:
+            err(where, "unknown categoryId %r" % track.get("categoryId"))
+        if not track.get("sfSymbol"):
+            err(where, "sfSymbol is missing")
+        check_bilingual(where, track.get("name"), "name")
+        check_bilingual(where, track.get("description"), "description")
+        if not track.get("sections"):
+            err(where, "sections are missing")
+        seen = set()
+        for section in track.get("sections") or []:
+            check_bilingual(where, section.get("name"), "section name")
+            for tid in section.get("termIds") or []:
+                if tid not in term_ids:
+                    err(where, "term %r does not exist" % tid)
+                if tid in seen:
+                    err(where, "term %r is listed twice" % tid)
+                seen.add(tid)
+
+
 # ---------------------------------------------------------------- terms
 
 def load_terms(categories):
@@ -600,6 +634,7 @@ def main():
         if count > 1:
             err("ids", "%r is used by more than one term/article/diagram" % item_id)
     check_meta(term_ids | diagram_ids | set(article_ids))
+    check_tracks(categories, term_ids)
     locked = check_id_lock(term_ids)
 
     # Report

@@ -49,6 +49,7 @@ enum AppSection: String, CaseIterable, Identifiable, Sendable {
 /// A screen pushed on top of a section's root.
 enum Route: Hashable, Sendable {
     case category(String)
+    case track(String)
     case term(String)
     case article(String)
     case diagram(String)
@@ -70,6 +71,9 @@ final class Router {
         didSet { defaults.set(isSidebarCollapsed, forKey: Self.sidebarKey) }
     }
 
+    /// What a screen wants to find again after «Назад» (scroll offset, chosen tab), by screen key.
+    @ObservationIgnored private var memory: [String: [String: AnyHashable]] = [:]
+
     @ObservationIgnored private let defaults: UserDefaults
     private static let sidebarKey = "sidebarCollapsed"
 
@@ -80,30 +84,35 @@ final class Router {
 
     var current: Route? { stack.last }
     var canGoBack: Bool { !stack.isEmpty }
+    /// Identity of the visible screen: section, depth and route.
+    var screenKey: String {
+        "\(section.rawValue)|\(stack.count)|\(current.map { "\($0)" } ?? "root")"
+    }
 
     /// Selects a section and returns to its root.
     func go(_ section: AppSection) {
         self.section = section
         stack = []
+        memory = [:]
     }
 
     func push(_ route: Route) {
         guard stack.last != route else { return }
         stack.append(route)
+        memory[screenKey] = nil
     }
 
     /// Opens a route from anywhere (search, popovers): switches to the section it belongs to.
     func open(_ route: Route) {
         let target: AppSection =
             switch route {
-            case .category, .term: section == .library || section == .study ? section : .categories
+            case .category, .track, .term: section == .library || section == .study ? section : .categories
             case .article: .articles
             case .diagram: .diagrams
             case .editTerm: .library
             }
         if target != section {
-            section = target
-            stack = []
+            go(target)
         }
         push(route)
     }
@@ -111,6 +120,14 @@ final class Router {
     func back() {
         if let backInterceptor, backInterceptor() { return }
         _ = stack.popLast()
+    }
+
+    func remember(_ name: String, _ value: AnyHashable, on screen: String) {
+        memory[screen, default: [:]][name] = value
+    }
+
+    func recall<Value: Hashable>(_ name: String, on screen: String) -> Value? {
+        memory[screen]?[name] as? Value
     }
 
     func toggleSidebar() {

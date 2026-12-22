@@ -51,19 +51,29 @@ enum QueueBuilder {
         var scope: Set<String>?
     }
 
+    /// Whether a card belongs to today: reviews due before the day ends, learning steps due about now.
+    static func isDue(_ card: SRSCard, now: Date, dayEnd: Date) -> Bool {
+        switch card.state {
+        case .new: false
+        case .learning, .relearning: card.due <= now.addingTimeInterval(learnAhead)
+        case .review: card.due < dayEnd
+        }
+    }
+
     static func build(_ input: Input) -> [Item] {
+        // The daily limit counts reviews only; a started learning card always gets its next step.
+        var reviewsLeft = max(input.reviewRemaining, 0)
         let due = input.cards
             .filter { id, card in
-                guard card.state != .new, !input.suspended.contains(id), input.scope?.contains(id) ?? true else {
-                    return false
-                }
-                switch card.state {
-                case .learning, .relearning: return card.due <= input.now.addingTimeInterval(learnAhead)
-                default: return card.due < input.dayEnd
-                }
+                !input.suspended.contains(id) && input.scope?.contains(id) ?? true
+                    && isDue(card, now: input.now, dayEnd: input.dayEnd)
             }
             .sorted { ($0.value.due, $0.key) < ($1.value.due, $1.key) }
-            .prefix(max(input.reviewRemaining, 0))
+            .filter { _, card in
+                guard card.state == .review else { return true }
+                reviewsLeft -= 1
+                return reviewsLeft >= 0
+            }
             .map { Item(termId: $0.key, isNew: false) }
 
         let fresh = input.newCandidates
@@ -84,14 +94,17 @@ enum QueueBuilder {
         return queue
     }
 
-    /// New-term order: terms the owner queued by hand, then focus categories in the owner's order,
+    /// New-term order: terms the owner queued by hand, then the active track, then focus categories in the owner's order,
     /// then the other categories in their usual order. Inside a category: subcategory order, `order`, level.
     static func newCandidates(
-        content: ContentStore, focus: [String], introduced: Set<String>, priority: [String] = []
+        content: ContentStore, focus: [String], introduced: Set<String>, priority: [String] = [],
+        track: [String] = []
     ) -> [String] {
         let rest = content.categories.map(\.id).filter { !focus.contains($0) }
-        let first = priority.filter { !introduced.contains($0) && content.terms[$0] != nil }
-        let firstSet = Set(first)
+        var firstSet = Set<String>()
+        let first = (priority + track).filter {
+            !introduced.contains($0) && content.terms[$0] != nil && firstSet.insert($0).inserted
+        }
         return first
             + (focus + rest).flatMap { categoryId in
                 content.terms(in: categoryId).map(\.id).filter { !introduced.contains($0) && !firstSet.contains($0) }
