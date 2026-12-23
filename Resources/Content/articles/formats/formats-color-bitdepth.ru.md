@@ -82,4 +82,4 @@ diagrams: []
 3. Полосы лечат большей битностью и зерном, блёклые цвета — правильным профилем, а HDR с iPhone приводят к общему виду с SDR-генерациями.
 :::
 
-Актуально на декабрь 2026. Источники: W3C — sRGB (https://www.w3.org/Graphics/Color/sRGB.html); Apple — характеристики MacBook Pro 16″ с M2 Pro (https://support.apple.com/en-us/111838); Apple — HDR-видео на iPhone (https://support.apple.com/guide/iphone/record-hdr-video-iph2cafe2ebc/ios); W3C — PNG, третья редакция (https://www.w3.org/TR/png-3/); OpenEXR (https://openexr.com/en/latest/about.html); Apple — ProRes (https://support.apple.com/en-us/102207).
+Актуально на декабрь 2026. Источники: W3C — sRGB (https://www.w3.org/Graphics/Color/sRGB.html); Apple — характеристики MacBook Pro (https://support.apple.com/en-us/111838); Apple — HDR-видео на iPhone (https://support.apple.com/guide/iphone/record-hdr-video-iph2cafe2ebc/ios); W3C — PNG, третья редакция (https://www.w3.org/TR/png-3/); OpenEXR (https://openexr.com/en/latest/about.html); Apple — ProRes (https://support.apple.com/en-us/102207).

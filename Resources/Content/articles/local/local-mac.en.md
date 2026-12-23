@@ -1,8 +1,8 @@
 ---
 id: local-mac
 category: local
-title: What a Mac with an M2 Pro and 16 GB can really handle
-summary: An honest estimate of which language models and image generators run on a MacBook Pro with an M2 Pro and 16 GB of unified memory, what only just fits, and what is better left to the cloud. With real file sizes and a rough speed estimate.
+title: What a Mac with 16 GB can really handle
+summary: An honest estimate of which language models and image generators run on a Mac with 16 GB of unified memory, what only just fits, and what is better left to the cloud. With real file sizes and a rough speed estimate.
 minutes: 8
 level: 1
 diagrams: []
@@ -10,7 +10,7 @@ diagrams: []
 
 ## Why you need to know this
 
-A MacBook Pro with an M2 Pro and 16 GB is a perfectly capable machine for [[local-inference|running neural networks locally]]. But it has a hard limit, and the limit is not "power" but memory. If you understand that limit, you won't spend evenings on models that clearly won't run here, and you can go straight for the ones that work well.
+A Mac with 16 GB is a perfectly capable machine for [[local-inference|running neural networks locally]]. But it has a hard limit, and the limit is not "power" but memory. If you understand that limit, you won't spend evenings on models that clearly won't run here, and you can go straight for the ones that work well.
 
 Below is an estimate for two tasks: language models and image generation.
 
@@ -42,14 +42,14 @@ Don't forget the context. For Qwen3-8B, one token of KV cache in f16 takes about
 
 ## How fast it will be
 
-Text generation is limited by [[memory-bandwidth|memory bandwidth]]: for every token, the whole set of model weights has to be read. The M2 Pro has 200 GB/s. That sets the ceiling:
+Text generation is limited by [[memory-bandwidth|memory bandwidth]]: for every token, the whole set of model weights has to be read. The M1 Pro and M2 Pro, for example, have 200 GB/s. That sets the ceiling:
 
 - a 5 GB model: no more than 40 tokens per second;
 - a 9 GB model: no more than 22 tokens per second.
 
 In practice you get less than the ceiling, but the order of magnitude is right. Even 20 tokens per second is faster than you can read, which is why 8B models in 4 bits feel snappy.
 
-Processing a long prompt is harder: the M2 Pro has noticeably less compute than [[nvidia|NVIDIA]] gaming graphics cards. If you give the model a 20-thousand-token document, the answer won't start right away, sometimes not for a minute. More on this in the article "Why the model is slow: memory and token speed".
+Processing a long prompt is harder: Mac laptops have noticeably less compute than [[nvidia|NVIDIA]] gaming graphics cards. If you give the model a 20-thousand-token document, the answer won't start right away, sometimes not for a minute. More on this in the article "Why the model is slow: memory and token speed".
 
 ## Images and video
 
@@ -79,7 +79,7 @@ For image generation on a Mac there are [[draw-things|Draw Things]] and [[comfyu
 
 :::summary
 1. With 16 GB, models up to 8B at 4-6 bits are comfortable; 14B at 4 bits is a tight fit, and 30B doesn't fit even as MoE.
-2. Generation speed is limited by memory: the M2 Pro has 200 GB/s, and a 5 GB model gives no more than 40 tokens per second.
+2. Generation speed is limited by memory: at 200 GB/s a 5 GB model gives no more than 40 tokens per second.
 3. A Mac is enough for text and SDXL; heavy images and video are better done in the cloud.
 :::
 

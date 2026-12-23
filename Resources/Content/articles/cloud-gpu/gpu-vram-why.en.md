@@ -61,7 +61,7 @@ That is why a 48 GB card that is slower on paper often beats a 24 GB card on a h
 
 Capacity is not the only property of memory. There is also [[memory-bandwidth|bandwidth]]: how many gigabytes per second the GPU can read.
 
-For language models this is the main speed limit. To generate each token, the GPU has to read all of the model's weights from memory. That gives a rough ceiling: bandwidth divided by model size. Qwen3-8B in the Q4_K_M quant weighs about 5 GB. On an M2 Pro with 200 GB/s the ceiling is about 40 tokens per second, while an H100 with 3.35 TB/s has a ceiling roughly sixteen times higher.
+For language models this is the main speed limit. To generate each token, the GPU has to read all of the model's weights from memory. That gives a rough ceiling: bandwidth divided by model size. Qwen3-8B in the Q4_K_M quant weighs about 5 GB. On a Mac with 200 GB/s the ceiling is about 40 tokens per second, while an H100 with 3.35 TB/s has a ceiling roughly sixteen times higher.
 
 That is why server cards with [[hbm|HBM]] memory are so good for LLMs: the H100 has 3.35 TB/s, the H200 has 4.8 TB/s. The L40S with GDDR6 memory gives 864 GB/s: fine for image generation, noticeably slower for big LLMs.
 

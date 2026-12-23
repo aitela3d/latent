@@ -21,7 +21,7 @@ let package = Package(
     targets: [.executableTarget(name: "fixtures", dependencies: [.product(name: "FSRS", package: "swift-fsrs")])])
 P
 for file in Latent/Content/Models/*.swift Latent/Content/*.swift Latent/SRS/*.swift Latent/Sync/SyncRecord.swift \
-    Latent/Sync/CardLog.swift Latent/Study/AnswerMask.swift Latent/Study/QuizBuilder.swift Latent/Persistence/SchemaV1.swift \
+    Latent/Sync/CardLog.swift Latent/Sync/GitHubClient.swift Latent/Study/AnswerMask.swift Latent/Study/QuizBuilder.swift Latent/Persistence/SchemaV1.swift \
     Latent/L10n/*.swift scripts/fixtures/main.swift; do
     ln -s "$ROOT/$file" "$SOURCES/$(basename "$file")"
 done

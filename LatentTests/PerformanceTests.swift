@@ -5,7 +5,7 @@ import Testing
 
 /// Phase B will bring ~1 000+ terms; the store, search and stats must stay instant at that size.
 /// Bounds are for the Debug test build. Release (what install.sh builds), measured 2026-12-14 on the
-/// owner's M2 Pro with 1 500 extra terms: store 0.10 s, slowest search 2 ms.
+/// owner's Mac with 1 500 extra terms: store 0.10 s, slowest search 2 ms.
 @Suite struct PerformanceTests {
     private func bigStore() throws -> (ContentStore, Duration) {
         let url = try #require(ContentLoader.bundledContentURL())

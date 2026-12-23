@@ -11,7 +11,7 @@ Around these: stats, streak, XP, achievements, category exams, the owner's own t
 The goal is daily use for a year or more. Content is mostly evergreen; volatile facts are dated and sourced.
 
 ## 2. Constraints
-- macOS 27 only (MacBook Pro M2 Pro, 16 GB). Native SwiftUI. Not on the App Store; "Sign to Run Locally"; no paid-account features.
+- macOS 27 only, Apple silicon. Native SwiftUI. Not on the App Store; "Sign to Run Locally"; no paid-account features.
 - Fully offline except two optional features, both off by default: OpenRouter (§5.13) and sync through GitHub (§4.1).
 - A phone version as a web app (§5.15): no native iOS app, because that needs a paid Apple Developer account.
 - Everything in RU and EN: UI and content. Default is RU.

@@ -28,7 +28,7 @@ That is why the question "why is it slow" starts with a clarification: does the 
 
 ## Memory sets the generation ceiling
 
-Since every token requires reading all the weights, there is a simple formula: memory bandwidth divided by model size is the ceiling in tokens per second. The M2 Pro has 200 GB/s, so a 5 GB model gives no more than 40 tokens per second, and a 9 GB one no more than 22.
+Since every token requires reading all the weights, there is a simple formula: memory bandwidth divided by model size is the ceiling in tokens per second. The M1 Pro and M2 Pro have 200 GB/s, so a 5 GB model gives no more than 40 tokens per second, and a 9 GB one no more than 22.
 
 Hence the main lever for generation speed is the size of the weights. The diagram shows how much an 8B-parameter model weighs in different formats.
 

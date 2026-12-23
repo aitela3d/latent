@@ -82,4 +82,4 @@ The problem starts when you mix. Video models usually output SDR in 8 bits. Put 
 3. Banding is cured with higher bit depth and grain, dull colors with the right profile, and iPhone HDR is brought to a common form with SDR generations.
 :::
 
-Current as of December 2026. Sources: W3C — sRGB (https://www.w3.org/Graphics/Color/sRGB.html); Apple — MacBook Pro 16″ with M2 Pro specifications (https://support.apple.com/en-us/111838); Apple — HDR video on iPhone (https://support.apple.com/guide/iphone/record-hdr-video-iph2cafe2ebc/ios); W3C — PNG, Third Edition (https://www.w3.org/TR/png-3/); OpenEXR (https://openexr.com/en/latest/about.html); Apple — ProRes (https://support.apple.com/en-us/102207).
+Current as of December 2026. Sources: W3C — sRGB (https://www.w3.org/Graphics/Color/sRGB.html); Apple — MacBook Pro specifications (https://support.apple.com/en-us/111838); Apple — HDR video on iPhone (https://support.apple.com/guide/iphone/record-hdr-video-iph2cafe2ebc/ios); W3C — PNG, Third Edition (https://www.w3.org/TR/png-3/); OpenEXR (https://openexr.com/en/latest/about.html); Apple — ProRes (https://support.apple.com/en-us/102207).

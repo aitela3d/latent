@@ -42,7 +42,7 @@ That is why an [[mp4|MP4]] with H.264 plays on any phone, while an MP4 with AV1 
 
 **H.265** gives a noticeably smaller file at the same quality, and supports 10 bits and HDR. iPhone shoots with it. It works perfectly on a Mac, but there are problems in browsers and on old devices.
 
-**AV1** is open and the most efficient of the popular ones. YouTube and streaming services use it. What matters for your Mac: the M2 Pro media engine handles H.264, HEVC and ProRes in hardware, while AV1 is hardware-decoded only by chips starting from M3.
+**AV1** is open and the most efficient of the popular ones. YouTube and streaming services use it. What matters for a Mac: the media engine of the M1 Pro and M2 Pro handles H.264, HEVC and ProRes in hardware, while AV1 is hardware-decoded only by chips starting from M3.
 
 **ProRes** is Apple's editing codec. The files are huge, but editing is smooth and quality barely suffers across repeated saves. The 4444 versions store transparency.
 
